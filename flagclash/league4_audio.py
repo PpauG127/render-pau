@@ -75,9 +75,18 @@ for e in J['ev']:
     elif ty == 'trap': add(tone(110, 0.3, 10), t, 0.12)
     elif ty == 'gate':
         if t - globals().get('_lg', -1) > 0.09: add(tone(1046.5 if e.get('op', 'x2')[0] == 'x' else 880, 0.25, 14), t, 0.06); globals()['_lg'] = t
+# público aplaudiendo en el plató (inicio y al decir "Let's GO!")
+def applause(t0, dur, dens=260, g=0.05):
+    n = int(dur * dens)
+    for _ in range(n):
+        tt = t0 + rng.random() * dur; env = min(1, (tt - t0) / 0.3, (t0 + dur - tt) / 0.6)
+        ln = int(0.018 * SR); c = hp(lp(rng.standard_normal(ln), 5000 + 3000 * rng.random()), 700) * np.exp(-np.arange(ln) / SR * 260)
+        i = int(tt * SR)
+        if 0 <= i < L - ln: fx[i:i + ln] += c * g * env * (0.4 + 0.6 * rng.random())
+applause(0.0, 2.4); applause(8.1, 2.8, 320, 0.06)
 ir_n = int(1.5 * SR); ir = lp(rng.standard_normal(ir_n), 4000) * np.exp(-np.arange(ir_n) / SR * 3.5); ir /= np.sqrt(np.sum(ir ** 2))
 fx = fx + fftconvolve(fx, ir)[:L] * 0.2
-mix = music + fx[:, None]
+mix = music * 0.45 + fx[:, None]
 mix = mix[: int(D * SR)]
 mix = np.tanh(mix * 1.1); mix = mix / np.max(np.abs(mix)) * 0.9
 f = int(1.5 * SR); mix[-f:] *= np.linspace(1, 0, f)[:, None]

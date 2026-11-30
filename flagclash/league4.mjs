@@ -216,18 +216,18 @@ function camTrack(G) { if (CAMS.has(G)) return CAMS.get(G); const T = G4.TRACK, 
     tg = clamp(tg, 0, T.END + 60 - H); c = f === 0 ? tg : lerp(c, tg, 0.07); arr.push(c); }); CAMS.set(G, arr); return arr; }
 function trackScene(G, st) {
   const T = G4.TRACK, S = G.sim, f = clamp(Math.floor(st * FPS), 0, S.frames.length - 1), fr = S.frames[f], camY = camTrack(G)[f];
-  let g = `<rect width="${W}" height="${H}" fill="#14532d"/>`; for (let k = -1; k < 12; k++) { const yy = k * 120 - (camY % 240); g += `<rect x="0" y="${f1(yy)}" width="${W}" height="120" fill="#166534" opacity="${k % 2 ? 0 : 0.6}"/>`; }
+  let g = `<rect width="${W}" height="${H}" fill="#0b1026"/>`; for (let k = -1; k < 13; k++) { const yy = k * 100 - (camY % 100); g += `<rect x="0" y="${f1(yy)}" width="${W}" height="2" fill="#312e81"/>`; } for (let x = 0; x < W; x += 100) g += `<rect x="${x}" y="0" width="2" height="${H}" fill="#312e81"/>`;
   let w = ''; const y0 = camY - 80, y1 = camY + H + 80, vis = (a, b) => Math.max(a, b) > y0 && Math.min(a, b) < y1;
   const Lv = T.L.filter(p => p[1] > y0 - 60 && p[1] < y1 + 60), Rv = T.R.filter(p => p[1] > y0 - 60 && p[1] < y1 + 60), pl = P => P.map(p => `${f1(p[0])},${f1(p[1])}`).join(' ');
   if (Lv.length > 1) {
-    w += `<polygon points="${pl(Lv)} ${pl(Rv.slice().reverse())}" fill="#3b3f4a"/>`;
-    for (const m of T.muds) if (vis(m.y0, m.y1)) { const ml = T.L.filter(p => p[1] > m.y0 && p[1] < m.y1), mr = T.R.filter(p => p[1] > m.y0 && p[1] < m.y1); w += `<polygon points="${pl(ml)} ${pl(mr.slice().reverse())}" fill="#78350f"/>`; for (let k = 0; k < 10; k++) { const yy = m.y0 + 20 + k * 16, xx = T.cx(yy) + Math.sin(k * 2.3) * T.hw(yy) * 0.6; w += `<ellipse cx="${f1(xx)}" cy="${f1(yy)}" rx="22" ry="8" fill="#92400e"/>`; } w += txt(T.cx(m.y0 + 75), m.y0 + 85, 'MUD', 34, '#fbbf24', 'middle', 800, ' opacity="0.8"'); }
+    w += `<polygon points="${pl(Lv)} ${pl(Rv.slice().reverse())}" fill="#e0f2fe"/>`;
+    for (const m of T.muds) if (vis(m.y0, m.y1)) { const ml = T.L.filter(p => p[1] > m.y0 && p[1] < m.y1), mr = T.R.filter(p => p[1] > m.y0 && p[1] < m.y1); w += `<polygon points="${pl(ml)} ${pl(mr.slice().reverse())}" fill="#a855f7" opacity="0.75"/>`; for (let k = 0; k < 10; k++) { const yy = m.y0 + 20 + k * 16, xx = T.cx(yy) + Math.sin(k * 2.3) * T.hw(yy) * 0.6; w += `<circle cx="${f1(xx)}" cy="${f1(yy)}" r="${f1(8 + 4 * Math.sin(st * 4 + k))}" fill="#d8b4fe"/>`; } w += txt(T.cx(m.y0 + 75), m.y0 + 85, 'SLIME', 34, '#fff', 'middle', 800, ' opacity="0.9"'); }
     // línea central discontinua
-    const C = []; for (let y = Math.max(T.Y0 + 300, y0); y < Math.min(T.FINY, y1); y += 25) C.push([T.cx(y), y]); if (C.length > 1) w += `<polyline points="${pl(C)}" fill="none" stroke="#e5e7eb" stroke-width="5" stroke-dasharray="30 30" opacity="0.35"/>`;
+    const C = []; for (let y = Math.max(T.Y0 + 300, y0); y < Math.min(T.FINY, y1); y += 25) C.push([T.cx(y), y]); if (C.length > 1) w += `<polyline points="${pl(C)}" fill="none" stroke="#38bdf8" stroke-width="5" stroke-dasharray="30 30" opacity="0.5"/>`;
     // meta y zona segura
     if (vis(T.FINY - 40, T.END)) { const fl_ = T.L.filter(p => p[1] >= T.FINY), fr_ = T.R.filter(p => p[1] >= T.FINY); w += `<polygon points="${pl(fl_)} ${pl(fr_.slice().reverse())}" fill="${GREEN}" opacity="0.28"/>`; const hwF = T.hw(T.FINY), xc = T.cx(T.FINY); for (let k = 0; k < 14; k++) for (let r = 0; r < 2; r++) w += `<rect x="${f1(xc - hwF + k * hwF / 7)}" y="${f1(T.FINY - 24 + r * 12)}" width="${f1(hwF / 7)}" height="12" fill="${(k + r) % 2 ? '#111' : '#fff'}"/>`; w += txt(T.cx(T.FINY + 260), T.FINY + 280, 'SAFE', 64, '#fff', 'middle', 800, ' opacity="0.85"'); }
     // muros con bordillo rojo/blanco
-    for (const P of [Lv, Rv]) w += `<polyline points="${pl(P)}" fill="none" stroke="#0f172a" stroke-width="22" stroke-linejoin="round"/><polyline points="${pl(P)}" fill="none" stroke="#fff" stroke-width="12" stroke-linejoin="round"/><polyline points="${pl(P)}" fill="none" stroke="#dc2626" stroke-width="12" stroke-dasharray="26 26" stroke-linejoin="round"/>`;
+    for (const P of [Lv, Rv]) w += `<polyline points="${pl(P)}" fill="none" stroke="#ec4899" stroke-width="34" stroke-linejoin="round" opacity="0.25"/><polyline points="${pl(P)}" fill="none" stroke="#0f172a" stroke-width="20" stroke-linejoin="round"/><polyline points="${pl(P)}" fill="none" stroke="#f472b6" stroke-width="9" stroke-linejoin="round"/>`;
   }
   if (vis(T.Y0 - 140, T.Y0 - 120)) w += `<line x1="${f1(T.L[0][0])}" y1="${f1(T.L[0][1])}" x2="${f1(T.R[0][0])}" y2="${f1(T.R[0][1])}" stroke="#0f172a" stroke-width="22"/>`;
   if (st < 1.0 && vis(T.GATE_Y, T.GATE_Y)) { const gw = T.hw(T.GATE_Y); w += `<line x1="${f1(T.cx(T.GATE_Y) - gw)}" y1="${T.GATE_Y}" x2="${f1(T.cx(T.GATE_Y) + gw)}" y2="${T.GATE_Y}" stroke="#facc15" stroke-width="12"/>`; }
@@ -325,6 +325,10 @@ function openFrame(t) {
   // bocadillo
   if (talking || d < 1.9) { const k = easeOutBack(clamp(d / 0.2)), L = wrap(cur[2]), bw = Math.max(...L.map(l => l.length)) * 25 + 70, bh = 40 + L.length * 52, bx = ex - bw / 2 + 60, by = 110;
     st += `<g transform="translate(${ex},${by + bh}) scale(${sc(k)}) translate(${-ex},${-(by + bh)})"><path d="M${ex - 10},${by + bh - 4} L${ex + 10},${ey - R - 4} L${ex + 50},${by + bh - 4}Z" fill="#fff" stroke="#111" stroke-width="6" stroke-linejoin="round"/><rect x="${f1(bx)}" y="${by}" width="${f1(bw)}" height="${bh}" rx="30" fill="#fff" stroke="#111" stroke-width="6"/><rect x="${ex - 6}" y="${by + bh - 10}" width="54" height="12" fill="#fff"/>${L.map((l, i) => txt(bx + bw / 2, by + 64 + i * 52, l, 42, '#111', 'middle', 800)).join('')}</g>`; }
+  // público
+  const cheer = t < 2.4 || t > 8.1 ? 1 : 0.25;
+  for (const [row, yb, r, n, off] of [[0, 965, 46, 17, 0], [1, 1050, 60, 13, 60]]) for (let k = 0; k < n; k++) { const id = (k * 7 + row * 11) % TEAMS.length, x = off + k * (W / (n - 0.5)), j = Math.abs(Math.sin(t * (7 + (k % 3)) + k * 1.7)) * 22 * cheer;
+    st += `<ellipse cx="${f1(x)}" cy="${yb + r - 4}" rx="${r * 0.8}" ry="${r * 0.18}" fill="#000" opacity="0.4"/>` + fl(id, r, x, yb - j, '#111', 4) + `<circle cx="${f1(x)}" cy="${f1(yb - j)}" r="${r}" fill="#0b1030" opacity="${row ? 0.42 : 0.55}"/>`; }
   // zoom a la pantalla
   if (t >= ZOOM0) { const e = easeInOut(clamp((t - ZOOM0) / (OPEN - ZOOM0 - 0.15))), k = 1 + (W / SCR.w - 1) * e, cx0 = SCR.x + SCR.w / 2, cy0 = SCR.y + SCR.h / 2, tx = lerp(cx0, W / 2, e), ty = lerp(cy0, H / 2, e);
     return g + `<g transform="translate(${f1(tx)},${f1(ty)}) scale(${(k).toFixed(4)}) translate(${-cx0},${-cy0})">${st}</g>`; }
@@ -405,6 +409,7 @@ function frame(time) {
 }
 const FONT_DIR = new URL('./fonts/', import.meta.url).pathname;
 const FONT_OPTS = fs.existsSync(FONT_DIR) ? { loadSystemFonts: false, fontFiles: fs.readdirSync(FONT_DIR).filter(f => f.endsWith('.ttf')).map(f => FONT_DIR + f), defaultFontFamily: 'Poppins' } : { loadSystemFonts: true, defaultFontFamily: 'Poppins' };
+if (process.env.SCRIPTLOG) { const mood = f => Object.keys(F).find(k => F[k].includes(f)); const segAt = t => { const sg = SEG.find(x => t >= x.t0 && t < x.t0 + x.dur) || SEG[SEG.length - 1]; return sg.type === 'play' || sg.type === 'elim' ? (sg.type === 'elim' ? 'Results: ' : '') + GAMES[sg.gi].name : sg.type === 'champion' ? 'Champion' : sg.type; }; const rows = TALK.map(([t, m, x]) => ({ t, m, x, s: 'Intro (TV studio)' })).concat(COMM.filter(c => c.text).map(c => ({ t: c.t, m: mood(c.face), x: c.text, s: segAt(c.t) }))); fs.writeFileSync('/tmp/script.json', JSON.stringify(rows)); }
 if (process.env.COMMLOG) COMM.forEach(c => console.log(c.t.toFixed(1), c.face, c.text));
 if (process.env.ONLY_SIM) process.exit(0);
 const S0 = +(process.env.START || 0), E0 = +(process.env.END || N), STEP = +(process.env.STEP || 1);

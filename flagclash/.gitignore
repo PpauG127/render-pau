@@ -1,0 +1,5 @@
+node_modules/
+package-lock.json
+league4_frames/
+league4_audio.json
+*.wav

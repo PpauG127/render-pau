@@ -1,0 +1,306 @@
+// FLAG CLASH #1 — Eliminatoria de 32 países, 10 pruebas + final (USA vs India)
+import fs from 'fs';
+import { Resvg } from '@resvg/resvg-js';
+import { clamp, lerp, easeOut, easeOutBack, f1, flagCircle, MAINCOL } from './common.mjs';
+import * as G4 from './games4.mjs';
+import { buildChain } from './chain.mjs';
+const { TEAMS, NT, FPS, TAU } = G4;
+const W = 1920, H = 1080;
+const hsl = (h, s, l) => `hsl(${Math.round(((h % 360) + 360) % 360)},${s}%,${l}%)`;
+const sc = v => (Math.max(0.02, v) * 100 | 0) / 100;
+const txt = (x, y, s, size, fill = '#fff', anchor = 'start', weight = 800, extra = '') => `<text x="${f1(x)}" y="${f1(y)}" text-anchor="${anchor}" font-family="Poppins" font-weight="${weight}" font-size="${size}" fill="${fill}" ${extra}>${s}</text>`;
+const stroked = (x, y, s, size, fill, anchor = 'middle', sw = 10) => txt(x, y, s, size, 'none', anchor, 800, `stroke="#000" stroke-width="${sw}" stroke-linejoin="round"`) + txt(x, y, s, size, fill, anchor);
+const fl = (id, r, x, y, stroke = '#fff', sw = 3) => `<g transform="translate(${f1(x)},${f1(y)})">${flagCircle(TEAMS[id][0], r, stroke, sw)}</g>`;
+const ok = (x, y, m = 40) => x > -m && x < W + m && y > -m && y < H + m;
+const GREEN = '#22c55e', GREEN_D = '#15803d';
+
+const CH = buildChain(false);
+const META = {
+  track: { name: 'MARBLE RACE', col: '#f59e0b', bg: '#0b1220', rule: 'Last 4 to the finish go home' },
+  laser: { name: 'LASER MAZE', col: '#ef4444', bg: '#1a0508', rule: 'Dodge the lasers' },
+  rings: { name: 'ESCAPE THE RINGS', col: '#a855f7', bg: '#170d33', rule: 'Break out to the green zone' },
+  funnel: { name: 'FUNNEL', col: '#06b6d4', bg: '#021a20', rule: "Don't fall in the hole" },
+  race: { name: 'PLINKO RACE', col: '#22c55e', bg: '#0d1a2e', rule: 'Last 3 to the finish go home' },
+  bomb: { name: 'HOT BOMB', col: '#ef4444', bg: '#1f0505', rule: 'Pass the bomb before it explodes' },
+  royale: { name: 'LAVA RING', col: '#f97316', bg: '#2a0d12', rule: 'Touch the lava and you are out' },
+  hill: { name: 'WRECKING BALL', col: '#8b5cf6', bg: '#0f0a24', rule: 'Stay on the green island' },
+  floor: { name: 'SINKING FLOOR', col: '#3b82f6', bg: '#030d1f', rule: 'Red tiles fall — stay on green' },
+  spinner: { name: 'SPINNER ARENA', col: '#ec4899', bg: '#1f0516', rule: 'Stay on the green platform' },
+  duel: { name: 'THE FINAL', col: '#facc15', bg: '#1a1403', rule: 'USA vs India · 8 arrows each' },
+};
+const GAMES = CH.map(c => ({ key: c.key, ...META[c.key], sim: c.r }));
+const FINAL = GAMES[GAMES.length - 1], US = 0, IN = 1;
+const THIRD = GAMES[GAMES.length - 2].sim.out.slice(-1)[0];
+
+// ---------- línea de tiempo ----------
+const PRE = 2.3, POST = 4.0, ELIM = 8.0;
+const SEG = []; let T = 0; const push = (type, dur, extra = {}) => { SEG.push({ type, t0: T, dur, ...extra }); T += dur; };
+push('open', 5.6); push('sting', 2.8);
+GAMES.forEach((G, gi) => { push('play', PRE + G.sim.endT + POST, { gi }); if (G.key !== 'duel') push('elim', ELIM, { gi }); });
+push('champion', 15);
+const DUR = T, N = Math.ceil(DUR * FPS);
+console.log('duración', DUR.toFixed(1), 's =', (DUR / 60).toFixed(2), 'min', N);
+const HOOK = GAMES.find(g => g.key === 'bomb'), HOOK_FROM = Math.max(0, HOOK.sim.endT - 6.2);
+// eventos de audio
+const AEV = [];
+for (const sg of SEG) {
+  AEV.push({ t: sg.t0, type: 'seg', seg: sg.type, gi: sg.gi });
+  if (sg.type === 'open') { for (const e of HOOK.sim.ev) { const d = e.t - HOOK_FROM; if (d >= 0 && d < 5.6) AEV.push({ ...e, t: sg.t0 + d }); } [0, 0.55, 1.1, 1.65, 2.4].forEach(d => AEV.push({ t: sg.t0 + d, type: 'hit' })); }
+  if (sg.type === 'play') { const G = GAMES[sg.gi]; [0.8, 1.3, 1.8].forEach(d => AEV.push({ t: sg.t0 + d, type: 'beep' })); AEV.push({ t: sg.t0 + PRE, type: 'go' }); for (const e of G.sim.ev) AEV.push({ ...e, t: sg.t0 + PRE + e.t }); AEV.push({ t: sg.t0 + PRE + G.sim.endT, type: 'win' }); }
+  if (sg.type === 'elim') { GAMES[sg.gi].sim.out.forEach((_, k) => AEV.push({ t: sg.t0 + 1.0 + k * 0.35, type: 'stamp' })); }
+  if (sg.type === 'champion') AEV.push({ t: sg.t0 + 0.8, type: 'win' });
+}
+fs.writeFileSync('league4_audio.json', JSON.stringify({ dur: DUR, seg: SEG.map(s => ({ type: s.type, t0: s.t0, dur: s.dur, gi: s.gi, key: s.gi !== undefined ? GAMES[s.gi].key : null })), ev: AEV.filter(e => !['catch', 'whack', 'smash', 'hop', 'cross'].includes(e.type)) }));
+
+// ---------- piezas comunes ----------
+const bg = (c1, t, rays = true) => { let g = `<defs><radialGradient id="bg" cx="60%" cy="50%" r="80%"><stop offset="0" stop-color="${c1}"/><stop offset="1" stop-color="#020205"/></radialGradient></defs><rect width="${W}" height="${H}" fill="url(#bg)"/>`; if (rays) for (let i = 0; i < 16; i++) { const a = i / 16 * TAU + t * 0.08, b = a + TAU / 32; g += `<path d="M960,540 L${f1(960 + Math.cos(a) * 1500)},${f1(540 + Math.sin(a) * 1500)} L${f1(960 + Math.cos(b) * 1500)},${f1(540 + Math.sin(b) * 1500)} Z" fill="#fff" opacity="0.035"/>`; } return g; };
+const logo = (x, y, s = 1) => `<g transform="translate(${x},${y}) scale(${s})"><rect x="-10" y="-46" width="290" height="64" rx="16" fill="#111827" stroke="#facc15" stroke-width="4"/>${txt(18, 0, 'FLAG', 38, '#fff')}${txt(128, 0, 'CLASH', 38, '#facc15')}</g>`;
+const confetti = (d, n = 90) => { let g = ''; for (let i = 0; i < n; i++) { const x = (i * 157) % W + Math.sin(d * 3 + i) * 30, y = d * (380 + (i * 37) % 260) - ((i * 89) % 600); if (y > 5 && y < H - 20 && x > 10 && x < W - 26) g += `<rect x="${f1(x)}" y="${f1(y)}" width="18" height="10" fill="${hsl(i * 47, 90, 60)}" transform="rotate(${f1((d * 200 + i * 30) % 360)} ${f1(x)} ${f1(y)})"/>`; } return g; };
+const ELIM_T = ['elim', 'drop', 'boom', 'splash', 'fall'];
+function burst(ev, t, life = 0.7, n = 20) { let g = ''; for (const e of ev) { if (!ELIM_T.includes(e.type) || e.x === undefined) continue; const d = t - e.t; if (d < 0 || d > life) continue; for (let i = 0; i < n; i++) { const a = i / n * TAU + e.ball, v = 220 + (i * 61) % 420, x = e.x + Math.cos(a) * v * d, y = e.y + Math.sin(a) * v * d + 500 * d * d; if (x > 5 && x < W - 5 && y > 5 && y < H - 5) g += `<circle cx="${f1(x)}" cy="${f1(y)}" r="6" fill="${i % 2 ? '#ff5a1f' : MAINCOL[TEAMS[e.ball][0]]}" opacity="${f1(Math.max(0.01, 1 - d / life))}"/>`; } } return g; }
+const outBy = (G, st) => new Set(G.sim.ev.filter(e => ELIM_T.includes(e.type) && e.t <= st && e.ball !== undefined).map(e => e.ball));
+// panel: 2 columnas si hay muchos
+function panel(G, st, tagFn, order) {
+  const ids = order || G.sim.ids, dead = outBy(G, st), need = G.sim.out.length;
+  const alive = ids.filter(i => !dead.has(i)), gone = G.sim.out.filter(i => dead.has(i)), rows = [...alive, ...gone];
+  let g = `<rect x="24" y="30" width="452" height="76" rx="20" fill="${G.col}"/>${txt(250, 82, G.name, G.name.length > 13 ? 34 : 42, G.key === 'duel' ? '#111' : '#fff', 'middle')}`;
+  const two = rows.length > 13, rh = two ? Math.min(54, 900 / Math.ceil(rows.length / 2)) : 64, colW = two ? 222 : 452;
+  g += `<rect x="24" y="120" width="452" height="${f1((two ? Math.ceil(rows.length / 2) : rows.length) * rh + 20)}" rx="20" fill="#000" opacity="0.5"/>`;
+  rows.forEach((i, k) => { const c = two ? k % 2 : 0, r = two ? Math.floor(k / 2) : k, x = 34 + c * colW, y = 150 + r * rh, isOut = dead.has(i), nm = TEAMS[i][1]; const fs_ = two ? 20 : 28; g += `<g opacity="${isOut ? 0.35 : 1}">${fl(i, two ? 17 : 22, x + 24, y, '#fff', 2)}${txt(x + 50, y + fs_ * 0.36, two && nm.length > 10 ? nm.slice(0, 9) + '.' : nm, fs_, '#fff', 'start', 700)}${isOut ? `<line x1="${x + 8}" y1="${y}" x2="${x + colW - 16}" y2="${y}" stroke="#ef4444" stroke-width="3"/>` : tagFn ? txt(x + colW - 18, y + fs_ * 0.36, tagFn(i), fs_, '#facc15', 'end') : ''}</g>`; });
+  // marcador de eliminados
+  g += `<rect x="1430" y="30" width="460" height="76" rx="20" fill="#000" opacity="0.6"/>${txt(1500, 82, 'OUT', 34, '#f87171', 'middle')}`;
+  for (let k = 0; k < need; k++) g += `<circle cx="${1570 + k * 52}" cy="68" r="19" fill="${k < dead.size ? '#ef4444' : '#374151'}" stroke="#fff" stroke-width="3"/>${k < dead.size ? txt(1570 + k * 52, 79, '✕', 26, '#fff', 'middle') : ''}`;
+  return g;
+}
+function feed(G, st) {
+  let g = ''; const es = G.sim.ev.filter(e => ELIM_T.includes(e.type) && e.ball !== undefined && st - e.t >= 0 && st - e.t < 2.2).slice(-3);
+  es.forEach((e, k) => { const d = st - e.t, a = clamp(d / 0.15), o = Math.min(a, clamp((2.2 - d) / 0.3)), y = 975 - (es.length - 1 - k) * 60; g += `<g opacity="${f1(Math.max(0.01, o))}" transform="translate(${f1((1 - easeOut(a)) * 80)},0)"><rect x="1430" y="${y - 40}" width="440" height="52" rx="26" fill="#7f1d1d" opacity="0.92"/>${fl(e.ball, 20, 1462, y - 14, '#fff', 2)}${txt(1494, y - 3, `${TEAMS[e.ball][1]} is OUT`, 28, '#fff', 'start', 700)}</g>`; });
+  // "1 MORE TO GO" cuando falta uno
+  const all = G.sim.ev.filter(e => ELIM_T.includes(e.type) && e.ball !== undefined).sort((a, b) => a.t - b.t), need = G.sim.out.length;
+  if (need > 1) { const e = all[need - 2]; if (e) { const d = st - e.t; if (d > 0.2 && d < 1.6) { const k = easeOutBack(clamp((d - 0.2) / 0.3)), o = clamp((1.6 - d) / 0.3); g += `<g transform="translate(1210,150) scale(${sc(k)})" opacity="${f1(Math.max(0.01, o))}"><rect x="-260" y="-56" width="520" height="92" rx="20" fill="#facc15" stroke="#000" stroke-width="5"/>${txt(0, 12, 'ONE MORE OUT!', 56, '#111', 'middle')}</g>`; } } }
+  return g;
+}
+const sceneFrame = (G, st) => { const fs_ = G.sim.frames; return fs_[clamp(Math.floor(st * FPS), 0, fs_.length - 1)]; };
+const balls = (G, fr, BR, draw = (k, x, y) => true) => { let g = ''; fr.forEach((p, k) => { const [x, y, al] = p; if (al && ok(x, y) && draw(k, x, y)) g += fl(G.sim.ids[k], BR, x, y); }); return g; };
+
+// ---------- ESCENAS ----------
+function cupsScene(G, st) {
+  const C = G4.CUPS, fr = sceneFrame(G, st), S = G.sim; let g = bg(G.bg, st, false);
+  const floorY = x => C.FLOOR - Math.abs(x - C.CX) * 0.05;
+  g += `<rect x="${C.L - 14}" y="40" width="14" height="${C.FLOOR - 40}" fill="#fbbf24" opacity="0.5"/><rect x="${C.R}" y="40" width="14" height="${C.FLOOR - 40}" fill="#fbbf24" opacity="0.5"/><path d="M${C.L},${f1(floorY(C.L))} L${C.CX},${C.FLOOR} L${C.R},${f1(floorY(C.R))} L${C.R},1080 L${C.L},1080 Z" fill="#3f2a10" stroke="#fbbf24" stroke-width="5"/>`;
+  const bo = S.ev.some(e => e.type === 'boing' && st - e.t >= 0 && st - e.t < 0.25);
+  for (const [a, z] of C.tramps) { const y = floorY((a + z) / 2), sq = bo ? 8 * Math.abs(Math.sin(st * 40)) : 0; g += `<path d="M${a + 10},${f1(y)} ${Array.from({ length: 8 }, (_, k) => `L${f1(a + 10 + (k + 0.5) * (z - a - 20) / 8)},${f1(y - 10 - (k % 2) * 14 + sq)}`).join(' ')} L${z - 10},${f1(y)}" fill="none" stroke="#9ca3af" stroke-width="4"/><rect x="${a}" y="${f1(y - 30 + sq)}" width="${z - a}" height="14" rx="7" fill="#22d3ee" stroke="#fff" stroke-width="3"/>`; }
+  const rd = S.extra.rounds.filter(r => r.t0 <= st).pop() || S.extra.rounds[0], caught = fr.filter(p => p[3] === 'cup' && p[2]).length;
+  for (let c = 0; c < 2; c++) { const [cx, cy] = G4.cupPos(c, st); g += `<line x1="${f1(cx)}" y1="${f1(cy - C.CUPR - 10)}" x2="${f1(cx)}" y2="40" stroke="${GREEN}" stroke-opacity="0.4" stroke-width="3"/><path d="M${f1(cx - C.CUPR)},${f1(cy)} A${C.CUPR},${C.CUPR} 0 0 0 ${f1(cx + C.CUPR)},${f1(cy)}" fill="${GREEN}" fill-opacity="0.18" stroke="${GREEN}" stroke-width="14" stroke-linecap="round"/>${txt(cx, cy - 20, 'SAFE', 30, GREEN, 'middle')}`; }
+  const last = S.ev.filter(e => e.type === 'cannon' && e.t <= st).pop(), ang = last ? last.ang : -Math.PI / 2, rec = last && st - last.t < 0.12 ? -14 : 0;
+  g += `<g transform="translate(${C.CX},${C.FLOOR - 70}) rotate(${f1(ang * 180 / Math.PI)})"><rect x="${-10 + rec}" y="-28" width="120" height="56" rx="14" fill="#374151" stroke="#111" stroke-width="5"/></g><circle cx="${C.CX}" cy="${C.FLOOR - 70}" r="48" fill="#1f2937" stroke="#111" stroke-width="5"/>`;
+  if (last && st - last.t < 0.1) g += `<circle cx="${f1(C.CX + Math.cos(ang) * 120)}" cy="${f1(C.FLOOR - 70 + Math.sin(ang) * 120)}" r="28" fill="#fff6c2"/>`;
+  const q = fr.map((p, k) => [p, k]).filter(([p]) => p[2] && p[3] === 'queue'); q.forEach(([p, k], j) => { g += fl(S.ids[k], 17, C.CX - 90 - (j % 8) * 36 - (j >= 8 ? 0 : 0), C.FLOOR - 24 - Math.floor(j / 8) * 34, '#fff', 2); });
+  const glow = new Set(S.ev.filter(e => e.type === 'elim' && e.t > st && e.t - 0.9 <= st).map(e => e.ball));
+  fr.forEach(([x, y, al, stt], k) => { if (!al || stt === 'queue' || !ok(x, y)) return; const id = S.ids[k]; if (glow.has(id)) g += `<circle cx="${f1(x)}" cy="${f1(y)}" r="${f1(C.BR + 12 + 5 * Math.sin(st * 30))}" fill="#ef4444" opacity="0.6"/>`; g += fl(id, C.BR, x, y); });
+  g += burst(S.ev, st) + panel(G, st);
+  g += `<rect x="900" y="30" width="420" height="76" rx="20" fill="#000" opacity="0.55"/>${txt(1110, 84, `CUPS ${caught}/${rd.cap}`, 46, caught >= rd.cap ? '#f87171' : GREEN, 'middle')}`;
+  if (S.ev.some(e => e.type === 'full' && st - e.t >= 0 && st - e.t < 1.2)) g += stroked(1210, 590, 'CUPS FULL!', 110, '#f87171', 'middle', 14);
+  return g;
+}
+function laserScene(G, st, hud = true) {
+  const L = G4.LASER, fr = sceneFrame(G, st), S = G.sim; let g = bg(G.bg, st, false);
+  g += `<rect x="${L.X1}" y="${L.Y1}" width="${L.X2 - L.X1}" height="${L.Y2 - L.Y1}" fill="#000" opacity="0.35" stroke="#ef4444" stroke-width="6"/>`;
+  for (const ls of S.extra.lasers) { if (st < ls.tw || st > ls.te + 0.25) continue; const [x1, y1] = ls.p1, [x2, y2] = ls.p2; g += `<circle cx="${f1(x1)}" cy="${f1(y1)}" r="12" fill="#7f1d1d" stroke="#fff" stroke-width="3"/><circle cx="${f1(x2)}" cy="${f1(y2)}" r="12" fill="#7f1d1d" stroke="#fff" stroke-width="3"/>`; if (st < ls.ta) { const b = Math.floor(st * 12) % 2; g += `<line x1="${f1(x1)}" y1="${f1(y1)}" x2="${f1(x2)}" y2="${f1(y2)}" stroke="#ff4d4d" stroke-width="${b ? 4 : 2}" stroke-dasharray="16 10" opacity="${b ? 0.9 : 0.5}"/>`; } else { const k = st <= ls.te ? 1 : 1 - (st - ls.te) / 0.25; g += `<line x1="${f1(x1)}" y1="${f1(y1)}" x2="${f1(x2)}" y2="${f1(y2)}" stroke="#ff1f1f" stroke-width="${f1(40 * k)}" opacity="${f1(Math.max(0.01, 0.35 * k))}" stroke-linecap="round"/><line x1="${f1(x1)}" y1="${f1(y1)}" x2="${f1(x2)}" y2="${f1(y2)}" stroke="#ff3b3b" stroke-width="${f1(16 * k)}" stroke-linecap="round"/><line x1="${f1(x1)}" y1="${f1(y1)}" x2="${f1(x2)}" y2="${f1(y2)}" stroke="#fff" stroke-width="${f1(5 * k)}" stroke-linecap="round"/>`; } }
+  g += balls(G, fr, 26) + burst(S.ev, st);
+  return hud ? g + panel(G, st) : g;
+}
+function ringsScene(G, st) {
+  const R = G4.RINGS, fr = sceneFrame(G, st), S = G.sim; let g = bg(G.bg, st, false);
+  g += `<circle cx="${R.cx}" cy="${R.cy}" r="520" fill="none" stroke="${GREEN}" stroke-width="80" opacity="0.18"/>${txt(R.cx, R.cy - 470, 'SAFE ZONE', 28, GREEN, 'middle')}`;
+  R.list.forEach((rg, ri) => { const gc = rg.spin * st, a0 = gc + rg.gap / 2, a1 = gc + TAU - rg.gap / 2, col = hsl([190, 280, 330][ri] + st * 30, 90, 60), p = `M${f1(R.cx + Math.cos(a0) * rg.R)},${f1(R.cy + Math.sin(a0) * rg.R)} A${rg.R},${rg.R} 0 1 1 ${f1(R.cx + Math.cos(a1) * rg.R)},${f1(R.cy + Math.sin(a1) * rg.R)}`; g += `<path d="${p}" fill="none" stroke="${col}" stroke-width="30" stroke-linecap="round" opacity="0.16"/><path d="${p}" fill="none" stroke="${col}" stroke-width="11" stroke-linecap="round"/><path d="${p}" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity="0.85"/>`; });
+  const glow = new Set(S.ev.filter(e => e.type === 'elim' && e.t > st && e.t - 0.8 <= st).map(e => e.ball));
+  fr.forEach(([x, y, al, safe], k) => { const id = S.ids[k]; if (!al || !ok(x, y)) return; if (safe) g += `<circle cx="${f1(x)}" cy="${f1(y)}" r="33" fill="${GREEN}" opacity="0.5"/>`; if (glow.has(id)) g += `<circle cx="${f1(x)}" cy="${f1(y)}" r="${f1(35 + 5 * Math.sin(st * 30))}" fill="#ef4444" opacity="0.6"/>`; g += fl(id, 25, x, y); });
+  const safeN = fr.filter(p => p[3]).length;
+  g += burst(S.ev, st) + panel(G, st) + `<rect x="900" y="30" width="420" height="76" rx="20" fill="#000" opacity="0.55"/>${txt(1110, 84, `ESCAPED ${safeN}/${S.survivors.length}`, 40, GREEN, 'middle')}`;
+  return g;
+}
+function funnelScene(G, st) {
+  const F = G4.FUNNEL, fr = sceneFrame(G, st), S = G.sim; let g = bg(G.bg, st, false);
+  g += `<defs><radialGradient id="fun"><stop offset="0" stop-color="#000"/><stop offset="0.25" stop-color="#083344"/><stop offset="1" stop-color="#155e75"/></radialGradient></defs><circle cx="${F.cx}" cy="${F.cy}" r="${F.R}" fill="url(#fun)" stroke="#67e8f9" stroke-width="10"/>`;
+  for (let a = 0; a < 8; a++) { let d = ''; for (let s = 0; s <= 30; s++) { const r = F.HOLE + (F.R - F.HOLE) * s / 30, th = a * TAU / 8 + st * 0.8 + s * 0.12; d += `${s ? 'L' : 'M'}${f1(F.cx + Math.cos(th) * r)},${f1(F.cy + Math.sin(th) * r)}`; } g += `<path d="${d}" fill="none" stroke="#a5f3fc" stroke-opacity="0.12" stroke-width="3"/>`; }
+  g += `<circle cx="${F.cx}" cy="${F.cy}" r="${F.HOLE + 10}" fill="#000" stroke="#ef4444" stroke-width="6"/>`;
+  fr.forEach(([x, y, al], k) => { if (!al) return; const s = 0.65 + 0.35 * Math.hypot(x - F.cx, y - F.cy) / F.R; g += fl(S.ids[k], 26 * s, x, y); });
+  for (const e of S.ev) { if (e.type !== 'drop') continue; const d = st - e.t; if (d >= 0 && d < 0.5) g += `<g opacity="${f1(Math.max(0.01, 1 - d / 0.5))}">${fl(e.ball, Math.max(2, 13 * (1 - d / 0.5)), lerp(e.x, F.cx, d / 0.5), lerp(e.y, F.cy, d / 0.5))}</g>`; }
+  return g + panel(G, st);
+}
+const CAMS = new Map();
+function camRace(G) { if (CAMS.has(G)) return CAMS.get(G); const FIN = G4.RACE.FIN, arr = []; let c = 0; G.sim.frames.forEach((fr, f) => { const lead = Math.max(...fr.map(p => Math.min(p[1], FIN + 200))), tg = clamp(lead - H * 0.6, -150, FIN + 300 - H); c = f === 0 ? tg : lerp(c, tg, 0.12); arr.push(c); }); CAMS.set(G, arr); return arr; }
+function raceScene(G, st) {
+  const C = G4.COURSE, X0 = G4.RACE.X0, FIN = G4.RACE.FIN, fr = sceneFrame(G, st), S = G.sim, f = Math.floor(st * FPS);
+  const camY = camRace(G)[clamp(f, 0, G.sim.frames.length - 1)];
+  let g = bg(G.bg, st, false), w = ''; const vis = y => y > camY - 100 && y < camY + H + 100;
+  for (const pg of C.pegs) { if (!vis(pg.y)) continue; w += pg.bumper ? `<circle cx="${pg.x}" cy="${pg.y}" r="${pg.r}" fill="#ff2e88" stroke="#fff" stroke-width="5"/>` : `<circle cx="${pg.x}" cy="${pg.y}" r="${pg.r}" fill="#7dd3fc"/>`; }
+  for (const sg of C.segs) { if (Math.max(sg.y1, sg.y2) < camY - 100 || Math.min(sg.y1, sg.y2) > camY + H + 100) continue; const y1 = clamp(sg.y1, camY - 200, camY + H + 200), y2 = clamp(sg.y2, camY - 200, camY + H + 200), k1 = (y1 - sg.y1) / ((sg.y2 - sg.y1) || 1), k2 = (y2 - sg.y1) / ((sg.y2 - sg.y1) || 1); w += `<line x1="${f1(sg.x1 + (sg.x2 - sg.x1) * k1)}" y1="${f1(y1)}" x2="${f1(sg.x1 + (sg.x2 - sg.x1) * k2)}" y2="${f1(y2)}" stroke="#c4b5fd" stroke-width="12" stroke-linecap="round"/>`; }
+  for (const sp of C.spinners) { if (!vis(sp.cy)) continue; const a = sp.ph + sp.w * st, ca = Math.cos(a) * sp.len / 2, sa = Math.sin(a) * sp.len / 2; w += `<line x1="${f1(sp.cx - ca)}" y1="${f1(sp.cy - sa)}" x2="${f1(sp.cx + ca)}" y2="${f1(sp.cy + sa)}" stroke="#fbbf24" stroke-width="14" stroke-linecap="round"/><circle cx="${sp.cx}" cy="${sp.cy}" r="11" fill="#fff"/>`; }
+  if (vis(FIN)) w += `<rect x="${X0 + 70}" y="${FIN}" width="940" height="300" fill="${GREEN}" opacity="0.35"/><rect x="${X0 + 70}" y="${FIN}" width="940" height="12" fill="${GREEN}"/>${txt(X0 + 540, FIN + 90, 'SAFE · FINISH', 60, '#fff', 'middle')}`;
+  fr.forEach(([x, y, al, done], k) => { const yy = y - camY; if (!al || !ok(x, yy)) return; w += fl(S.ids[k], 24, x, y); });
+  g += `<g transform="translate(0,${f1(-camY)})">${w}</g>`;
+  const finN = fr.filter(p => p[3]).length;
+  g += panel(G, st) + `<rect x="900" y="30" width="420" height="76" rx="20" fill="#000" opacity="0.55"/>${txt(1110, 84, `FINISHED ${finN}/${S.survivors.length}`, 40, GREEN, 'middle')}`;
+  return g;
+}
+function bombScene(G, st, hud = true) {
+  const B = G4.BOMB, S = G.sim, fr = sceneFrame(G, st); let g = bg(G.bg, st, false);
+  g += `<rect x="${B.X1}" y="${B.Y1}" width="${B.X2 - B.X1}" height="${B.Y2 - B.Y1}" rx="30" fill="#000" opacity="0.35" stroke="#f87171" stroke-width="6"/>`;
+  const hd = fr.holder, left = hd >= 0 ? fr.boomAt - st : 0;
+  fr.p.forEach(([x, y, al], k) => { if (!al) return; if (k === hd) g += `<circle cx="${f1(x)}" cy="${f1(y)}" r="${f1(32 + 10 + 6 * Math.abs(Math.sin(st * (6 + 10 / Math.max(0.5, left)))))}" fill="#ef4444" opacity="0.45"/>`; g += fl(S.ids[k], 32, x, y); });
+  if (hd >= 0) { const [x, y] = fr.p[hd]; g += `<g transform="translate(${f1(x + 26)},${f1(y - 34)})"><circle r="20" fill="#111" stroke="#fff" stroke-width="3"/><path d="M8,-16 Q18,-30 28,-26" stroke="#d97706" stroke-width="4" fill="none"/><circle cx="28" cy="-26" r="${f1(5 + 3 * Math.sin(st * 40))}" fill="#fde047"/></g>${stroked(x, y - 78, left.toFixed(1), 44, left < 1.5 ? '#f87171' : '#fff', 'middle', 8)}`; }
+  for (const e of S.ev) { if (e.type !== 'boom') continue; const d = st - e.t; if (d < 0 || d > 0.7) continue; const o = 1 - d / 0.7; g += `<circle cx="${f1(e.x)}" cy="${f1(e.y)}" r="${f1(30 + d * 500)}" fill="none" stroke="#fff" stroke-width="${f1(10 * o)}" opacity="${f1(o)}"/><circle cx="${f1(e.x)}" cy="${f1(e.y)}" r="${f1(40 + d * 200)}" fill="#ff7a1f" opacity="${f1(o)}"/><circle cx="${f1(e.x)}" cy="${f1(e.y)}" r="${f1(20 + d * 110)}" fill="#ffd166" opacity="${f1(o)}"/>`; }
+  g += burst(S.ev, st, 0.8, 24);
+  return hud ? g + panel(G, st) : g;
+}
+function royaleScene(G, st) {
+  const R = G4.ROY, fr = sceneFrame(G, st), S = G.sim; let g = bg(G.bg, st, false);
+  const L = G4.lava(st), arc = (a0, a1) => { const large = ((a1 - a0) % TAU + TAU) % TAU > Math.PI ? 1 : 0; return `M${f1(R.cx + Math.cos(a0) * R.R)},${f1(R.cy + Math.sin(a0) * R.R)} A${R.R},${R.R} 0 ${large} 1 ${f1(R.cx + Math.cos(a1) * R.R)},${f1(R.cy + Math.sin(a1) * R.R)}`; };
+  g += `<circle cx="${R.cx}" cy="${R.cy}" r="${R.R}" fill="#000" opacity="0.25"/><path d="${arc(L.c + L.hw, L.c + TAU - L.hw)}" fill="none" stroke="${GREEN}" stroke-width="16" stroke-linecap="round"/><path d="${arc(L.c + L.hw, L.c + TAU - L.hw)}" fill="none" stroke="#bbf7d0" stroke-width="4" stroke-linecap="round"/>`;
+  g += `<path d="${arc(L.c - L.hw, L.c + L.hw)}" fill="none" stroke="#ff3d00" stroke-width="50" stroke-linecap="round" opacity="${f1(0.25 + 0.15 * Math.abs(Math.sin(st * 9)))}"/><path d="${arc(L.c - L.hw, L.c + L.hw)}" fill="none" stroke="#ff6a00" stroke-width="22" stroke-linecap="round"/><path d="${arc(L.c - L.hw, L.c + L.hw)}" fill="none" stroke="#ffd166" stroke-width="7" stroke-linecap="round"/>`;
+  return g + balls(G, fr, 31) + burst(S.ev, st) + panel(G, st);
+}
+function hillScene(G, st) {
+  const Hh = G4.HILL, fr = sceneFrame(G, st), S = G.sim;
+  let g = `<defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1e1b4b"/><stop offset="1" stop-color="#7c3aed"/></linearGradient></defs><rect width="${W}" height="${H}" fill="url(#sky)"/>`;
+  const half = G4.hillHalf(st), x1 = Hh.cx - half, x2 = Hh.cx + half; let top = ''; for (let k = 0; k <= 30; k++) { const x = x1 + (x2 - x1) * k / 30; top += `${k ? 'L' : 'M'}${f1(x)},${f1(G4.hillY(x))}`; }
+  g += `<path d="${top} L${f1(x2 - 40)},${f1(G4.hillY(x2) + 140)} L${Hh.cx},${f1(G4.hillY(x2) + 230)} L${f1(x1 + 40)},${f1(G4.hillY(x1) + 140)} Z" fill="#57534e" stroke="#292524" stroke-width="5"/><path d="${top}" fill="none" stroke="${GREEN}" stroke-width="20" stroke-linecap="round"/>`;
+  if (st < 4) g += `<rect x="${Hh.X1 - 8}" y="380" width="8" height="260" fill="#93c5fd" opacity="${f1(0.6 * (1 - st / 4))}"/><rect x="${Hh.X2}" y="380" width="8" height="260" fill="#93c5fd" opacity="${f1(0.6 * (1 - st / 4))}"/>`;
+  let wave = `M520,${Hh.WATER}`; for (let k = 0; k <= 40; k++) wave += ` L${f1(520 + k * 35)},${f1(Hh.WATER + 8 * Math.sin(st * 2 + k * 0.6))}`; g += `<path d="${wave} L1920,1080 L520,1080 Z" fill="#0ea5e9" opacity="0.9"/>`;
+  const a = G4.wreckAng(st), wx = Hh.PIV[0] + Math.sin(a) * Hh.LEN, wy = Hh.PIV[1] + Math.cos(a) * Hh.LEN;
+  g += `<line x1="${Hh.PIV[0]}" y1="${Hh.PIV[1]}" x2="${f1(wx)}" y2="${f1(wy)}" stroke="#9ca3af" stroke-width="8" stroke-dasharray="14 6"/><g transform="translate(${f1(wx)},${f1(wy)}) rotate(${f1((st * 120) % 360)})">${Array.from({ length: 8 }, (_, k) => `<path d="M0,${-Hh.WR - 18} L-10,${-Hh.WR + 4} L10,${-Hh.WR + 4} Z" fill="#d1d5db" transform="rotate(${k * 45})"/>`).join('')}<circle r="${Hh.WR}" fill="#374151" stroke="#111" stroke-width="6"/></g>`;
+  g += balls(G, fr, 28);
+  for (const e of S.ev) { if (e.type !== 'splash') continue; const d = st - e.t; if (d < 0 || d > 0.9) continue; for (let k = 0; k < 14; k++) { const an = -Math.PI * (0.15 + 0.7 * k / 13), v = 380 + (k * 37) % 200, x = e.x + Math.cos(an) * v * d, y = e.y + Math.sin(an) * v * d + 900 * d * d; if (y < Hh.WATER + 10) g += `<circle cx="${f1(x)}" cy="${f1(y)}" r="7" fill="#bae6fd" opacity="${f1(Math.max(0.01, 1 - d / 0.9))}"/>`; } }
+  return g + panel(G, st);
+}
+function floorScene(G, st) {
+  const F = G4.FLOOR, fr = sceneFrame(G, st), S = G.sim; let g = bg(G.bg, st, false);
+  g += `<rect x="${F.X1 - 12}" y="120" width="12" height="900" fill="#93c5fd" opacity="0.6"/><rect x="${F.X2}" y="120" width="12" height="900" fill="#93c5fd" opacity="0.6"/>`;
+  for (const tl of S.extra.tiles) { if (st > tl.fall + 0.8) continue; let y = tl.y, rot = 0, op = 1, col = GREEN; if (st >= tl.warn && st < tl.fall) col = Math.floor(st * 10) % 2 ? '#ef4444' : '#f59e0b'; if (st >= tl.fall) { const d = st - tl.fall; y += 900 * d * d + 40 * d; rot = d * 40 * (tl.x % 2 ? 1 : -1); op = Math.max(0.01, 1 - d / 0.8); col = '#ef4444'; } g += `<g transform="translate(${f1(tl.x + tl.w / 2)},${f1(y + 16)}) rotate(${f1(rot % 360)})" opacity="${f1(op)}"><rect x="${f1(-tl.w / 2 + 3)}" y="-16" width="${f1(tl.w - 6)}" height="32" rx="8" fill="${col}" stroke="#fff" stroke-width="3"/></g>`; }
+  fr.forEach(([x, y, al], k) => { if (al && y < H + 40) g += fl(S.ids[k], 31, x, y); });
+  return g + burst(S.ev, st) + panel(G, st);
+}
+function spinnerScene(G, st) {
+  const P = G4.SPIN, fr = sceneFrame(G, st), S = G.sim; let g = bg(G.bg, st, false);
+  for (let i = 0; i < 60; i++) g += `<circle cx="${(i * 263) % W}" cy="${(i * 517) % H}" r="${1 + i % 3}" fill="#fff" opacity="0.2"/>`;
+  const R = G4.spinR(st);
+  g += `<circle cx="${P.cx}" cy="${P.cy}" r="${f1(R + 14)}" fill="${GREEN_D}"/><circle cx="${P.cx}" cy="${P.cy}" r="${f1(R)}" fill="#bbf7d0" stroke="${GREEN}" stroke-width="10"/>`;
+  for (let k = 1; k < 5; k++) g += `<circle cx="${P.cx}" cy="${P.cy}" r="${f1(R * k / 5)}" fill="none" stroke="${GREEN}" stroke-opacity="0.3" stroke-width="3"/>`;
+  for (const q of G4.spinners(st)) { for (const arm of [0, Math.PI / 2]) { const a = q.a + arm, ca = Math.cos(a) * q.len / 2, sa = Math.sin(a) * q.len / 2; g += `<line x1="${f1(q.x - ca)}" y1="${f1(q.y - sa)}" x2="${f1(q.x + ca)}" y2="${f1(q.y + sa)}" stroke="#111" stroke-width="26" stroke-linecap="round"/><line x1="${f1(q.x - ca)}" y1="${f1(q.y - sa)}" x2="${f1(q.x + ca)}" y2="${f1(q.y + sa)}" stroke="#f472b6" stroke-width="16" stroke-linecap="round"/>`; } g += `<circle cx="${f1(q.x)}" cy="${f1(q.y)}" r="18" fill="#fff" stroke="#111" stroke-width="4"/>`; }
+  fr.forEach(([x, y, al, fall], k) => { const id = S.ids[k]; if (al) { g += fl(id, 34, x, y); return; } if (fall !== null && st - fall < 0.7) { const d = (st - fall) / 0.7; g += `<g opacity="${f1(Math.max(0.01, 1 - d))}">${fl(id, Math.max(3, 34 * (1 - d * 0.8)), x, y)}</g>`; } });
+  return g + panel(G, st);
+}
+function duelScene(G, st) {
+  const A = G4.ARCH, S = G.sim, shots = S.extra.shots; let g = bg(G.bg, st, false);
+  g += `<rect x="520" y="980" width="1400" height="100" fill="#14532d"/><rect x="520" y="975" width="1400" height="10" fill="#4ade80" opacity="0.6"/>`;
+  const ty = G4.targetY(st);
+  g += `<rect x="${A.TX + 30}" y="100" width="16" height="880" rx="8" fill="#334155"/><g transform="translate(${A.TX},${f1(ty)})">${['#fff', '#111', '#2563eb', '#dc2626', '#facc15'].map((c, k) => `<ellipse rx="${f1(40 * (A.RINGS[4 - k] / A.RINGS[4]))}" ry="${A.RINGS[4 - k]}" fill="${c}" stroke="#111" stroke-width="2"/>`).join('')}</g>`;
+  for (const s of shots.filter(s => s.tHit <= st && s.pts > 0).slice(-8)) g += fl(s.bi, A.BR * 0.8, A.TX - 26, ty + s.off);
+  for (const s of shots) { if (s.pts > 0 || st < s.tHit) continue; const d = st - s.tHit; if (d < 1.2) g += fl(s.bi, A.BR, A.TX - 40 - d * 60, Math.min(960, G4.targetY(s.tHit) + s.off + 600 * d * d)); }
+  const cur = shots.find(s => st >= s.tf - 1.1 && st < s.tHit) || null;
+  g += `<g transform="translate(${A.LX},${A.LY})"><rect x="-70" y="40" width="140" height="70" rx="14" fill="#78350f" stroke="#111" stroke-width="5"/><g transform="rotate(${f1(cur ? Math.atan2(cur.vy, cur.vx) * 180 / Math.PI : -35)})"><rect x="-10" y="-18" width="140" height="36" rx="12" fill="#a16207" stroke="#111" stroke-width="5"/></g><circle r="36" fill="#1f2937" stroke="#111" stroke-width="5"/></g>`;
+  if (cur && st < cur.tf) g += fl(cur.bi, A.BR, A.LX, A.LY - 60);
+  if (cur && st >= cur.tf) { const d = st - cur.tf; g += fl(cur.bi, A.BR, A.LX + cur.vx * d, A.LY + cur.vy * d + 0.5 * A.G * d * d); }
+  for (const s of shots) { const d = st - s.tHit; if (d < 0 || d > 0.9) continue; const k = easeOutBack(clamp(d / 0.2)); g += `<g transform="translate(${A.TX - 170},${f1(G4.targetY(s.tHit) - 140)}) scale(${sc(k)})" opacity="${f1(Math.max(0.01, clamp((0.9 - d) / 0.3)))}">${stroked(0, 0, s.pts === 10 ? 'BULLSEYE! +10' : s.pts ? '+' + s.pts : 'MISS', s.pts === 10 ? 60 : 54, s.pts === 10 ? '#facc15' : s.pts ? '#fff' : '#f87171', 'middle', 10)}</g>`; }
+  // marcador grande
+  const sc_ = { [US]: 0, [IN]: 0 }; let n = { [US]: 0, [IN]: 0 }; for (const s of shots) if (s.tHit <= st) { sc_[s.bi] += s.pts; n[s.bi]++; }
+  g += `<rect x="560" y="30" width="800" height="150" rx="28" fill="#000" opacity="0.65" stroke="#facc15" stroke-width="4"/>${fl(US, 46, 640, 105)}${txt(715, 125, sc_[US], 84, sc_[US] >= sc_[IN] ? '#facc15' : '#fff')}${txt(960, 125, 'VS', 44, '#fff', 'middle')}${txt(1205, 125, sc_[IN], 84, sc_[IN] >= sc_[US] ? '#facc15' : '#fff', 'end')}${fl(IN, 46, 1280, 105)}${txt(960, 168, `ARROW ${Math.min(8, Math.max(n[US], n[IN]) + (cur ? 0 : 0))}/8`, 26, '#cbd5e1', 'middle', 700)}`;
+  return g + `<rect x="24" y="30" width="452" height="76" rx="20" fill="${G.col}"/>${txt(250, 82, 'THE FINAL', 44, '#111', 'middle')}`;
+}
+function camTrack(G) { if (CAMS.has(G)) return CAMS.get(G); const T = G4.TRACK, arr = []; let c = 0; const keep = G.sim.survivors.length;
+  G.sim.frames.forEach((fr, f) => { const pr = fr.map((p, k) => ({ k, y: p[1], fin: p[3], hold: p[4], pg: p[3] ? 99 : G4.trackProgress(p[0], p[1]) })).filter(o => !o.hold).sort((a, b) => b.pg - a.pg); const nFin = pr.filter(o => o.fin).length;
+    let tg; if (!pr.length) tg = 0; else if (nFin >= keep - 6 && pr.length > keep) { const bub = pr[Math.min(pr.length - 1, keep - 1)]; tg = bub.y - H * 0.5; } else { const lead = pr.find(o => !o.fin) || pr[0]; tg = lead.y - H * 0.62; }
+    tg = clamp(tg, -80, T.FINY + 260 - H); c = f === 0 ? tg : lerp(c, tg, 0.06); arr.push(c); }); CAMS.set(G, arr); return arr; }
+function trackScene(G, st) {
+  const T = G4.TRACK, S = G.sim, f = clamp(Math.floor(st * FPS), 0, S.frames.length - 1), fr = S.frames[f], camY = camTrack(G)[f];
+  let g = bg(G.bg, st, false), w = ''; const vis = (y1, y2) => Math.max(y1, y2) > camY - 120 && Math.min(y1, y2) < camY + H + 120;
+  // zona de meta (verde)
+  const finX0 = T.lastDir > 0 ? T.FINX : T.XA - 170, finX1 = T.lastDir > 0 ? T.XB + 170 : T.FINX;
+  if (vis(T.FINY - 200, T.FINY + 200)) w += `<rect x="${f1(finX0)}" y="${f1(T.FINY - 210)}" width="${f1(finX1 - finX0)}" height="400" fill="${GREEN}" opacity="0.22"/><rect x="${f1(T.FINX - 6)}" y="${f1(T.FINY - 210)}" width="12" height="230" fill="#fff"/>${Array.from({ length: 10 }, (_, i) => `<rect x="${f1(T.FINX - 6)}" y="${f1(T.FINY - 210 + i * 23)}" width="12" height="11.5" fill="#111"/>`).join('')}${txt((finX0 + finX1) / 2, T.FINY - 120, 'SAFE', 46, '#fff', 'middle')}`;
+  for (const sg of T.segs) { if (!vis(sg.y1, sg.y2)) continue; if (sg.kind === 'floor') w += `<line x1="${f1(sg.x1)}" y1="${f1(sg.y1 + 5)}" x2="${f1(sg.x2)}" y2="${f1(sg.y2 + 5)}" stroke="#1e1b4b" stroke-width="16" stroke-linecap="round"/><line x1="${f1(sg.x1)}" y1="${f1(sg.y1)}" x2="${f1(sg.x2)}" y2="${f1(sg.y2)}" stroke="#a5b4fc" stroke-width="10" stroke-linecap="round"/>`; else if (sg.kind === 'rail') w += `<line x1="${f1(sg.x1)}" y1="${f1(sg.y1)}" x2="${f1(sg.x2)}" y2="${f1(sg.y2)}" stroke="#f59e0b" stroke-width="12" stroke-linecap="round"/>`; else if (sg.kind === 'roof') w += `<line x1="${f1(sg.x1)}" y1="${f1(sg.y1)}" x2="${f1(sg.x2)}" y2="${f1(sg.y2)}" stroke="#93c5fd" stroke-width="6" stroke-linecap="round" opacity="0.45"/>`; else w += `<line x1="${f1(sg.x1)}" y1="${f1(sg.y1)}" x2="${f1(sg.x2)}" y2="${f1(sg.y2)}" stroke="#64748b" stroke-width="8"/>`; }
+  for (const bo of T.boosts) { if (!vis(bo.y - 40, bo.y)) continue; for (let i = 0; i < 4; i++) { const x = bo.xa + 20 + i * 38 + ((st * 120) % 38) * 0, y = bo.y - 14; w += `<path d="M${f1(x)},${f1(y - 10)} l${12 * bo.dir},10 l${-12 * bo.dir},10" fill="none" stroke="#22d3ee" stroke-width="5" opacity="${f1(0.4 + 0.6 * ((Math.floor(st * 8) + i * (bo.dir > 0 ? -1 : 1)) % 4 === 0 ? 1 : 0.2))}"/>`; } }
+  for (const sp of T.spinners) { if (!vis(sp.cy - 80, sp.cy + 80)) continue; const a = sp.ph + sp.w * st, ca = Math.cos(a) * sp.len / 2, sa = Math.sin(a) * sp.len / 2; w += `<line x1="${f1(sp.cx - ca)}" y1="${f1(sp.cy - sa)}" x2="${f1(sp.cx + ca)}" y2="${f1(sp.cy + sa)}" stroke="#111" stroke-width="20" stroke-linecap="round"/><line x1="${f1(sp.cx - ca)}" y1="${f1(sp.cy - sa)}" x2="${f1(sp.cx + ca)}" y2="${f1(sp.cy + sa)}" stroke="#fb923c" stroke-width="12" stroke-linecap="round"/><circle cx="${sp.cx}" cy="${f1(sp.cy)}" r="10" fill="#fff"/>`; }
+  const glow = new Set(S.ev.filter(e => e.type === 'elim' && e.t > st && e.t - 0.7 <= st).map(e => e.ball));
+  fr.forEach(([x, y, al, fin, hold], k) => { if (hold || !al) return; const yy = y - camY; if (!ok(x, yy, 60)) return; const id = S.ids[k]; if (glow.has(id)) w += `<circle cx="${f1(x)}" cy="${f1(y)}" r="${f1(36 + 5 * Math.sin(st * 30))}" fill="#ef4444" opacity="0.6"/>`; if (fin) w += `<circle cx="${f1(x)}" cy="${f1(y)}" r="33" fill="${GREEN}" opacity="0.45"/>`; w += fl(id, 26, x, y); });
+  g += `<g transform="translate(0,${f1(-camY)})">${w}</g>`;
+  // panel ordenado por posición en carrera
+  const order = fr.map((p, k) => ({ id: S.ids[k], pg: p[3] ? 100 + (S.ev.find(e => e.type === 'finish' && e.ball === S.ids[k])?.place ? 100 - S.ev.find(e => e.type === 'finish' && e.ball === S.ids[k]).place : 0) : p[4] ? -1 : G4.trackProgress(p[0], p[1]) })).sort((a, b) => b.pg - a.pg).map(o => o.id);
+  const nFin = fr.filter(p => p[3]).length;
+  g += panel(G, st, null, order) + `<rect x="900" y="30" width="420" height="76" rx="20" fill="#000" opacity="0.55"/>${txt(1110, 84, `FINISHED ${nFin}/${S.survivors.length}`, 40, GREEN, 'middle')}`;
+  return g;
+}
+const SCENE = { track: trackScene, cups: cupsScene, laser: laserScene, rings: ringsScene, funnel: funnelScene, race: raceScene, bomb: bombScene, royale: royaleScene, hill: hillScene, floor: floorScene, spinner: spinnerScene, duel: duelScene };
+
+function playFrame(t, gi) {
+  const G = GAMES[gi], st = Math.max(0, t - PRE), end = st > G.sim.endT;
+  let g = SCENE[G.key](G, st);
+  if (G.key !== 'duel') g += feed(G, st);
+  if (t < PRE) {
+    const k = easeOutBack(clamp(t / 0.35)), o = clamp((PRE - 0.3 - t) / 0.3);
+    g += `<rect width="${W}" height="${H}" fill="#000" opacity="${f1(0.45 * o)}"/><g transform="translate(1210,430) scale(${sc(k)})" opacity="${f1(Math.max(0.01, o))}"><rect x="-600" y="-110" width="1200" height="200" rx="30" fill="${G.col}" stroke="#fff" stroke-width="7"/>${txt(0, -45, G.key === 'duel' ? 'GRAND FINAL' : `GAME ${gi + 1} / ${GAMES.length - 1} · ${G.sim.ids.length} → ${G.sim.survivors.length}`, 36, G.key === 'duel' ? '#111' : '#fff', 'middle', 700)}${txt(0, 40, G.name, G.name.length > 13 ? 84 : 100, G.key === 'duel' ? '#111' : '#fff', 'middle')}</g>${txt(1210, 600, G.rule, 44, '#fff', 'middle', 700, `opacity="${f1(Math.max(0.01, o))}"`)}`;
+    if (t > 0.8) { const c = Math.floor((t - 0.8) / 0.5), kk = ((t - 0.8) % 0.5) / 0.5; if (c < 3) g += `<g transform="translate(1210,820) scale(${sc(1.3 - 0.3 * easeOut(kk))})">${stroked(0, 60, String(3 - c), 170, '#fff')}</g>`; }
+  } else if (t < PRE + 0.5) g += `<g transform="translate(1210,560) scale(${sc(1.5 - (t - PRE))})" opacity="${f1(Math.max(0.01, 1 - (t - PRE) / 0.5))}">${stroked(0, 60, 'GO!', 200, '#4ade80')}</g>`;
+  if (end) {
+    const d = st - G.sim.endT, kk = easeOutBack(clamp(d / 0.45));
+    g += `<rect width="${W}" height="${H}" fill="#000" opacity="${f1(0.6 * clamp(d / 0.4))}"/>`;
+    if (G.key === 'duel') { g += `<g transform="translate(1210,450) scale(${sc(kk)})">${flagCircle(TEAMS[US][0], 170, '#facc15', 10)}${stroked(0, 270, 'USA WINS THE FINAL!', 90, '#facc15')}</g>${confetti(d, 90)}`; }
+    else { const out = G.sim.out; g += `<g transform="translate(1210,330) scale(${sc(kk)})">${stroked(0, 0, 'GOING HOME', 110, '#f87171', 'middle', 14)}</g>`; out.forEach((id, k) => { const x = 1210 + (k - (out.length - 1) / 2) * 190, kk2 = easeOutBack(clamp((d - 0.2 - k * 0.12) / 0.35)); g += `<g transform="translate(${f1(x)},600) scale(${sc(kk2)})">${flagCircle(TEAMS[id][0], 70, '#ef4444', 7)}${txt(0, 115, TEAMS[id][1], 32, '#fff', 'middle', 700)}</g>`; }); }
+  }
+  return g;
+}
+// pantalla de eliminación: rejilla de 32 banderas
+function elimFrame(t, gi) {
+  const G = GAMES[gi], outNow = G.sim.out, before = new Set(); for (let k = 0; k < gi; k++) GAMES[k].sim.out.forEach(i => before.add(i));
+  let g = bg('#1e1b4b', t);
+  const left = NT - before.size - outNow.length;
+  g += `<g transform="translate(${W / 2},110) scale(${sc(easeOutBack(clamp(t / 0.4)))})">${stroked(0, 0, `${left} COUNTRIES LEFT`, 84, '#facc15', 'middle', 12)}</g>`;
+  TEAMS.forEach((_, i) => {
+    const c = i % 8, r = Math.floor(i / 8), x = 270 + c * 196, y = 260 + r * 190, wasOut = before.has(i), k = outNow.indexOf(i);
+    let g2 = `<g transform="translate(${x},${y})" opacity="${wasOut ? 0.22 : 1}">${flagCircle(TEAMS[i][0], 58, wasOut ? '#6b7280' : '#fff', 5)}${txt(0, 92, TEAMS[i][1], 24, '#fff', 'middle', 700)}`;
+    if (k >= 0) { const d = t - 1.0 - k * 0.35; if (d > 0) { const s = easeOutBack(clamp(d / 0.25)); g2 += `<circle r="60" fill="#000" opacity="${f1(0.45 * clamp(d / 0.25))}"/><g transform="scale(${sc(1.6 - 0.6 * s)})" opacity="${f1(Math.max(0.01, clamp(d / 0.15)))}"><path d="M-42,-42 L42,42 M42,-42 L-42,42" stroke="#ef4444" stroke-width="16" stroke-linecap="round"/></g>`; } }
+    if (!wasOut && k < 0 && t > 1.0 + outNow.length * 0.35 + 0.2) g2 += `<circle r="64" fill="none" stroke="${GREEN}" stroke-width="5" opacity="${f1(0.5 + 0.5 * Math.sin(t * 6 + i))}"/>`;
+    g += g2 + '</g>';
+  });
+  const next = GAMES[gi + 1]; if (next && t > 4.4) { const kk = easeOutBack(clamp((t - 4.4) / 0.35)); g += `<g transform="translate(${W / 2},1010) scale(${sc(kk)})"><rect x="-360" y="-56" width="720" height="92" rx="24" fill="${next.col}" stroke="#fff" stroke-width="5"/>${txt(0, 14, next.key === 'duel' ? 'NEXT: THE FINAL · USA vs INDIA' : `NEXT: ${next.name}`, 42, next.key === 'duel' ? '#111' : '#fff', 'middle')}</g>`; }
+  return g;
+}
+const crown = () => `<path d="M-90,40 L-90,-20 L-45,15 L0,-45 L45,15 L90,-20 L90,40 Z" fill="#facc15" stroke="#a16207" stroke-width="6" stroke-linejoin="round"/><circle cx="0" cy="-45" r="10" fill="#fff"/><circle cx="-90" cy="-20" r="8" fill="#fff"/><circle cx="90" cy="-20" r="8" fill="#fff"/>`;
+function championFrame(t) {
+  const fs_ = FINAL.sim.extra.score, ord = [US, IN, THIRD];
+  let g = bg('#3b0764', t);
+  g += `<g transform="translate(${W / 2},130) scale(${sc(easeOutBack(clamp(t / 0.6)))})">${stroked(0, 0, 'FLAG CLASH CHAMPION', 92, '#facc15', 'middle', 12)}</g>`;
+  for (const [p, x] of [[1, 640], [0, 960], [2, 1280]]) { const kk = easeOutBack(clamp((t - 0.8 - (2 - p) * 0.35) / 0.5)), hh = [330, 240, 170][p], bi = ord[p]; g += `<g transform="translate(${x},0)"><rect x="-140" y="${f1(1080 - hh * Math.min(1, kk))}" width="280" height="${f1(hh * Math.min(1, kk))}" fill="${['#facc15', '#cbd5e1', '#f97316'][p]}"/>${kk > 0.05 ? txt(0, 1040, ['1st', '2nd', '3rd'][p], 60, '#111', 'middle') : ''}<g transform="translate(0,${1080 - hh - (p === 0 ? 170 : 120)}) scale(${sc(kk)})">${flagCircle(TEAMS[bi][0], p === 0 ? 150 : 100, p === 0 ? '#facc15' : '#fff', 8)}${txt(0, p === 0 ? -265 : -125, TEAMS[bi][1], p === 0 ? 60 : 44, '#fff', 'middle')}</g>${kk > 0.5 && p < 2 ? txt(0, 1080 - hh + 60, fs_[bi] + ' pts', 40, '#111', 'middle') : ''}</g>`; if (p === 0 && kk > 0.3) g += `<g transform="translate(${x},${1080 - hh - 170 - 185}) scale(0.8)">${crown()}</g>`; }
+  if (t > 2.5) g += confetti(t - 2.5, 110);
+  if (t > 4) g += `<g opacity="${f1(clamp((t - 4) / 0.4))}"><rect x="1420" y="210" width="470" height="130" rx="24" fill="#000" opacity="0.5"/>${txt(1655, 265, 'Can India get revenge?', 32, '#fff', 'middle', 700)}${txt(1655, 315, 'Comment your country!', 34, '#facc15', 'middle', 800)}</g>`;
+  return g;
+}
+// INTRO: juego a pantalla completa + palabras rápidas en el centro
+function openFrame(t) {
+  const st = HOOK_FROM + Math.min(t, 5.4);
+  let g = `<g transform="translate(960,540) scale(1.42) translate(-1210,-560)">${bombScene(HOOK, st, false)}</g>`;
+  g += `<rect width="${W}" height="${H}" fill="#000" opacity="0.18"/>`;
+  const words = [[0.0, '32 COUNTRIES', '#fff'], [0.55, '10 GAMES', '#fff'], [1.1, 'ELIMINATION', '#f87171'], [1.65, 'ONLY ONE WINS', '#facc15']];
+  for (const [t0, s, col] of words) { const d = t - t0; if (d < 0 || d > 0.55) continue; const k = 1.25 - 0.25 * easeOut(clamp(d / 0.12)), o = Math.min(clamp(d / 0.06), clamp((0.55 - d) / 0.08)); g += `<g transform="translate(${W / 2},${H / 2}) scale(${sc(k)})" opacity="${f1(Math.max(0.01, o))}">${stroked(0, 45, s, 150, col, 'middle', 18)}</g>`; }
+  if (t > 2.4) { const d = t - 2.4, k = 1.3 - 0.3 * easeOut(clamp(d / 0.18)); g += `<g transform="translate(${W / 2},${H / 2}) scale(${sc(k)})" opacity="${f1(Math.max(0.01, Math.min(clamp(d / 0.08), clamp((5.6 - t) / 0.25))))}">${stroked(0, 45, 'WHO SURVIVES?', 160, '#facc15', 'middle', 18)}</g>`; }
+  return g;
+}
+function stingFrame(t) { let g = bg('#1e1b4b', t); g += `<g transform="translate(${W / 2},400) scale(${sc(easeOutBack(clamp(t / 0.45)))})">${stroked(0, 0, 'FLAG CLASH', 170, '#facc15', 'middle', 16)}${stroked(0, 110, 'ELIMINATION LEAGUE #1', 60, '#fff', 'middle', 10)}</g>`; TEAMS.forEach(([c], i) => { const kk = easeOutBack(clamp((t - 0.35 - i * 0.03) / 0.25)); g += `<g transform="translate(${150 + (i % 16) * 108},${700 + Math.floor(i / 16) * 120}) scale(${sc(kk)})">${flagCircle(c, 44, '#fff', 4)}</g>`; }); return g; }
+function frame(time) {
+  const sg = SEG.find(s => time >= s.t0 && time < s.t0 + s.dur) || SEG[SEG.length - 1], t = time - sg.t0;
+  let g = sg.type === 'open' ? openFrame(t) : sg.type === 'sting' ? stingFrame(t) : sg.type === 'play' ? playFrame(t, sg.gi) : sg.type === 'elim' ? elimFrame(t, sg.gi) : championFrame(t);
+  if (t < 0.28 && sg !== SEG[0]) { const k = t / 0.28; g += `<g transform="translate(${f1(-2600 + k * 4800)},0) skewX(-20)"><rect x="0" y="-50" width="320" height="1200" fill="#38bdf8"/><rect x="320" y="-50" width="320" height="1200" fill="#facc15"/><rect x="640" y="-50" width="320" height="1200" fill="#ef4444"/></g>`; }
+  if (sg.type !== 'sting' && sg.type !== 'open') g += logo(W - 330, H - 30, 0.75);
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}">${g}</svg>`;
+}
+const FONT_DIR = new URL('./fonts/', import.meta.url).pathname;
+const FONT_OPTS = fs.existsSync(FONT_DIR) ? { loadSystemFonts: false, fontFiles: fs.readdirSync(FONT_DIR).filter(f => f.endsWith('.ttf')).map(f => FONT_DIR + f), defaultFontFamily: 'Poppins' } : { loadSystemFonts: true, defaultFontFamily: 'Poppins' };
+if (process.env.ONLY_SIM) process.exit(0);
+const S0 = +(process.env.START || 0), E0 = +(process.env.END || N), STEP = +(process.env.STEP || 1);
+const OUT = process.env.OUT || 'league4_frames';
+fs.mkdirSync(OUT, { recursive: true });
+// calentamiento: recorre los fotogramas previos sin dibujarlos para que la cámara llegue igual que en un render continuo
+for (let f = Math.max(0, S0 - 120); f < S0; f++) frame(f / FPS);
+for (let f = S0; f < Math.min(E0, N); f += STEP) fs.writeFileSync(`${OUT}/f${String(f).padStart(5, '0')}.png`, new Resvg(frame(f / FPS), { font: FONT_OPTS }).render().asPng());
+console.log('ok', N);

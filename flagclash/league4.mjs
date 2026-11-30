@@ -7,6 +7,7 @@ import { buildChain } from './chain.mjs';
 const { TEAMS, NT, FPS, TAU } = G4;
 const W = 1920, H = 1080;
 const hsl = (h, s, l) => `hsl(${Math.round(((h % 360) + 360) % 360)},${s}%,${l}%)`;
+const easeInOut = x => x < 0.5 ? 2 * x * x : 1 - (-2 * x + 2) ** 2 / 2;
 const sc = v => (Math.max(0.02, v) * 100 | 0) / 100;
 const txt = (x, y, s, size, fill = '#fff', anchor = 'start', weight = 800, extra = '') => `<text x="${f1(x)}" y="${f1(y)}" text-anchor="${anchor}" font-family="Poppins" font-weight="${weight}" font-size="${size}" fill="${fill}" ${extra}>${s}</text>`;
 const stroked = (x, y, s, size, fill, anchor = 'middle', sw = 10) => txt(x, y, s, size, 'none', anchor, 800, `stroke="#000" stroke-width="${sw}" stroke-linejoin="round"`) + txt(x, y, s, size, fill, anchor);
@@ -35,17 +36,17 @@ const THIRD = GAMES[GAMES.length - 2].sim.out.slice(-1)[0];
 // ---------- línea de tiempo ----------
 const PRE = 2.3, POST = 4.0, ELIM = 8.0;
 const SEG = []; let T = 0; const push = (type, dur, extra = {}) => { SEG.push({ type, t0: T, dur, ...extra }); T += dur; };
-push('open', 5.6); push('sting', 2.8);
+const OPEN = 10.6, ZOOM0 = 9.3; push('open', OPEN);
 GAMES.forEach((G, gi) => { push('play', PRE + G.sim.endT + POST, { gi }); if (G.key !== 'duel') push('elim', ELIM, { gi }); });
 push('champion', 15);
 const DUR = T, N = Math.ceil(DUR * FPS);
 console.log('duración', DUR.toFixed(1), 's =', (DUR / 60).toFixed(2), 'min', N);
-const HOOK = GAMES.find(g => g.key === 'bomb'), HOOK_FROM = Math.max(0, HOOK.sim.endT - 6.2);
+const HOOK = GAMES.find(g => g.key === 'bomb'), HOOK_FROM = Math.max(0, HOOK.sim.endT - 9.6);
 // eventos de audio
 const AEV = [];
 for (const sg of SEG) {
   AEV.push({ t: sg.t0, type: 'seg', seg: sg.type, gi: sg.gi });
-  if (sg.type === 'open') { for (const e of HOOK.sim.ev) { const d = e.t - HOOK_FROM; if (d >= 0 && d < 5.6) AEV.push({ ...e, t: sg.t0 + d }); } [0, 0.55, 1.1, 1.65, 2.4].forEach(d => AEV.push({ t: sg.t0 + d, type: 'hit' })); }
+  if (sg.type === 'open') { for (const e of HOOK.sim.ev) { const d = e.t - HOOK_FROM; if (d >= 0.5 && d < ZOOM0) AEV.push({ ...e, t: sg.t0 + d, vol: 0.4 }); } [0.4, 2.5, 3.3, 4.7, 6.7, 8.1, ZOOM0].forEach(d => AEV.push({ t: sg.t0 + d, type: 'hit' })); }
   if (sg.type === 'play') { const G = GAMES[sg.gi]; [0.8, 1.3, 1.8].forEach(d => AEV.push({ t: sg.t0 + d, type: 'beep' })); AEV.push({ t: sg.t0 + PRE, type: 'go' }); for (const e of G.sim.ev) AEV.push({ ...e, t: sg.t0 + PRE + e.t }); AEV.push({ t: sg.t0 + PRE + G.sim.endT, type: 'win' }); }
   if (sg.type === 'elim') { GAMES[sg.gi].sim.out.forEach((_, k) => AEV.push({ t: sg.t0 + 1.0 + k * 0.35, type: 'stamp' })); }
   if (sg.type === 'champion') AEV.push({ t: sg.t0 + 0.8, type: 'win' });
@@ -290,14 +291,44 @@ function championFrame(t) {
   return g;
 }
 // INTRO: juego a pantalla completa + palabras rápidas en el centro
-function openFrame(t) {
-  const st = HOOK_FROM + Math.min(t, 5.4);
-  let g = `<g transform="translate(960,540) scale(1.42) translate(-1210,-560)">${bombScene(HOOK, st, false)}</g>`;
-  g += `<rect width="${W}" height="${H}" fill="#000" opacity="0.18"/>`;
-  const words = [[0.0, '32 COUNTRIES', '#fff'], [0.55, '10 GAMES', '#fff'], [1.1, 'ELIMINATION', '#f87171'], [1.65, 'ONLY ONE WINS', '#facc15']];
-  for (const [t0, s, col] of words) { const d = t - t0; if (d < 0 || d > 0.55) continue; const k = 1.25 - 0.25 * easeOut(clamp(d / 0.12)), o = Math.min(clamp(d / 0.06), clamp((0.55 - d) / 0.08)); g += `<g transform="translate(${W / 2},${H / 2}) scale(${sc(k)})" opacity="${f1(Math.max(0.01, o))}">${stroked(0, 45, s, 150, col, 'middle', 18)}</g>`; }
-  if (t > 2.4) { const d = t - 2.4, k = 1.3 - 0.3 * easeOut(clamp(d / 0.18)); g += `<g transform="translate(${W / 2},${H / 2}) scale(${sc(k)})" opacity="${f1(Math.max(0.01, Math.min(clamp(d / 0.08), clamp((5.6 - t) / 0.25))))}">${stroked(0, 45, 'WHO SURVIVES?', 160, '#facc15', 'middle', 18)}</g>`; }
+// ===== INTRO: plató de TV; la Tierra presenta sentada con micro, pantalla con juego + palabras, zoom a la pantalla =====
+const SCR = { x: 840, y: 150, w: 1000, h: 562 };
+const TALK = [[0.3, 'hype', 'Welcome to FLAG CLASH!'], [2.4, 'proud', 'Today: 32 countries, 10 games!'], [4.6, 'evil', 'Lose... and you go HOME.'], [6.6, 'think', 'Only ONE will survive...'], [8.2, 'scream', "Let's GO!"]];
+const WORDS = [[0.4, 2.3, 'FLAG CLASH', '#facc15', 150], [2.5, 3.3, '32 COUNTRIES', '#fff', 130], [3.3, 4.6, '10 GAMES', '#fff', 150], [4.7, 6.6, 'ELIMINATION', '#f87171', 140], [6.7, 8.1, 'ONLY ONE WINS', '#facc15', 125], [8.1, 9.6, 'WHO SURVIVES?', '#facc15', 125]];
+function screenContent(t) {
+  if (t >= ZOOM0) return playFrame(0, 0);
+  let g = `<g transform="translate(960,540) scale(1.42) translate(-1210,-560)">${bombScene(HOOK, HOOK_FROM + t, false)}</g><rect width="${W}" height="${H}" fill="#000" opacity="0.3"/>`;
+  for (const [t0, t1, w, col, size] of WORDS) { const d = t - t0; if (d < 0 || t > t1) continue; const k = 1.3 - 0.3 * easeOut(clamp(d / 0.14)), o = Math.min(clamp(d / 0.06), clamp((t1 - t) / 0.1)); g += `<g transform="translate(${W / 2},${H / 2}) scale(${sc(k)})" opacity="${f1(Math.max(0.01, o))}">${stroked(0, 45, w, size, col, 'middle', 18)}${w === 'FLAG CLASH' ? stroked(0, 150, 'ELIMINATION LEAGUE #1', 60, '#fff', 'middle', 10) : ''}</g>`; }
   return g;
+}
+function openFrame(t) {
+  let g = `<defs><linearGradient id="wallG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0b1030"/><stop offset="1" stop-color="#1e1b4b"/></linearGradient><radialGradient id="spot" cx="0.5" cy="0" r="1"><stop offset="0" stop-color="#fef3c7" stop-opacity="0.35"/><stop offset="1" stop-color="#fef3c7" stop-opacity="0"/></radialGradient><linearGradient id="floorG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#312e81"/><stop offset="1" stop-color="#0f0d2e"/></linearGradient><clipPath id="scrC"><rect x="${SCR.x}" y="${SCR.y}" width="${SCR.w}" height="${SCR.h}"/></clipPath></defs>`;
+  let st = `<rect width="${W}" height="${H}" fill="url(#wallG)"/>`;
+  for (let k = 0; k < 9; k++) st += `<rect x="${k * 220 + 20}" y="0" width="8" height="820" fill="#4338ca" opacity="${f1(0.25 + 0.2 * Math.sin(t * 3 + k))}"/>`;          // tiras LED
+  st += `<rect x="0" y="820" width="${W}" height="260" fill="url(#floorG)"/><rect x="0" y="816" width="${W}" height="6" fill="#facc15" opacity="0.7"/>`;
+  for (const x of [380, 1340]) st += `<path d="M${x - 40},0 L${x + 40},0 L${x + 320},1080 L${x - 320},1080Z" fill="url(#spot)"/>`;
+  // pantalla gigante
+  st += `<rect x="${SCR.x - 22}" y="${SCR.y - 22}" width="${SCR.w + 44}" height="${SCR.h + 44}" rx="18" fill="#0f172a" stroke="#475569" stroke-width="6"/><rect x="${SCR.x + SCR.w / 2 - 14}" y="${SCR.y + SCR.h + 22}" width="28" height="${820 - SCR.y - SCR.h - 22}" fill="#334155"/>`;
+  st += `<g clip-path="url(#scrC)"><g transform="translate(${SCR.x},${SCR.y}) scale(${SCR.w / W})">${screenContent(t)}</g></g>`;
+  if (t < ZOOM0) st += `<rect x="${SCR.x + 20}" y="${SCR.y + 20}" width="104" height="40" rx="8" fill="#dc2626"/><circle cx="${SCR.x + 40}" cy="${SCR.y + 40}" r="7" fill="#fff" opacity="${Math.sin(t * 6) > 0 ? 1 : 0.3}"/>${txt(SCR.x + 82, SCR.y + 52, 'LIVE', 28, '#fff', 'middle', 800)}`;
+  // sillón + Tierra + micro
+  const ex = 420, ey = 590, R = 150;
+  st += `<ellipse cx="${ex}" cy="900" rx="300" ry="36" fill="#000" opacity="0.4"/><rect x="${ex - 40}" y="820" width="80" height="70" fill="#111"/>`;
+  st += `<rect x="${ex - 210}" y="${ey - 210}" width="420" height="380" rx="70" fill="#b91c1c" stroke="#111" stroke-width="8"/><rect x="${ex - 175}" y="${ey - 180}" width="350" height="320" rx="55" fill="#dc2626"/>`;
+  let cur = TALK[0]; for (const c of TALK) if (t >= c[0]) cur = c; const d = t - cur[0], face = F[cur[1]][0], talking = d < 1.6;
+  const pop = d < 0.3 ? 1 + 0.12 * Math.sin(d / 0.3 * Math.PI) : 1, tk = talking ? 1 + 0.035 * Math.sin(t * 24) : 1, bob = 5 * Math.sin(t * 2.4);
+  st += `<g transform="translate(${ex},${f1(ey + bob)}) scale(${sc(pop * tk)},${sc(pop / tk)})"><image href="${EFACE[face]}" x="${-R * 1.3}" y="${-R * 1.3}" width="${R * 2.6}" height="${R * 2.6}"/></g>`;
+  st += `<rect x="${ex - 250}" y="${ey + 100}" width="500" height="110" rx="40" fill="#991b1b" stroke="#111" stroke-width="8"/>`;                 // cojín delante
+  for (const sx of [-1, 1]) st += `<rect x="${ex + sx * 235 - 45}" y="${ey - 20}" width="90" height="230" rx="40" fill="#b91c1c" stroke="#111" stroke-width="8"/>`;  // brazos
+  st += `<path d="M${ex + 330},820 L${ex + 330},${ey + 80} Q${ex + 330},${ey - 20} ${ex + 200},${ey + 40}" fill="none" stroke="#1f2937" stroke-width="14" stroke-linecap="round"/><ellipse cx="${ex + 330}" cy="822" rx="60" ry="12" fill="#1f2937"/>`;
+  st += `<g transform="translate(${ex + 175},${ey + 50}) rotate(-35)"><rect x="-26" y="-50" width="52" height="86" rx="26" fill="#111" stroke="#9ca3af" stroke-width="5"/>${[0, 1, 2, 3].map(k => `<line x1="-20" y1="${-38 + k * 12}" x2="20" y2="${-38 + k * 12}" stroke="#6b7280" stroke-width="3"/>`).join('')}</g>`;
+  // bocadillo
+  if (talking || d < 1.9) { const k = easeOutBack(clamp(d / 0.2)), L = wrap(cur[2]), bw = Math.max(...L.map(l => l.length)) * 25 + 70, bh = 40 + L.length * 52, bx = ex - bw / 2 + 60, by = 110;
+    st += `<g transform="translate(${ex},${by + bh}) scale(${sc(k)}) translate(${-ex},${-(by + bh)})"><path d="M${ex - 10},${by + bh - 4} L${ex + 10},${ey - R - 4} L${ex + 50},${by + bh - 4}Z" fill="#fff" stroke="#111" stroke-width="6" stroke-linejoin="round"/><rect x="${f1(bx)}" y="${by}" width="${f1(bw)}" height="${bh}" rx="30" fill="#fff" stroke="#111" stroke-width="6"/><rect x="${ex - 6}" y="${by + bh - 10}" width="54" height="12" fill="#fff"/>${L.map((l, i) => txt(bx + bw / 2, by + 64 + i * 52, l, 42, '#111', 'middle', 800)).join('')}</g>`; }
+  // zoom a la pantalla
+  if (t >= ZOOM0) { const e = easeInOut(clamp((t - ZOOM0) / (OPEN - ZOOM0 - 0.15))), k = 1 + (W / SCR.w - 1) * e, cx0 = SCR.x + SCR.w / 2, cy0 = SCR.y + SCR.h / 2, tx = lerp(cx0, W / 2, e), ty = lerp(cy0, H / 2, e);
+    return g + `<g transform="translate(${f1(tx)},${f1(ty)}) scale(${(k).toFixed(4)}) translate(${-cx0},${-cy0})">${st}</g>`; }
+  return g + st;
 }
 function stingFrame(t) { let g = bg('#1e1b4b', t); g += `<g transform="translate(${W / 2},400) scale(${sc(easeOutBack(clamp(t / 0.45)))})">${stroked(0, 0, 'FLAG CLASH', 170, '#facc15', 'middle', 16)}${stroked(0, 110, 'ELIMINATION LEAGUE #1', 60, '#fff', 'middle', 10)}</g>`; TEAMS.forEach(([c], i) => { const kk = easeOutBack(clamp((t - 0.35 - i * 0.03) / 0.25)); g += `<g transform="translate(${150 + (i % 16) * 108},${700 + Math.floor(i / 16) * 120}) scale(${sc(kk)})">${flagCircle(c, 44, '#fff', 4)}</g>`; }); return g; }
 // ===== COMENTARISTA: la bola Tierra (40 caras de Google Flow en ./earth) =====
@@ -310,7 +341,6 @@ const INTRO = { track: ['hype', 'Marble race! Last 4 go home!'], laser: ['evil',
 const BYE = [['laugh', 'Bye bye {c}!'], ['scream', 'NOOO, {c}!'], ['shock', '{c} is OUT!'], ['smug', 'See ya, {c}!'], ['sad', 'Ouch... {c}!'], ['cry', '{c} goes home!'], ['gasp', 'Wait... {c}?!'], ['yuck', 'Yikes, {c}!']];
 const SAFE = [['proud', 'USA is still alive!'], ['nervous', 'India, careful!!'], ['think', 'Who will survive?'], ['hype', 'This is INSANE!']];
 for (const sg of SEG) {
-  if (sg.type === 'sting') say(sg.t0 + 0.6, 'hype', "Hi! I'm Earth, your host!", 2.4);
   if (sg.type === 'play') { const G = GAMES[sg.gi], t0 = sg.t0 + PRE; const [m, tx] = INTRO[G.key]; say(sg.t0 + 0.4, m, tx, 2.0);
     if (G.key === 'duel') { const L = G.sim.endT; let lead = null; G.sim.extra.shots.forEach((sh, i) => { const c = TEAMS[sh.bi][1], a = sh.sc[US], b = sh.sc[IN], ld = a > b ? US : b > a ? IN : 'tie', tt = t0 + sh.tHit + 0.1; let m = null, tx = null;
       if (ld !== lead && i > 0) { if (ld === 'tie') [m, tx] = ['shock', `TIED ${a}-${b}!!`]; else if (ld === IN) [m, tx] = ['scared', 'India takes the lead!']; else [m, tx] = ['hype', 'USA back in front!']; }

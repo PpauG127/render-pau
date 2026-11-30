@@ -82,4 +82,5 @@ jobs:
       - name: Publicar en Releases
         env:
           GH_TOKEN: ${{ github.token }}
-        run: gh release create "flagclash-${{ github.run_number }}" ../out/*.mp4 --title "Flag Clash ${{ github.run_number }}" --notes "Flag Clash #1 — Elimination League (${{ needs.plan.outputs.frames }} frames)"
+        run: |
+          gh release create "flagclash-${{ github.run_number }}" ../out/*.mp4 --title "Flag Clash ${{ github.run_number }}" --notes "Flag Clash 1: Elimination League (${{ needs.plan.outputs.frames }} frames)"

@@ -334,64 +334,75 @@ export function simRace(ids, keep, seed, BR = 24) {
   return done(ids, out, frames, ev, endT);
 }
 
-// ===== 12. MARBLE TRACK: pista en zigzag con curvas, baches, medio tubo, aspa y turbos =====
+// ===== 12. MARBLE TRACK: canal ancho (suelo + techo) con obstáculos para adelantar =====
 export const TRACK = (() => {
-  const XA = 760, XB = 1690, LV = 8, DROP = 90, R = 100, RR = R + 72 + 2, segs = [], deco = [], boosts = [], spinnersT = [], levels = [];
-  let y = 300, x0 = XA;
+  const XA = 740, XB = 1665, LV = 9, DROP = 120, CH = 210, RI = 42, RO = RI + CH, SP = DROP + 2 * RI + CH;
+  const segs = [], pegs = [], bumpers = [], spinnersT = [], boosts = [], levels = [];
+  const seg = (x1, y1, x2, y2, kind, e = 0.25) => segs.push({ x1, y1, x2, y2, kind, e });
+  const arc = (cx, cy, r, dir, kind) => { const n = 16; for (let i = 0; i < n; i++) { const a1 = -Math.PI / 2 + Math.PI * i / n, a2 = -Math.PI / 2 + Math.PI * (i + 1) / n; seg(cx + dir * Math.cos(a1) * r, cy + Math.sin(a1) * r, cx + dir * Math.cos(a2) * r, cy + Math.sin(a2) * r, kind, 0.3); } };
+  let y = 330;
   for (let k = 0; k < LV; k++) {
-    const dir = k % 2 === 0 ? 1 : -1, x1 = dir > 0 ? XB : XA, y1 = y + DROP;
-    const lerpY = x => y + (x - x0) / (x1 - x0) * DROP;
+    const dir = k % 2 === 0 ? 1 : -1, x0 = dir > 0 ? XA : XB, x1 = dir > 0 ? XB : XA, y1 = y + DROP;
+    const fy = x => y + (x - x0) / (x1 - x0) * DROP, X = u => x0 + (x1 - x0) * u;      // suelo en x, x según fracción
     levels.push({ k, x0, x1, y0: y, y1, dir });
-    const pts = [], N = 26; for (let i = 0; i <= N; i++) { const x = x0 + (x1 - x0) * i / N, u = i / N; let yy = lerpY(x);
-      if (k % 3 === 1 && u > 0.35 && u < 0.65) yy += Math.sin((u - 0.35) / 0.3 * Math.PI) * 34;
-      if (k % 3 === 2 && [0.3, 0.55, 0.8].some(c => Math.abs(u - c) < 0.035)) yy -= 9;
-      pts.push([x, yy]); }
-    for (let i = 0; i < N; i++) segs.push({ x1: pts[i][0], y1: pts[i][1], x2: pts[i + 1][0], y2: pts[i + 1][1], e: 0.15, kind: 'floor' });
-    if (k % 3 === 0 && k > 0) { const xm = (x0 + x1) / 2; spinnersT.push({ cx: xm, cy: lerpY(xm) - 70, len: 130, w: -3.0 * dir, ph: k }); }
-    if (k % 2 === 1) { const xa = Math.min(x0, x1) + 260, xb = xa + 170; boosts.push({ xa, xb, y: lerpY((xa + xb) / 2), dir }); }
-    if (k < LV - 1) {
-      const cx = x1, cy = y1 + R, A0 = -90 * Math.PI / 180, A1 = 80 * Math.PI / 180, n = 16;
-      for (let i = 0; i < n; i++) { const t1 = A0 + (A1 - A0) * i / n, t2 = A0 + (A1 - A0) * (i + 1) / n; segs.push({ x1: cx + dir * Math.cos(t1) * RR, y1: cy + Math.sin(t1) * RR, x2: cx + dir * Math.cos(t2) * RR, y2: cy + Math.sin(t2) * RR, e: 0.2, kind: 'rail' }); }
-      const hx = cx + dir * Math.cos(A0) * RR, hy = cy + Math.sin(A0) * RR, rx = x0 + dir * 170;
-      const hasSp = k % 3 === 0 && k > 0, xm = (x0 + x1) / 2, roofs = [];
-      if (hasSp) { roofs.push([rx, xm - dir * 110], [xm + dir * 110, hx]); } else roofs.push([rx, hx]);
-      for (const [ra, rb] of roofs) segs.push({ x1: ra, y1: lerpY(ra) - 74, x2: rb, y2: rb === hx ? hy : lerpY(rb) - 74, e: 0.2, kind: 'roof' });
-      deco.push({ cx, cy, RR, dir, A0, A1, hx, hy, roofs: roofs.map(([ra, rb]) => [ra, lerpY(ra) - 74, rb, rb === hx ? hy : lerpY(rb) - 74]) });
-      x0 = cx + dir * Math.cos(A1) * RR; y = cy + Math.sin(A1) * RR;
-    } else y = y1;
+    // suelo con rampas de salto (kicker) en algunos niveles
+    const kick = { 1: 0.82, 4: 0.55 }[k];
+    if (kick) { const xa = X(kick - 0.06), xb = X(kick); seg(x0, fy(x0), xa, fy(xa), 'floor'); seg(xa, fy(xa), xb, fy(xb) - 34, 'kick', 0.1); seg(xb, fy(xb) - 34, xb + dir * 2, fy(xb), 'kick'); seg(xb + dir * 2, fy(xb), x1, y1, 'floor'); }
+    else seg(x0, fy(x0), x1, y1, 'floor');
+    seg(x0, fy(x0) - CH, x1, y1 - CH, 'ceil');
+    // obstáculos
+    const pegField = (u0, u1, step = 115) => { let r = 0; for (let x = X(u0); dir > 0 ? x < X(u1) : x > X(u1); x += dir * step, r++) pegs.push({ x, y: fy(x) - [85, 140, 112][r % 3], r: 9 }); };
+    const bump = (u, h, r = 24) => { const x = X(u); bumpers.push({ x, y: fy(x) - h, r }); };
+    const spin = (u, w) => { const x = X(u); spinnersT.push({ cx: x, cy: fy(x) - 150, len: 104, w: -Math.abs(w) * dir, ph: k }); };
+    const divider = (u0, u1, boostUp) => { const xa = X(u0), xb = X(u1); seg(xa, fy(xa) - CH / 2, xb, fy(xb) - CH / 2, 'divider', 0.2); const bxa = X(u0 + 0.05), bxb = X(u0 + 0.05 + 0.17); boosts.push({ xa: Math.min(bxa, bxb), xb: Math.max(bxa, bxb), y: boostUp ? fy((bxa + bxb) / 2) - CH / 2 : fy((bxa + bxb) / 2), dir }); };
+    if (k === 0) { }
+    if (k === 1) { spin(0.28, 3.0); bump(0.52, CH / 2); bump(0.66, CH / 2 + 10); }
+    if (k === 2) { divider(0.2, 0.68, true); pegField(0.78, 0.97); }
+    if (k === 3) { pegField(0.1, 0.42); spin(0.68, -3.2); }
+    if (k === 4) { bump(0.25, CH / 2); divider(0.68, 0.95, false); }
+    if (k === 5) { bump(0.3, CH / 2 + 20); spin(0.7, 3.4); }
+    if (k === 6) { bump(0.2, CH / 2, 26); pegField(0.4, 0.62); spin(0.82, 3.0); }
+    if (k === 7) { spin(0.3, 3.1); divider(0.55, 0.9, true); }
+    if (k === 8) { pegField(0.15, 0.4); bump(0.5, CH / 2 - 10, 26); }
+    // curva en U cerrada (pared exterior + interior)
+    if (k < LV - 1) { const cy = y1 + RI; arc(x1, cy, RO, dir, 'rail'); arc(x1, cy, RI, dir, 'inner'); y = y1 + 2 * RI + CH; }
   }
-  const last = levels[LV - 1], FINX = last.dir > 0 ? XB - 80 : XA + 80, FINY = last.y1;
-  segs.push({ x1: XA - 30, y1: 40, x2: XA - 30, y2: 330, e: 0.3, kind: 'wall' });
-  const lastX = last.x1; segs.push({ x1: lastX, y1: FINY - 200, x2: lastX, y2: FINY + 10, e: 0.2, kind: 'wall' });
-  return { XA, XB, LV, DROP, R, RR, segs, deco, boosts, spinners: spinnersT, levels, FINX, FINY, lastDir: last.dir, START_Y: 300 };
+  const L0 = levels[0], last = levels[LV - 1];
+  seg(L0.x0, L0.y0 - CH, L0.x0, L0.y0, 'wall');                                   // pared de salida
+  seg(XA + 640, 0, XA + 640, 0, 'gate');                                           // (marcador)
+  const GATE_X = XA + 640, gy = y => L0.y0 + (y - L0.x0) / (L0.x1 - L0.x0) * DROP;
+  seg(last.x1, last.y1 - CH, last.x1, last.y1, 'wall');                           // pared final
+  const FINX = last.x1 - last.dir * 230, FINY = last.y1;
+  return { XA, XB, LV, DROP, CH, RI, RO, SP, segs: segs.filter(s => s.kind !== 'gate'), pegs, bumpers, spinners: spinnersT, boosts, levels, FINX, FINY, lastDir: last.dir, START_Y: 330, GATE_X, gateY: [gy(GATE_X) - CH, gy(GATE_X)] };
 })();
-// progreso de una bola en la pista (para clasificar en directo)
-export function trackProgress(x, y) { const L = TRACK.levels; let k = 0; for (let i = 0; i < L.length; i++) if (y > Math.min(L[i].y0, L[i].y1) - 140) k = i; const lv = L[k], u = (x - lv.x0) / (lv.x1 - lv.x0); return k + clamp(u, -0.2, 1.2); }
-export function simTrack(ids, keep, seed, BR = 26) {
-  const rnd = RNG(seed), T = TRACK, SUB = 10, DT = 1 / FPS / SUB, n = ids.length;
-  const order0 = ids.map((_, k) => k).sort(() => rnd() - 0.5); const balls = ids.map((id, k) => { const q = order0.indexOf(k); return { id, x: T.XA + 40 + (q % 8) * 50, y: 120 - Math.floor(q / 8) * 52, vx: 0, vy: 0, fin: null, alive: true, rel: 0.4 + q * 0.2 }; });
-  const frames = [], ev = [], out = [], fin = []; let endT = null;
-  for (let f = 0; f < 120 * FPS && endT === null; f++) {
+export function trackProgress(x, y) { const T = TRACK; const k = clamp(Math.floor((y - (T.START_Y - T.CH - 20)) / T.SP), 0, T.LV - 1), lv = T.levels[k], u = (x - lv.x0) / (lv.x1 - lv.x0); return k + clamp(u, -0.3, 1.3); }
+export function simTrack(ids, keep, seed, BR = 24) {
+  const rnd = RNG(seed), T = TRACK, SUB = 10, DT = 1 / FPS / SUB, n = ids.length, L0 = T.levels[0];
+  const order0 = ids.map((_, k) => k).sort(() => rnd() - 0.5);
+  const balls = ids.map((id, k) => { const q = order0.indexOf(k), col = Math.floor(q / 3), row = q % 3, x = L0.x0 + 40 + col * 54 + (row % 2) * 10; return { id, x, y: L0.y0 + (x - L0.x0) / (L0.x1 - L0.x0) * T.DROP - 30 - row * 56, vx: 0, vy: 0, fin: null, alive: true }; });
+  const frames = [], ev = [], out = [], fin = []; let endT = null; const GATE_T = 1.0;
+  for (let f = 0; f < 150 * FPS && endT === null; f++) {
     for (let s = 0; s < SUB && endT === null; s++) {
       const t = f / FPS + s * DT, segL = T.segs.slice();
+      if (t < GATE_T) segL.push({ x1: T.GATE_X, y1: T.gateY[0], x2: T.GATE_X, y2: T.gateY[1], e: 0.2 });
       for (const sp of T.spinners) { const a = sp.ph + sp.w * t, ca = Math.cos(a) * sp.len / 2, sa = Math.sin(a) * sp.len / 2; segL.push({ x1: sp.cx - ca, y1: sp.cy - sa, x2: sp.cx + ca, y2: sp.cy + sa, e: 0.5, sp }); }
       for (const b of balls) {
-        if (b.fin !== null) { b.vy += 1500 * DT; b.x += b.vx * DT; b.y += b.vy * DT; if (b.y > T.FINY + 160) { b.y = T.FINY + 160; b.vy = 0; b.vx *= 0.9; } continue; }
-        if (t < b.rel) { if (!b.held) { b.held = 1; } continue; }
-        if (b.held === 1) { b.held = 2; b.x = T.XA + 40; b.y = T.START_Y - 40; b.vx = 120; b.vy = 0; }
+        if (b.fin !== null) continue;
         b.vy += 1500 * DT; b.x += b.vx * DT; b.y += b.vy * DT;
-        for (const sg of segL) { if (Math.max(sg.y1, sg.y2) < b.y - 80 || Math.min(sg.y1, sg.y2) > b.y + 80) continue; let svx = 0, svy = 0; if (sg.sp) { const u = clamp(((b.x - sg.x1) * (sg.x2 - sg.x1) + (b.y - sg.y1) * (sg.y2 - sg.y1)) / ((sg.x2 - sg.x1) ** 2 + (sg.y2 - sg.y1) ** 2)), qx = sg.x1 + (sg.x2 - sg.x1) * u, qy = sg.y1 + (sg.y2 - sg.y1) * u; svx = -sg.sp.w * (qy - sg.sp.cy); svy = sg.sp.w * (qx - sg.sp.cx); } const h = segHit(b, sg.x1, sg.y1, sg.x2, sg.y2, BR, sg.e, svx, svy, 6); if (h && sg.kind === 'floor') { b.vx *= 0.9995; } }
-        for (const bo of T.boosts) if (b.x > bo.xa && b.x < bo.xb && Math.abs(b.y + BR - bo.y) < 30) { b.vx += bo.dir * 1400 * DT; if (!b['bo' + bo.y]) { b['bo' + bo.y] = 1; ev.push({ t, type: 'boost' }); } }
-        if (b.x < T.XA - 170 + BR) { b.x = T.XA - 170 + BR; b.vx = Math.abs(b.vx) * 0.5; } if (b.x > T.XB + 170 - BR) { b.x = T.XB + 170 - BR; b.vx = -Math.abs(b.vx) * 0.5; }
-        if (b.vy < -420) b.vy = -420; const v = Math.hypot(b.vx, b.vy); if (v > 1500) { b.vx *= 1500 / v; b.vy *= 1500 / v; }
-        if (b.y > T.FINY - 120 && (T.lastDir > 0 ? b.x > T.FINX : b.x < T.FINX)) { b.fin = t; fin.push(b.id); ev.push({ t, type: 'finish', ball: b.id, place: fin.length }); }
+        for (const sg of segL) { if (Math.max(sg.y1, sg.y2) < b.y - 90 || Math.min(sg.y1, sg.y2) > b.y + 90 || Math.max(sg.x1, sg.x2) < b.x - 90 && Math.min(sg.x1, sg.x2) < b.x - 90 && !(sg.x1 > b.x - 90 || sg.x2 > b.x - 90)) continue; let svx = 0, svy = 0; if (sg.sp) { const u = clamp(((b.x - sg.x1) * (sg.x2 - sg.x1) + (b.y - sg.y1) * (sg.y2 - sg.y1)) / ((sg.x2 - sg.x1) ** 2 + (sg.y2 - sg.y1) ** 2)), qx = sg.x1 + (sg.x2 - sg.x1) * u, qy = sg.y1 + (sg.y2 - sg.y1) * u; svx = -sg.sp.w * (qy - sg.sp.cy); svy = sg.sp.w * (qx - sg.sp.cx); } segHit(b, sg.x1, sg.y1, sg.x2, sg.y2, BR, sg.e, svx, svy, 6); }
+        for (const p of T.pegs) { const dx = b.x - p.x, dy = b.y - p.y; if (Math.abs(dx) > 40 || Math.abs(dy) > 40) continue; const d = Math.hypot(dx, dy); if (d < BR + p.r && d > 0) { const nx = dx / d, ny = dy / d, vn = b.vx * nx + b.vy * ny; if (vn < 0) { b.vx -= 1.6 * vn * nx; b.vy -= 1.6 * vn * ny; } const o = BR + p.r - d; b.x += nx * o; b.y += ny * o; } }
+        for (const p of T.bumpers) { const dx = b.x - p.x, dy = b.y - p.y; if (Math.abs(dx) > 60 || Math.abs(dy) > 60) continue; const d = Math.hypot(dx, dy); if (d < BR + p.r && d > 0) { const nx = dx / d, ny = dy / d, vn = b.vx * nx + b.vy * ny; if (vn < 0) { b.vx -= 2.3 * vn * nx; b.vy -= 2.3 * vn * ny; b.vx += nx * 180; b.vy += ny * 180; ev.push({ t, type: 'bumper' }); } const o = BR + p.r - d; b.x += nx * o; b.y += ny * o; } }
+        for (const bo of T.boosts) if (b.x > bo.xa && b.x < bo.xb && b.y < bo.y && b.y > bo.y - 70) { b.vx += bo.dir * 1600 * DT; if (!b['bo' + bo.xa]) { b['bo' + bo.xa] = 1; ev.push({ t, type: 'boost' }); } }
+        const vv = Math.hypot(b.vx, b.vy); b.still = vv < 60 && t > 1.5 ? (b.still || 0) + DT : 0;
+        if (b.still > 0.35) { const lv = T.levels[clamp(Math.floor((b.y - (T.START_Y - T.CH - 20)) / T.SP), 0, T.LV - 1)]; b.vx += lv.dir * (250 + 200 * rnd()); b.vy -= 350 + 250 * rnd(); b.still = 0; }
+        const v = Math.hypot(b.vx, b.vy); if (v > 1400) { b.vx *= 1400 / v; b.vy *= 1400 / v; }
+        if (Math.abs(b.y - T.FINY) < T.CH + 40 && (T.lastDir > 0 ? b.x > T.FINX : b.x < T.FINX) && trackProgress(b.x, b.y) > T.LV - 1) { b.fin = t; fin.push(b.id); ev.push({ t, type: 'finish', ball: b.id, place: fin.length }); }
       }
-      pairs(balls.filter(b => b.fin === null && t >= b.rel), BR, 0.6);
+      pairs(balls.filter(b => b.fin === null), BR, 0.7);
       if (fin.length >= keep && endT === null) { const rest = balls.filter(b => b.fin === null); for (const b of rest) { b.alive = false; out.push(b.id); ev.push({ t: t + 0.7, type: 'elim', ball: b.id, x: b.x, y: b.y }); } endT = t + 0.9; }
     }
-    frames.push(balls.map(b => [b.x, b.y, b.alive, b.fin !== null, f / FPS < b.rel]));
+    frames.push(balls.map(b => [b.x, b.y, b.alive, b.fin !== null, false]));
   }
   return done(ids, out, frames, ev, endT);
 }
-
-export const BRS = { laser: 26, funnel: 26, bomb: 32, hill: 28, floor: 31, spinner: 34, royale: 31, rings: 25, race: 24, track: 26 };
+export const BRS = { laser: 26, funnel: 26, bomb: 32, hill: 28, floor: 31, spinner: 34, royale: 31, rings: 25, race: 24, track: 24 };

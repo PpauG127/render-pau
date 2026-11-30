@@ -1,7 +1,7 @@
 import * as G from './games4.mjs';
 export function buildChain(log = true) {
   const US = 0, IN = 1;
-  const plan = [['track', G.simTrack, 28, [22, 45]], ['laser', G.simLaser, 25, [18, 50]], ['rings', G.simRings, 22, [35, 62]], ['funnel', G.simFunnel, 19, [22, 50]], ['race', G.simRace, 16, [22, 40]], ['bomb', G.simBomb, 13, [30, 50]], ['royale', G.simRoyale, 10, [12, 40]], ['hill', G.simHill, 7, [20, 50]], ['floor', G.simFloor, 5, [14, 48]], ['spinner', G.simSpinner, 2, [18, 48]]];
+  const plan = [['track', G.simTrack, 28, [17, 40]], ['laser', G.simLaser, 25, [18, 50]], ['rings', G.simRings, 22, [35, 62]], ['funnel', G.simFunnel, 19, [22, 50]], ['race', G.simRace, 16, [22, 40]], ['bomb', G.simBomb, 13, [30, 50]], ['royale', G.simRoyale, 10, [12, 40]], ['hill', G.simHill, 7, [20, 50]], ['floor', G.simFloor, 5, [14, 48]], ['spinner', G.simSpinner, 2, [18, 48]]];
   let ids = G.TEAMS.map((_, i) => i); const res = [];
   plan.forEach(([key, fn, keep, [lo, hi]], gi) => {
     let r = null;

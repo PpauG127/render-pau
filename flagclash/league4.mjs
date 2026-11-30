@@ -74,7 +74,7 @@ function panel(G, st, tagFn, order) {
 }
 function feed(G, st) {
   let g = ''; const es = G.sim.ev.filter(e => ELIM_T.includes(e.type) && e.ball !== undefined && st - e.t >= 0 && st - e.t < 2.2).slice(-3);
-  es.forEach((e, k) => { const d = st - e.t, a = clamp(d / 0.15), o = Math.min(a, clamp((2.2 - d) / 0.3)), y = 975 - (es.length - 1 - k) * 60; g += `<g opacity="${f1(Math.max(0.01, o))}" transform="translate(${f1((1 - easeOut(a)) * 80)},0)"><rect x="1430" y="${y - 40}" width="440" height="52" rx="26" fill="#7f1d1d" opacity="0.92"/>${fl(e.ball, 20, 1462, y - 14, '#fff', 2)}${txt(1494, y - 3, `${TEAMS[e.ball][1]} is OUT`, 28, '#fff', 'start', 700)}</g>`; });
+  es.forEach((e, k) => { const d = st - e.t, a = clamp(d / 0.15), o = Math.min(a, clamp((2.2 - d) / 0.3)), y = 735 - (es.length - 1 - k) * 60; g += `<g opacity="${f1(Math.max(0.01, o))}" transform="translate(${f1((1 - easeOut(a)) * 80)},0)"><rect x="1430" y="${y - 40}" width="440" height="52" rx="26" fill="#7f1d1d" opacity="0.92"/>${fl(e.ball, 20, 1462, y - 14, '#fff', 2)}${txt(1494, y - 3, `${TEAMS[e.ball][1]} is OUT`, 28, '#fff', 'start', 700)}</g>`; });
   // "1 MORE TO GO" cuando falta uno
   const all = G.sim.ev.filter(e => ELIM_T.includes(e.type) && e.ball !== undefined).sort((a, b) => a.t - b.t), need = G.sim.out.length;
   if (need > 1) { const e = all[need - 2]; if (e) { const d = st - e.t; if (d > 0.2 && d < 1.6) { const k = easeOutBack(clamp((d - 0.2) / 0.3)), o = clamp((1.6 - d) / 0.3); g += `<g transform="translate(1210,150) scale(${sc(k)})" opacity="${f1(Math.max(0.01, o))}"><rect x="-260" y="-56" width="520" height="92" rx="20" fill="#facc15" stroke="#000" stroke-width="5"/>${txt(0, 12, 'ONE MORE OUT!', 56, '#111', 'middle')}</g>`; } } }
@@ -223,7 +223,8 @@ function trackScene(G, st) {
   if (vis(T.FINY - 260, T.FINY + 40)) w += `<rect x="${f1(finX0)}" y="${f1(T.FINY - T.CH - 30)}" width="${f1(finX1 - finX0)}" height="${T.CH + 40}" fill="${GREEN}" opacity="0.25"/><rect x="${f1(T.FINX - 6)}" y="${f1(T.FINY - T.CH - 30)}" width="12" height="${T.CH + 40}" fill="#fff"/>${Array.from({ length: 11 }, (_, i) => `<rect x="${f1(T.FINX - 6)}" y="${f1(T.FINY - T.CH - 30 + i * 23)}" width="12" height="11.5" fill="#111"/>`).join('')}${txt((finX0 + finX1) / 2, T.FINY - T.CH - 50, 'SAFE', 46, GREEN, 'middle')}`;
   const L = (sg, c, wd, extra = '') => `<line x1="${f1(sg.x1)}" y1="${f1(sg.y1)}" x2="${f1(sg.x2)}" y2="${f1(sg.y2)}" stroke="${c}" stroke-width="${wd}" stroke-linecap="round"${extra}/>`;
   for (const sg of T.segs) { if (!vis(sg.y1, sg.y2)) continue; const k = sg.kind;
-    if (k === 'floor' || k === 'kick') w += L({ x1: sg.x1, y1: sg.y1 + 5, x2: sg.x2, y2: sg.y2 + 5 }, '#1e1b4b', 16) + L(sg, k === 'kick' ? '#facc15' : '#a5b4fc', 10);
+    if (k === 'floor') w += `<path d="M${f1(sg.x1)},${f1(sg.y1)} L${f1(sg.x2)},${f1(sg.y2)} L${f1(sg.x2)},${f1(sg.y2 + 34)} L${f1(sg.x1)},${f1(sg.y1 + 34)}Z" fill="#3f2d1e"/><path d="M${f1(sg.x1)},${f1(sg.y1 + 12)} L${f1(sg.x2)},${f1(sg.y2 + 12)}" stroke="#5b4330" stroke-width="4" stroke-dasharray="14 18"/>`;
+    if (k === 'floor' || k === 'kick') w += L({ x1: sg.x1, y1: sg.y1 + 5, x2: sg.x2, y2: sg.y2 + 5 }, '#1e1b4b', 16) + L(sg, k === 'kick' ? '#facc15' : '#4ade80', 10);
     else if (k === 'ceil') w += L(sg, '#6366f1', 8);
     else if (k === 'rail') w += L(sg, '#f59e0b', 12);
     else if (k === 'inner') w += L(sg, '#f59e0b', 10);
@@ -298,15 +299,68 @@ function openFrame(t) {
   return g;
 }
 function stingFrame(t) { let g = bg('#1e1b4b', t); g += `<g transform="translate(${W / 2},400) scale(${sc(easeOutBack(clamp(t / 0.45)))})">${stroked(0, 0, 'FLAG CLASH', 170, '#facc15', 'middle', 16)}${stroked(0, 110, 'ELIMINATION LEAGUE #1', 60, '#fff', 'middle', 10)}</g>`; TEAMS.forEach(([c], i) => { const kk = easeOutBack(clamp((t - 0.35 - i * 0.03) / 0.25)); g += `<g transform="translate(${150 + (i % 16) * 108},${700 + Math.floor(i / 16) * 120}) scale(${sc(kk)})">${flagCircle(c, 44, '#fff', 4)}</g>`; }); return g; }
+// ===== COMENTARISTA: la bola Tierra (40 caras de Google Flow en ./earth) =====
+const EDIR = new URL('./earth/', import.meta.url).pathname;
+const EFACE = Array.from({ length: 41 }, (_, n) => n ? 'data:image/png;base64,' + fs.readFileSync(`${EDIR}e${String(n).padStart(2, '0')}.png`).toString('base64') : '');
+const F = { shock: [1, 21], laugh: [2, 22], hype: [3, 23], angry: [4, 24], cry: [5, 25], nervous: [6, 26], smug: [7, 27], think: [8, 28], scream: [9, 29], sad: [10, 30], love: [11, 31], gasp: [12, 32], evil: [13, 33], confused: [14, 34], bored: [15, 35], proud: [16, 36], scared: [17, 37], yuck: [18, 38], wink: [19, 39], dizzy: [20, 40] };
+const COMM = []; let crng = 7; const cr = () => (crng = (crng * 16807) % 2147483647) / 2147483647;
+const say = (t, mood, text, dur = 2.2) => { const last = COMM[COMM.length - 1]; if (last && t < last.t + 1.6) return; COMM.push({ t, face: F[mood][cr() < 0.5 ? 0 : 1], text, dur }); };
+const INTRO = { track: ['hype', 'Marble race! Last 4 go home!'], laser: ['evil', "Lasers! Don't get zapped!"], rings: ['think', 'Stay inside the rings!'], funnel: ['wink', 'Down the funnel we go!'], race: ['hype', 'Plinko! Pure chaos!'], bomb: ['evil', "Hot bomb! Don't hold it!"], royale: ['nervous', 'The lava is coming!'], hill: ['proud', 'King of the hill!'], floor: ['scared', 'The floor is falling!'], spinner: ['dizzy', 'Spin to win!'], duel: ['hype', 'THE FINAL! USA vs INDIA!'] };
+const BYE = [['laugh', 'Bye bye {c}!'], ['scream', 'NOOO, {c}!'], ['shock', '{c} is OUT!'], ['smug', 'See ya, {c}!'], ['sad', 'Ouch... {c}!'], ['cry', '{c} goes home!'], ['gasp', 'Wait... {c}?!'], ['yuck', 'Yikes, {c}!']];
+const SAFE = [['proud', 'USA is still alive!'], ['nervous', 'India, careful!!'], ['think', 'Who will survive?'], ['hype', 'This is INSANE!']];
+for (const sg of SEG) {
+  if (sg.type === 'sting') say(sg.t0 + 0.6, 'hype', "Hi! I'm Earth, your host!", 2.4);
+  if (sg.type === 'play') { const G = GAMES[sg.gi], t0 = sg.t0 + PRE; const [m, tx] = INTRO[G.key]; say(sg.t0 + 0.4, m, tx, 2.0);
+    if (G.key === 'duel') { const L = G.sim.endT; let lead = null; G.sim.extra.shots.forEach((sh, i) => { const c = TEAMS[sh.bi][1], a = sh.sc[US], b = sh.sc[IN], ld = a > b ? US : b > a ? IN : 'tie', tt = t0 + sh.tHit + 0.1; let m = null, tx = null;
+      if (ld !== lead && i > 0) { if (ld === 'tie') [m, tx] = ['shock', `TIED ${a}-${b}!!`]; else if (ld === IN) [m, tx] = ['scared', 'India takes the lead!']; else [m, tx] = ['hype', 'USA back in front!']; }
+      else if (sh.pts === 10) [m, tx] = ['gasp', `BULLSEYE ${c}!`]; else if (sh.pts === 0) [m, tx] = ['laugh', `${c} MISSED!`]; else if (i === G.sim.extra.shots.length - 2) [m, tx] = ['nervous', 'Last arrow!!'];
+      lead = ld; if (m) say(tt, m, tx, 1.9); }); say(t0 + L + 0.3, 'love', 'USA WINS IT ALL!!', 3.2); continue; }
+    const es = G.sim.ev.filter(e => ELIM_T.includes(e.type) && e.ball !== undefined).sort((a, b) => a.t - b.t);
+    if (es.length && es[0].t > 6) say(t0 + Math.min(es[0].t - 3, 2 + cr() * 3), ...SAFE[Math.floor(cr() * SAFE.length)]);
+    for (const e of es) { const [mm, tt] = BYE[Math.floor(cr() * BYE.length)]; say(t0 + e.t + 0.15, mm, tt.replace('{c}', TEAMS[e.ball][1])); }
+    say(t0 + G.sim.endT + 0.6, cr() < 0.5 ? 'laugh' : 'cry', cr() < 0.5 ? 'Brutal!' : 'Pack your bags!', 2.0); }
+  if (sg.type === 'elim') say(sg.t0 + 0.8, cr() < 0.5 ? 'sad' : 'smug', '', 3);
+  if (sg.type === 'champ' || sg === SEG[SEG.length - 1]) say(sg.t0 + 1.0, 'love', 'Comment your country!', 6);
+}
+// relleno: si hay más de 7 s sin hablar durante un juego, comenta algo de un país vivo (en la carrera, quién lidera)
+const FILL = [['hype', 'Go {c}, go!'], ['gasp', 'Look at {c}!'], ['nervous', '{c} is in danger!'], ['laugh', '{c} is flying!'], ['think', 'Hmm... {c}?'], ['proud', 'USA looking strong!'], ['scared', 'India, watch out!'], ['dizzy', 'So much chaos!']];
+for (const sg of SEG) { if (sg.type !== 'play') continue; const G = GAMES[sg.gi]; if (G.key === 'duel') continue; const t0 = sg.t0 + PRE, S = G.sim;
+  for (let t = t0 + 3; t < t0 + S.endT - 2; t += 0.5) { const near = COMM.some(c => Math.abs(c.t - t) < 6.5); if (near) continue;
+    const st = t - t0, fr = S.frames[clamp(Math.floor(st * FPS), 0, S.frames.length - 1)], alive = S.ids.filter((id, k) => fr[k][2] && !(fr[k][3]));
+    let mood, text;
+    if (G.key === 'track' && cr() < 0.6) { let best = -1, bi = 0; fr.forEach((p, k) => { if (p[2] && !p[3]) { const pg = G4.trackProgress(p[0], p[1]); if (pg > best) { best = pg; bi = k; } } }); mood = 'hype'; text = `${TEAMS[S.ids[bi]][1]} leads!`; }
+    else { const [m, tx] = FILL[Math.floor(cr() * FILL.length)]; mood = m; text = tx.replace('{c}', TEAMS[alive[Math.floor(cr() * alive.length)] ?? 0][1]); }
+    COMM.push({ t, face: F[mood][cr() < 0.5 ? 0 : 1], text, dur: 2.2 }); } }
+COMM.sort((a, b) => a.t - b.t);
+const wrap = s => { if (s.length <= 18) return [s]; const w = s.split(' '); let a = '', i = 0; while (i < w.length && (a + ' ' + w[i]).trim().length <= Math.ceil(s.length / 2) + 2) a = (a + ' ' + w[i++]).trim(); return [a, w.slice(i).join(' ')]; };
+function earth(time, sgType) {
+  if (sgType === 'open') return '';
+  let cur = null; for (const c of COMM) { if (c.t <= time) cur = c; else break; }
+  const ex = 1800, ey = 905, R = 105;
+  const face = cur && time < cur.t + cur.dur + 1.0 ? cur.face : 36, d = cur ? time - cur.t : 9;
+  const pop = d < 0.3 ? 1 + 0.18 * Math.sin(d / 0.3 * Math.PI) : 1, talk = cur && cur.text && d < cur.dur ? 1 + 0.03 * Math.sin(time * 26) : 1;
+  const bob = 7 * Math.sin(time * 2.6), rot = 4 * Math.sin(time * 1.7);
+  let g = `<ellipse cx="${ex}" cy="${ey + R + 8}" rx="${f1(R * 0.8)}" ry="14" fill="#000" opacity="0.35"/>`;
+  g += `<g transform="translate(${ex},${f1(ey + bob)}) rotate(${f1(rot)}) scale(${f1(pop * talk)},${f1(pop / talk)})"><image href="${EFACE[face]}" x="${-R * 1.3}" y="${-R * 1.3}" width="${R * 2.6}" height="${R * 2.6}"/></g>`;
+  if (cur && cur.text && d < cur.dur && sgType !== 'elim') {
+    const k = easeOutBack(clamp(d / 0.22)), o = clamp((cur.dur - d) / 0.2), L = wrap(cur.text), bw = Math.max(...L.map(l => l.length)) * 21 + 60, bh = 34 + L.length * 44, bx = ex - R - 30 - bw, by = ey - 40 - bh / 2;
+    g += `<g opacity="${f1(Math.max(0.01, o))}" transform="translate(${ex - R - 20},${ey - 40}) scale(${sc(k)}) translate(${-(ex - R - 20)},${-(ey - 40)})"><path d="M${bx + bw - 6},${f1(by + bh / 2 - 16)} L${ex - R - 4},${ey - 30} L${bx + bw - 6},${f1(by + bh / 2 + 14)}Z" fill="#fff" stroke="#111" stroke-width="5" stroke-linejoin="round"/><rect x="${f1(bx)}" y="${f1(by)}" width="${f1(bw)}" height="${f1(bh)}" rx="26" fill="#fff" stroke="#111" stroke-width="5"/><rect x="${f1(bx + bw - 14)}" y="${f1(by + bh / 2 - 13)}" width="14" height="26" fill="#fff"/>`;
+    L.forEach((l, i) => g += txt(bx + bw / 2, by + 56 + i * 44, l, 36, '#111', 'middle', 700));
+    g += '</g>';
+  }
+  return g;
+}
 function frame(time) {
   const sg = SEG.find(s => time >= s.t0 && time < s.t0 + s.dur) || SEG[SEG.length - 1], t = time - sg.t0;
   let g = sg.type === 'open' ? openFrame(t) : sg.type === 'sting' ? stingFrame(t) : sg.type === 'play' ? playFrame(t, sg.gi) : sg.type === 'elim' ? elimFrame(t, sg.gi) : championFrame(t);
   if (t < 0.28 && sg !== SEG[0]) { const k = t / 0.28; g += `<g transform="translate(${f1(-2600 + k * 4800)},0) skewX(-20)"><rect x="0" y="-50" width="320" height="1200" fill="#38bdf8"/><rect x="320" y="-50" width="320" height="1200" fill="#facc15"/><rect x="640" y="-50" width="320" height="1200" fill="#ef4444"/></g>`; }
   if (sg.type !== 'sting' && sg.type !== 'open') g += logo(W - 330, H - 30, 0.75);
+  g += earth(time, sg.type);
   return `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}">${g}</svg>`;
 }
 const FONT_DIR = new URL('./fonts/', import.meta.url).pathname;
 const FONT_OPTS = fs.existsSync(FONT_DIR) ? { loadSystemFonts: false, fontFiles: fs.readdirSync(FONT_DIR).filter(f => f.endsWith('.ttf')).map(f => FONT_DIR + f), defaultFontFamily: 'Poppins' } : { loadSystemFonts: true, defaultFontFamily: 'Poppins' };
+if (process.env.COMMLOG) COMM.forEach(c => console.log(c.t.toFixed(1), c.face, c.text));
 if (process.env.ONLY_SIM) process.exit(0);
 const S0 = +(process.env.START || 0), E0 = +(process.env.END || N), STEP = +(process.env.STEP || 1);
 const OUT = process.env.OUT || 'league4_frames';

@@ -336,7 +336,7 @@ export function simRace(ids, keep, seed, BR = 24) {
 
 // ===== 12. MARBLE TRACK: canal ancho (suelo + techo) con obstáculos para adelantar =====
 export const TRACK = (() => {
-  const XA = 740, XB = 1665, LV = 9, DROP = 120, CH = 210, RI = 42, RO = RI + CH, SP = DROP + 2 * RI + CH;
+  const XA = 740, XB = 1665, LV = 9, DROP = 70, CH = 210, RI = 42, RO = RI + CH, SP = DROP + 2 * RI + CH;
   const segs = [], pegs = [], bumpers = [], spinnersT = [], boosts = [], levels = [];
   const seg = (x1, y1, x2, y2, kind, e = 0.25) => segs.push({ x1, y1, x2, y2, kind, e });
   const arc = (cx, cy, r, dir, kind) => { const n = 16; for (let i = 0; i < n; i++) { const a1 = -Math.PI / 2 + Math.PI * i / n, a2 = -Math.PI / 2 + Math.PI * (i + 1) / n; seg(cx + dir * Math.cos(a1) * r, cy + Math.sin(a1) * r, cx + dir * Math.cos(a2) * r, cy + Math.sin(a2) * r, kind, 0.3); } };
@@ -355,15 +355,15 @@ export const TRACK = (() => {
     const bump = (u, h, r = 24) => { const x = X(u); bumpers.push({ x, y: fy(x) - h, r }); };
     const spin = (u, w) => { const x = X(u); spinnersT.push({ cx: x, cy: fy(x) - 150, len: 104, w: -Math.abs(w) * dir, ph: k }); };
     const divider = (u0, u1, boostUp) => { const xa = X(u0), xb = X(u1); seg(xa, fy(xa) - CH / 2, xb, fy(xb) - CH / 2, 'divider', 0.2); const bxa = X(u0 + 0.05), bxb = X(u0 + 0.05 + 0.17); boosts.push({ xa: Math.min(bxa, bxb), xb: Math.max(bxa, bxb), y: boostUp ? fy((bxa + bxb) / 2) - CH / 2 : fy((bxa + bxb) / 2), dir }); };
-    if (k === 0) { }
-    if (k === 1) { spin(0.28, 3.0); bump(0.52, CH / 2); bump(0.66, CH / 2 + 10); }
-    if (k === 2) { divider(0.2, 0.68, true); pegField(0.78, 0.97); }
-    if (k === 3) { pegField(0.1, 0.42); spin(0.68, -3.2); }
-    if (k === 4) { bump(0.25, CH / 2); divider(0.68, 0.95, false); }
-    if (k === 5) { bump(0.3, CH / 2 + 20); spin(0.7, 3.4); }
-    if (k === 6) { bump(0.2, CH / 2, 26); pegField(0.4, 0.62); spin(0.82, 3.0); }
-    if (k === 7) { spin(0.3, 3.1); divider(0.55, 0.9, true); }
-    if (k === 8) { pegField(0.15, 0.4); bump(0.5, CH / 2 - 10, 26); }
+    if (k === 0) { bump(0.55, CH / 2); pegField(0.7, 0.95); }
+    if (k === 1) { spin(0.22, 3.0); bump(0.45, CH / 2); pegField(0.55, 0.72); bump(0.85, CH / 2 + 10); }
+    if (k === 2) { pegField(0.05, 0.18); divider(0.25, 0.65, true); bump(0.78, CH / 2); pegField(0.85, 0.97); }
+    if (k === 3) { pegField(0.08, 0.4); spin(0.55, -3.2); bump(0.8, CH / 2 - 10); }
+    if (k === 4) { bump(0.15, CH / 2); pegField(0.25, 0.5); divider(0.62, 0.95, false); }
+    if (k === 5) { pegField(0.05, 0.25); bump(0.38, CH / 2 + 20); spin(0.6, 3.4); pegField(0.75, 0.95); }
+    if (k === 6) { bump(0.15, CH / 2, 26); pegField(0.28, 0.55); spin(0.75, 3.0); }
+    if (k === 7) { spin(0.2, 3.1); pegField(0.35, 0.5); divider(0.6, 0.92, true); }
+    if (k === 8) { pegField(0.1, 0.35); bump(0.45, CH / 2 - 10, 26); spin(0.6, -3.0); }
     // curva en U cerrada (pared exterior + interior)
     if (k < LV - 1) { const cy = y1 + RI; arc(x1, cy, RO, dir, 'rail'); arc(x1, cy, RI, dir, 'inner'); y = y1 + 2 * RI + CH; }
   }
@@ -395,7 +395,7 @@ export function simTrack(ids, keep, seed, BR = 24) {
         for (const bo of T.boosts) if (b.x > bo.xa && b.x < bo.xb && b.y < bo.y && b.y > bo.y - 70) { b.vx += bo.dir * 1600 * DT; if (!b['bo' + bo.xa]) { b['bo' + bo.xa] = 1; ev.push({ t, type: 'boost' }); } }
         const vv = Math.hypot(b.vx, b.vy); b.still = vv < 60 && t > 1.5 ? (b.still || 0) + DT : 0;
         if (b.still > 0.35) { const lv = T.levels[clamp(Math.floor((b.y - (T.START_Y - T.CH - 20)) / T.SP), 0, T.LV - 1)]; b.vx += lv.dir * (250 + 200 * rnd()); b.vy -= 350 + 250 * rnd(); b.still = 0; }
-        const v = Math.hypot(b.vx, b.vy); if (v > 1400) { b.vx *= 1400 / v; b.vy *= 1400 / v; }
+        const v = Math.hypot(b.vx, b.vy); if (v > 620) { b.vx *= 620 / v; b.vy *= 620 / v; }
         if (Math.abs(b.y - T.FINY) < T.CH + 40 && (T.lastDir > 0 ? b.x > T.FINX : b.x < T.FINX) && trackProgress(b.x, b.y) > T.LV - 1) { b.fin = t; fin.push(b.id); ev.push({ t, type: 'finish', ball: b.id, place: fin.length }); }
       }
       pairs(balls.filter(b => b.fin === null), BR, 0.7);

@@ -75,7 +75,7 @@ function panel(G, st, tagFn, order) {
 }
 function feed(G, st) {
   let g = ''; const es = G.sim.ev.filter(e => ELIM_T.includes(e.type) && e.ball !== undefined && st - e.t >= 0 && st - e.t < 2.2).slice(-3);
-  es.forEach((e, k) => { const d = st - e.t, a = clamp(d / 0.15), o = Math.min(a, clamp((2.2 - d) / 0.3)), y = 735 - (es.length - 1 - k) * 60; g += `<g opacity="${f1(Math.max(0.01, o))}" transform="translate(${f1((1 - easeOut(a)) * 80)},0)"><rect x="1430" y="${y - 40}" width="440" height="52" rx="26" fill="#7f1d1d" opacity="0.92"/>${fl(e.ball, 20, 1462, y - 14, '#fff', 2)}${txt(1494, y - 3, `${TEAMS[e.ball][1]} is OUT`, 28, '#fff', 'start', 700)}</g>`; });
+  es.forEach((e, k) => { const d = st - e.t, a = clamp(d / 0.15), o = Math.min(a, clamp((2.2 - d) / 0.3)), y = 660 - (es.length - 1 - k) * 60; g += `<g opacity="${f1(Math.max(0.01, o))}" transform="translate(${f1((1 - easeOut(a)) * 80)},0)"><rect x="1430" y="${y - 40}" width="440" height="52" rx="26" fill="#7f1d1d" opacity="0.92"/>${fl(e.ball, 20, 1462, y - 14, '#fff', 2)}${txt(1494, y - 3, `${TEAMS[e.ball][1]} is OUT`, 28, '#fff', 'start', 700)}</g>`; });
   // "1 MORE TO GO" cuando falta uno
   const all = G.sim.ev.filter(e => ELIM_T.includes(e.type) && e.ball !== undefined).sort((a, b) => a.t - b.t), need = G.sim.out.length;
   if (need > 1) { const e = all[need - 2]; if (e) { const d = st - e.t; if (d > 0.2 && d < 1.6) { const k = easeOutBack(clamp((d - 0.2) / 0.3)), o = clamp((1.6 - d) / 0.3); g += `<g transform="translate(1210,150) scale(${sc(k)})" opacity="${f1(Math.max(0.01, o))}"><rect x="-260" y="-56" width="520" height="92" rx="20" fill="#facc15" stroke="#000" stroke-width="5"/>${txt(0, 12, 'ONE MORE OUT!', 56, '#111', 'middle')}</g>`; } } }
@@ -317,7 +317,7 @@ function openFrame(t) {
   st += `<rect x="${ex - 210}" y="${ey - 210}" width="420" height="380" rx="70" fill="#b91c1c" stroke="#111" stroke-width="8"/><rect x="${ex - 175}" y="${ey - 180}" width="350" height="320" rx="55" fill="#dc2626"/>`;
   let cur = TALK[0]; for (const c of TALK) if (t >= c[0]) cur = c; const d = t - cur[0], face = F[cur[1]][0], talking = d < 1.6;
   const pop = d < 0.3 ? 1 + 0.12 * Math.sin(d / 0.3 * Math.PI) : 1, tk = talking ? 1 + 0.035 * Math.sin(t * 24) : 1, bob = 5 * Math.sin(t * 2.4);
-  st += `<g transform="translate(${ex},${f1(ey + bob)}) scale(${sc(pop * tk)},${sc(pop / tk)})"><image href="${EFACE[face]}" x="${-R * 1.3}" y="${-R * 1.3}" width="${R * 2.6}" height="${R * 2.6}"/></g>`;
+  st += `<g transform="translate(${ex},${f1(ey + bob)}) scale(${sc(pop * tk)},${sc(pop / tk)})"><image href="${EFACE[face]}" x="${-R * 1.3}" y="${-R * 1.3}" width="${R * 2.6}" height="${R * 2.6}"/>${headset(R)}</g>`;
   st += `<rect x="${ex - 250}" y="${ey + 100}" width="500" height="110" rx="40" fill="#991b1b" stroke="#111" stroke-width="8"/>`;                 // cojín delante
   for (const sx of [-1, 1]) st += `<rect x="${ex + sx * 235 - 45}" y="${ey - 20}" width="90" height="230" rx="40" fill="#b91c1c" stroke="#111" stroke-width="8"/>`;  // brazos
   st += `<path d="M${ex + 330},820 L${ex + 330},${ey + 80} Q${ex + 330},${ey - 20} ${ex + 200},${ey + 40}" fill="none" stroke="#1f2937" stroke-width="14" stroke-linecap="round"/><ellipse cx="${ex + 330}" cy="822" rx="60" ry="12" fill="#1f2937"/>`;
@@ -364,18 +364,32 @@ for (const sg of SEG) { if (sg.type !== 'play') continue; const G = GAMES[sg.gi]
     COMM.push({ t, face: F[mood][cr() < 0.5 ? 0 : 1], text, dur: 2.2 }); } }
 COMM.sort((a, b) => a.t - b.t);
 const wrap = s => { if (s.length <= 18) return [s]; const w = s.split(' '); let a = '', i = 0; while (i < w.length && (a + ' ' + w[i]).trim().length <= Math.ceil(s.length / 2) + 2) a = (a + ' ' + w[i++]).trim(); return [a, w.slice(i).join(' ')]; };
+// accesorios de streamer (auriculares + micro de diadema) alrededor de la bola de radio R centrada en 0,0
+const headset = R => `<path d="M${-R * 0.98},${-R * 0.05} A${R * 1.02},${R * 1.1} 0 0 1 ${R * 0.98},${-R * 0.05}" fill="none" stroke="#111" stroke-width="${R * 0.2}" stroke-linecap="round"/><path d="M${-R * 0.98},${-R * 0.05} A${R * 1.02},${R * 1.1} 0 0 1 ${R * 0.98},${-R * 0.05}" fill="none" stroke="#ef4444" stroke-width="${R * 0.07}" stroke-linecap="round"/>`
+  + [-1, 1].map(sx => `<rect x="${f1(sx * R * 0.98 - R * 0.2)}" y="${f1(-R * 0.36)}" width="${f1(R * 0.4)}" height="${f1(R * 0.7)}" rx="${f1(R * 0.16)}" fill="#111"/><rect x="${f1(sx * R * 0.98 - R * 0.12)}" y="${f1(-R * 0.26)}" width="${f1(R * 0.24)}" height="${f1(R * 0.5)}" rx="${f1(R * 0.1)}" fill="#ef4444"/>`).join('')
+  + `<path d="M${-R * 0.95},${R * 0.2} Q${-R * 0.85},${R * 0.75} ${-R * 0.3},${R * 0.62}" fill="none" stroke="#111" stroke-width="${R * 0.07}" stroke-linecap="round"/><circle cx="${-R * 0.27}" cy="${R * 0.61}" r="${R * 0.11}" fill="#1f2937" stroke="#111" stroke-width="${R * 0.03}"/>`;
+const CAM = { x: 1540, y: 700, w: 350, h: 290 };
 function earth(time, sgType) {
   if (sgType === 'open') return '';
   let cur = null; for (const c of COMM) { if (c.t <= time) cur = c; else break; }
-  const ex = 1800, ey = 905, R = 105;
+  const { x: X, y: Y, w: Wc, h: Hc } = CAM, ex = X + Wc / 2, ey = Y + Hc * 0.6, R = 100;
   const face = cur && time < cur.t + cur.dur + 1.0 ? cur.face : 36, d = cur ? time - cur.t : 9;
-  const pop = d < 0.3 ? 1 + 0.18 * Math.sin(d / 0.3 * Math.PI) : 1, talk = cur && cur.text && d < cur.dur ? 1 + 0.03 * Math.sin(time * 26) : 1;
-  const bob = 7 * Math.sin(time * 2.6), rot = 4 * Math.sin(time * 1.7);
-  let g = `<ellipse cx="${ex}" cy="${ey + R + 8}" rx="${f1(R * 0.8)}" ry="14" fill="#000" opacity="0.35"/>`;
-  g += `<g transform="translate(${ex},${f1(ey + bob)}) rotate(${f1(rot)}) scale(${f1(pop * talk)},${f1(pop / talk)})"><image href="${EFACE[face]}" x="${-R * 1.3}" y="${-R * 1.3}" width="${R * 2.6}" height="${R * 2.6}"/></g>`;
-  if (cur && cur.text && d < cur.dur && sgType !== 'elim') {
-    const k = easeOutBack(clamp(d / 0.22)), o = clamp((cur.dur - d) / 0.2), L = wrap(cur.text), bw = Math.max(...L.map(l => l.length)) * 21 + 60, bh = 34 + L.length * 44, bx = ex - R - 30 - bw, by = ey - 40 - bh / 2;
-    g += `<g opacity="${f1(Math.max(0.01, o))}" transform="translate(${ex - R - 20},${ey - 40}) scale(${sc(k)}) translate(${-(ex - R - 20)},${-(ey - 40)})"><path d="M${bx + bw - 6},${f1(by + bh / 2 - 16)} L${ex - R - 4},${ey - 30} L${bx + bw - 6},${f1(by + bh / 2 + 14)}Z" fill="#fff" stroke="#111" stroke-width="5" stroke-linejoin="round"/><rect x="${f1(bx)}" y="${f1(by)}" width="${f1(bw)}" height="${f1(bh)}" rx="26" fill="#fff" stroke="#111" stroke-width="5"/><rect x="${f1(bx + bw - 14)}" y="${f1(by + bh / 2 - 13)}" width="14" height="26" fill="#fff"/>`;
+  const pop = d < 0.3 ? 1 + 0.12 * Math.sin(d / 0.3 * Math.PI) : 1, talk = cur && cur.text && d < cur.dur ? 1 + 0.03 * Math.sin(time * 26) : 1;
+  const bob = 4 * Math.sin(time * 2.6), rot = 3 * Math.sin(time * 1.7);
+  let g = `<defs><clipPath id="camC"><rect x="${X}" y="${Y}" width="${Wc}" height="${Hc}" rx="18"/></clipPath><linearGradient id="camBg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2e1065"/><stop offset="1" stop-color="#0c0a1f"/></linearGradient></defs>`;
+  g += `<rect x="${X - 8}" y="${Y - 8}" width="${Wc + 16}" height="${Hc + 16}" rx="24" fill="#000" opacity="0.45"/>`;
+  g += `<g clip-path="url(#camC)"><rect x="${X}" y="${Y}" width="${Wc}" height="${Hc}" fill="url(#camBg)"/>`;
+  g += `<rect x="${X}" y="${Y + 40}" width="${Wc}" height="6" fill="#a855f7" opacity="${f1(0.5 + 0.3 * Math.sin(time * 2))}"/><rect x="${X + 20}" y="${Y + 92}" width="90" height="8" rx="3" fill="#4c1d95"/>${[0, 1, 2].map(k => `<rect x="${X + 26 + k * 26}" y="${Y + 62 + k * 4}" width="18" height="${30 - k * 4}" fill="${['#f59e0b', '#22c55e', '#3b82f6'][k]}" opacity="0.8"/>`).join('')}`;
+  // silla gaming
+  g += `<rect x="${ex - 105}" y="${ey - 120}" width="210" height="300" rx="46" fill="#111" stroke="#000" stroke-width="5"/><rect x="${ex - 72}" y="${ey - 104}" width="144" height="280" rx="34" fill="#dc2626"/><rect x="${ex - 40}" y="${ey - 112}" width="80" height="26" rx="10" fill="#111"/>`;
+  g += `<g transform="translate(${ex},${f1(ey + bob)}) rotate(${f1(rot)}) scale(${sc(pop * talk)},${sc(pop / talk)})"><image href="${EFACE[face]}" x="${-R * 1.3}" y="${-R * 1.3}" width="${R * 2.6}" height="${R * 2.6}"/>${headset(R)}</g>`;
+  g += `<rect x="${ex - 150}" y="${Y + Hc - 22}" width="300" height="40" rx="10" fill="#111"/></g>`;          // borde de la mesa
+  g += `<rect x="${X}" y="${Y}" width="${Wc}" height="${Hc}" rx="18" fill="none" stroke="#facc15" stroke-width="6"/>`;
+  g += `<rect x="${X + 14}" y="${Y + 14}" width="78" height="30" rx="7" fill="#dc2626"/><circle cx="${X + 30}" cy="${Y + 29}" r="6" fill="#fff" opacity="${Math.sin(time * 6) > 0 ? 1 : 0.3}"/>${txt(X + 62, Y + 38, 'LIVE', 22, '#fff', 'middle', 800)}`;
+  g += `<rect x="${X + Wc / 2 - 70}" y="${Y + Hc - 20}" width="140" height="38" rx="10" fill="#facc15" stroke="#111" stroke-width="4"/>${txt(X + Wc / 2, Y + Hc + 9, 'EARTH', 26, '#111', 'middle', 800)}`;
+  if (cur && cur.text && d < cur.dur && sgType !== 'elim' && sgType !== 'champion') {
+    const k = easeOutBack(clamp(d / 0.22)), o = clamp((cur.dur - d) / 0.2), L = wrap(cur.text), bw = Math.max(...L.map(l => l.length)) * 21 + 60, bh = 34 + L.length * 44, ax = X - 10, ay = Y + Hc * 0.45, bx = ax - 24 - bw, by = ay - bh / 2;
+    g += `<g opacity="${f1(Math.max(0.01, o))}" transform="translate(${ax},${ay}) scale(${sc(k)}) translate(${-ax},${-ay})"><path d="M${bx + bw - 6},${f1(ay - 16)} L${ax},${ay} L${bx + bw - 6},${f1(ay + 14)}Z" fill="#fff" stroke="#111" stroke-width="5" stroke-linejoin="round"/><rect x="${f1(bx)}" y="${f1(by)}" width="${f1(bw)}" height="${f1(bh)}" rx="26" fill="#fff" stroke="#111" stroke-width="5"/><rect x="${f1(bx + bw - 14)}" y="${f1(ay - 13)}" width="14" height="26" fill="#fff"/>`;
     L.forEach((l, i) => g += txt(bx + bw / 2, by + 56 + i * 44, l, 36, '#111', 'middle', 700));
     g += '</g>';
   }

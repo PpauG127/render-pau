@@ -83,7 +83,7 @@ def applause(t0, dur, dens=260, g=0.05):
         ln = int(0.018 * SR); c = hp(lp(rng.standard_normal(ln), 5000 + 3000 * rng.random()), 700) * np.exp(-np.arange(ln) / SR * 260)
         i = int(tt * SR)
         if 0 <= i < L - ln: fx[i:i + ln] += c * g * env * (0.4 + 0.6 * rng.random())
-applause(0.0, 2.4); applause(12.9, 2.9, 320, 0.06)
+applause(0.0, 1.6); applause(12.5, 2.4, 320, 0.06)
 ir_n = int(1.5 * SR); ir = lp(rng.standard_normal(ir_n), 4000) * np.exp(-np.arange(ir_n) / SR * 3.5); ir /= np.sqrt(np.sum(ir ** 2))
 fx = fx + fftconvolve(fx, ir)[:L] * 0.2
 # voz de la Tierra (comentarista): cada frase en su momento, sin solaparse; la música baja mientras habla
@@ -92,6 +92,7 @@ HERE = os.path.dirname(os.path.abspath(__file__)) + '/'
 if os.path.exists(HERE + 'voice_lines.json') and os.path.exists('league4_voice.json'):
     VL = json.load(open(HERE + 'voice_lines.json'))['lines']; TL = json.load(open('league4_voice.json')); cache = {}; last = 0
     seen = {}
+    TL = [[0.3, '__intro__']] + [r for r in TL if r[0] > 13.5]
     for i, (t, x) in enumerate(TL):
         seen[x] = seen.get(x, 0) + 1; v = VL.get(f'{x}#{seen[x]}')
         if not v: continue

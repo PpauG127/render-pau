@@ -36,17 +36,17 @@ const THIRD = GAMES[GAMES.length - 2].sim.out.slice(-1)[0];
 // ---------- línea de tiempo ----------
 const PRE = 2.3, POST = 4.0, ELIM = 8.0;
 const SEG = []; let T = 0; const push = (type, dur, extra = {}) => { SEG.push({ type, t0: T, dur, ...extra }); T += dur; };
-const OPEN = 15.6, ZOOM0 = 14.3; push('open', OPEN);
+const OPEN = 14.6, ZOOM0 = 13.3; push('open', OPEN);
 GAMES.forEach((G, gi) => { push('play', PRE + G.sim.endT + POST, { gi }); if (G.key !== 'duel') push('elim', ELIM, { gi }); });
 push('champion', 15);
 const DUR = T, N = Math.ceil(DUR * FPS);
 console.log('duración', DUR.toFixed(1), 's =', (DUR / 60).toFixed(2), 'min', N);
-const HOOK = GAMES.find(g => g.key === 'bomb'), HOOK_FROM = Math.max(0, HOOK.sim.endT - 14.6);
+const HOOK = GAMES.find(g => g.key === 'bomb'), HOOK_FROM = Math.max(0, HOOK.sim.endT - 13.6);
 // eventos de audio
 const AEV = [];
 for (const sg of SEG) {
   AEV.push({ t: sg.t0, type: 'seg', seg: sg.type, gi: sg.gi });
-  if (sg.type === 'open') { for (const e of HOOK.sim.ev) { const d = e.t - HOOK_FROM; if (d >= 0.5 && d < ZOOM0) AEV.push({ ...e, t: sg.t0 + d, vol: 0.4 }); } [0.4, 3.0, 4.8, 6.6, 8.8, 11.0, ZOOM0].forEach(d => AEV.push({ t: sg.t0 + d, type: 'hit' })); }
+  if (sg.type === 'open') { for (const e of HOOK.sim.ev) { const d = e.t - HOOK_FROM; if (d >= 0.5 && d < ZOOM0) AEV.push({ ...e, t: sg.t0 + d, vol: 0.4 }); } [1.42, 2.82, 4.7, 6.1, 9.24, 11.24, ZOOM0].forEach(d => AEV.push({ t: sg.t0 + d, type: 'hit' })); }
   if (sg.type === 'play') { const G = GAMES[sg.gi]; [0.8, 1.3, 1.8].forEach(d => AEV.push({ t: sg.t0 + d, type: 'beep' })); AEV.push({ t: sg.t0 + PRE, type: 'go' }); for (const e of G.sim.ev) AEV.push({ ...e, t: sg.t0 + PRE + e.t }); AEV.push({ t: sg.t0 + PRE + G.sim.endT, type: 'win' }); }
   if (sg.type === 'elim') { GAMES[sg.gi].sim.out.forEach((_, k) => AEV.push({ t: sg.t0 + 1.0 + k * 0.35, type: 'stamp' })); }
   if (sg.type === 'champion') AEV.push({ t: sg.t0 + 0.8, type: 'win' });
@@ -291,8 +291,8 @@ function championFrame(t) {
 // INTRO: juego a pantalla completa + palabras rápidas en el centro
 // ===== INTRO: plató de TV; la Tierra presenta sentada con micro, pantalla con juego + palabras, zoom a la pantalla =====
 const SCR = { x: 840, y: 150, w: 1000, h: 562 };
-const TALK = [[0.3, 'hype', 'Hey everyone, welcome to FLAG CLASH!'], [3.0, 'proud', 'Today we have 32 COUNTRIES...'], [4.8, 'hype', '10 GAMES...'], [6.6, 'evil', "and it's an ELIMINATION. Lose, and you go home."], [9.6, 'think', 'ONLY ONE WINS.'], [11.4, 'nervous', 'So tell me... WHO SURVIVES?'], [13.2, 'scream', "Let's find out!"]];
-const WORDS = [[0.4, 3.0, 'FLAG CLASH', '#facc15', 150], [3.0, 4.8, '32 COUNTRIES', '#fff', 130], [4.8, 6.6, '10 GAMES', '#fff', 150], [6.6, 8.8, 'ELIMINATION', '#f87171', 140], [8.8, 11.0, 'ONLY ONE WINS', '#facc15', 125], [11.0, 14.6, 'WHO SURVIVES?', '#facc15', 125]];
+const TALK = [[0.3, 'hype', 'Hey everyone, welcome to FLAG CLASH!'], [2.36, 'proud', 'Today we have 32 COUNTRIES...'], [4.7, 'hype', '10 GAMES...'], [5.76, 'evil', "and it's an ELIMINATION. Lose, and you go home."], [9.24, 'think', 'ONLY ONE WINS.'], [10.38, 'nervous', 'So tell me... WHO SURVIVES?'], [12.38, 'scream', "Let's find out!"]];
+const WORDS = [[1.42, 2.82, 'FLAG CLASH', '#facc15', 150], [2.82, 4.7, '32 COUNTRIES', '#fff', 130], [4.7, 6.1, '10 GAMES', '#fff', 150], [6.1, 9.24, 'ELIMINATION', '#f87171', 140], [9.24, 11.24, 'ONLY ONE WINS', '#facc15', 125], [11.24, 13.6, 'WHO SURVIVES?', '#facc15', 125]];
 function screenContent(t) {
   if (t >= ZOOM0) return playFrame(0, 0);
   let g = `<g transform="translate(960,540) scale(1.42) translate(-1210,-560)">${bombScene(HOOK, HOOK_FROM + t, false)}</g><rect width="${W}" height="${H}" fill="#000" opacity="0.3"/>`;
@@ -313,7 +313,7 @@ function openFrame(t) {
   const ex = 420, ey = 590, R = 150;
   st += `<ellipse cx="${ex}" cy="900" rx="300" ry="36" fill="#000" opacity="0.4"/><rect x="${ex - 40}" y="820" width="80" height="70" fill="#111"/>`;
   st += `<rect x="${ex - 210}" y="${ey - 210}" width="420" height="380" rx="70" fill="#b91c1c" stroke="#111" stroke-width="8"/><rect x="${ex - 175}" y="${ey - 180}" width="350" height="320" rx="55" fill="#dc2626"/>`;
-  let cur = TALK[0]; for (const c of TALK) if (t >= c[0]) cur = c; const d = t - cur[0], face = F[cur[1]][0], talking = d < 1.6;
+  let cur = TALK[0]; for (const c of TALK) if (t >= c[0]) cur = c; const d = t - cur[0], face = F[cur[1]][0], talking = t > 0.3 && t < 13.2;
   const pop = d < 0.3 ? 1 + 0.12 * Math.sin(d / 0.3 * Math.PI) : 1, tk = talking ? 1 + 0.035 * Math.sin(t * 24) : 1, bob = 5 * Math.sin(t * 2.4);
   st += `<g transform="translate(${ex},${f1(ey + bob)}) scale(${sc(pop * tk)},${sc(pop / tk)})"><image href="${EFACE[face]}" x="${-R * 1.3}" y="${-R * 1.3}" width="${R * 2.6}" height="${R * 2.6}"/>${headset(R)}</g>`;
   st += `<rect x="${ex - 250}" y="${ey + 100}" width="500" height="110" rx="40" fill="#991b1b" stroke="#111" stroke-width="8"/>`;                 // cojín delante
@@ -324,7 +324,7 @@ function openFrame(t) {
   if (false) { const k = easeOutBack(clamp(d / 0.2)), L = wrap(cur[2]), bw = Math.max(...L.map(l => l.length)) * 25 + 70, bh = 40 + L.length * 52, bx = ex - bw / 2 + 60, by = 110;
     st += `<g transform="translate(${ex},${by + bh}) scale(${sc(k)}) translate(${-ex},${-(by + bh)})"><path d="M${ex - 10},${by + bh - 4} L${ex + 10},${ey - R - 4} L${ex + 50},${by + bh - 4}Z" fill="#fff" stroke="#111" stroke-width="6" stroke-linejoin="round"/><rect x="${f1(bx)}" y="${by}" width="${f1(bw)}" height="${bh}" rx="30" fill="#fff" stroke="#111" stroke-width="6"/><rect x="${ex - 6}" y="${by + bh - 10}" width="54" height="12" fill="#fff"/>${L.map((l, i) => txt(bx + bw / 2, by + 64 + i * 52, l, 42, '#111', 'middle', 800)).join('')}</g>`; }
   // público
-  const cheer = t < 2.4 || t > 12.9 ? 1 : 0.25;
+  const cheer = t < 1.4 || t > 12.4 ? 1 : 0.25;
   for (const [row, yb, r, n, off] of [[0, 965, 46, 17, 0], [1, 1050, 60, 13, 60]]) for (let k = 0; k < n; k++) { const id = (k * 7 + row * 11) % TEAMS.length, x = off + k * (W / (n - 0.5)), j = Math.abs(Math.sin(t * (7 + (k % 3)) + k * 1.7)) * 22 * cheer;
     st += `<ellipse cx="${f1(x)}" cy="${yb + r - 4}" rx="${r * 0.8}" ry="${r * 0.18}" fill="#000" opacity="0.4"/>` + fl(id, r, x, yb - j, '#111', 4) + `<circle cx="${f1(x)}" cy="${f1(yb - j)}" r="${r}" fill="#0b1030" opacity="${row ? 0.42 : 0.55}"/>`; }
   // zoom a la pantalla

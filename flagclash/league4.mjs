@@ -79,8 +79,9 @@ function feed(G, st) {
   if (need > 1) { const e = all[need - 2]; if (e) { const d = st - e.t; if (d > 0.2 && d < 1.6) { const k = easeOutBack(clamp((d - 0.2) / 0.3)), o = clamp((1.6 - d) / 0.3); g += `<g transform="translate(1210,150) scale(${sc(k)})" opacity="${f1(Math.max(0.01, o))}"><rect x="-260" y="-56" width="520" height="92" rx="20" fill="#facc15" stroke="#000" stroke-width="5"/>${txt(0, 12, 'ONE MORE OUT!', 56, '#111', 'middle')}</g>`; } } }
   return g;
 }
-const lerpFr = (A, B, a) => { if (Array.isArray(A) && Array.isArray(B)) return A.map((v, i) => typeof v === 'number' && typeof B[i] === 'number' ? (Math.abs(B[i] - v) > 250 ? (a < 0.5 ? v : B[i]) : v + (B[i] - v) * a) : lerpFr(v, B[i], a));
-  if (A && B && typeof A === 'object' && typeof B === 'object') { const o = {}; for (const k in A) o[k] = typeof A[k] === 'number' && typeof B[k] === 'number' ? (Math.abs(B[k] - A[k]) > 250 ? (a < 0.5 ? A[k] : B[k]) : A[k] + (B[k] - A[k]) * a) : lerpFr(A[k], B[k], a); return o; }
+const lerpN = (v, w, a) => Number.isInteger(v) && Number.isInteger(w) || Math.abs(w - v) > 250 ? (a < 0.5 ? v : w) : v + (w - v) * a;
+const lerpFr = (A, B, a) => { if (Array.isArray(A) && Array.isArray(B)) return A.map((v, i) => typeof v === 'number' && typeof B[i] === 'number' ? lerpN(v, B[i], a) : lerpFr(v, B[i], a));
+  if (A && B && typeof A === 'object' && typeof B === 'object') { const o = {}; for (const k in A) o[k] = typeof A[k] === 'number' && typeof B[k] === 'number' ? lerpN(A[k], B[k], a) : lerpFr(A[k], B[k], a); return o; }
   return a < 0.5 ? A : B; };
 const sceneFrame = (G, st) => { const fs_ = G.sim.frames, x = clamp(st * FPS, 0, fs_.length - 1), i = Math.floor(x), j = Math.min(i + 1, fs_.length - 1); return i === j || x === i ? fs_[i] : lerpFr(fs_[i], fs_[j], x - i); };
 const balls = (G, fr, BR, draw = (k, x, y) => true) => { let g = ''; fr.forEach((p, k) => { const [x, y, al] = p; if (al && ok(x, y) && draw(k, x, y)) g += fl(G.sim.ids[k], BR, x, y); }); return g; };
@@ -400,7 +401,7 @@ function earth(time, sgType) {
   g += `<rect x="${X}" y="${Y}" width="${Wc}" height="${Hc}" rx="18" fill="none" stroke="#facc15" stroke-width="6"/>`;
   g += `<rect x="${X + 14}" y="${Y + 14}" width="78" height="30" rx="7" fill="#dc2626"/><circle cx="${X + 30}" cy="${Y + 29}" r="6" fill="#fff" opacity="${Math.sin(time * 6) > 0 ? 1 : 0.3}"/>${txt(X + 62, Y + 38, 'LIVE', 22, '#fff', 'middle', 800)}`;
   g += `<rect x="${X + Wc / 2 - 70}" y="${Y + Hc - 20}" width="140" height="38" rx="10" fill="#facc15" stroke="#111" stroke-width="4"/>${txt(X + Wc / 2, Y + Hc + 9, 'EARTH', 26, '#111', 'middle', 800)}`;
-  if (sgType === 'elim') g = `<g transform="translate(${W - 20},${H - 8}) scale(0.5) translate(${-(X + Wc)},${-(Y + Hc + 22)})">${g}</g>`;
+  if (sgType === 'elim') g = `<g transform="translate(${W - 12},${H - 4}) scale(0.4) translate(${-(X + Wc)},${-(Y + Hc + 22)})">${g}</g>`;
   if (false) {
     const k = easeOutBack(clamp(d / 0.22)), o = clamp((cur.dur - d) / 0.2), L = wrap(cur.text), bw = Math.max(...L.map(l => l.length)) * 21 + 60, bh = 34 + L.length * 44, ax = X - 10, ay = Y + Hc * 0.45, top = sgType === 'elim', bx = top ? W - 40 - bw : ax - 24 - bw, by = top ? 28 : ay - bh / 2;
     g += `<g opacity="${f1(Math.max(0.01, o))}" transform="translate(${ax},${ay}) scale(${sc(k)}) translate(${-ax},${-ay})">${top ? '' : `<path d="M${bx + bw - 6},${f1(ay - 16)} L${ax},${ay} L${bx + bw - 6},${f1(ay + 14)}Z" fill="#fff" stroke="#111" stroke-width="5" stroke-linejoin="round"/>`}<rect x="${f1(bx)}" y="${f1(by)}" width="${f1(bw)}" height="${f1(bh)}" rx="26" fill="#fff" stroke="#111" stroke-width="5"/>${top ? '' : `<rect x="${f1(bx + bw - 14)}" y="${f1(ay - 13)}" width="14" height="26" fill="#fff"/>`}`;

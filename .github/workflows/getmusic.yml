@@ -12,7 +12,7 @@ jobs:
         run: |
           mkdir -p fc_music
           python3 - <<'PY'
-          import re, urllib.request, subprocess, os, html
+          import re, urllib.request, urllib.parse, subprocess, os, html
           pages = ['https://opengameart.org/content/battle-theme-0', 'https://opengameart.org/node/158915', 'https://opengameart.org/node/114717', 'https://opengameart.org/node/59768', 'https://opengameart.org/node/73591', 'https://opengameart.org/content/a-legend-will-rise-orchestral', 'https://opengameart.org/content/epic-endgame-cinematic', 'https://opengameart.org/content/dramatic-boss-encounter']
           log = []
           for p in pages:
@@ -31,7 +31,9 @@ jobs:
               if not cc0: continue
               for k, f in enumerate(files[:2]):
                   name = re.sub(r'[^a-z0-9]+', '_', (title + ('_' + str(k) if k else '')).lower()).strip('_') + '.ogg'
-                  raw = urllib.request.urlopen(urllib.request.Request(f, headers={'User-Agent': 'Mozilla/5.0'}), timeout=120).read()
+                  u = html.unescape(f); u = 'https://opengameart.org' + urllib.parse.quote(urllib.parse.unquote(u.split('opengameart.org', 1)[1]))
+                  try: raw = urllib.request.urlopen(urllib.request.Request(u, headers={'User-Agent': 'Mozilla/5.0'}), timeout=120).read()
+                  except Exception as e: log.append(f'   !! {u} {e}'); continue
                   open('/tmp/in', 'wb').write(raw)
                   subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', '/tmp/in', '-ac', '2', '-ar', '44100', '-c:a', 'libvorbis', '-q:a', '5', 'fc_music/' + name], check=True)
                   log.append(f'   -> {name} from {html.unescape(f)}')

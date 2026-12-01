@@ -11,7 +11,12 @@ const easeInOut = x => x < 0.5 ? 2 * x * x : 1 - (-2 * x + 2) ** 2 / 2;
 const sc = v => (Math.max(0.02, v) * 100 | 0) / 100;
 const txt = (x, y, s, size, fill = '#fff', anchor = 'start', weight = 800, extra = '') => `<text x="${f1(x)}" y="${f1(y)}" text-anchor="${anchor}" font-family="Poppins" font-weight="${weight}" font-size="${size}" fill="${fill}" ${extra}>${s}</text>`;
 const stroked = (x, y, s, size, fill, anchor = 'middle', sw = 10) => txt(x, y, s, size, 'none', anchor, 800, `stroke="#000" stroke-width="${sw}" stroke-linejoin="round"`) + txt(x, y, s, size, fill, anchor);
-const fl = (id, r, x, y, stroke = '#fff', sw = 3) => `<g transform="translate(${f1(x)},${f1(y)})">${flagCircle(TEAMS[id][0], r, stroke, sw)}</g>`;
+let CUR_ROT = null;   // giro de rodadura de cada bola (solo juegos de vista lateral)
+const fl = (id, r, x, y, stroke = '#fff', sw = 3) => { const a = CUR_ROT && r >= 23.5 ? CUR_ROT.get(id) : undefined; return `<g transform="translate(${f1(x)},${f1(y)})${a !== undefined ? ` rotate(${f1(a % 360)})` : ''}">${flagCircle(TEAMS[id][0], r, stroke, sw)}</g>`; };
+const ROLL = new Set(['race', 'hill', 'floor']), ROTC = new Map();
+function rotMap(G, st) { if (!ROLL.has(G.key)) return null; let A = ROTC.get(G); const F_ = G.sim.frames, R = { race: 24, hill: 28, floor: 31 }[G.key];
+  if (!A) { A = []; let cur = G.sim.ids.map(() => 0); F_.forEach((fr, f) => { if (f) cur = cur.map((v, k) => { const p = F_[f - 1][k], q = fr[k]; if (!p || !q || !q[2]) return v; const dx = q[0] - p[0]; return Math.abs(dx) < 120 ? v + dx / R * 57.3 : v; }); A.push(cur); }); ROTC.set(G, A); }
+  const x = clamp(st * FPS, 0, A.length - 1), i = Math.floor(x), j = Math.min(i + 1, A.length - 1), m = new Map(); G.sim.ids.forEach((id, k) => m.set(id, A[i][k] + (A[j][k] - A[i][k]) * (x - i))); return m; }
 const ok = (x, y, m = 40) => x > -m && x < W + m && y > -m && y < H + m;
 const GREEN = '#22c55e', GREEN_D = '#15803d';
 
@@ -257,7 +262,7 @@ const toSim = (G, u) => { const { a, b, ex, v1 } = G.slow; return u < a ? u : u 
 const toVid = (G, s) => { const { a, b, ex } = G.slow; return s < a ? s : s < b ? a + (s - a) / SLOWK : s + ex; };
 function playFrame(t, gi) {
   const G = GAMES[gi], st = Math.max(0, toSim(G, t - PRE)), end = st > G.sim.endT;
-  let g = SCENE[G.key](G, st);
+  CUR_ROT = rotMap(G, st); let g = SCENE[G.key](G, st); CUR_ROT = null;
   if (G.key !== 'duel') g += feed(G, st);
   { const u = t - PRE, { a, v1 } = G.slow; if (u > a - 0.3 && u < v1 + 0.4) { const o = Math.min(clamp((u - a + 0.3) / 0.3), clamp((v1 + 0.4 - u) / 0.4)), p = 0.85 + 0.15 * Math.abs(Math.sin(u * 5.2));
     g += `<defs><radialGradient id="vig" cx="50%" cy="50%" r="72%"><stop offset="0.55" stop-color="#7f1d1d" stop-opacity="0"/><stop offset="1" stop-color="#450a0a" stop-opacity="${f1(0.85 * p)}"/></radialGradient></defs><rect width="${W}" height="${H}" fill="url(#vig)" opacity="${f1(Math.max(0.01, o))}"/>`; } }

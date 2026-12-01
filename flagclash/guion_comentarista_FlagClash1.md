@@ -11,109 +11,117 @@
 0:25.9 USA looking strong!
 0:29.4 Ghana is flying!
 0:33.9 Ouch... Mexico!
-0:38.1 Wait... Argentina?!
-0:42.8 Only 28 countries left!
-0:46.4 Next up: Marble Race!
-0:50.4 Marble race! Last 4 go home!
-0:56.4 Who will survive?
-1:00.3 USA looking strong!
-1:03.8 Uruguay leads!
-1:07.3 Pakistan leads!
-1:10.8 New Zealand is in danger!
-1:14.3 Pakistan leads!
-1:17.8 Pakistan leads!
-1:21.3 Go Costa Rica, go!
-1:24.8 Uruguay leads!
-1:28.3 Guatemala leads!
-1:34.0 Canada goes home!
-1:38.8 Only 25 countries left!
-1:42.4 Next up: Escape The Rings!
-1:46.4 Stay inside the rings!
-1:53.1 This is INSANE!
-1:56.8 Bolivia knows what to do!
-2:00.3 Comment who you support!
-2:03.8 Dominican Rep. is having fun!
-2:07.3 Ecuador knows what to do!
-2:10.8 What a move by Cuba!
-2:14.3 Somebody is going home...
-2:17.8 Venezuela is in danger!
-2:21.3 Look at Ecuador!
-2:24.8 Bolivia is flying!
-2:28.3 India, watch out!
-2:32.3 Kenya is OUT!
-2:37.1 Only 22 countries left!
-2:40.7 Next up: Funnel!
-2:44.7 Down the funnel we go!
-2:51.2 USA is still alive!
-2:55.1 Nobody can stop Cuba!
-2:58.6 Costa Rica is in danger!
-3:02.1 Careful India, careful!
-3:05.6 Did you see that, USA?!
-3:09.1 India, watch out!
-3:12.8 Ouch... Chile!
-3:18.3 Only 19 countries left!
-3:21.9 Next up: Plinko Race!
-3:25.9 Plinko! Pure chaos!
-3:31.4 USA is still alive!
-3:34.8 I can’t watch this!
-3:38.3 Comment who you support!
-3:41.8 Look at Guatemala!
-3:45.3 That was SO close!
-3:48.8 Hmm... Honduras?
-3:54.7 Honduras is OUT!
-3:59.5 Only 16 countries left!
-4:03.1 Next up: Hot Bomb!
-4:07.1 Hot bomb! Don't hold it!
-4:12.9 Who will survive?
-4:16.5 India, watch out!
-4:21.9 Ouch... UK!
-4:25.5 I can’t watch this!
-4:32.1 Yikes, Australia!
-4:35.5 Did you see that, South Africa?!
-4:39.0 Peru knows what to do!
-4:42.5 Dominican Rep. goes home!
-4:47.7 Only 13 countries left!
-4:51.3 Next up: Lava Ring!
-4:55.3 The lava is coming!
-4:59.6 This is INSANE!
-5:05.1 See ya, Guatemala!
-5:11.8 Bye bye Pakistan!
-5:16.9 Only 10 countries left!
-5:20.5 Next up: Wrecking Ball!
-5:24.5 King of the hill!
-5:31.1 This is INSANE!
-5:34.5 Yikes, Uruguay!
-5:38.5 Costa Rica is OUT!
-5:41.9 Did you see that, Ireland?!
-5:45.4 Nobody can stop USA!
-5:51.2 NOOO, Ecuador!
-5:55.8 Only 7 countries left!
-5:59.4 Next up: Sinking Floor!
-6:03.4 The floor is falling!
-6:08.0 This is INSANE!
-6:11.8 Did you see that, India?!
-6:18.4 El Salvador is OUT!
-6:20.4 Brutal!
-6:24.6 Only 5 countries left!
-6:28.2 Next up: Spinner Arena!
-6:32.2 Spin to win!
-6:36.1 NOOO, South Africa!
-6:40.1 Ouch... New Zealand!
-6:43.6 Peru is flying!
-6:47.1 USA looking strong!
-6:53.4 Peru is OUT!
-6:58.1 Only 2 countries left!
-7:01.7 Next: THE FINAL!!
-7:05.7 THE FINAL! USA vs INDIA!
-7:11.8 India takes the lead!
-7:14.0 USA back in front!
-7:16.2 India takes the lead!
-7:20.1 My heart can’t take this!
-7:23.6 Come on, USA!
-7:27.1 India is SO good!
-7:33.8 India MISSED!
-7:36.0 USA back in front!
-7:38.2 TIED 44-44!!
-7:40.4 USA back in front!
-7:43.4 USA WINS IT ALL!!
-7:48.1 Comment your country!
+0:41.1 Wait... Argentina?!
+0:45.8 Only 28 countries left!
+0:49.4 Next up: Marble Race!
+0:53.4 Marble race! Last 4 go home!
+0:59.4 Who will survive?
+1:03.3 USA looking strong!
+1:06.8 Pakistan leads!
+1:10.3 Costa Rica leads!
+1:13.8 New Zealand is in danger!
+1:17.3 Pakistan leads!
+1:20.8 Pakistan leads!
+1:24.3 Go Costa Rica, go!
+1:27.8 Peru leads!
+1:31.3 Paraguay leads!
+1:34.8 USA leads!
+1:43.8 Philippines goes home!
+1:48.6 Only 25 countries left!
+1:52.2 Next up: Escape The Rings!
+1:56.2 Stay inside the rings!
+2:02.8 This is INSANE!
+2:06.6 India, watch out!
+2:10.1 That was SO close!
+2:13.6 My head is spinning!
+2:17.1 Venezuela is flying!
+2:20.6 Nobody can stop Kenya!
+2:24.1 I can’t watch this!
+2:27.6 I can’t watch this!
+2:31.1 Did you see that, Dominican Rep.?!
+2:34.6 India, watch out!
+2:38.1 So much chaos!
+2:45.3 Kenya is OUT!
+2:50.0 Only 22 countries left!
+2:53.6 Next up: Funnel!
+2:57.6 Down the funnel we go!
+3:04.1 USA is still alive!
+3:08.0 Go Dominican Rep., go!
+3:11.5 Nobody can stop UK!
+3:15.0 Careful India, careful!
+3:18.5 Go El Salvador, go!
+3:24.2 Ouch... UK!
+3:28.8 Brutal!
+3:33.0 Only 19 countries left!
+3:36.6 Next up: Plinko Race!
+3:40.6 Plinko! Pure chaos!
+3:45.0 India, careful!!
+3:48.5 Careful Australia, careful!
+3:52.0 I can’t watch this!
+3:55.5 That was SO close!
+3:59.0 What a move by Jamaica!
+4:02.5 I can’t watch this!
+4:12.6 Honduras is OUT!
+4:17.5 Only 16 countries left!
+4:21.1 Next up: Hot Bomb!
+4:25.1 Hot bomb! Don't hold it!
+4:30.9 Who will survive?
+4:34.5 Panama is having fun!
+4:39.9 Canada goes home!
+4:43.5 Careful Pakistan, careful!
+4:50.1 See ya, Australia!
+4:53.5 India is having fun!
+4:57.0 Go Chile, go!
+5:03.7 Ecuador is OUT!
+5:09.3 Only 13 countries left!
+5:12.9 Next up: Lava Ring!
+5:16.9 The lava is coming!
+5:23.3 USA is still alive!
+5:26.7 NOOO, Guatemala!
+5:35.9 Yikes, Pakistan!
+5:41.5 Only 10 countries left!
+5:45.1 Next up: Wrecking Ball!
+5:49.1 King of the hill!
+5:55.7 This is INSANE!
+5:59.5 So much chaos!
+6:03.0 My money is on USA!
+6:06.5 That was SO close!
+6:10.0 India, watch out!
+6:13.5 That was SO close!
+6:17.0 Hmm... Chile?
+6:20.5 My money is on New Zealand!
+6:24.1 Wait... New Zealand?!
+6:28.0 Comment who you support!
+6:31.5 Look at Chile!
+6:40.3 NOOO, Ghana!
+6:45.0 Only 7 countries left!
+6:48.6 Next up: Sinking Floor!
+6:52.6 The floor is falling!
+6:57.2 This is INSANE!
+7:01.0 USA looking strong!
+7:04.5 That was SO close!
+7:10.4 South Africa is OUT!
+7:16.6 Bye bye Peru!
+7:21.2 Only 5 countries left!
+7:24.8 Next up: Spinner Arena!
+7:28.8 Spin to win!
+7:32.8 NOOO, Ireland!
+7:36.7 Ouch... Chile!
+7:40.2 So much chaos!
+7:43.7 My money is on Costa Rica!
+7:53.0 Costa Rica is OUT!
+7:57.7 Only 2 countries left!
+8:01.3 Next: THE FINAL!!
+8:05.3 THE FINAL! USA vs INDIA!
+8:11.4 India takes the lead!
+8:13.6 USA back in front!
+8:15.8 India takes the lead!
+8:19.7 My heart can’t take this!
+8:23.2 Come on, USA!
+8:26.7 India is SO good!
+8:33.4 India MISSED!
+8:35.6 USA back in front!
+8:37.8 TIED 44-44!!
+8:40.0 USA back in front!
+8:46.6 USA WINS IT ALL!!
+8:51.3 Comment your country!

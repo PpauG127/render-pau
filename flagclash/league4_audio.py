@@ -112,14 +112,16 @@ if os.path.exists(HERE + 'voice_lines.json') and os.path.exists('league4_voice.j
         f, a, b = v
         if f not in cache:
             raw = subprocess.run(['ffmpeg', '-v', 'error', '-i', HERE + f, '-f', 's16le', '-ac', '1', '-ar', str(SR), '-'], capture_output=True).stdout
-            y = np.frombuffer(raw, np.int16).astype(np.float32) / 32768; cache[f] = y / max(np.sqrt(np.mean(y ** 2)) * 4, 1e-4) * 0.1
+            y = np.frombuffer(raw, np.int16).astype(np.float32) / 32768; y = hp(y, 90).astype(np.float32)
+            env = np.convolve(np.abs(y), np.ones(int(0.01 * SR)) / int(0.01 * SR), 'same'); thr = np.percentile(env[env > 1e-3], 60); g = np.where(env > thr, (np.maximum(env, 1e-6) / thr) ** (1 / 3.0 - 1), 1.0)   # compresor 3:1
+            y = y * g; act = np.abs(y) > 1e-3; cache[f] = y / max(np.sqrt(np.mean(y[act] ** 2)), 1e-4) * 0.16
         c = cache[f][int(a * SR):int(b * SR)].copy(); n = len(c); fd = int(0.02 * SR); c[:fd] *= np.linspace(0, 1, fd); c[-fd:] *= np.linspace(1, 0, fd)
         t0 = max(t, last + 0.05); i0 = int(t0 * SR)
-        if i0 + n < L: voice[i0:i0 + n] += c; duck[max(0, i0 - int(0.1 * SR)):i0 + n + int(0.2 * SR)] = 0.45; last = t0 + n / SR
+        if i0 + n < L: voice[i0:i0 + n] += c; duck[max(0, i0 - int(0.1 * SR)):i0 + n + int(0.2 * SR)] = 0.32; last = t0 + n / SR
     k = int(0.15 * SR); duck = np.convolve(duck, np.ones(k) / k, 'same').astype(np.float32)
     print('voz: frases', len(VL))
-mix = music * 0.45 * duck[:, None] + fx[:, None] + (voice * 2.2)[:, None]
+mix = music * 0.45 * duck[:, None] + fx[:, None] * 0.8 + (voice * 1.0)[:, None]
 mix = mix[: int(D * SR)]
-mix = np.tanh(mix * 1.1); mix = mix / np.max(np.abs(mix)) * 0.9
+pk = np.percentile(np.abs(mix), 99.7); mix = np.tanh(mix * (0.75 / max(pk, 1e-4))) * 0.95   # limitador: los picos sueltos ya no bajan todo el volumen
 f = int(1.5 * SR); mix[-f:] *= np.linspace(1, 0, f)[:, None]
 wavfile.write('league4.wav', SR, (mix * 32767).astype(np.int16)); print('ok', D)

@@ -153,7 +153,7 @@ export const hillHalf = t => (HILL.X2 - HILL.X1) / 2 * Math.max(0.35, 1 - Math.m
 export const wreckAng = t => Math.sin(t * 1.05) * Math.min(1.1, 0.12 + t * 0.009);
 export function simHill(ids, keep, seed, BR = 28) {
   const rnd = RNG(seed), Hh = HILL, SUB = 8, DT = 1 / FPS / SUB, n = ids.length;
-  const balls = ids.map((id, k) => { const half = Math.ceil(n / 2), x = k < half ? Hh.X1 + 60 + k * 50 : Hh.X2 - 60 - (k - half) * 50; return { id, x, y: hillY(x) - BR - 60 - rnd() * 80, vx: (rnd() - 0.5) * 60, vy: 0, alive: true }; });
+  const perm = ids.map((_, k) => k).sort(() => rnd() - 0.5); const balls = ids.map((id, k0) => { const k = perm[k0], x = Hh.X1 + 70 + (k + 0.5) * (Hh.X2 - Hh.X1 - 140) / n; return { id, x, y: hillY(x) - BR - 80 - rnd() * 160, vx: (rnd() - 0.5) * 120, vy: 0, alive: true }; });
   const frames = [], ev = [], out = []; let endT = null;
   const wpos = t => { const a = wreckAng(t); return [Hh.PIV[0] + Math.sin(a) * Hh.LEN, Hh.PIV[1] + Math.cos(a) * Hh.LEN]; };
   for (let f = 0; f < 150 * FPS && endT === null; f++) {
@@ -163,7 +163,7 @@ export function simHill(ids, keep, seed, BR = 28) {
         if (!b.alive) continue; const pyb = b.y;
         b.vy += Hh.G * DT; b.x += b.vx * DT; b.y += b.vy * DT;
         if (t < 4) { if (b.x < Hh.X1 + BR) { b.x = Hh.X1 + BR; b.vx = Math.abs(b.vx); } if (b.x > Hh.X2 - BR) { b.x = Hh.X2 - BR; b.vx = -Math.abs(b.vx); } }
-        if (Math.abs(b.x - Hh.cx) < half) { const hy = hillY(b.x); if (b.y + BR > hy && pyb + BR <= hy + 30) { b.y = hy - BR; b.vy = -(560 + rnd() * 140); b.vx = b.vx * 0.5 + (Hh.cx - b.x) * 0.45 + (rnd() - 0.5) * 140; ev.push({ t, type: 'hop' }); } }
+        if (Math.abs(b.x - Hh.cx) < half) { const hy = hillY(b.x); if (b.y + BR > hy && pyb + BR <= hy + 40) { const sl = (hillY(b.x + 1) - hillY(b.x - 1)) / 2, nl = Math.hypot(sl, 1), nx = sl / nl, ny = -1 / nl, vn = b.vx * nx + b.vy * ny; b.y = hy - BR; if (vn < 0) { const e = Math.abs(vn) > 160 ? 0.45 : 0; b.vx -= (1 + e) * vn * nx; b.vy -= (1 + e) * vn * ny; if (Math.abs(vn) > 160) ev.push({ t, type: 'hop' }); } const vt = b.vx * -ny + b.vy * nx; if (Math.abs(vt) < 90 && Math.abs(vn) < 160) { b.vx = 0; b.vy = 0; } else { const dv = Math.sign(vt) * Math.min(Math.abs(vt), 0.35 * Hh.G * DT); b.vx -= dv * -ny; b.vy -= dv * nx; } } }
         const dx = b.x - wx, dy = b.y - wy, d = Math.hypot(dx, dy);
         if (t > 5 && d < BR + Hh.WR && d > 0) { const nx = dx / d, ny = dy / d, rvx = b.vx - wvx, rvy = b.vy - wvy, vn = rvx * nx + rvy * ny; if (vn < 0) { b.vx = rvx - 1.3 * vn * nx + wvx * 0.45; b.vy = rvy - 1.3 * vn * ny + wvy * 0.45; b.smashT = t; ev.push({ t, type: 'smash' }); } b.x = wx + nx * (BR + Hh.WR); b.y = wy + ny * (BR + Hh.WR); }
         if (b.x < 540 + BR) { b.x = 540 + BR; b.vx = Math.abs(b.vx) * 0.6; } if (b.x > 1860 - BR) { b.x = 1860 - BR; b.vx = -Math.abs(b.vx) * 0.6; }
@@ -191,12 +191,13 @@ export function simFloor(ids, keep, seed, BR = 31) {
       for (const b of balls) {
         if (!b.alive) continue; const py = b.y;
         b.vy += F.G * DT; b.x += b.vx * DT; b.y += b.vy * DT;
-        if (b.x < F.X1 + BR) { b.x = F.X1 + BR; b.vx = Math.abs(b.vx); } if (b.x > F.X2 - BR) { b.x = F.X2 - BR; b.vx = -Math.abs(b.vx); }
-        for (const tl of tiles) { if (t >= tl.fall || b.x < tl.x || b.x > tl.x + tl.w) continue; if (py + BR <= tl.y + 2 && b.y + BR > tl.y && b.vy > 0) { b.y = tl.y - BR; b.vy = -Math.max(Math.abs(b.vy), 950) * (0.97 + rnd() * 0.06); b.vx += (rnd() - 0.5) * 160; } }
+        if (b.x < F.X1 + BR) { b.x = F.X1 + BR; b.vx = Math.abs(b.vx) * 0.7; } if (b.x > F.X2 - BR) { b.x = F.X2 - BR; b.vx = -Math.abs(b.vx) * 0.7; }
+        if (t > 1 && Math.abs(b.vx) < 30 && Math.abs(b.vy) < 1 && rnd() < 0.02) b.vx += (rnd() - 0.5) * 260;
+        for (const tl of tiles) { if (t >= tl.fall || b.x < tl.x || b.x > tl.x + tl.w) continue; if (py + BR <= tl.y + 2 && b.y + BR > tl.y && b.vy > 0) { b.y = tl.y - BR; b.vy = b.vy > 220 ? -b.vy * 0.62 : 0; b.vx *= 1 - 1.2 * DT; } }
         if (Math.abs(b.vx) > 520) b.vx *= 0.97;
         if (b.y > 1140) { b.alive = false; out.push(b.id); ev.push({ t, type: 'fall', ball: b.id, x: b.x, y: 1040 }); if (balls.filter(o => o.alive).length <= keep) { endT = t; break; } }
       }
-      pairs(balls.filter(b => b.alive), BR);
+      pairs(balls.filter(b => b.alive), BR, 0.6);
       for (const tl of tiles) { if (!tl.e1 && t >= tl.warn) { tl.e1 = 1; ev.push({ t, type: 'warn' }); } if (!tl.e2 && t >= tl.fall) { tl.e2 = 1; ev.push({ t, type: 'crack' }); } }
     }
     frames.push(balls.map(b => [b.x, b.y, b.alive]));
@@ -341,12 +342,12 @@ export const TRACK = (() => {
   const hw = y => { let w = 150; for (const [yc, ww] of [[2600, 100], [5200, 95], [6900, 110]]) w -= ww * Math.exp(-(((y - yc) / 220) ** 2)) * 0.45; return w; };   // estrechamientos
   const segs = [], L = [], R = [];
   for (let y = Y0 - 130; y <= END; y += 25) { const d = dcx(y), n = Math.hypot(1, d), nx = 1 / n, ny = -d / n, w = hw(y); L.push([cx(y) - nx * w, y - ny * w]); R.push([cx(y) + nx * w, y + ny * w]); }
-  for (const P of [L, R]) for (let i = 0; i < P.length - 1; i++) segs.push({ x1: P[i][0], y1: P[i][1], x2: P[i + 1][0], y2: P[i + 1][1], kind: 'wall', e: 0.18 });
+  for (const P of [L, R]) for (let i = 0; i < P.length - 1; i++) segs.push({ x1: P[i][0], y1: P[i][1], x2: P[i + 1][0], y2: P[i + 1][1], kind: 'wall', e: 0.5 });
   segs.push({ x1: L[0][0], y1: L[0][1], x2: R[0][0], y2: R[0][1], kind: 'wall', e: 0.3 }); const n1 = L.length - 1; segs.push({ x1: L[n1][0], y1: L[n1][1], x2: R[n1][0], y2: R[n1][1], kind: 'wall', e: 0.2 });
   const pegs = [], bumpers = [], spinners = [], boosts = [], muds = [], islands = [];
   const at = (y, u) => [cx(y) + u * hw(y), y];
-  const types = ['pegs', 'bump', 'spin', 'mud', 'island', 'boost', 'zig', 'spin2', 'pegs', 'island', 'bump', 'mud', 'spin', 'boost'];
-  let i = 0; for (let y = Y0 + 700; y < FINY - 350; y += 520, i++) { if ([2600, 5200, 6900].some(yc => Math.abs(y + 70 - yc) < 380)) continue; const t = types[i % types.length], sd = i % 2 ? 1 : -1;
+  const types = ['pegs', 'bump', 'spin', 'zig', 'island', 'boost', 'bump', 'spin2', 'pegs', 'mud', 'island', 'bump', 'zig', 'spin', 'pegs', 'boost', 'bump', 'spin2'];
+  let i = 0; for (let y = Y0 + 650; y < FINY - 300; y += 360, i++) { if ([2600, 5200, 6900].some(yc => Math.abs(y + 70 - yc) < 380)) continue; const t = types[i % types.length], sd = i % 2 ? 1 : -1;
     if (t === 'pegs') for (const [dy, u] of [[0, 0], [85, -0.5], [85, 0.5], [170, 0]]) { const [x, yy] = at(y + dy, u); pegs.push({ x, y: yy, r: 13 }); }
     if (t === 'zig') for (let k = 0; k < 5; k++) { const [x, yy] = at(y + k * 80, (k % 2 ? 0.45 : -0.45)); pegs.push({ x, y: yy, r: 13 }); }
     if (t === 'bump') for (const [dy, u] of [[0, -0.33], [0, 0.33], [150, 0]]) { const [x, yy] = at(y + dy, u); bumpers.push({ x, y: yy, r: 30 }); }
@@ -362,8 +363,8 @@ export function simTrack(ids, keep, seed, BR = 24) {
   const rnd = RNG(seed), T = TRACK, SUB = 8, DT = 1 / FPS / SUB, n = ids.length;
   const order0 = ids.map((_, k) => k).sort(() => rnd() - 0.5);
   const balls = ids.map((id, k) => { const q = order0.indexOf(k), row = Math.floor(q / 6), col = q % 6, y = T.GATE_Y - 40 - row * 54; return { id, x: T.cx(y) + (col - 2.5) * 50 + (row % 2) * 12 - 6, y, vx: 0, vy: 0, fin: null, alive: true }; });
-  const frames = [], ev = [], out = [], fin = []; let endT = null; const GATE_T = 1.0, GT = 230, DRAG = 0.85;
-  const round = (b, list, kick) => { for (const p of list) { const dx = b.x - p.x, dy = b.y - p.y; if (Math.abs(dx) > 90 || Math.abs(dy) > 90) continue; const d = Math.hypot(dx, dy); if (d < BR + p.r && d > 0) { const nx = dx / d, ny = dy / d, vn = b.vx * nx + b.vy * ny; if (vn < 0) { b.vx -= (1 + (kick ? 1.2 : 0.4)) * vn * nx; b.vy -= (1 + (kick ? 1.2 : 0.4)) * vn * ny; if (kick) { b.vx += nx * 260; b.vy += ny * 260; ev.push({ t: 0, type: 'bumper' }); } } const o = BR + p.r - d; b.x += nx * o; b.y += ny * o; } } };
+  const frames = [], ev = [], out = [], fin = []; let endT = null; const GATE_T = 1.0, GT = 320, DRAG = 0.85;
+  const round = (b, list, kick) => { for (const p of list) { const dx = b.x - p.x, dy = b.y - p.y; if (Math.abs(dx) > 90 || Math.abs(dy) > 90) continue; const d = Math.hypot(dx, dy); if (d < BR + p.r && d > 0) { const nx = dx / d, ny = dy / d, vn = b.vx * nx + b.vy * ny; if (vn < 0) { b.vx -= (1 + (kick ? 1.2 : 0.4)) * vn * nx; b.vy -= (1 + (kick ? 1.2 : 0.4)) * vn * ny; if (kick) { b.vx += nx * 380; b.vy += ny * 380; ev.push({ t: 0, type: 'bumper' }); } } const o = BR + p.r - d; b.x += nx * o; b.y += ny * o; } } };
   for (let f = 0; f < 150 * FPS && endT === null; f++) {
     for (let s = 0; s < SUB && endT === null; s++) {
       const t = f / FPS + s * DT, segL = [];
@@ -382,7 +383,7 @@ export function simTrack(ids, keep, seed, BR = 24) {
         if (vv > 520) { b.vx *= 520 / vv; b.vy *= 520 / vv; }
         if (b.fin === null && b.y > T.FINY) { b.fin = t; fin.push(b.id); ev.push({ t, type: 'finish', ball: b.id, place: fin.length }); }
       }
-      pairs(balls, BR, 0.55);
+      pairs(balls, BR, 0.85);
       if (fin.length >= keep && endT === null) { for (const b of balls.filter(b => b.fin === null)) { b.alive = false; out.push(b.id); ev.push({ t: t + 0.7, type: 'elim', ball: b.id, x: b.x, y: b.y }); } endT = t + 0.9; }
     }
     frames.push(balls.map(b => [b.x, b.y, b.alive, b.fin !== null, false]));

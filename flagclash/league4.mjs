@@ -291,7 +291,7 @@ function championFrame(t) {
 // INTRO: juego a pantalla completa + palabras rápidas en el centro
 // ===== INTRO: plató de TV; la Tierra presenta sentada con micro, pantalla con juego + palabras, zoom a la pantalla =====
 const SCR = { x: 840, y: 150, w: 1000, h: 562 };
-const TALK = [[0.3, 'hype', 'Hey everyone, and welcome to FLAG CLASH!'], [3.0, 'proud', 'Today, 32 countries will battle it out across 10 crazy games.'], [6.6, 'evil', "Lose a game... and you're going home."], [8.8, 'think', 'Only ONE country will survive.'], [11.0, 'nervous', "So... who's it gonna be?"], [13.0, 'scream', "Let's find out!"]];
+const TALK = [[0.3, 'hype', 'Hey everyone, welcome to FLAG CLASH!'], [3.0, 'proud', 'Today we have 32 COUNTRIES...'], [4.8, 'hype', '10 GAMES...'], [6.6, 'evil', "and it's an ELIMINATION. Lose, and you go home."], [9.6, 'think', 'ONLY ONE WINS.'], [11.4, 'nervous', 'So tell me... WHO SURVIVES?'], [13.2, 'scream', "Let's find out!"]];
 const WORDS = [[0.4, 3.0, 'FLAG CLASH', '#facc15', 150], [3.0, 4.8, '32 COUNTRIES', '#fff', 130], [4.8, 6.6, '10 GAMES', '#fff', 150], [6.6, 8.8, 'ELIMINATION', '#f87171', 140], [8.8, 11.0, 'ONLY ONE WINS', '#facc15', 125], [11.0, 14.6, 'WHO SURVIVES?', '#facc15', 125]];
 function screenContent(t) {
   if (t >= ZOOM0) return playFrame(0, 0);

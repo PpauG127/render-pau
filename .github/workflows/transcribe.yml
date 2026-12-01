@@ -1,0 +1,26 @@
+name: transcribe-voice
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  tr:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.11' }
+      - run: pip install -q faster-whisper
+      - name: transcribe
+        run: |
+          python - <<'PY'
+          import json
+          from faster_whisper import WhisperModel
+          m = WhisperModel('small.en', device='cpu', compute_type='int8')
+          segs, _ = m.transcribe('fc_voice/voice1.mp3', word_timestamps=True, language='en', vad_filter=False)
+          W = [[w.start, w.end, w.word] for s in segs for w in s.words]
+          json.dump(W, open('fc_voice/words1.json', 'w'))
+          print(len(W))
+          PY
+      - run: |
+          git config user.name github-actions; git config user.email actions@github.com
+          git add fc_voice/words1.json; git commit -m "voice: word timestamps"; git push

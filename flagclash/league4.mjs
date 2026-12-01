@@ -39,8 +39,7 @@ const SEG = []; let T = 0; const push = (type, dur, extra = {}) => { SEG.push({ 
 const OPEN = 14.6, ZOOM0 = 13.3; push('open', OPEN);
 GAMES.forEach((G, gi) => { push('play', PRE + G.sim.endT + POST, { gi }); if (G.key !== 'duel') push('elim', ELIM, { gi }); });
 push('champion', 15);
-const DUR = T, N = Math.ceil(DUR * FPS);
-console.log('duración', DUR.toFixed(1), 's =', (DUR / 60).toFixed(2), 'min', N);
+const RF = 60; let DUR = T, N = Math.ceil(DUR * RF);
 const HOOK = GAMES.find(g => g.key === 'bomb'), HOOK_FROM = Math.max(0, HOOK.sim.endT - 13.6);
 // eventos de audio
 const AEV = [];
@@ -51,7 +50,6 @@ for (const sg of SEG) {
   if (sg.type === 'elim') { GAMES[sg.gi].sim.out.forEach((_, k) => AEV.push({ t: sg.t0 + 1.0 + k * 0.35, type: 'stamp' })); }
   if (sg.type === 'champion') AEV.push({ t: sg.t0 + 0.8, type: 'win' });
 }
-fs.writeFileSync('league4_audio.json', JSON.stringify({ dur: DUR, seg: SEG.map(s => ({ type: s.type, t0: s.t0, dur: s.dur, gi: s.gi, key: s.gi !== undefined ? GAMES[s.gi].key : null })), ev: AEV.filter(e => !['catch', 'whack', 'smash', 'hop', 'cross'].includes(e.type)) }));
 
 // ---------- piezas comunes ----------
 const bg = (c1, t, rays = true) => { let g = `<defs><radialGradient id="bg" cx="60%" cy="50%" r="80%"><stop offset="0" stop-color="${c1}"/><stop offset="1" stop-color="#020205"/></radialGradient></defs><rect width="${W}" height="${H}" fill="url(#bg)"/>`; if (rays) for (let i = 0; i < 16; i++) { const a = i / 16 * TAU + t * 0.08, b = a + TAU / 32; g += `<path d="M960,540 L${f1(960 + Math.cos(a) * 1500)},${f1(540 + Math.sin(a) * 1500)} L${f1(960 + Math.cos(b) * 1500)},${f1(540 + Math.sin(b) * 1500)} Z" fill="#fff" opacity="0.035"/>`; } return g; };
@@ -81,7 +79,10 @@ function feed(G, st) {
   if (need > 1) { const e = all[need - 2]; if (e) { const d = st - e.t; if (d > 0.2 && d < 1.6) { const k = easeOutBack(clamp((d - 0.2) / 0.3)), o = clamp((1.6 - d) / 0.3); g += `<g transform="translate(1210,150) scale(${sc(k)})" opacity="${f1(Math.max(0.01, o))}"><rect x="-260" y="-56" width="520" height="92" rx="20" fill="#facc15" stroke="#000" stroke-width="5"/>${txt(0, 12, 'ONE MORE OUT!', 56, '#111', 'middle')}</g>`; } } }
   return g;
 }
-const sceneFrame = (G, st) => { const fs_ = G.sim.frames; return fs_[clamp(Math.floor(st * FPS), 0, fs_.length - 1)]; };
+const lerpFr = (A, B, a) => { if (Array.isArray(A) && Array.isArray(B)) return A.map((v, i) => typeof v === 'number' && typeof B[i] === 'number' ? (Math.abs(B[i] - v) > 250 ? (a < 0.5 ? v : B[i]) : v + (B[i] - v) * a) : lerpFr(v, B[i], a));
+  if (A && B && typeof A === 'object' && typeof B === 'object') { const o = {}; for (const k in A) o[k] = typeof A[k] === 'number' && typeof B[k] === 'number' ? (Math.abs(B[k] - A[k]) > 250 ? (a < 0.5 ? A[k] : B[k]) : A[k] + (B[k] - A[k]) * a) : lerpFr(A[k], B[k], a); return o; }
+  return a < 0.5 ? A : B; };
+const sceneFrame = (G, st) => { const fs_ = G.sim.frames, x = clamp(st * FPS, 0, fs_.length - 1), i = Math.floor(x), j = Math.min(i + 1, fs_.length - 1); return i === j || x === i ? fs_[i] : lerpFr(fs_[i], fs_[j], x - i); };
 const balls = (G, fr, BR, draw = (k, x, y) => true) => { let g = ''; fr.forEach((p, k) => { const [x, y, al] = p; if (al && ok(x, y) && draw(k, x, y)) g += fl(G.sim.ids[k], BR, x, y); }); return g; };
 
 // ---------- ESCENAS ----------
@@ -215,7 +216,7 @@ function camTrack(G) { if (CAMS.has(G)) return CAMS.get(G); const T = G4.TRACK, 
     let tg; const run = pr.filter(o => !o.fin); if (nFin >= keep - 6 && run.length) { const bub = run[Math.min(run.length - 1, keep - nFin - 1 < 0 ? 0 : keep - nFin - 1)]; tg = bub.y - H * 0.42; } else tg = (run[0] || pr[0]).y - H * 0.62;
     tg = clamp(tg, 0, T.END + 60 - H); c = f === 0 ? tg : lerp(c, tg, 0.07); arr.push(c); }); CAMS.set(G, arr); return arr; }
 function trackScene(G, st) {
-  const T = G4.TRACK, S = G.sim, f = clamp(Math.floor(st * FPS), 0, S.frames.length - 1), fr = S.frames[f], camY = camTrack(G)[f];
+  const T = G4.TRACK, S = G.sim, f = clamp(Math.floor(st * FPS), 0, S.frames.length - 1), fr = sceneFrame(G, st), camA = camTrack(G), cxf = clamp(st * FPS, 0, camA.length - 1), ci = Math.floor(cxf), camY = camA[ci] + (camA[Math.min(ci + 1, camA.length - 1)] - camA[ci]) * (cxf - ci);
   let g = `<rect width="${W}" height="${H}" fill="#0b1026"/>`; for (let k = -1; k < 13; k++) { const yy = k * 100 - (camY % 100); g += `<rect x="0" y="${f1(yy)}" width="${W}" height="2" fill="#312e81"/>`; } for (let x = 0; x < W; x += 100) g += `<rect x="${x}" y="0" width="2" height="${H}" fill="#312e81"/>`;
   let w = ''; const y0 = camY - 80, y1 = camY + H + 80, vis = (a, b) => Math.max(a, b) > y0 && Math.min(a, b) < y1;
   const Lv = T.L.filter(p => p[1] > y0 - 60 && p[1] < y1 + 60), Rv = T.R.filter(p => p[1] > y0 - 60 && p[1] < y1 + 60), pl = P => P.map(p => `${f1(p[0])},${f1(p[1])}`).join(' ');
@@ -245,10 +246,20 @@ function trackScene(G, st) {
 }
 const SCENE = { track: trackScene, cups: cupsScene, laser: laserScene, rings: ringsScene, funnel: funnelScene, race: raceScene, bomb: bombScene, royale: royaleScene, hill: hillScene, floor: floorScene, spinner: spinnerScene, duel: duelScene };
 
+const SLOWK = 0.35;
+GAMES.forEach(G => { const S = G.sim; let tE;
+  if (G.key === 'duel') tE = S.extra.shots[S.extra.shots.length - 1].tHit;
+  else if (G.key === 'track') tE = (S.ev.find(e => e.type === 'finish' && e.place === S.survivors.length) || { t: S.endT - 0.5 }).t;
+  else { const es = S.ev.filter(e => ELIM_T.includes(e.type)); tE = es.length ? es[es.length - 1].t : S.endT - 0.5; }
+  const a = Math.max(0.5, tE - 1.6), b = Math.min(S.endT, tE + 0.35); G.slow = { a, b, ex: (b - a) * (1 / SLOWK - 1), v1: a + (b - a) / SLOWK }; });
+const toSim = (G, u) => { const { a, b, ex, v1 } = G.slow; return u < a ? u : u < v1 ? a + (u - a) * SLOWK : u - ex; };
+const toVid = (G, s) => { const { a, b, ex } = G.slow; return s < a ? s : s < b ? a + (s - a) / SLOWK : s + ex; };
 function playFrame(t, gi) {
-  const G = GAMES[gi], st = Math.max(0, t - PRE), end = st > G.sim.endT;
+  const G = GAMES[gi], st = Math.max(0, toSim(G, t - PRE)), end = st > G.sim.endT;
   let g = SCENE[G.key](G, st);
   if (G.key !== 'duel') g += feed(G, st);
+  { const u = t - PRE, { a, v1 } = G.slow; if (u > a - 0.3 && u < v1 + 0.4) { const o = Math.min(clamp((u - a + 0.3) / 0.3), clamp((v1 + 0.4 - u) / 0.4)), p = 0.85 + 0.15 * Math.abs(Math.sin(u * 5.2));
+    g += `<defs><radialGradient id="vig" cx="50%" cy="50%" r="72%"><stop offset="0.55" stop-color="#7f1d1d" stop-opacity="0"/><stop offset="1" stop-color="#450a0a" stop-opacity="${f1(0.85 * p)}"/></radialGradient></defs><rect width="${W}" height="${H}" fill="url(#vig)" opacity="${f1(Math.max(0.01, o))}"/>`; } }
   if (t < PRE) {
     const k = easeOutBack(clamp(t / 0.35)), o = clamp((PRE - 0.3 - t) / 0.3);
     g += `<rect width="${W}" height="${H}" fill="#000" opacity="${f1(0.45 * o)}"/><g transform="translate(1210,430) scale(${sc(k)})" opacity="${f1(Math.max(0.01, o))}"><rect x="-600" y="-110" width="1200" height="200" rx="30" fill="${G.col}" stroke="#fff" stroke-width="7"/>${txt(0, -45, G.key === 'duel' ? 'GRAND FINAL' : `GAME ${gi + 1} / ${GAMES.length - 1} · ${G.sim.ids.length} → ${G.sim.survivors.length}`, 36, G.key === 'duel' ? '#111' : '#fff', 'middle', 700)}${txt(0, 40, G.name, G.name.length > 13 ? 84 : 100, G.key === 'duel' ? '#111' : '#fff', 'middle')}</g>${txt(1210, 600, G.rule, 44, '#fff', 'middle', 700, `opacity="${f1(Math.max(0.01, o))}"`)}`;
@@ -408,6 +419,15 @@ function frame(time) {
 }
 const FONT_DIR = new URL('./fonts/', import.meta.url).pathname;
 const FONT_OPTS = fs.existsSync(FONT_DIR) ? { loadSystemFonts: false, fontFiles: fs.readdirSync(FONT_DIR).filter(f => f.endsWith('.ttf')).map(f => FONT_DIR + f), defaultFontFamily: 'Poppins' } : { loadSystemFonts: true, defaultFontFamily: 'Poppins' };
+// ===== aplicar cámara lenta a la línea de tiempo: todo se genera en tiempo base y aquí se remapea =====
+{ let acc = 0; for (const s of SEG) { s.b0 = s.t0; s.bd = s.dur; s.t0 = acc; if (s.type === 'play') s.dur += GAMES[s.gi].slow.ex; acc += s.dur; } DUR = acc; N = Math.ceil(DUR * RF);
+  const M = tb => { const s = SEG.find(x => tb >= x.b0 && tb < x.b0 + x.bd) || SEG[SEG.length - 1]; let l = tb - s.b0; if (s.type === 'play' && l > PRE) l = PRE + toVid(GAMES[s.gi], l - PRE); return s.t0 + l; };
+  for (const c of COMM) c.t = M(c.t); for (const e of AEV) e.t = M(e.t);
+  for (const s of SEG) { if (s.type === 'play') { const G = GAMES[s.gi]; for (let u = G.slow.a; u < G.slow.v1; u += 0.62) AEV.push({ t: s.t0 + PRE + u, type: 'heart' }); AEV.push({ t: s.t0 + PRE + G.slow.a, type: 'slowmo' }); }
+    if (s.type === 'elim') AEV.push({ t: s.t0 + 0.05, type: 'drumroll' }); }
+  AEV.sort((a, b) => a.t - b.t); }
+fs.writeFileSync('league4_audio.json', JSON.stringify({ dur: DUR, seg: SEG.map(s => ({ type: s.type, t0: s.t0, dur: s.dur, gi: s.gi, key: s.gi !== undefined ? GAMES[s.gi].key : null })), ev: AEV.filter(e => !['catch', 'whack', 'smash', 'hop', 'cross'].includes(e.type)) }));
+console.log('duración', DUR.toFixed(1), 's =', (DUR / 60).toFixed(2), 'min', N);
 { const mood = f => Object.keys(F).find(k => F[k].includes(f)); const segAt = t => { const sg = SEG.find(x => t >= x.t0 && t < x.t0 + x.dur) || SEG[SEG.length - 1]; return sg.type === 'play' || sg.type === 'elim' ? (sg.type === 'elim' ? 'Results: ' : '') + GAMES[sg.gi].name : sg.type === 'champion' ? 'Champion' : sg.type; }; const rows = TALK.map(([t, m, x]) => ({ t, m, x, s: 'Intro (TV studio)' })).concat(COMM.filter(c => c.text).map(c => ({ t: c.t, m: mood(c.face), x: c.text, s: segAt(c.t) }))); fs.writeFileSync('league4_voice.json', JSON.stringify(rows.map(r => [r.t, r.x]))); if (process.env.SCRIPTLOG) fs.writeFileSync('/tmp/script.json', JSON.stringify(rows)); }
 if (process.env.COMMLOG) COMM.forEach(c => console.log(c.t.toFixed(1), c.face, c.text));
 if (process.env.ONLY_SIM) process.exit(0);
@@ -415,6 +435,6 @@ const S0 = +(process.env.START || 0), E0 = +(process.env.END || N), STEP = +(pro
 const OUT = process.env.OUT || 'league4_frames';
 fs.mkdirSync(OUT, { recursive: true });
 // calentamiento: recorre los fotogramas previos sin dibujarlos para que la cámara llegue igual que en un render continuo
-for (let f = Math.max(0, S0 - 120); f < S0; f++) frame(f / FPS);
-for (let f = S0; f < Math.min(E0, N); f += STEP) fs.writeFileSync(`${OUT}/f${String(f).padStart(5, '0')}.png`, new Resvg(frame(f / FPS), { font: FONT_OPTS }).render().asPng());
+for (let f = Math.max(0, S0 - 120); f < S0; f++) frame(f / RF);
+for (let f = S0; f < Math.min(E0, N); f += STEP) fs.writeFileSync(`${OUT}/f${String(f).padStart(5, '0')}.png`, new Resvg(frame(f / RF), { font: FONT_OPTS }).render().asPng());
 console.log('ok', N);

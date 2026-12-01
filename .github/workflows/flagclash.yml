@@ -52,7 +52,7 @@ jobs:
       - name: Encode part
         run: |
           mkdir -p ../parts
-          ffmpeg -y -loglevel error -framerate 30 -start_number ${{ matrix.start }} -i frames/f%05d.png -frames:v $(( ${{ matrix.end }} - ${{ matrix.start }} )) -c:v libx264 -preset veryfast -crf 21 -pix_fmt yuv420p -r 30 ../parts/part_$(printf %03d ${{ matrix.part }}).mp4
+          ffmpeg -y -loglevel error -framerate 60 -start_number ${{ matrix.start }} -i frames/f%05d.png -frames:v $(( ${{ matrix.end }} - ${{ matrix.start }} )) -c:v libx264 -preset veryfast -crf 21 -pix_fmt yuv420p -r 60 ../parts/part_$(printf %03d ${{ matrix.part }}).mp4
       - uses: actions/upload-artifact@v4
         with: {name: "fc-part-${{ matrix.part }}", path: parts/, retention-days: 1}
   join:

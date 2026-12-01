@@ -17,16 +17,16 @@ def T(d): return np.arange(int(d * SR)) / SR
 # bloques de música: [inicio, fin, pista, volumen]
 seg = J['seg']; S = lambda typ, gi=None: next(s for s in seg if s['type'] == typ and (gi is None or s.get('gi') == gi))
 P = [x for x in seg if x['type'] == 'play']; EL = [x for x in seg if x['type'] == 'elim']
-trk = {'track': 'the_battlefield.ogg', 'cups': 'the_battlefield.ogg', 'laser': 'the_fire_dragon_loop.ogg', 'rings': 'sigil.ogg', 'funnel': 'great_labyrinth.ogg', 'race': 'battle_theme_a_loop.ogg', 'bomb': 'epic_boss_battle_loop.ogg', 'royale': 'the_march_of_devils_dome.ogg', 'hill': 'qazijamjam.ogg', 'floor': 'determined_pursuit_loop.ogg', 'spinner': 'fantasy_battlegrounds.ogg', 'duel': 'laments_of_the_war.ogg'}
-blocks = [(0, P[0]['t0'], 'epic_boss_battle_loop.ogg', 1.0)]
+trk = {'laser': 'massive_hunt.ogg@0', 'track': 'battle_wolfgang.ogg@0', 'rings': 'battleground.ogg@0', 'funnel': 'dramatic_boss.ogg@0', 'race': 'battle_wolfgang.ogg@40', 'bomb': 'massive_hunt.ogg@8', 'royale': 'battleground.ogg@45', 'hill': 'battle_wolfgang.ogg@75', 'floor': 'dramatic_boss.ogg@12', 'spinner': 'battleground.ogg@20', 'duel': 'epic_endgame.ogg@0', 'cups': 'battle_wolfgang.ogg@0'}
+blocks = [(0, P[0]['t0'], 'legend_will_rise.ogg@0', 1.0)]
 for k, p in enumerate(P):
     end = p['t0'] + p['dur']
     blocks.append((p['t0'], end, trk[p['key']], 1.0))
     nxt = P[k + 1]['t0'] if k + 1 < len(P) else D
-    if nxt > end: blocks.append((end, nxt, 'a_knights_challenge.ogg' if k + 1 < len(P) else 'the_final_battle.ogg', 0.7 if k + 1 < len(P) else 0.95))
+    if nxt > end: blocks.append((end, nxt, ('legend_will_rise.ogg@%d' % (20 + 7 * k % 40)) if k + 1 < len(P) else 'legend_will_rise.ogg@0', 0.6 if k + 1 < len(P) else 0.95))
 music = np.zeros((L, 2), np.float32); XF = 0.8
 for a, b, name, vol in blocks:
-    x = load(name); n = int((b - a + XF) * SR)
+    name, off = name.split('@'); x = load(name); x = x[int(float(off) * SR):] if int(float(off) * SR) < len(x) - SR * 5 else x; n = int((b - a + XF) * SR)
     while len(x) < n: x = np.concatenate([x, x])
     x = x[:n].copy(); fi = int(XF * SR)
     x[:fi] *= np.linspace(0, 1, fi)[:, None]; x[-fi:] *= np.linspace(1, 0, fi)[:, None]
@@ -40,6 +40,16 @@ def tone(f, d, dec): t = T(d); return np.sin(2 * np.pi * f * t) * np.exp(-t * de
 def chime(f): t = T(1.2); return (np.sin(2 * np.pi * f * t) + 0.35 * np.sin(2 * np.pi * f * 2.01 * t)) * np.exp(-t * 4) * np.minimum(1, t / 0.004)
 def pop(): t = T(0.25); return np.sin(2 * np.pi * (480 * np.exp(-t * 18) + 110) * t) * np.exp(-t * 16)
 def whoosh(): t = T(0.5); return lp(hp(rng.standard_normal(len(t)), 500), 3500) * np.sin(np.pi * t / 0.5) ** 2 * 0.6
+def heart():
+    t = T(0.6); b = lambda t0: np.where(t > t0, np.sin(2 * np.pi * 52 * (t - t0)) * np.exp(-(t - t0) * 22), 0)
+    return (b(0) + 0.75 * b(0.2)) * 1.0
+def slowdrop(): t = T(1.4); return np.sin(2 * np.pi * np.cumsum(220 * np.exp(-t * 2.2) + 35) / SR) * np.exp(-t * 1.6) * 0.8 + lp(rng.standard_normal(len(t)), 800) * np.exp(-t * 2) * 0.3
+def drumroll():
+    out = np.zeros(int(1.0 * SR)); tt = 0.0; k = 0
+    while tt < 0.92:
+        n = int(0.06 * SR); hit = hp(lp(rng.standard_normal(n), 5000), 180) * np.exp(-np.arange(n) / SR * 55) * (0.35 + 0.65 * tt / 0.92)
+        i = int(tt * SR); out[i:i + n] += hit[: len(out) - i]; tt += max(0.035, 0.11 - tt * 0.09); k += 1
+    return out
 def impact(): t = T(1.6); return np.sin(2 * np.pi * (50 - 12 * t) * t) * np.exp(-t * 3) + lp(rng.standard_normal(len(t)), 300) * np.exp(-t * 5) * 0.5
 for e in J['ev']:
     ty, t = e['type'], e['t']
@@ -50,6 +60,9 @@ for e in J['ev']:
     elif ty == 'cross': add(chime([880, 1046.5, 1318.5][e.get('ring') or 0]), t, 0.12)
     elif ty == 'finish' and (e.get('place') or 99) <= 3: add(chime([1318.5, 1046.5, 880][e['place'] - 1]), t, 0.22)
     elif ty == 'bumper': pass
+    elif ty == 'heart': add(heart(), t, 0.55)
+    elif ty == 'slowmo': add(slowdrop(), t, 0.35)
+    elif ty == 'drumroll': add(drumroll(), t, 0.22)
     elif ty == 'win': add(impact(), t, 0.5); [add(chime(f), t + 0.08 * k, 0.15) for k, f in enumerate([523.3, 659.3, 784, 1046.5])]
     elif ty == 'tick': add(tone(1500, 0.06, 60), t, 0.08)
     elif ty == 'zap': add(lp(rng.standard_normal(int(0.35 * SR)), 2500) * np.exp(-T(0.35) * 10) + tone(220, 0.35, 8) * 0.6, t, 0.25)

@@ -1,0 +1,24 @@
+https://opengameart.org/content/battle-theme-0 | User login | Wolfgang_ | license: &nbsp; CC0 | cc0only=True | files=4
+   -> user_login.ogg from https://opengameart.org/sites/default/files/Battle.mp3
+   -> user_login_1.ogg from https://opengameart.org/sites/default/files/audio_preview/Battle.mp3.ogg
+https://opengameart.org/node/158915 | User login | Eldritch Grim | license: &nbsp; CC0 | cc0only=True | files=5
+   -> user_login.ogg from https://opengameart.org/sites/default/files/audio_preview/massive_hunt.mp3.ogg
+   -> user_login_1.ogg from https://opengameart.org/sites/default/files/massive_hunt.mp3
+https://opengameart.org/node/114717 | User login | Doge | license: &nbsp; CC0 | cc0only=True | files=6
+   -> user_login.ogg from https://opengameart.org/sites/default/files/audio_preview/battleground_remastered.mp3.ogg
+   -> user_login_1.ogg from https://opengameart.org/sites/default/files/battleground_remastered.mp3
+https://opengameart.org/node/59768 | User login | Emma_MA | license: &nbsp; CC0 | cc0only=True | files=5
+   -> user_login.ogg from https://opengameart.org/sites/default/files/QaziJamJam.mp3
+   -> user_login_1.ogg from https://opengameart.org/sites/default/files/QaziJamJam.wav
+https://opengameart.org/node/73591 | User login | skrjablin | license: &nbsp; CC0 | cc0only=True | files=5
+   -> user_login.ogg from https://opengameart.org/sites/default/files/audio_preview/the_final_battle_0.ogg.mp3
+   !! https://opengameart.org/sites/default/files/styles/audio_with_background/public/audio_preview/the_final_battle_0.ogg HTTP Error 404: Not Found
+https://opengameart.org/content/a-legend-will-rise-orchestral | User login | CodeManu | license: &nbsp; CC0 | cc0only=True | files=5
+   -> user_login.ogg from https://opengameart.org/sites/default/files/A%20Legend%20Will%20Rise.mp3
+   -> user_login_1.ogg from https://opengameart.org/sites/default/files/Magic%20Strings%20-%20A%20Legend%20Will%20Rise.mp3
+https://opengameart.org/content/epic-endgame-cinematic | User login | cynicmusic | license: &nbsp; CC0 | cc0only=True | files=5
+   -> user_login.ogg from https://opengameart.org/sites/default/files/ChoirChordsBassMaster.mp3
+   -> user_login_1.ogg from https://opengameart.org/sites/default/files/ChoirChordsBassMaster.wav
+https://opengameart.org/content/dramatic-boss-encounter | User login | cynicmusic | license: &nbsp; CC0 | cc0only=True | files=5
+   -> user_login.ogg from https://opengameart.org/sites/default/files/Heavy%20Concept%20A%20Bass%20Master.mp3
+   -> user_login_1.ogg from https://opengameart.org/sites/default/files/Heavy%20Concept%20A%20Bass%20Master.wav

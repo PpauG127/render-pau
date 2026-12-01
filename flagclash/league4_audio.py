@@ -83,7 +83,7 @@ def applause(t0, dur, dens=260, g=0.05):
         ln = int(0.018 * SR); c = hp(lp(rng.standard_normal(ln), 5000 + 3000 * rng.random()), 700) * np.exp(-np.arange(ln) / SR * 260)
         i = int(tt * SR)
         if 0 <= i < L - ln: fx[i:i + ln] += c * g * env * (0.4 + 0.6 * rng.random())
-applause(0.0, 2.4); applause(8.1, 2.8, 320, 0.06)
+applause(0.0, 2.4); applause(12.9, 2.9, 320, 0.06)
 ir_n = int(1.5 * SR); ir = lp(rng.standard_normal(ir_n), 4000) * np.exp(-np.arange(ir_n) / SR * 3.5); ir /= np.sqrt(np.sum(ir ** 2))
 fx = fx + fftconvolve(fx, ir)[:L] * 0.2
 # voz de la Tierra (comentarista): cada frase en su momento, sin solaparse; la música baja mientras habla
@@ -91,8 +91,9 @@ voice = np.zeros(L, np.float32); duck = np.ones(L, np.float32)
 HERE = os.path.dirname(os.path.abspath(__file__)) + '/'
 if os.path.exists(HERE + 'voice_lines.json') and os.path.exists('league4_voice.json'):
     VL = json.load(open(HERE + 'voice_lines.json'))['lines']; TL = json.load(open('league4_voice.json')); cache = {}; last = 0
-    for i, (t, _) in enumerate(TL):
-        v = VL.get(str(i))
+    seen = {}
+    for i, (t, x) in enumerate(TL):
+        seen[x] = seen.get(x, 0) + 1; v = VL.get(f'{x}#{seen[x]}')
         if not v: continue
         f, a, b = v
         if f not in cache:
@@ -102,7 +103,7 @@ if os.path.exists(HERE + 'voice_lines.json') and os.path.exists('league4_voice.j
         t0 = max(t, last + 0.05); i0 = int(t0 * SR)
         if i0 + n < L: voice[i0:i0 + n] += c; duck[max(0, i0 - int(0.1 * SR)):i0 + n + int(0.2 * SR)] = 0.45; last = t0 + n / SR
     k = int(0.15 * SR); duck = np.convolve(duck, np.ones(k) / k, 'same').astype(np.float32)
-    print('voz: frases', sum(1 for i in range(len(TL)) if str(i) in VL))
+    print('voz: frases', len(VL))
 mix = music * 0.45 * duck[:, None] + fx[:, None] + (voice * 2.2)[:, None]
 mix = mix[: int(D * SR)]
 mix = np.tanh(mix * 1.1); mix = mix / np.max(np.abs(mix)) * 0.9

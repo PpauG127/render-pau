@@ -222,8 +222,6 @@ function trackScene(G, st) {
   if (Lv.length > 1) {
     w += `<polygon points="${pl(Lv)} ${pl(Rv.slice().reverse())}" fill="#e0f2fe"/>`;
     for (const m of T.muds) if (vis(m.y0, m.y1)) { const ml = T.L.filter(p => p[1] > m.y0 && p[1] < m.y1), mr = T.R.filter(p => p[1] > m.y0 && p[1] < m.y1); w += `<polygon points="${pl(ml)} ${pl(mr.slice().reverse())}" fill="#a855f7" opacity="0.75"/>`; for (let k = 0; k < 10; k++) { const yy = m.y0 + 20 + k * 16, xx = T.cx(yy) + Math.sin(k * 2.3) * T.hw(yy) * 0.6; w += `<circle cx="${f1(xx)}" cy="${f1(yy)}" r="${f1(8 + 4 * Math.sin(st * 4 + k))}" fill="#d8b4fe"/>`; } w += txt(T.cx(m.y0 + 75), m.y0 + 85, 'SLIME', 34, '#fff', 'middle', 800, ' opacity="0.9"'); }
-    // línea central discontinua
-    const C = []; for (let y = Math.max(T.Y0 + 300, y0); y < Math.min(T.FINY, y1); y += 25) C.push([T.cx(y), y]); if (C.length > 1) w += `<polyline points="${pl(C)}" fill="none" stroke="#38bdf8" stroke-width="5" stroke-dasharray="30 30" opacity="0.5"/>`;
     // meta y zona segura
     if (vis(T.FINY - 40, T.END)) { const fl_ = T.L.filter(p => p[1] >= T.FINY), fr_ = T.R.filter(p => p[1] >= T.FINY); w += `<polygon points="${pl(fl_)} ${pl(fr_.slice().reverse())}" fill="${GREEN}" opacity="0.28"/>`; const hwF = T.hw(T.FINY), xc = T.cx(T.FINY); for (let k = 0; k < 14; k++) for (let r = 0; r < 2; r++) w += `<rect x="${f1(xc - hwF + k * hwF / 7)}" y="${f1(T.FINY - 24 + r * 12)}" width="${f1(hwF / 7)}" height="12" fill="${(k + r) % 2 ? '#111' : '#fff'}"/>`; w += txt(T.cx(T.FINY + 260), T.FINY + 280, 'SAFE', 64, '#fff', 'middle', 800, ' opacity="0.85"'); }
     // muros con bordillo rojo/blanco
@@ -237,7 +235,7 @@ function trackScene(G, st) {
   for (const p of T.bumpers) if (vis(p.y - 40, p.y + 40)) { const pu = 1 + 0.08 * Math.sin(st * 9 + p.x); w += `<circle cx="${f1(p.x)}" cy="${f1(p.y)}" r="${f1(p.r * pu + 6)}" fill="#be185d" stroke="#0f172a" stroke-width="4"/><circle cx="${f1(p.x)}" cy="${f1(p.y)}" r="${f1(p.r * pu - 4)}" fill="#f472b6"/><circle cx="${f1(p.x)}" cy="${f1(p.y)}" r="${f1(p.r * 0.35)}" fill="#fff" opacity="0.85"/>`; }
   for (const sp of T.spinners) { if (!vis(sp.cy - 110, sp.cy + 110)) continue; const a = ((sp.ph + sp.w * st) % (2 * Math.PI) + 2 * Math.PI) % (2 * Math.PI), ca = Math.cos(a) * sp.len / 2, sa = Math.sin(a) * sp.len / 2; w += `<line x1="${f1(sp.cx - ca)}" y1="${f1(sp.cy - sa)}" x2="${f1(sp.cx + ca)}" y2="${f1(sp.cy + sa)}" stroke="#0f172a" stroke-width="24" stroke-linecap="round"/><line x1="${f1(sp.cx - ca)}" y1="${f1(sp.cy - sa)}" x2="${f1(sp.cx + ca)}" y2="${f1(sp.cy + sa)}" stroke="#fb923c" stroke-width="14" stroke-linecap="round"/><circle cx="${f1(sp.cx)}" cy="${f1(sp.cy)}" r="12" fill="#fff" stroke="#0f172a" stroke-width="4"/>`; }
   const glow = new Set(S.ev.filter(e => e.type === 'elim' && e.t > st && e.t - 0.7 <= st).map(e => e.ball));
-  fr.forEach(([x, y, al, fin, hold], k) => { if (hold || !al) return; const yy = y - camY; if (!ok(x, yy, 60)) return; const id = S.ids[k]; if (glow.has(id)) w += `<circle cx="${f1(x)}" cy="${f1(y)}" r="${f1(36 + 5 * Math.sin(st * 30))}" fill="#ef4444" opacity="0.6"/>`; if (fin) w += `<circle cx="${f1(x)}" cy="${f1(y)}" r="33" fill="${GREEN}" opacity="0.45"/>`; w += fl(id, 26, x, y); });
+  fr.forEach(([x, y, al, fin, hold], k) => { if (hold || !al) return; const yy = y - camY; if (!ok(x, yy, 60)) return; const id = S.ids[k]; if (glow.has(id)) w += `<circle cx="${f1(x)}" cy="${f1(y)}" r="${f1(36 + 5 * Math.sin(st * 30))}" fill="#ef4444" opacity="0.6"/>`; if (fin) w += `<circle cx="${f1(x)}" cy="${f1(y)}" r="33" fill="${GREEN}" opacity="0.45"/>`; w += `<circle cx="${f1(x + 5)}" cy="${f1(y + 7)}" r="26" fill="#000" opacity="0.25"/>` + fl(id, 26, x, y); });
   g += `<g transform="translate(0,${f1(-camY)})">${w}</g>`;
   // panel ordenado por posición en carrera
   const order = fr.map((p, k) => ({ id: S.ids[k], pg: p[3] ? 100 + (S.ev.find(e => e.type === 'finish' && e.ball === S.ids[k])?.place ? 100 - S.ev.find(e => e.type === 'finish' && e.ball === S.ids[k]).place : 0) : p[4] ? -1 : G4.trackProgress(p[0], p[1]) })).sort((a, b) => b.pg - a.pg).map(o => o.id);
@@ -354,18 +352,18 @@ for (const sg of SEG) {
     if (es.length && es[0].t > 6) say(t0 + Math.min(es[0].t - 3, 2 + cr() * 3), ...SAFE[Math.floor(cr() * SAFE.length)]);
     for (const e of es) { const [mm, tt] = BYE[Math.floor(cr() * BYE.length)]; say(t0 + e.t + 0.15, mm, tt.replace('{c}', TEAMS[e.ball][1])); }
     say(t0 + G.sim.endT + 0.6, cr() < 0.5 ? 'laugh' : 'cry', cr() < 0.5 ? 'Brutal!' : 'Pack your bags!', 2.0); }
-  if (sg.type === 'elim') say(sg.t0 + 0.8, cr() < 0.5 ? 'sad' : 'smug', '', 3);
+  if (sg.type === 'elim') { const G = GAMES[sg.gi], nx = GAMES[sg.gi + 1], cap = w => w.charAt(0) + w.slice(1).toLowerCase(); say(sg.t0 + 0.8, cr() < 0.5 ? 'sad' : 'smug', `Only ${G.sim.survivors.length} countries left!`, 2.6); if (nx) say(sg.t0 + 4.4, nx.key === 'duel' ? 'scream' : 'evil', nx.key === 'duel' ? 'Next: THE FINAL!!' : `Next up: ${nx.name.split(' ').map(cap).join(' ')}!`, 2.6); }
   if (sg.type === 'champ' || sg === SEG[SEG.length - 1]) say(sg.t0 + 1.0, 'love', 'Comment your country!', 6);
 }
 // relleno: si hay más de 7 s sin hablar durante un juego, comenta algo de un país vivo (en la carrera, quién lidera)
-const FILL = [['hype', 'Go {c}, go!'], ['gasp', 'Look at {c}!'], ['nervous', '{c} is in danger!'], ['laugh', '{c} is flying!'], ['think', 'Hmm... {c}?'], ['proud', 'USA looking strong!'], ['scared', 'India, watch out!'], ['dizzy', 'So much chaos!']];
-for (const sg of SEG) { if (sg.type !== 'play') continue; const G = GAMES[sg.gi]; if (G.key === 'duel') continue; const t0 = sg.t0 + PRE, S = G.sim;
-  for (let t = t0 + 3; t < t0 + S.endT - 2; t += 0.5) { const near = COMM.some(c => Math.abs(c.t - t) < 6.5); if (near) continue;
-    const st = t - t0, fr = S.frames[clamp(Math.floor(st * FPS), 0, S.frames.length - 1)], alive = S.ids.filter((id, k) => fr[k][2] && !(fr[k][3]));
+const FILL = [['hype', 'Nobody can stop {c}!'], ['gasp', 'Did you see that, {c}?!'], ['nervous', 'Careful {c}, careful!'], ['laugh', '{c} is having fun!'], ['scared', 'I can’t watch this!'], ['evil', 'Somebody is going home...'], ['think', 'My money is on {c}!'], ['proud', 'What a move by {c}!'], ['shock', 'That was SO close!'], ['hype', 'Comment who you support!'], ['dizzy', 'My head is spinning!'], ['wink', '{c} knows what to do!'], ['hype', 'Go {c}, go!'], ['gasp', 'Look at {c}!'], ['nervous', '{c} is in danger!'], ['laugh', '{c} is flying!'], ['think', 'Hmm... {c}?'], ['proud', 'USA looking strong!'], ['scared', 'India, watch out!'], ['dizzy', 'So much chaos!']];
+for (const sg of SEG) { if (sg.type !== 'play') continue; const G = GAMES[sg.gi]; const t0 = sg.t0 + PRE, S = G.sim; if (G.key === 'duel') { const DL = [['nervous', 'My heart can’t take this!'], ['hype', 'Come on, USA!'], ['gasp', 'India is SO good!'], ['scared', 'Who wins this?!'], ['think', 'Every point counts!']]; let q = 0; for (let t = t0 + 2; t < t0 + S.endT - 1; t += 0.5) { if (COMM.some(c => Math.abs(c.t - t) < 3.4)) continue; const [m, x] = DL[q++ % DL.length]; COMM.push({ t, face: F[m][q % 2], text: x, dur: 2.0 }); COMM.sort((a, b) => a.t - b.t); } continue; }
+  for (let t = t0 + 3; t < t0 + S.endT - 2; t += 0.5) { const near = COMM.some(c => Math.abs(c.t - t) < 3.4); if (near) continue;
+    const st = t - t0, fr = S.frames[clamp(Math.floor(st * FPS), 0, S.frames.length - 1)], alive0 = S.ids.filter((id, k) => Array.isArray(fr) && Array.isArray(fr[k]) && fr[k][2] && !fr[k][3]), alive = alive0.length ? alive0 : S.survivors;
     let mood, text;
     if (G.key === 'track' && cr() < 0.6) { let best = -1, bi = 0; fr.forEach((p, k) => { if (p[2] && !p[3]) { const pg = G4.trackProgress(p[0], p[1]); if (pg > best) { best = pg; bi = k; } } }); mood = 'hype'; text = `${TEAMS[S.ids[bi]][1]} leads!`; }
     else { const [m, tx] = FILL[Math.floor(cr() * FILL.length)]; mood = m; text = tx.replace('{c}', TEAMS[alive[Math.floor(cr() * alive.length)] ?? 0][1]); }
-    COMM.push({ t, face: F[mood][cr() < 0.5 ? 0 : 1], text, dur: 2.2 }); } }
+    COMM.push({ t, face: F[mood][cr() < 0.5 ? 0 : 1], text, dur: 2.2 }); COMM.sort((a, b) => a.t - b.t); } }
 COMM.sort((a, b) => a.t - b.t);
 const wrap = s => { if (s.length <= 18) return [s]; const w = s.split(' '); let a = '', i = 0; while (i < w.length && (a + ' ' + w[i]).trim().length <= Math.ceil(s.length / 2) + 2) a = (a + ' ' + w[i++]).trim(); return [a, w.slice(i).join(' ')]; };
 // accesorios de streamer (auriculares + micro de diadema) alrededor de la bola de radio R centrada en 0,0
@@ -391,9 +389,10 @@ function earth(time, sgType) {
   g += `<rect x="${X}" y="${Y}" width="${Wc}" height="${Hc}" rx="18" fill="none" stroke="#facc15" stroke-width="6"/>`;
   g += `<rect x="${X + 14}" y="${Y + 14}" width="78" height="30" rx="7" fill="#dc2626"/><circle cx="${X + 30}" cy="${Y + 29}" r="6" fill="#fff" opacity="${Math.sin(time * 6) > 0 ? 1 : 0.3}"/>${txt(X + 62, Y + 38, 'LIVE', 22, '#fff', 'middle', 800)}`;
   g += `<rect x="${X + Wc / 2 - 70}" y="${Y + Hc - 20}" width="140" height="38" rx="10" fill="#facc15" stroke="#111" stroke-width="4"/>${txt(X + Wc / 2, Y + Hc + 9, 'EARTH', 26, '#111', 'middle', 800)}`;
-  if (cur && cur.text && d < cur.dur && sgType !== 'elim' && sgType !== 'champion') {
-    const k = easeOutBack(clamp(d / 0.22)), o = clamp((cur.dur - d) / 0.2), L = wrap(cur.text), bw = Math.max(...L.map(l => l.length)) * 21 + 60, bh = 34 + L.length * 44, ax = X - 10, ay = Y + Hc * 0.45, bx = ax - 24 - bw, by = ay - bh / 2;
-    g += `<g opacity="${f1(Math.max(0.01, o))}" transform="translate(${ax},${ay}) scale(${sc(k)}) translate(${-ax},${-ay})"><path d="M${bx + bw - 6},${f1(ay - 16)} L${ax},${ay} L${bx + bw - 6},${f1(ay + 14)}Z" fill="#fff" stroke="#111" stroke-width="5" stroke-linejoin="round"/><rect x="${f1(bx)}" y="${f1(by)}" width="${f1(bw)}" height="${f1(bh)}" rx="26" fill="#fff" stroke="#111" stroke-width="5"/><rect x="${f1(bx + bw - 14)}" y="${f1(ay - 13)}" width="14" height="26" fill="#fff"/>`;
+  if (sgType === 'elim') g = `<g transform="translate(${W - 20},${H - 8}) scale(0.5) translate(${-(X + Wc)},${-(Y + Hc + 22)})">${g}</g>`;
+  if (cur && cur.text && d < cur.dur && sgType !== 'champion') {
+    const k = easeOutBack(clamp(d / 0.22)), o = clamp((cur.dur - d) / 0.2), L = wrap(cur.text), bw = Math.max(...L.map(l => l.length)) * 21 + 60, bh = 34 + L.length * 44, ax = X - 10, ay = Y + Hc * 0.45, top = sgType === 'elim', bx = top ? W - 40 - bw : ax - 24 - bw, by = top ? 28 : ay - bh / 2;
+    g += `<g opacity="${f1(Math.max(0.01, o))}" transform="translate(${ax},${ay}) scale(${sc(k)}) translate(${-ax},${-ay})">${top ? '' : `<path d="M${bx + bw - 6},${f1(ay - 16)} L${ax},${ay} L${bx + bw - 6},${f1(ay + 14)}Z" fill="#fff" stroke="#111" stroke-width="5" stroke-linejoin="round"/>`}<rect x="${f1(bx)}" y="${f1(by)}" width="${f1(bw)}" height="${f1(bh)}" rx="26" fill="#fff" stroke="#111" stroke-width="5"/>${top ? '' : `<rect x="${f1(bx + bw - 14)}" y="${f1(ay - 13)}" width="14" height="26" fill="#fff"/>`}`;
     L.forEach((l, i) => g += txt(bx + bw / 2, by + 56 + i * 44, l, 36, '#111', 'middle', 700));
     g += '</g>';
   }

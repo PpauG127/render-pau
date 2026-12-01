@@ -65,9 +65,9 @@ function panel(G, st, tagFn, order) {
   const ids = order || G.sim.ids, dead = outBy(G, st), need = G.sim.out.length;
   const alive = ids.filter(i => !dead.has(i)), gone = G.sim.out.filter(i => dead.has(i)), rows = [...alive, ...gone];
   let g = `<rect x="24" y="30" width="452" height="76" rx="20" fill="${G.col}"/>${txt(250, 82, G.name, G.name.length > 13 ? 34 : 42, G.key === 'duel' ? '#111' : '#fff', 'middle')}`;
-  const two = rows.length > 13, rh = two ? Math.min(54, 900 / Math.ceil(rows.length / 2)) : 64, colW = two ? 222 : 452;
+  const two = rows.length > 8, rh = two ? Math.min(54, 580 / Math.ceil(rows.length / 2)) : 64, colW = two ? 222 : 452;
   g += `<rect x="24" y="120" width="452" height="${f1((two ? Math.ceil(rows.length / 2) : rows.length) * rh + 20)}" rx="20" fill="#000" opacity="0.5"/>`;
-  rows.forEach((i, k) => { const c = two ? k % 2 : 0, r = two ? Math.floor(k / 2) : k, x = 34 + c * colW, y = 150 + r * rh, isOut = dead.has(i), nm = TEAMS[i][1]; const fs_ = two ? 20 : 28; g += `<g opacity="${isOut ? 0.35 : 1}">${fl(i, two ? 17 : 22, x + 24, y, '#fff', 2)}${txt(x + 50, y + fs_ * 0.36, two && nm.length > 10 ? nm.slice(0, 9) + '.' : nm, fs_, '#fff', 'start', 700)}${isOut ? `<line x1="${x + 8}" y1="${y}" x2="${x + colW - 16}" y2="${y}" stroke="#ef4444" stroke-width="3"/>` : tagFn ? txt(x + colW - 18, y + fs_ * 0.36, tagFn(i), fs_, '#facc15', 'end') : ''}</g>`; });
+  rows.forEach((i, k) => { const c = two ? k % 2 : 0, r = two ? Math.floor(k / 2) : k, x = 34 + c * colW, y = 150 + r * rh, isOut = dead.has(i), nm = TEAMS[i][1]; const fs_ = two ? Math.min(20, rh * 0.52) : 28; g += `<g opacity="${isOut ? 0.35 : 1}">${fl(i, two ? Math.min(17, rh * 0.42) : 22, x + 24, y, '#fff', 2)}${txt(x + 50, y + fs_ * 0.36, two && nm.length > 10 ? nm.slice(0, 9) + '.' : nm, fs_, '#fff', 'start', 700)}${isOut ? `<line x1="${x + 8}" y1="${y}" x2="${x + colW - 16}" y2="${y}" stroke="#ef4444" stroke-width="3"/>` : tagFn ? txt(x + colW - 18, y + fs_ * 0.36, tagFn(i), fs_, '#facc15', 'end') : ''}</g>`; });
   // marcador de eliminados
   g += `<rect x="1430" y="30" width="460" height="76" rx="20" fill="#000" opacity="0.6"/>${txt(1500, 82, 'OUT', 34, '#f87171', 'middle')}`;
   for (let k = 0; k < need; k++) g += `<circle cx="${1570 + k * 52}" cy="68" r="19" fill="${k < dead.size ? '#ef4444' : '#374151'}" stroke="#fff" stroke-width="3"/>${k < dead.size ? txt(1570 + k * 52, 79, '✕', 26, '#fff', 'middle') : ''}`;
@@ -370,7 +370,7 @@ const wrap = s => { if (s.length <= 18) return [s]; const w = s.split(' '); let 
 const headset = R => `<path d="M${-R * 0.98},${-R * 0.05} A${R * 1.02},${R * 1.1} 0 0 1 ${R * 0.98},${-R * 0.05}" fill="none" stroke="#111" stroke-width="${R * 0.2}" stroke-linecap="round"/><path d="M${-R * 0.98},${-R * 0.05} A${R * 1.02},${R * 1.1} 0 0 1 ${R * 0.98},${-R * 0.05}" fill="none" stroke="#ef4444" stroke-width="${R * 0.07}" stroke-linecap="round"/>`
   + [-1, 1].map(sx => `<rect x="${f1(sx * R * 0.98 - R * 0.2)}" y="${f1(-R * 0.36)}" width="${f1(R * 0.4)}" height="${f1(R * 0.7)}" rx="${f1(R * 0.16)}" fill="#111"/><rect x="${f1(sx * R * 0.98 - R * 0.12)}" y="${f1(-R * 0.26)}" width="${f1(R * 0.24)}" height="${f1(R * 0.5)}" rx="${f1(R * 0.1)}" fill="#ef4444"/>`).join('')
   + `<path d="M${-R * 0.95},${R * 0.2} Q${-R * 0.85},${R * 0.75} ${-R * 0.3},${R * 0.62}" fill="none" stroke="#111" stroke-width="${R * 0.07}" stroke-linecap="round"/><circle cx="${-R * 0.27}" cy="${R * 0.61}" r="${R * 0.11}" fill="#1f2937" stroke="#111" stroke-width="${R * 0.03}"/>`;
-const CAM = { x: 1540, y: 700, w: 350, h: 290 };
+const CAM = { x: 24, y: 748, w: 452, h: 300 };
 function earth(time, sgType) {
   if (sgType === 'open') return '';
   let cur = null; for (const c of COMM) { if (c.t <= time) cur = c; else break; }

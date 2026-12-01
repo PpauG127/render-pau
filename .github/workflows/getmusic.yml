@@ -10,12 +10,12 @@ jobs:
       - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null
       - name: download CC0 tracks
         run: |
-          mkdir -p fc_music
+          rm -rf fc_music; mkdir -p fc_music
           python3 - <<'PY'
           import re, urllib.request, urllib.parse, subprocess, os, html
-          pages = ['https://opengameart.org/content/battle-theme-0', 'https://opengameart.org/node/158915', 'https://opengameart.org/node/114717', 'https://opengameart.org/node/59768', 'https://opengameart.org/node/73591', 'https://opengameart.org/content/a-legend-will-rise-orchestral', 'https://opengameart.org/content/epic-endgame-cinematic', 'https://opengameart.org/content/dramatic-boss-encounter']
+          pages = [('battle_wolfgang', 'https://opengameart.org/content/battle-theme-0'), ('massive_hunt', 'https://opengameart.org/node/158915'), ('battleground', 'https://opengameart.org/node/114717'), ('legend_will_rise', 'https://opengameart.org/content/a-legend-will-rise-orchestral'), ('epic_endgame', 'https://opengameart.org/content/epic-endgame-cinematic'), ('dramatic_boss', 'https://opengameart.org/content/dramatic-boss-encounter')]
           log = []
-          for p in pages:
+          for slug, p in pages:
               try:
                   h = urllib.request.urlopen(urllib.request.Request(p, headers={'User-Agent': 'Mozilla/5.0'}), timeout=60).read().decode('utf8', 'ignore')
               except Exception as e:
@@ -27,10 +27,11 @@ jobs:
               lictxt = ' '.join(lictxt.split())
               cc0 = 'CC0' in lictxt and all(x not in lictxt for x in ['CC-BY', 'GPL', 'OGA-BY'])
               files = sorted(set(re.findall(r'https://opengameart\.org/sites/default/files/[^"\']+\.(?:ogg|mp3|wav)', h)))
-              log.append(f'{p} | {title} | {author} | license: {lictxt} | cc0only={cc0} | files={len(files)}')
+              log.append(f'{slug} | {p} | {author} | license: {lictxt} | cc0only={cc0} | files={len(files)}')
               if not cc0: continue
-              for k, f in enumerate(files[:2]):
-                  name = re.sub(r'[^a-z0-9]+', '_', (title + ('_' + str(k) if k else '')).lower()).strip('_') + '.ogg'
+              files = [f for f in files if 'audio_preview' not in f and '/styles/' not in f]; files.sort(key=lambda f: (not f.endswith('.mp3'), not f.endswith('.ogg'), f))
+              for k, f in enumerate(files[:1]):
+                  name = slug + '.ogg'
                   u = html.unescape(f); u = 'https://opengameart.org' + urllib.parse.quote(urllib.parse.unquote(u.split('opengameart.org', 1)[1]))
                   try: raw = urllib.request.urlopen(urllib.request.Request(u, headers={'User-Agent': 'Mozilla/5.0'}), timeout=120).read()
                   except Exception as e: log.append(f'   !! {u} {e}'); continue

@@ -23,6 +23,11 @@ export function buildChain(log = true) {
       const lab = new Map(ids3.map(i => [i, i])); sp.out.forEach((a, i) => { const b = F.out[i]; if (a === b) return; const ka = [...lab].find(([, v]) => v === a)[0], kb = [...lab].find(([, v]) => v === b)[0]; lab.set(ka, b); lab.set(kb, a); });
       relabel(sp, lab); sp.survivors = F.survivors.slice(); res[fi] = { key: 'spikes', r: sp };
       if (log) console.log('spikes', ids3.length, '->', sp.survivors.length, sp.endT.toFixed(1), 'out:', sp.out.map(i => G.TEAMS[i][1]).join(',')); } }
+  // 3) Argentina y México (mucha audiencia) no caen al principio: se intercambian con países que caen tarde
+  for (const [code, gi] of [['mx', 8], ['ar', 7]]) { const C = G.TEAMS.findIndex(t => t[0] === code); const g0 = res.findIndex(x => x.r.out.includes(C)); if (g0 < 0 || g0 >= gi) continue;
+    const X = res[gi].r.out.find(i => i !== US && i !== IN && i !== ES && !res.slice(0, gi).some(x => x.r.out.includes(i))); if (X === undefined) continue;
+    const m = new Map([[C, X], [X, C]]); for (let k = 0; k <= gi; k++) relabel(res[k].r, m);
+    if (log) console.log('swap', G.TEAMS[C][1], '<->', G.TEAMS[X][1], 'rondas 1..' + (gi + 1)); }
   let d = null;
   for (let s = 1; s < 3000 && !d; s++) { const x = G.simDuel([US, IN], s * 13); const sc = x.extra.score, diff = sc[US] - sc[IN]; const leadIndia = x.extra.shots.some(q => q.sc[IN] > q.sc[US]); const tieLate = x.extra.shots.slice(-4).some(q => q.sc[IN] === q.sc[US] || q.sc[IN] > q.sc[US]); if (diff >= 1 && diff <= 2 && leadIndia && tieLate) d = x; }
   if (!d) throw new Error('sin duelo');

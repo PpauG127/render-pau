@@ -116,7 +116,7 @@ if os.path.exists(HERE + 'voice_lines.json') and os.path.exists('league4_voice.j
             y = np.frombuffer(raw, np.int16).astype(np.float32) / 32768; y = hp(y, 90).astype(np.float32)
             env = np.convolve(np.abs(y), np.ones(int(0.01 * SR)) / int(0.01 * SR), 'same'); thr = np.percentile(env[env > 1e-3], 60); g = np.where(env > thr, (np.maximum(env, 1e-6) / thr) ** (1 / 3.0 - 1), 1.0)   # compresor 3:1
             y = y * g; act = np.abs(y) > 1e-3; cache[f] = y / max(np.sqrt(np.mean(y[act] ** 2)), 1e-4) * 0.16
-        c = cache[f][int(a * SR):int(b * SR)].copy(); n = len(c); fd = int(0.02 * SR); c[:fd] *= np.linspace(0, 1, fd); c[-fd:] *= np.linspace(1, 0, fd)
+        c = cache[f][int(a * SR):int(b * SR)].copy(); n = len(c); fd = int(0.015 * SR); c[:fd] *= np.linspace(0, 1, fd); fo = int(0.09 * SR); c[-fo:] *= np.linspace(1, 0, fo) ** 2
         t0 = max(t, last + 0.05); i0 = int(t0 * SR)
         if i0 + n < L: voice[i0:i0 + n] += c; duck[max(0, i0 - int(0.1 * SR)):i0 + n + int(0.2 * SR)] = 0.32; last = t0 + n / SR
     k = int(0.15 * SR); duck = np.convolve(duck, np.ones(k) / k, 'same').astype(np.float32)

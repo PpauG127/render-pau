@@ -391,4 +391,41 @@ export function simTrack(ids, keep, seed, BR = 24) {
   for (const e of ev) if (e.type === 'bumper' && !e.t) e.t = 0;
   return done(ids, out, frames, ev, endT);
 }
-export const BRS = { laser: 26, funnel: 26, bomb: 32, hill: 28, floor: 31, spinner: 34, royale: 31, rings: 25, race: 24, track: 24 };
+
+// ===== 13. SPIKE RAIN: caen pinchos del cielo (aviso rojo antes), las bolas ruedan para esquivarlos =====
+export const SPK = { X1: 520, X2: 1880, FY: 940, TOP: 130, G: 3000, BR: 21 };
+export const spikeY = (sp, t) => t < sp.tf ? SPK.TOP : Math.min(SPK.FY - 45, SPK.TOP + 0.5 * SPK.G * (t - sp.tf) ** 2);
+export function simSpikes(ids, keep, seed, BR = SPK.BR) {
+  const rnd = RNG(seed), SUB = 8, DT = 1 / FPS / SUB, n = ids.length, P = SPK;
+  const balls = ids.map((id, k) => ({ id, x: P.X1 + 60 + (k + 0.5) * (P.X2 - P.X1 - 120) / n + (rnd() - 0.5) * 10, y: P.FY - BR - 40 - rnd() * 120, vx: 0, vy: 0, tx: P.X1 + 80 + rnd() * (P.X2 - P.X1 - 160), alive: true, react: 0.1 + rnd() * 0.3 }));
+  const spikes = [], frames = [], ev = [], out = []; let endT = null, next = 1.2;
+  for (let f = 0; f < 120 * FPS && endT === null; f++) {
+    for (let s = 0; s < SUB && endT === null; s++) {
+      const t = f / FPS + s * DT;
+      if (t >= next) { const al = balls.filter(b => b.alive), aim = al[Math.floor(rnd() * al.length)], x = rnd() < 0.35 && aim ? clamp(aim.x + (rnd() - 0.5) * 140, P.X1 + 30, P.X2 - 30) : P.X1 + 30 + rnd() * (P.X2 - P.X1 - 60);
+        const warn = Math.max(0.65, 1.35 - t * 0.02); spikes.push({ x, t0: t, tf: t + warn, tl: null }); ev.push({ t, type: 'warn' }); next = t + Math.max(0.28, 1.25 - t * 0.03) * (0.7 + rnd() * 0.6); }
+      for (const sp of spikes) if (sp.tl === null && t > sp.tf && spikeY(sp, t) >= P.FY - 45) { sp.tl = t; ev.push({ t, type: 'spike' }); }
+      for (const b of balls) { if (!b.alive) continue;
+        // esquivar: si hay un aviso cerca y ya ha reaccionado, rodar hacia el lado libre
+        const thr = spikes.filter(sp => sp.tl === null && t > sp.t0 + b.react && Math.abs(sp.x - b.x) < 120);
+        if (thr.length) { const sp = thr[0], dir = b.x >= sp.x ? 1 : -1; b.tx = clamp(b.x + dir * (170 + rnd() * 60), P.X1 + BR, P.X2 - BR); if (Math.abs(b.vx) < 120 && Math.abs(b.vy) < 60 && t > sp.t0 + b.react + 0.2 && !b.jumped) { b.vy = -620 - rnd() * 120; b.vx += dir * 260; b.jumped = sp; ev.push({ t, type: 'hop' }); } }
+        if (b.jumped && b.jumped.tl !== null) b.jumped = null;
+        else if (Math.abs(b.tx - b.x) < 20 && rnd() < 0.02) b.tx = P.X1 + 80 + rnd() * (P.X2 - P.X1 - 160);
+        const onG = b.y >= P.FY - BR - 1 || Math.abs(b.vy) < 60;
+        if (onG) { b.vx += clamp((b.tx - b.x) * 6 - b.vx * 2.2, -1400, 1400) * DT; }
+        b.vy += 1500 * DT; b.x += b.vx * DT; b.y += b.vy * DT;
+        if (b.y > P.FY - BR) { b.y = P.FY - BR; b.vy = b.vy > 200 ? -b.vy * 0.45 : 0; }
+        if (b.x < P.X1 + BR) { b.x = P.X1 + BR; b.vx = Math.abs(b.vx) * 0.6; } if (b.x > P.X2 - BR) { b.x = P.X2 - BR; b.vx = -Math.abs(b.vx) * 0.6; }
+        for (const sp of spikes) { if (t < sp.tf || (sp.tl !== null && t > sp.tl + 0.05)) continue; const y = spikeY(sp, t); if (b.y > y - 45 - BR && b.y < y + 45 + BR && Math.abs(b.x - sp.x) < BR + 6 && b.y + 0 > y - 45) {
+          b.alive = false; out.push(b.id); ev.push({ t, type: 'elim', ball: b.id, x: b.x, y: b.y }); break; } }
+      }
+      pairs(balls.filter(b => b.alive), BR, 0.5);
+      if (out.length >= n - keep && endT === null) endT = t + 0.9;
+    }
+    frames.push(balls.map(b => [b.x, b.y, b.alive]));
+  }
+  // si mueren de más en el mismo instante, nos quedamos con los primeros
+  return done(ids, out.slice(0, n - keep), frames, ev.filter(e => e.type !== 'elim' || out.slice(0, n - keep).includes(e.ball)), endT, { spikes });
+}
+
+export const BRS = { spikes: 21,  laser: 26, funnel: 26, bomb: 32, hill: 28, floor: 31, spinner: 34, royale: 31, rings: 25, race: 24, track: 24 };

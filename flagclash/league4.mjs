@@ -13,8 +13,8 @@ const txt = (x, y, s, size, fill = '#fff', anchor = 'start', weight = 800, extra
 const stroked = (x, y, s, size, fill, anchor = 'middle', sw = 10) => txt(x, y, s, size, 'none', anchor, 800, `stroke="#000" stroke-width="${sw}" stroke-linejoin="round"`) + txt(x, y, s, size, fill, anchor);
 let CUR_ROT = null;   // giro de rodadura de cada bola (solo juegos de vista lateral)
 const fl = (id, r, x, y, stroke = '#fff', sw = 3) => { const a = CUR_ROT && r >= 23.5 ? CUR_ROT.get(id) : undefined; return `<g transform="translate(${f1(x)},${f1(y)})${a !== undefined ? ` rotate(${f1(a % 360)})` : ''}">${flagCircle(TEAMS[id][0], r, stroke, sw)}</g>`; };
-const ROLL = new Set(['race', 'hill', 'floor']), ROTC = new Map();
-function rotMap(G, st) { if (!ROLL.has(G.key)) return null; let A = ROTC.get(G); const F_ = G.sim.frames, R = { race: 24, hill: 28, floor: 31 }[G.key];
+const ROLL = new Set(['race', 'hill', 'floor', 'spikes']), ROTC = new Map();
+function rotMap(G, st) { if (!ROLL.has(G.key)) return null; let A = ROTC.get(G); const F_ = G.sim.frames, R = { race: 24, hill: 28, floor: 31, spikes: 21 }[G.key];
   if (!A) { A = []; let cur = G.sim.ids.map(() => 0); F_.forEach((fr, f) => { if (f) cur = cur.map((v, k) => { const p = F_[f - 1][k], q = fr[k]; if (!p || !q || !q[2]) return v; const dx = q[0] - p[0]; return Math.abs(dx) < 120 ? v + dx / R * 57.3 : v; }); A.push(cur); }); ROTC.set(G, A); }
   const x = clamp(st * FPS, 0, A.length - 1), i = Math.floor(x), j = Math.min(i + 1, A.length - 1), m = new Map(); G.sim.ids.forEach((id, k) => m.set(id, A[i][k] + (A[j][k] - A[i][k]) * (x - i))); return m; }
 const ok = (x, y, m = 40) => x > -m && x < W + m && y > -m && y < H + m;
@@ -25,6 +25,7 @@ const META = {
   track: { name: 'MARBLE RACE', col: '#f59e0b', bg: '#0b1220', rule: 'Last 4 to the finish go home' },
   laser: { name: 'LASER MAZE', col: '#ef4444', bg: '#1a0508', rule: 'Dodge the lasers' },
   rings: { name: 'ESCAPE THE RINGS', col: '#a855f7', bg: '#170d33', rule: 'Break out to the green zone' },
+  spikes: { name: 'SPIKE RAIN', col: '#ef4444', bg: '#1a0606', rule: 'Dodge the falling spikes' },
   funnel: { name: 'FUNNEL', col: '#06b6d4', bg: '#021a20', rule: "Don't fall in the hole" },
   race: { name: 'PLINKO RACE', col: '#22c55e', bg: '#0d1a2e', rule: 'Last 3 to the finish go home' },
   bomb: { name: 'HOT BOMB', col: '#ef4444', bg: '#1f0505', rule: 'Pass the bomb before it explodes' },
@@ -190,6 +191,19 @@ function floorScene(G, st) {
   fr.forEach(([x, y, al], k) => { if (al && y < H + 40) g += fl(S.ids[k], 31, x, y); });
   return g + burst(S.ev, st) + panel(G, st);
 }
+function spikesScene(G, st) {
+  const P = G4.SPK, fr = sceneFrame(G, st), S = G.sim; let g = bg(G.bg, st, false);
+  g += `<rect x="${P.X1 - 14}" y="${P.TOP - 20}" width="14" height="${P.FY - P.TOP + 20}" fill="#fca5a5" opacity="0.5"/><rect x="${P.X2}" y="${P.TOP - 20}" width="14" height="${P.FY - P.TOP + 20}" fill="#fca5a5" opacity="0.5"/>`;
+  g += `<rect x="${P.X1 - 14}" y="${P.FY}" width="${P.X2 - P.X1 + 28}" height="40" rx="8" fill="${GREEN}"/><rect x="${P.X1 - 14}" y="${P.FY + 40}" width="${P.X2 - P.X1 + 28}" height="${H - P.FY - 40}" fill="#052e16"/>`;
+  g += `<rect x="${P.X1}" y="${P.TOP - 30}" width="${P.X2 - P.X1}" height="26" fill="#334155"/>`;
+  for (const sp of S.extra.spikes) { if (st < sp.t0 || (sp.tl !== null && st > sp.tl + 0.5)) continue;
+    if (st < sp.tf) { const k = (st - sp.t0) / (sp.tf - sp.t0), bl = Math.floor(st * 12) % 2; g += `<rect x="${f1(sp.x - 26)}" y="${P.TOP}" width="52" height="${P.FY - P.TOP}" fill="#ef4444" opacity="${f1(0.06 + 0.14 * k)}"/><path d="M${f1(sp.x - 22)},${P.TOP + 6} L${f1(sp.x + 22)},${P.TOP + 6} L${f1(sp.x)},${P.TOP + 44}Z" fill="${bl ? '#fde047' : '#ef4444'}"/><ellipse cx="${f1(sp.x)}" cy="${P.FY + 4}" rx="${f1(16 + 20 * k)}" ry="7" fill="#000" opacity="${f1(0.25 + 0.3 * k)}"/>`; continue; }
+    const y = G4.spikeY(sp, st), o = sp.tl !== null ? clamp(1 - (st - sp.tl) / 0.5) : 1;
+    g += `<g opacity="${f1(Math.max(0.01, o))}"><path d="M${f1(sp.x - 18)},${f1(y - 48)} L${f1(sp.x + 18)},${f1(y - 48)} L${f1(sp.x)},${f1(y + 46)}Z" fill="#cbd5e1" stroke="#111" stroke-width="4" stroke-linejoin="round"/><path d="M${f1(sp.x - 4)},${f1(y - 44)} L${f1(sp.x)},${f1(y + 30)}" stroke="#fff" stroke-width="4" opacity="0.7"/></g>`;
+    if (sp.tl !== null && st - sp.tl < 0.3) { const d = st - sp.tl; for (let i = 0; i < 6; i++) { const a = Math.PI + i / 5 * Math.PI; g += `<circle cx="${f1(sp.x + Math.cos(a) * d * 260)}" cy="${f1(P.FY + Math.sin(a) * d * 160)}" r="5" fill="#a3e635" opacity="${f1(1 - d / 0.3)}"/>`; } } }
+  fr.forEach(([x, y, al], k) => { if (al) g += fl(S.ids[k], 24, x, y); });
+  return g + burst(S.ev, st) + panel(G, st);
+}
 function spinnerScene(G, st) {
   const P = G4.SPIN, fr = sceneFrame(G, st), S = G.sim; let g = bg(G.bg, st, false);
   for (let i = 0; i < 60; i++) g += `<circle cx="${(i * 263) % W}" cy="${(i * 517) % H}" r="${1 + i % 3}" fill="#fff" opacity="0.2"/>`;
@@ -250,7 +264,7 @@ function trackScene(G, st) {
   g += panel(G, st, null, order) + `<rect x="900" y="30" width="420" height="76" rx="20" fill="#000" opacity="0.55"/>${txt(1110, 84, `FINISHED ${nFin}/${S.survivors.length}`, 40, GREEN, 'middle')}`;
   return g;
 }
-const SCENE = { track: trackScene, cups: cupsScene, laser: laserScene, rings: ringsScene, funnel: funnelScene, race: raceScene, bomb: bombScene, royale: royaleScene, hill: hillScene, floor: floorScene, spinner: spinnerScene, duel: duelScene };
+const SCENE = { spikes: spikesScene, track: trackScene, cups: cupsScene, laser: laserScene, rings: ringsScene, funnel: funnelScene, race: raceScene, bomb: bombScene, royale: royaleScene, hill: hillScene, floor: floorScene, spinner: spinnerScene, duel: duelScene };
 
 const SLOWK = 0.35;
 GAMES.forEach(G => { const S = G.sim; let tE;
@@ -355,8 +369,14 @@ const EDIR = new URL('./earth/', import.meta.url).pathname;
 const EFACE = Array.from({ length: 41 }, (_, n) => n ? 'data:image/png;base64,' + fs.readFileSync(`${EDIR}e${String(n).padStart(2, '0')}.png`).toString('base64') : '');
 const F = { shock: [1, 21], laugh: [2, 22], hype: [3, 23], angry: [4, 24], cry: [5, 25], nervous: [6, 26], smug: [7, 27], think: [8, 28], scream: [9, 29], sad: [10, 30], love: [11, 31], gasp: [12, 32], evil: [13, 33], confused: [14, 34], bored: [15, 35], proud: [16, 36], scared: [17, 37], yuck: [18, 38], wink: [19, 39], dizzy: [20, 40] };
 const COMM = []; let crng = 7; const cr = () => (crng = (crng * 16807) % 2147483647) / 2147483647;
-const say = (t, mood, text, dur = 3.0) => { const last = COMM[COMM.length - 1]; if (last && (t < last.t + 2.6 || last.text === text)) return; COMM.push({ t, face: F[mood][cr() < 0.5 ? 0 : 1], text, dur }); };
-const INTRO = { track: ['hype', "Marble race time! The last four to cross the line are going home!"], laser: ['evil', "First game: the lasers! Touch one and you're out, so don't get zapped!"], rings: ['think', 'Escape the rings! Stay inside or you are done, it is that simple!'], funnel: ['wink', 'Into the funnel we go! Fall through the hole and say goodbye!'], race: ['hype', 'Plinko race! This one is pure luck and pure chaos!'], bomb: ['evil', "Hot bomb! Whoever is holding it when it explodes is going home!"], royale: ['nervous', 'The lava ring is closing in! Stay away from the edge!'], hill: ['proud', 'Wrecking ball! Stay on the island if you can!'], floor: ['scared', 'The floor is sinking! Stay on the tiles as long as you can!'], spinner: ['dizzy', 'Spinner arena! Only the strongest will survive the spin!'], duel: ['hype', 'This is it, the GRAND FINAL! USA versus INDIA, winner takes it all!'] };
+// frases ya grabadas: se prefieren para no tener que regrabar
+const REC = new Map(), USED = new Map();
+try { for (const k of Object.keys(JSON.parse(fs.readFileSync(new URL('./voice_lines.json', import.meta.url))).lines)) { const x = k.replace(/#\d+$/, ''); REC.set(x, (REC.get(x) || 0) + 1); } } catch (e) {}
+const avail = x => (REC.get(x) || 0) > (USED.get(x) || 0);
+const pick = cands => cands.find(([, x]) => avail(x)) || cands[0];
+const shuf = a => a.map(v => [cr(), v]).sort((p, q) => p[0] - q[0]).map(p => p[1]);
+const say = (t, mood, text, dur = 3.0) => { const last = COMM[COMM.length - 1]; if (last && (t < last.t + 2.6 || last.text === text)) return; COMM.push({ t, face: F[mood][cr() < 0.5 ? 0 : 1], text, dur }); USED.set(text, (USED.get(text) || 0) + 1); };
+const INTRO = { track: ['hype', "Marble race time! The last four to cross the line are going home!"], laser: ['evil', "First game: the lasers! Touch one and you're out, so don't get zapped!"], spikes: ['scared', 'Spike rain! Watch the sky and dodge the spikes, or you are done!'], rings: ['think', 'Escape the rings! Stay inside or you are done, it is that simple!'], funnel: ['wink', 'Into the funnel we go! Fall through the hole and say goodbye!'], race: ['hype', 'Plinko race! This one is pure luck and pure chaos!'], bomb: ['evil', "Hot bomb! Whoever is holding it when it explodes is going home!"], royale: ['nervous', 'The lava ring is closing in! Stay away from the edge!'], hill: ['proud', 'Wrecking ball! Stay on the island if you can!'], floor: ['scared', 'The floor is sinking! Stay on the tiles as long as you can!'], spinner: ['dizzy', 'Spinner arena! Only the strongest will survive the spin!'], duel: ['hype', 'This is it, the GRAND FINAL! USA versus INDIA, winner takes it all!'] };
 const BYE = [['laugh', 'Bye bye {c}, thanks for playing!'], ['scream', 'NOOO! {c} is eliminated!'], ['shock', 'Oh my god, {c} is OUT!'], ['smug', 'See ya later, {c}! Off you go!'], ['sad', 'Ouch... that is the end for {c}.'], ['cry', '{c} is going home... I am so sad!'], ['gasp', 'Wait, what?! {c} is gone already?!'], ['yuck', 'Yikes! That was painful for {c}!']];
 const SAFE = [['proud', 'USA is still alive and looking good!'], ['nervous', 'India, be careful, please be careful!'], ['think', 'Who do you think will survive this one?'], ['hype', 'This is absolutely INSANE, look at them go!']];
 for (const sg of SEG) {
@@ -366,9 +386,9 @@ for (const sg of SEG) {
       else if (sh.pts === 10) [m, tx] = ['gasp', `BULLSEYE for ${c}! Perfect ten!`]; else if (sh.pts === 0) [m, tx] = ['laugh', `${c} MISSED! Oh no, zero points!`]; else if (i === G.sim.extra.shots.length - 2) [m, tx] = ['nervous', 'Last arrow! Everything comes down to this!'];
       lead = ld; if (m) say(tt, m, tx, 2.6); }); say(t0 + L + 0.3, 'love', 'USA WINS IT ALL! What a final, what a champion!', 3.6); continue; }
     const es = G.sim.ev.filter(e => ELIM_T.includes(e.type) && e.ball !== undefined).sort((a, b) => a.t - b.t);
-    if (es.length && es[0].t > 6) say(t0 + Math.min(es[0].t - 3, 2 + cr() * 3), ...SAFE[Math.floor(cr() * SAFE.length)]);
-    for (const e of es) { const [mm, tt] = BYE[Math.floor(cr() * BYE.length)]; say(t0 + e.t + 0.15, mm, tt.replace('{c}', TEAMS[e.ball][1])); }
-    say(t0 + G.sim.endT + 0.6, cr() < 0.5 ? 'laugh' : 'cry', cr() < 0.5 ? 'That was brutal! Nobody is safe in this league!' : 'Pack your bags, it is time to go home!', 3.0); }
+    if (es.length && es[0].t > 6) say(t0 + Math.min(es[0].t - 3, 2 + cr() * 3), ...pick(shuf(SAFE)));
+    for (const e of es) { const [mm, tt] = pick(shuf(BYE).map(([m, x]) => [m, x.replace('{c}', TEAMS[e.ball][1])])); say(t0 + e.t + 0.15, mm, tt); }
+    { const [mm, tt] = pick(shuf([['laugh', 'That was brutal! Nobody is safe in this league!'], ['cry', 'Pack your bags, it is time to go home!']])); say(t0 + G.sim.endT + 0.6, mm, tt, 3.0); } }
   if (sg.type === 'elim') { const G = GAMES[sg.gi], nx = GAMES[sg.gi + 1], cap = w => w.charAt(0) + w.slice(1).toLowerCase(); say(sg.t0 + 0.8, cr() < 0.5 ? 'sad' : 'smug', `Only ${G.sim.survivors.length} countries left! It is getting serious now!`, 3.2); if (nx) say(sg.t0 + 4.4, nx.key === 'duel' ? 'scream' : 'evil', nx.key === 'duel' ? 'Next up... THE FINAL! I am so nervous!' : `Next up: ${nx.name.split(' ').map(cap).join(' ')}! Get ready!`, 3.0); }
   if (sg.type === 'champ' || sg === SEG[SEG.length - 1]) say(sg.t0 + 1.0, 'love', 'Thanks for watching! Comment your country and I will add it next time!', 6);
 }
@@ -377,10 +397,12 @@ const FILL = [['hype', 'Nobody can stop {c} right now!'], ['gasp', 'Did you see 
 for (const sg of SEG) { if (sg.type !== 'play') continue; const G = GAMES[sg.gi]; const t0 = sg.t0 + PRE, S = G.sim; if (G.key === 'duel') { const DL = [['nervous', 'My heart can not take this anymore!'], ['hype', 'Come on USA, you can do it!'], ['gasp', 'India is SO good at this, wow!'], ['scared', 'Who is going to win this?!'], ['think', 'Every single point counts now!']]; let q = 0; for (let t = t0 + 2; t < t0 + S.endT - 1; t += 0.5) { if (COMM.some(c => Math.abs(c.t - t) < 3.8)) continue; const [m, x] = DL[q++ % DL.length]; COMM.push({ t, face: F[m][q % 2], text: x, dur: 3.0 }); COMM.sort((a, b) => a.t - b.t); } continue; }
   for (let t = t0 + 3; t < t0 + S.endT - 2; t += 0.5) { const near = COMM.some(c => Math.abs(c.t - t) < 3.8); if (near) continue;
     const st = t - t0, fr = S.frames[clamp(Math.floor(st * FPS), 0, S.frames.length - 1)], alive0 = S.ids.filter((id, k) => Array.isArray(fr) && Array.isArray(fr[k]) && fr[k][2] && !fr[k][3]), alive = alive0.length ? alive0 : S.survivors;
-    let mood, text;
-    if (G.key === 'track' && cr() < 0.6) { let best = -1, bi = 0; fr.forEach((p, k) => { if (p[2] && !p[3]) { const pg = G4.trackProgress(p[0], p[1]); if (pg > best) { best = pg; bi = k; } } }); mood = 'hype'; text = `${TEAMS[S.ids[bi]][1]} is in the lead now!`; }
-    else { const [m, tx] = FILL[Math.floor(cr() * FILL.length)]; mood = m; text = tx.replace('{c}', TEAMS[alive[Math.floor(cr() * alive.length)] ?? 0][1]); }
-    if (COMM.some(c => c.text === text && Math.abs(c.t - t) < 60)) continue; COMM.push({ t, face: F[mood][cr() < 0.5 ? 0 : 1], text, dur: 3.0 }); COMM.sort((a, b) => a.t - b.t); } }
+    const cands = [];
+    if (G.key === 'track') { let best = -1, bi = 0; fr.forEach((p, k) => { if (p[2] && !p[3]) { const pg = G4.trackProgress(p[0], p[1]); if (pg > best) { best = pg; bi = k; } } }); cands.push(['hype', `${TEAMS[S.ids[bi]][1]} is in the lead now!`]); }
+    for (const [m, tx] of shuf(FILL)) { if (!tx.includes('{c}')) cands.push([m, tx]); else for (const id of shuf(alive)) cands.push([m, tx.replace('{c}', TEAMS[id][1])]); }
+    const ok = cands.filter(([, x]) => !COMM.some(c => c.text === x && Math.abs(c.t - t) < 60)); if (!ok.length) continue;
+    const [mood, text] = ok.find(([, x]) => avail(x)) || (G.key === 'track' && cr() < 0.6 ? ok[0] : ok[Math.floor(cr() * ok.length)]);
+    COMM.push({ t, face: F[mood][cr() < 0.5 ? 0 : 1], text, dur: 3.0 }); USED.set(text, (USED.get(text) || 0) + 1); COMM.sort((a, b) => a.t - b.t); } }
 COMM.sort((a, b) => a.t - b.t);
 const wrap = s => { if (s.length <= 18) return [s]; const w = s.split(' '); let a = '', i = 0; while (i < w.length && (a + ' ' + w[i]).trim().length <= Math.ceil(s.length / 2) + 2) a = (a + ' ' + w[i++]).trim(); return [a, w.slice(i).join(' ')]; };
 // accesorios de streamer (auriculares + micro de diadema) alrededor de la bola de radio R centrada en 0,0

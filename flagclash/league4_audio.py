@@ -17,7 +17,7 @@ def T(d): return np.arange(int(d * SR)) / SR
 # bloques de música: [inicio, fin, pista, volumen]
 seg = J['seg']; S = lambda typ, gi=None: next(s for s in seg if s['type'] == typ and (gi is None or s.get('gi') == gi))
 P = [x for x in seg if x['type'] == 'play']; EL = [x for x in seg if x['type'] == 'elim']
-trk = {'laser': 'massive_hunt.ogg@0', 'track': 'battle_wolfgang.ogg@0', 'rings': 'battleground.ogg@0', 'funnel': 'dramatic_boss.ogg@0', 'race': 'battle_wolfgang.ogg@40', 'bomb': 'massive_hunt.ogg@8', 'royale': 'battleground.ogg@45', 'hill': 'battle_wolfgang.ogg@75', 'floor': 'dramatic_boss.ogg@12', 'spinner': 'battleground.ogg@20', 'duel': 'epic_endgame.ogg@0', 'cups': 'battle_wolfgang.ogg@0'}
+trk = {'laser': 'massive_hunt.ogg@0', 'track': 'battle_wolfgang.ogg@0', 'rings': 'battleground.ogg@0', 'funnel': 'dramatic_boss.ogg@0', 'spikes': 'dramatic_boss.ogg@0', 'race': 'battle_wolfgang.ogg@40', 'bomb': 'massive_hunt.ogg@8', 'royale': 'battleground.ogg@45', 'hill': 'battle_wolfgang.ogg@75', 'floor': 'dramatic_boss.ogg@12', 'spinner': 'battleground.ogg@20', 'duel': 'epic_endgame.ogg@0', 'cups': 'battle_wolfgang.ogg@0'}
 blocks = [(0, P[0]['t0'], 'legend_will_rise.ogg@0', 1.0)]
 for k, p in enumerate(P):
     end = p['t0'] + p['dur']
@@ -70,6 +70,7 @@ for e in J['ev']:
     elif ty == 'lava': add(lp(hp(rng.standard_normal(int(0.6 * SR)), 2000), 6000) * np.exp(-T(0.6) * 5) * 0.4, t, 0.25)
     elif ty == 'crack': add(lp(rng.standard_normal(int(0.25 * SR)), 1500) * np.exp(-T(0.25) * 18) + tone(140, 0.25, 15), t, 0.2)
     elif ty == 'warn': add(tone(990, 0.08, 40), t, 0.06)
+    elif ty == 'spike': add(impact(), t, 0.12)
     elif ty == 'stamp': add(impact()[: int(0.5 * SR)] * 0.7, t, 0.3); add(tone(180, 0.3, 14), t, 0.3)
     elif ty == 'escape': add(chime(1318.5), t, 0.08)
     elif ty == 'boing': add(tone(330, 0.3, 9) * np.sin(2 * np.pi * 6 * T(0.3) + 1) , t, 0.05)

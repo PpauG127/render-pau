@@ -9,7 +9,8 @@ export const WEAP = { spear: { len: 150, hitFrom: 0.55, w0: 2.6 }, knife: { len:
 export function simBattle(seed, opt = {}) {
   const rnd = RNG(seed), HP = 100, SUB = 6, DT = 1 / FPS / SUB, SPD = opt.spd || 470, G = 0;
   const mk = (code, wk, x, y, dir) => ({ code, wk, x, y, vx: (rnd() - 0.5) * 2 * SPD, vy: (rnd() - 0.5) * 2 * SPD, ang: rnd() * 6.28, w: WEAP[wk].w0 * dir, hp: HP, dmg: 1, cd: 0, hits: 0 });
-  const A = mk('us', 'spear', BOX.x + 250, BOX.y + 300, 1), B = mk('mx', 'knife', BOX.x + 650, BOX.y + 600, -1);
+  const cy = BOX.y + BOX.s / 2, A = mk('us', 'spear', BOX.x + BOX.s / 2 - 150, cy + (rnd() - 0.5) * 80, 1), B = mk('mx', 'knife', BOX.x + BOX.s / 2 + 150, cy + (rnd() - 0.5) * 80, -1);
+  A.vx = Math.abs(A.vx) + SPD * 0.6; B.vx = -Math.abs(B.vx) - SPD * 0.6;   // salen disparados el uno contra el otro
   B.dmg = opt.kdmg || 3; A.dmg = opt.sdmg || 1;
   const P = [A, B], frames = [], ev = []; let end = null, parryCd = 0;
   for (const p of P) { const v = Math.hypot(p.vx, p.vy); p.vx *= SPD / v; p.vy *= SPD / v; }

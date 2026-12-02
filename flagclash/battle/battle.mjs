@@ -4,8 +4,8 @@ import { Resvg } from '@resvg/resvg-js';
 import { flagCircle, clamp, lerp, easeOut, easeOutBack, f1 } from '../common.mjs';
 import { simBattle, weaponSeg, WEAP, BOX, R, FPS } from './sim.mjs';
 
-const W = 1080, H = 1920, SEED = +(process.env.SEED || 87);
-const OPT = { kdmg: 9, kspin: 1.4, spd: 650, sdmg: 2 };
+const W = 1080, H = 1920, SEED = +(process.env.SEED || 137);
+const OPT = { kdmg: 9, kspin: 1.6, spd: 820, sdmg: 2 };
 const S = simBattle(SEED, OPT), END = S.end;
 const NAMES = { us: 'USA', mx: 'MEXICO' }, COL = { us: '#3b82f6', mx: '#22c55e' };
 const txt = (x, y, s, size, fill = '#fff', anchor = 'middle', weight = 800, extra = '') => `<text x="${f1(x)}" y="${f1(y)}" text-anchor="${anchor}" font-family="Poppins" font-weight="${weight}" font-size="${size}" fill="${fill}" ${extra}>${s}</text>`;
@@ -13,14 +13,14 @@ const stroked = (x, y, s, size, fill, anchor = 'middle', sw = 12) => txt(x, y, s
 const sc = v => Math.max(0.02, v).toFixed(3);
 
 // ---- línea de tiempo: intro con reglas, combate (con cámara lenta en el KO), ganador ----
-const INTRO = 4.2, SLOWK = 0.25, SA = Math.max(0, END - 1.1), SB = END + 0.25, EX = (SB - SA) * (1 / SLOWK - 1), OUTRO = 6.0;
+const INTRO = 0, SLOWK = 0.25, SA = Math.max(0, END - 1.1), SB = END + 0.25, EX = (SB - SA) * (1 / SLOWK - 1), OUTRO = 6.0;
 const FIGHT = END + 0.25 + EX + 0.6, DUR = INTRO + FIGHT + OUTRO, N = Math.ceil(DUR * FPS);
 const toSim = u => u < SA ? u : u < SA + (SB - SA) / SLOWK ? SA + (u - SA) * SLOWK : u - EX;
 const toVid = s => s < SA ? s : s < SB ? SA + (s - SA) / SLOWK : s + EX;
 const frAt = st => { const x = clamp(st * FPS, 0, S.frames.length - 1), i = Math.floor(x), j = Math.min(i + 1, S.frames.length - 1), a = x - i; return S.frames[i].map((p, k) => p.map((v, m) => m === 2 ? v + (S.frames[j][k][m] - v) * a : m < 2 ? v + (S.frames[j][k][m] - v) * a : (a < 0.5 ? v : S.frames[j][k][m]))); };
 
 // ---- audio (eventos en tiempo de vídeo) ----
-const AEV = [{ t: 0.2, type: 'vs' }, { t: INTRO - 0.6, type: 'go' }];
+const AEV = [{ t: 0.02, type: 'go' }];
 for (const e of S.ev) if (e.type !== 'bump' || Math.random() < 0) AEV.push({ ...e, t: INTRO + toVid(e.t) });
 AEV.push({ t: INTRO + SA, type: 'slowmo' }); for (let u = 0; u < (SB - SA) / SLOWK; u += 0.55) AEV.push({ t: INTRO + SA + u, type: 'heart' });
 AEV.push({ t: INTRO + FIGHT, type: 'win' });
@@ -69,6 +69,7 @@ function fightFrame(u, tg) {
   g += card(40, 'us', 'spear', fr[0], tg, fl('us')) + card(550, 'mx', 'knife', fr[1], tg, fl('mx')) + `<g transform="translate(540,300)"><circle r="46" fill="#facc15" stroke="#111" stroke-width="5"/>${txt(0, 14, 'VS', 40, '#111')}</g>`;
   // abajo: tensión
   const nextSpear = fr[0][4];
+  if (u < 3.8) { const o = Math.min(clamp(u / 0.15), clamp((3.8 - u) / 0.3)); g += `<g opacity="${f1(Math.max(0.01, o))}"><rect x="40" y="1490" width="1000" height="300" rx="30" fill="#0b1026" stroke="#facc15" stroke-width="6"/>${txt(540, 1570, 'SPEAR: damage x2 every hit', 52, '#93c5fd')}${txt(540, 1650, 'KNIFE: spins faster every hit', 52, '#86efac')}${stroked(540, 1745, 'WHO WINS?', 70, '#facc15', 'middle', 10)}</g>`; return g; }
   g += `<rect x="60" y="1520" width="960" height="150" rx="30" fill="#000" opacity="0.45"/>${txt(540, 1585, 'NEXT SPEAR HIT', 40, '#fde68a')}${stroked(540, 1655, `${nextSpear} DAMAGE`, 70, nextSpear >= 32 ? '#ef4444' : '#facc15', 'middle', 10)}`;
   const mxHits = S.ev.filter(e => e.type === 'hit' && e.by === 'mx' && e.t <= st).length, usHits = S.ev.filter(e => e.type === 'hit' && e.by === 'us' && e.t <= st).length;
   g += txt(270, 1750, `USA hits: ${usHits}`, 36, '#93c5fd') + txt(810, 1750, `MEXICO hits: ${mxHits}`, 36, '#86efac');
@@ -104,7 +105,7 @@ function frame(time) {
   if (time < INTRO) g += introFrame(time);
   else if (time < INTRO + FIGHT) g += fightFrame(time - INTRO, time);
   else g += fightFrame(FIGHT - 0.01, time) + outroFrame(time - INTRO - FIGHT);
-  if (time > INTRO - 0.15 && time < INTRO + 0.6) { const d = time - INTRO + 0.15; g += `<g transform="translate(540,1010) scale(${sc(1.6 - d)})" opacity="${f1(Math.max(0.01, 1 - d / 0.75))}">${stroked(0, 50, 'FIGHT!', 190, '#ef4444', 'middle', 18)}</g>`; }
+  if (time < 0.75) { const d = time; g += `<g transform="translate(540,1010) scale(${sc(1.6 - d)})" opacity="${f1(Math.max(0.01, 1 - d / 0.75))}">${stroked(0, 50, 'FIGHT!', 190, '#ef4444', 'middle', 18)}</g>`; }
   g += `<g transform="translate(40,1860)"><rect x="0" y="-44" width="270" height="60" rx="14" fill="#111827" stroke="#facc15" stroke-width="4"/>${txt(22, 0, 'FLAG', 36, '#fff', 'start')}${txt(126, 0, 'CLASH', 36, '#facc15', 'start')}</g>`;
   return `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}">${g}</svg>`;
 }

@@ -1,0 +1,86 @@
+name: flagclash
+on:
+  workflow_dispatch:
+    inputs:
+      parts: {description: "Máquinas en paralelo", default: "24"}
+  push:
+    branches: [main]
+    paths: ["flagclash/**", "!flagclash/battle/**", ".github/workflows/flagclash.yml"]
+permissions:
+  contents: write
+concurrency:
+  group: "flagclash-${{ github.ref }}"
+  cancel-in-progress: true
+defaults:
+  run:
+    working-directory: flagclash
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      matrix: ${{ steps.m.outputs.matrix }}
+      frames: ${{ steps.m.outputs.frames }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: 20}
+      - run: npm install --no-audit --no-fund
+      - id: m
+        run: |
+          N=$(ONLY_SIM=1 node league4.mjs | grep -o '[0-9]*$')
+          P=${{ github.event.inputs.parts || 24 }}
+          python3 -c "import json;N=$N;P=$P;s=-(-N//P);print('matrix='+json.dumps({'include':[{'part':i,'start':i*s,'end':min(N,(i+1)*s)} for i in range(P) if i*s<N]}));print('frames=%d'%N)" >> "$GITHUB_OUTPUT"
+  render:
+    needs: plan
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      max-parallel: 24
+      matrix: ${{ fromJson(needs.plan.outputs.matrix) }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: 20}
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null
+      - run: npm install --no-audit --no-fund
+      - name: Render frames
+        timeout-minutes: 120
+        run: |
+          # en trozos pequeños para que no crezca la memoria
+          S=${{ matrix.start }}; E=${{ matrix.end }}
+          for a in $(seq $S 100 $((E-1))); do b=$((a+100)); [ $b -gt $E ] && b=$E; START=$a END=$b OUT=frames node league4.mjs >/dev/null; done
+      - name: Encode part
+        run: |
+          mkdir -p ../parts
+          ffmpeg -y -loglevel error -framerate 60 -start_number ${{ matrix.start }} -i frames/f%05d.png -frames:v $(( ${{ matrix.end }} - ${{ matrix.start }} )) -c:v libx264 -preset veryfast -crf 21 -pix_fmt yuv420p -r 60 ../parts/part_$(printf %03d ${{ matrix.part }}).mp4
+      - uses: actions/upload-artifact@v4
+        with: {name: "fc-part-${{ matrix.part }}", path: parts/, retention-days: 1}
+  join:
+    needs: [plan, render]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: 20}
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null
+      - run: npm install --no-audit --no-fund && pip install -q numpy scipy
+      - uses: actions/download-artifact@v4
+        with: {pattern: "fc-part-*", path: parts, merge-multiple: true}
+      - name: Audio + unir
+        run: |
+          ONLY_SIM=1 node league4.mjs
+          python3 league4_audio.py
+          ls ../parts/part_*.mp4 | sort | sed "s/^/file '/; s/$/'/" > list.txt
+          ffmpeg -y -loglevel error -f concat -safe 0 -i list.txt -c copy video.mp4
+          mkdir -p ../out
+          ffmpeg -y -loglevel error -i video.mp4 -i league4.wav -c:v copy -c:a aac -b:a 192k -shortest -movflags +faststart ../out/FlagClash_1_Elimination_League.mp4
+          ffprobe -v error -show_entries format=duration -of csv=p=0 ../out/FlagClash_1_Elimination_League.mp4
+      - uses: actions/upload-artifact@v4
+        with: {name: flagclash-video, path: out/*.mp4, retention-days: 14}
+      - name: Publicar en Releases
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "flagclash-${{ github.run_number }}" ../out/*.mp4 --title "Flag Clash ${{ github.run_number }}" --notes "Flag Clash 1: Elimination League (${{ needs.plan.outputs.frames }} frames)"

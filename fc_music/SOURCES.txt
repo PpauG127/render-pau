@@ -1,0 +1,12 @@
+battle_wolfgang | https://opengameart.org/content/battle-theme-0 | Wolfgang_ | license: &nbsp; CC0 | cc0only=True | files=4
+   -> battle_wolfgang.ogg from https://opengameart.org/sites/default/files/Battle.mp3
+massive_hunt | https://opengameart.org/node/158915 | Eldritch Grim | license: &nbsp; CC0 | cc0only=True | files=5
+   -> massive_hunt.ogg from https://opengameart.org/sites/default/files/massive_hunt.mp3
+battleground | https://opengameart.org/node/114717 | Doge | license: &nbsp; CC0 | cc0only=True | files=6
+   -> battleground.ogg from https://opengameart.org/sites/default/files/battleground_remastered.mp3
+legend_will_rise | https://opengameart.org/content/a-legend-will-rise-orchestral | CodeManu | license: &nbsp; CC0 | cc0only=True | files=5
+   -> legend_will_rise.ogg from https://opengameart.org/sites/default/files/A%20Legend%20Will%20Rise.mp3
+epic_endgame | https://opengameart.org/content/epic-endgame-cinematic | cynicmusic | license: &nbsp; CC0 | cc0only=True | files=5
+   -> epic_endgame.ogg from https://opengameart.org/sites/default/files/ChoirChordsBassMaster.mp3
+dramatic_boss | https://opengameart.org/content/dramatic-boss-encounter | cynicmusic | license: &nbsp; CC0 | cc0only=True | files=5
+   -> dramatic_boss.ogg from https://opengameart.org/sites/default/files/Heavy%20Concept%20A%20Bass%20Master.mp3

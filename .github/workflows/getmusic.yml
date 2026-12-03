@@ -1,0 +1,45 @@
+name: get-music
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  dl:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null
+      - name: download CC0 tracks
+        run: |
+          rm -rf fc_music; mkdir -p fc_music
+          python3 - <<'PY'
+          import re, urllib.request, urllib.parse, subprocess, os, html
+          pages = [('battle_wolfgang', 'https://opengameart.org/content/battle-theme-0'), ('massive_hunt', 'https://opengameart.org/node/158915'), ('battleground', 'https://opengameart.org/node/114717'), ('legend_will_rise', 'https://opengameart.org/content/a-legend-will-rise-orchestral'), ('epic_endgame', 'https://opengameart.org/content/epic-endgame-cinematic'), ('dramatic_boss', 'https://opengameart.org/content/dramatic-boss-encounter')]
+          log = []
+          for slug, p in pages:
+              try:
+                  h = urllib.request.urlopen(urllib.request.Request(p, headers={'User-Agent': 'Mozilla/5.0'}), timeout=60).read().decode('utf8', 'ignore')
+              except Exception as e:
+                  log.append(f'{p} ERROR {e}'); continue
+              title = re.search(r'<h2[^>]*>(.*?)</h2>', h, re.S); title = re.sub('<[^>]+>', '', title.group(1)).strip() if title else '?'
+              author = re.search(r'field-name-author-submitter.*?<a[^>]*>(.*?)</a>', h, re.S); author = re.sub('<[^>]+>', '', author.group(1)).strip() if author else '?'
+              lic = re.search(r'License\(s\):(.*?)Collections', h, re.S) or re.search(r'License\(s\):(.*?)Favorites', h, re.S)
+              lictxt = re.sub('<[^>]+>', ' ', lic.group(1)) if lic else ''
+              lictxt = ' '.join(lictxt.split())
+              cc0 = 'CC0' in lictxt and all(x not in lictxt for x in ['CC-BY', 'GPL', 'OGA-BY'])
+              files = sorted(set(re.findall(r'https://opengameart\.org/sites/default/files/[^"\']+\.(?:ogg|mp3|wav)', h)))
+              log.append(f'{slug} | {p} | {author} | license: {lictxt} | cc0only={cc0} | files={len(files)}')
+              if not cc0: continue
+              files = [f for f in files if 'audio_preview' not in f and '/styles/' not in f]; files.sort(key=lambda f: (not f.endswith('.mp3'), not f.endswith('.ogg'), f))
+              for k, f in enumerate(files[:1]):
+                  name = slug + '.ogg'
+                  u = html.unescape(f); u = 'https://opengameart.org' + urllib.parse.quote(urllib.parse.unquote(u.split('opengameart.org', 1)[1]))
+                  try: raw = urllib.request.urlopen(urllib.request.Request(u, headers={'User-Agent': 'Mozilla/5.0'}), timeout=120).read()
+                  except Exception as e: log.append(f'   !! {u} {e}'); continue
+                  open('/tmp/in', 'wb').write(raw)
+                  subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', '/tmp/in', '-ac', '2', '-ar', '44100', '-c:a', 'libvorbis', '-q:a', '5', 'fc_music/' + name], check=True)
+                  log.append(f'   -> {name} from {html.unescape(f)}')
+          open('fc_music/SOURCES.txt', 'w').write('\n'.join(log) + '\n'); print('\n'.join(log))
+          PY
+      - run: |
+          git config user.name github-actions; git config user.email actions@github.com
+          git add fc_music; git commit -m "music: CC0 epic tracks"; git push

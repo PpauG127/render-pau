@@ -5,7 +5,7 @@ import { FLAGS, flagCircle } from './flags.js';
 
 const W = 1080, H = 1920, AX = 40, AY = 330, AW = 1000, AH = 1000;
 const Q = new URLSearchParams(location.search);
-const CFG = { key: Q.get('key'), video: Q.get('video'), demo: Q.has('demo'), poll: Math.max(5, +(Q.get('poll') || 8)) * 1000, bots: +(Q.get('bots') || 16), lobby: +(Q.get('lobby') || 12) };
+const CFG = { key: Q.get('key'), video: Q.get('video'), demo: Q.has('demo'), poll: Math.max(5, +(Q.get('poll') || 8)) * 1000, bots: +(Q.get('bots') || 16), lobby: +(Q.get('lobby') || 25) };
 const cv = document.getElementById('c'), ctx = cv.getContext('2d');
 const rnd = Math.random, clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x)), lerp = (a, b, k) => a + (b - a) * k;
 const easeOutBack = x => { const c = 1.7; return 1 + (c + 1) * (x - 1) ** 3 + c * (x - 1) ** 2; };
@@ -106,9 +106,9 @@ function needMore() { return S.balls.filter(b => b.alive).length > S.target; }
 const G = {};
 function setupGame(g) { G[g].setup(); }
 G.spikes = {
-  setup() { const FY = AY + AH - 40; mkBalls((i, n, r) => ({ x: AX + 40 + (i + 0.5) * (AW - 80) / n, y: FY - r - 40 * rnd(), tx: AX + 60 + rnd() * (AW - 120), react: 0.1 + rnd() * 0.3 })); G.spikes.sp = []; G.spikes.next = 0.3; G.spikes.FY = FY; },
+  setup() { const FY = AY + AH - 40; mkBalls((i, n, r) => ({ x: AX + 40 + (i + 0.5) * (AW - 80) / n, y: FY - r - 40 * rnd(), tx: AX + 60 + rnd() * (AW - 120), react: 0.1 + rnd() * 0.3 })); G.spikes.sp = []; G.spikes.next = 1.5; G.spikes.FY = FY; },
   step(t, dt) { const P = G.spikes, FY = P.FY, top = AY + 20;
-    if (t > P.next && needMore()) { const al = aliveB(), aim = al[Math.floor(rnd() * al.length)], x = rnd() < 0.4 && aim ? clamp(aim.x + (rnd() - 0.5) * 140, AX + 20, AX + AW - 20) : AX + 20 + rnd() * (AW - 40); const warn = Math.max(0.5, 0.95 - t * 0.025); P.sp.push({ x, t0: t, tf: t + warn, y: top, vy: 0, land: null }); SFX.warn(); P.next = t + Math.max(0.16, 0.7 - t * 0.035) * (0.7 + rnd() * 0.6); }
+    if (t > P.next && needMore()) { const al = aliveB(), aim = al[Math.floor(rnd() * al.length)], x = rnd() < 0.4 && aim ? clamp(aim.x + (rnd() - 0.5) * 140, AX + 20, AX + AW - 20) : AX + 20 + rnd() * (AW - 40); const warn = Math.max(0.8, 1.5 - t * 0.012); P.sp.push({ x, t0: t, tf: t + warn, y: top, vy: 0, land: null }); SFX.warn(); P.next = t + Math.max(0.4, 1.4 - t * 0.02) * (0.7 + rnd() * 0.6); }
     for (const s of P.sp) if (t > s.tf && s.land === null) { s.vy += 3200 * dt; s.y += s.vy * dt; if (s.y > FY - 40) { s.y = FY - 40; s.land = t; burst(s.x, FY, '#a3e635', 6, 160); } }
     for (const b of aliveB()) { const thr = P.sp.find(s => s.land === null && t > s.t0 + b.react && Math.abs(s.x - b.x) < 115); if (thr) { const dir = b.x >= thr.x ? 1 : -1; b.tx = clamp(b.x + dir * 190, AX + b.r, AX + AW - b.r); if (Math.abs(b.vx) < 120 && Math.abs(b.vy) < 60 && t > thr.t0 + b.react + 0.2 && b.jumped !== thr) { b.vy = -640 - rnd() * 120; b.vx += dir * 260; b.jumped = thr; } } else if (Math.abs(b.tx - b.x) < 20 && rnd() < 0.02) b.tx = AX + 60 + rnd() * (AW - 120);
       const onG = b.y >= FY - b.r - 1 || Math.abs(b.vy) < 60; if (onG) b.vx += clamp((b.tx - b.x) * 6 - b.vx * 2.2, -1400, 1400) * dt;
@@ -122,8 +122,8 @@ G.spikes = {
       ctx.globalAlpha = s.land ? clamp(1 - (t - s.land) / 0.6) : 1; ctx.fillStyle = '#cbd5e1'; ctx.strokeStyle = '#111'; ctx.lineWidth = 4; ctx.beginPath(); ctx.moveTo(s.x - 18, s.y - 48); ctx.lineTo(s.x + 18, s.y - 48); ctx.lineTo(s.x, s.y + 46); ctx.closePath(); ctx.fill(); ctx.stroke(); ctx.globalAlpha = 1; } } };
 G.lava = {
   setup() { const cx = AX + AW / 2, cy = AY + AH / 2; mkBalls((i, n, r) => { const a = i / n * 6.28, d = 120 + rnd() * 250; const s = 300 + rnd() * 80, b = rnd() * 6.28; return { x: cx + Math.cos(a) * d, y: cy + Math.sin(a) * d, vx: Math.cos(b) * s, vy: Math.sin(b) * s }; }); G.lava.Rr = 480; G.lava.cx = cx; G.lava.cy = cy; },
-  step(t, dt) { const P = G.lava; if (t > 0.8 && needMore()) P.Rr = Math.max(90, P.Rr - (30 + t * 3) * dt);
-    for (const b of aliveB()) { const sp = Math.hypot(b.vx, b.vy) || 1, want = 320; b.vx *= lerp(1, want / sp, 0.02); b.vy *= lerp(1, want / sp, 0.02); if (rnd() < 0.01) { const a = rnd() * 6.28; b.vx += Math.cos(a) * 120; b.vy += Math.sin(a) * 120; }
+  step(t, dt) { const P = G.lava; if (t > 2.5 && needMore()) P.Rr = Math.max(90, P.Rr - (10 + t * 0.9) * dt);
+    for (const b of aliveB()) { const sp = Math.hypot(b.vx, b.vy) || 1, want = 230; b.vx *= lerp(1, want / sp, 0.02); b.vy *= lerp(1, want / sp, 0.02); if (rnd() < 0.01) { const a = rnd() * 6.28; b.vx += Math.cos(a) * 120; b.vy += Math.sin(a) * 120; }
       b.x += b.vx * dt; b.y += b.vy * dt; const d = Math.hypot(b.x - P.cx, b.y - P.cy);
       if (d > P.Rr - b.r * 0.2 && needMore()) kill(b, 'melted');
       else if (d > P.Rr - b.r) { const nx = (b.x - P.cx) / d, ny = (b.y - P.cy) / d, vn = b.vx * nx + b.vy * ny; if (vn > 0 && rnd() < 0.85) { b.vx -= 2 * vn * nx; b.vy -= 2 * vn * ny; } } }
@@ -132,13 +132,13 @@ G.lava = {
     for (let i = 0; i < 26; i++) { const a = i * 2.4 + t * 0.3, d = 520 + 40 * Math.sin(t * 2 + i); ctx.fillStyle = 'rgba(253,224,71,0.35)'; ctx.beginPath(); ctx.arc(P.cx + Math.cos(a) * d, P.cy + Math.sin(a) * d, 10 + 6 * Math.sin(t * 3 + i), 0, 6.28); ctx.fill(); }
     ctx.fillStyle = '#14532d'; ctx.beginPath(); ctx.arc(P.cx, P.cy, P.Rr + 10, 0, 6.28); ctx.fill(); ctx.fillStyle = '#22c55e'; ctx.beginPath(); ctx.arc(P.cx, P.cy, P.Rr, 0, 6.28); ctx.fill(); ctx.strokeStyle = 'rgba(255,255,255,0.15)'; ctx.lineWidth = 3; for (let k = 1; k < 4; k++) { ctx.beginPath(); ctx.arc(P.cx, P.cy, P.Rr * k / 4, 0, 6.28); ctx.stroke(); } } };
 G.bomb = {
-  setup() { mkBalls((i, n, r) => { const c = Math.ceil(Math.sqrt(n)), a = rnd() * 6.28; return { x: AX + 80 + (i % c + 0.5) * (AW - 160) / c, y: AY + 80 + (Math.floor(i / c) + 0.5) * (AH - 160) / c, vx: Math.cos(a) * 330, vy: Math.sin(a) * 330 }; }); const P = G.bomb; P.holder = S.balls[Math.floor(rnd() * S.balls.length)]; P.boom = 3 + rnd() * 1.5; P.cd = 0; P.lastTick = 0; },
+  setup() { mkBalls((i, n, r) => { const c = Math.ceil(Math.sqrt(n)), a = rnd() * 6.28; return { x: AX + 80 + (i % c + 0.5) * (AW - 160) / c, y: AY + 80 + (Math.floor(i / c) + 0.5) * (AH - 160) / c, vx: Math.cos(a) * 330, vy: Math.sin(a) * 330 }; }); const P = G.bomb; P.holder = S.balls[Math.floor(rnd() * S.balls.length)]; P.boom = 6 + rnd() * 2; P.cd = 0; P.lastTick = 0; },
   step(t, dt) { const P = G.bomb; P.cd -= dt;
-    for (const b of aliveB()) { const sp = Math.hypot(b.vx, b.vy) || 1; b.vx *= 330 / sp; b.vy *= 330 / sp; b.x += b.vx * dt; b.y += b.vy * dt; if (b.x < AX + b.r) { b.x = AX + b.r; b.vx = Math.abs(b.vx); } if (b.x > AX + AW - b.r) { b.x = AX + AW - b.r; b.vx = -Math.abs(b.vx); } if (b.y < AY + b.r) { b.y = AY + b.r; b.vy = Math.abs(b.vy); } if (b.y > AY + AH - b.r) { b.y = AY + AH - b.r; b.vy = -Math.abs(b.vy); } }
+    for (const b of aliveB()) { const sp = Math.hypot(b.vx, b.vy) || 1; b.vx *= 240 / sp; b.vy *= 240 / sp; b.x += b.vx * dt; b.y += b.vy * dt; if (b.x < AX + b.r) { b.x = AX + b.r; b.vx = Math.abs(b.vx); } if (b.x > AX + AW - b.r) { b.x = AX + AW - b.r; b.vx = -Math.abs(b.vx); } if (b.y < AY + b.r) { b.y = AY + b.r; b.vy = Math.abs(b.vy); } if (b.y > AY + AH - b.r) { b.y = AY + AH - b.r; b.vy = -Math.abs(b.vy); } }
     const h = P.holder; if (h && h.alive && P.cd <= 0) for (const b of aliveB()) if (b !== h && Math.hypot(b.x - h.x, b.y - h.y) < b.r + h.r + 2) { P.holder = b; P.cd = 0.35; beep(700, 0.05, 'triangle', 0.08); break; }
     const left = P.boom - t; if (Math.floor(left * 2) !== P.lastTick && left < 3) { P.lastTick = Math.floor(left * 2); SFX.tick(); }
     if (t >= P.boom && needMore()) { const b = P.holder; SFX.boom(); burst(b.x, b.y, '#fde047', 30, 520); for (const o of aliveB()) { const dx = o.x - b.x, dy = o.y - b.y, d = Math.hypot(dx, dy) || 1; if (d < 220) { o.vx += dx / d * 500; o.vy += dy / d * 500; } } kill(b, 'boom');
-      const al = aliveB(); if (al.length && needMore()) { P.holder = al.sort((a, c) => Math.hypot(a.x - b.x, a.y - b.y) - Math.hypot(c.x - b.x, c.y - b.y))[0]; P.boom = t + 2.4 + rnd() * 1.6; P.cd = 0.5; } }
+      const al = aliveB(); if (al.length && needMore()) { P.holder = al.sort((a, c) => Math.hypot(a.x - b.x, a.y - b.y) - Math.hypot(c.x - b.x, c.y - b.y))[0]; P.boom = t + 5 + rnd() * 2.5; P.cd = 0.5; } }
     pairs(aliveB(), 1); return !needMore(); },
   draw(t) { ctx.fillStyle = '#1f1300'; ctx.fillRect(AX, AY, AW, AH); ctx.strokeStyle = '#facc15'; ctx.lineWidth = 3; ctx.globalAlpha = 0.15; for (let i = 0; i <= 10; i++) { ctx.beginPath(); ctx.moveTo(AX + i * AW / 10, AY); ctx.lineTo(AX + i * AW / 10, AY + AH); ctx.moveTo(AX, AY + i * AH / 10); ctx.lineTo(AX + AW, AY + i * AH / 10); ctx.stroke(); } ctx.globalAlpha = 1; },
   over(t) { const P = G.bomb, h = P.holder; if (!h || !h.alive) return; const left = Math.max(0, P.boom - t); ctx.save(); ctx.translate(h.x + h.r * 0.7, h.y - h.r * 0.8); ctx.fillStyle = '#111'; ctx.beginPath(); ctx.arc(0, 0, 20, 0, 6.28); ctx.fill(); ctx.strokeStyle = '#f59e0b'; ctx.lineWidth = 4; ctx.beginPath(); ctx.moveTo(8, -16); ctx.lineTo(18, -30); ctx.stroke(); ctx.fillStyle = Math.floor(t * 10) % 2 ? '#fde047' : '#ef4444'; ctx.beginPath(); ctx.arc(18, -32, 6, 0, 6.28); ctx.fill(); ctx.restore(); text(left.toFixed(1), h.x, h.y - h.r - 40, 34, left < 1.5 ? '#ef4444' : '#fde047'); } };
@@ -146,7 +146,7 @@ G.plinko = {
   setup() { const P = G.plinko; P.pegs = []; for (let r = 0; r < 9; r++) for (let c = 0; c < 9; c++) { const x = AX + 70 + c * 108 + (r % 2) * 54, y = AY + 190 + r * 82; if (x < AX + AW - 40) P.pegs.push({ x, y }); }
     P.fin = 0; mkBalls((i, n, r) => ({ x: AX + 50 + (i % 16) * ((AW - 100) / 16) + rnd() * 8, y: AY + 40 + Math.floor(i / 16) * (r * 2 + 6), vx: (rnd() - 0.5) * 60, vy: 0, chk: 0 })); },
   step(t, dt) { const P = G.plinko, FL = AY + AH - 70;
-    for (const b of aliveB()) { b.vy += 1900 * dt; b.x += b.vx * dt; b.y += b.vy * dt; if (b.x < AX + b.r) { b.x = AX + b.r; b.vx = Math.abs(b.vx) * 0.6; } if (b.x > AX + AW - b.r) { b.x = AX + AW - b.r; b.vx = -Math.abs(b.vx) * 0.6; }
+    for (const b of aliveB()) { b.vy += 900 * dt; b.x += b.vx * dt; b.y += b.vy * dt; if (b.x < AX + b.r) { b.x = AX + b.r; b.vx = Math.abs(b.vx) * 0.6; } if (b.x > AX + AW - b.r) { b.x = AX + AW - b.r; b.vx = -Math.abs(b.vx) * 0.6; }
       for (const p of P.pegs) { const dx = b.x - p.x, dy = b.y - p.y, d = Math.hypot(dx, dy); if (d < b.r + 9 && d > 0) { const nx = dx / d, ny = dy / d, vn = b.vx * nx + b.vy * ny; if (vn < 0) { b.vx -= 1.55 * vn * nx; b.vy -= 1.55 * vn * ny; b.vx += (rnd() - 0.5) * 60; } b.x += nx * (b.r + 9 - d); b.y += ny * (b.r + 9 - d); } }
       if (t - b.chk > 1) { if (b.cy !== undefined && b.y - b.cy < 10) { b.vx += (rnd() - 0.5) * 400; b.vy -= 200; } b.cy = b.y; b.chk = t; }
       if (b.y > FL) { b.safe = true; b.y = FL + 20 + rnd() * 20; b.vx = b.vy = 0; P.fin++; beep(500 + P.fin * 40, 0.08, 'triangle', 0.1); if (P.fin >= S.target) { for (const o of aliveB()) kill(o, 'too slow'); } } }
@@ -187,7 +187,7 @@ function arena(t) {
     text(`${hum.length} players ready`, 540, AY + 545, 48, '#86efac');
     hum.slice(-12).forEach((p, i) => { const x = AX + 110 + (i % 6) * 156, y = AY + 740 + Math.floor(i / 6) * 150, im = flagImg(p.code); if (im.complete) ctx.drawImage(im, x - 45, y - 45, 90, 90); text(p.nick, x, y + 75, 22, '#fff'); });
     tutorial(t, AX + 60, AY + AH - 330, AW - 120, true); }
-  if (S.phase === 'intro') { const k = easeOutBack(clamp(d / 0.25)); ctx.save(); ctx.translate(540, AY + AH / 2); ctx.scale(k, k); rr(-420, -150, 840, 300, 30, 'rgba(0,0,0,0.75)', GINFO[S.game][2], 6); text(`ROUND ${S.round}`, 0, -70, 44, '#cbd5e1'); text(GINFO[S.game][0], 0, 20, 96, GINFO[S.game][2]); text(GINFO[S.game][1], 0, 100, 40, '#fff'); ctx.restore(); }
+  if (S.phase === 'intro') { const k = easeOutBack(clamp(d / 0.4)); ctx.save(); ctx.translate(540, AY + AH / 2); ctx.scale(k, k); rr(-420, -150, 840, 300, 30, 'rgba(0,0,0,0.75)', GINFO[S.game][2], 6); text(`ROUND ${S.round}`, 0, -70, 44, '#cbd5e1'); text(GINFO[S.game][0], 0, 20, 96, GINFO[S.game][2]); text(GINFO[S.game][1], 0, 100, 40, '#fff'); ctx.restore(); }
   if (S.phase === 'winner' && S.winner) { const p = PLAYERS.get(S.winner), k = easeOutBack(clamp(d / 0.5)); ctx.fillStyle = 'rgba(0,0,0,0.55)'; ctx.fillRect(AX, AY, AW, AH); ctx.save(); ctx.translate(540, AY + 420); ctx.scale(k, k); const im = flagImg(p.code); if (im.complete) ctx.drawImage(im, -180, -180, 360, 360); ctx.restore(); text('WINNER!', 540, AY + 700, 110, '#facc15'); text(p.nick, 540, AY + 800, 80, '#fff'); text(NAMES[p.code][0], 540, AY + 870, 50, '#cbd5e1');
     for (let i = 0; i < 40; i++) { const x = AX + (i * 263) % AW, y = AY + ((d * (240 + (i % 5) * 60) + i * 97) % AH); ctx.fillStyle = ['#facc15', '#3b82f6', '#ef4444', '#22c55e', '#fff'][i % 5]; ctx.fillRect(x, y, 14, 22); } }
 }
@@ -223,10 +223,10 @@ let lastT = now();
 function loop() {
   const t = now(), dt = Math.min(0.033, t - lastT); lastT = t; const d = t - S.t0;
   if (S.phase === 'lobby' && d > CFG.lobby) startMatch();
-  else if (S.phase === 'intro' && d > 1.3) { S.phase = 'play'; S.pt0 = t; }
+  else if (S.phase === 'intro' && d > 2.4) { S.phase = 'play'; S.pt0 = t; }
   else if (S.phase === 'play') { const pt = t - S.pt0; let done = false; for (let k = 0; k < 2; k++) done = G[S.game].step(pt, dt / 2) || done; if (done || pt > 75) { if (pt > 75) { const al = S.balls.filter(b => b.alive); al.sort(() => rnd() - 0.5).slice(0, Math.max(0, al.length - S.target)).forEach(b => kill(b, 'time out')); } endRound(); } }
-  else if (S.phase === 'outro' && d > 1.2) nextRound();
-  else if (S.phase === 'winner' && d > 4.5) startLobby();
+  else if (S.phase === 'outro' && d > 2.6) nextRound();
+  else if (S.phase === 'winner' && d > 7) startLobby();
   for (const p of FX) { p.t += dt; p.x += p.vx * dt; p.y += p.vy * dt; p.vy += 600 * dt; } for (let i = FX.length - 1; i >= 0; i--) if (FX[i].t > FX[i].life) FX.splice(i, 1);
   header(t); arena(t); bottom(t);
   requestAnimationFrame(loop);

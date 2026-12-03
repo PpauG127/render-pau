@@ -168,7 +168,10 @@ function header(t) {
   rr(40, 30, 400, 76, 18, '#111827', '#facc15', 5); text('FLAG', 70, 86, 48, '#fff', 'left', false); text('CLASH', 198, 86, 48, '#facc15', 'left', false);
   rr(470, 40, 150, 56, 14, '#dc2626'); ctx.fillStyle = Math.sin(t * 6) > 0 ? '#fff' : 'rgba(255,255,255,0.3)'; ctx.beginPath(); ctx.arc(498, 68, 9, 0, 6.28); ctx.fill(); text('LIVE', 560, 82, 32, '#fff', 'center', false);
   text(`MATCH #${S.match || 1}`, 1040, 82, 40, '#cbd5e1', 'right');
-  rr(40, 130, 1000, 170, 26, '#0f172a', '#3b82f6', 5); text('TYPE IN CHAT:', 540, 185, 40, '#93c5fd'); text('!join COUNTRY NAME', 540, 262, 72, '#facc15');
+  rr(40, 130, 1000, 170, 26, '#0f172a', '#3b82f6', 5);
+  const TIPS = [['HOW TO PLAY — TYPE IN CHAT:', '!join COUNTRY NAME'], ['EXAMPLE:', '!join Mexico Pedro'], ['EXAMPLE:', '!join USA Mike'], ['EXAMPLE:', '!join España Lucia'], ['WIN A MATCH →', 'TOP WINNERS 🏆'], ['ENGLISH OR SPANISH:', '!join Brazil / !join Brasil']];
+  const ti = Math.floor(t / 4) % TIPS.length, k = clamp((t % 4) / 0.25), o = Math.min(k, clamp((4 - t % 4) / 0.25));
+  ctx.globalAlpha = Math.max(0.05, o); text(TIPS[ti][0], 540, 185, 38, '#93c5fd'); text(TIPS[ti][1], 540, 264, TIPS[ti][1].length > 20 ? 60 : 72, '#facc15'); ctx.globalAlpha = 1;
 }
 function arena(t) {
   ctx.save(); ctx.beginPath(); ctx.roundRect(AX, AY, AW, AH, 18); ctx.clip();

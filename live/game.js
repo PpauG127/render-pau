@@ -167,7 +167,7 @@ function header(t) {
   const bg = ctx.createLinearGradient(0, 0, 0, H); bg.addColorStop(0, '#0b1030'); bg.addColorStop(1, '#05040f'); ctx.fillStyle = bg; ctx.fillRect(0, 0, W, H);
   rr(40, 30, 400, 76, 18, '#111827', '#facc15', 5); text('FLAG', 70, 86, 48, '#fff', 'left', false); text('CLASH', 198, 86, 48, '#facc15', 'left', false);
   rr(470, 40, 150, 56, 14, '#dc2626'); ctx.fillStyle = Math.sin(t * 6) > 0 ? '#fff' : 'rgba(255,255,255,0.3)'; ctx.beginPath(); ctx.arc(498, 68, 9, 0, 6.28); ctx.fill(); text('LIVE', 560, 82, 32, '#fff', 'center', false);
-  text(`MATCH #${S.match || 1}`, 1040, 82, 40, '#cbd5e1', 'right');
+  text(`MATCH #${S.match || 1}`, 1040, 82, 40, '#cbd5e1', 'right'); text(CHATST.t, 1040, 118, 22, CHATST.c, 'right');
   rr(40, 130, 1000, 170, 26, '#0f172a', '#3b82f6', 5);
   const TIPS = [['HOW TO PLAY — TYPE IN CHAT:', '!join COUNTRY NAME'], ['EXAMPLE:', '!join Mexico Pedro'], ['EXAMPLE:', '!join USA Mike'], ['EXAMPLE:', '!join España Lucia'], ['WIN A MATCH →', 'TOP WINNERS 🏆'], ['ENGLISH OR SPANISH:', '!join Brazil / !join Brasil']];
   const ti = Math.floor(t / 4) % TIPS.length, k = clamp((t % 4) / 0.25), o = Math.min(k, clamp((4 - t % 4) / 0.25));
@@ -233,18 +233,20 @@ function loop() {
 }
 
 // ---------- chat de YouTube (API key + id del directo) ----------
+let NPOLL = 0, CHATST = { t: 'CHAT: OFF', c: '#f87171' };
 async function chat() {
-  if (!CFG.key || !CFG.video) { if (!CFG.demo) setInterval(() => feed('Chat OFF: missing API key', '#fca5a5'), 20000); return; }
+  if (!CFG.key || !CFG.video) { CHATST = { t: 'CHAT: NO KEY', c: '#f87171' }; if (!CFG.demo) setInterval(() => feed('Chat OFF: missing API key', '#fca5a5'), 20000); return; }
   try {
     const v = await fetch(`https://www.googleapis.com/youtube/v3/videos?part=liveStreamingDetails&id=${CFG.video}&key=${CFG.key}`).then(r => r.json());
-    if (v.error) { feed('API error: ' + v.error.message.slice(0, 40), '#fca5a5'); setTimeout(chat, 30000); return; }
-    const chatId = v.items?.[0]?.liveStreamingDetails?.activeLiveChatId; if (!chatId) { feed('Chat: live chat not found (is the stream live?)', '#fca5a5'); setTimeout(chat, 30000); return; }
+    if (v.error) { CHATST = { t: 'CHAT ERR: ' + v.error.message.slice(0, 30), c: '#f87171' }; feed('API error: ' + v.error.message.slice(0, 40), '#fca5a5'); setTimeout(chat, 30000); return; }
+    const chatId = v.items?.[0]?.liveStreamingDetails?.activeLiveChatId; if (!chatId) { CHATST = { t: 'CHAT: NOT FOUND', c: '#f87171' }; feed('Chat: live chat not found (is the stream live?)', '#fca5a5'); setTimeout(chat, 30000); return; }
     feed('Chat connected ✅', '#86efac'); let page = '', first = true;
     const poll = async () => { try {
         const r = await fetch(`https://www.googleapis.com/youtube/v3/liveChat/messages?liveChatId=${chatId}&part=snippet,authorDetails&maxResults=200${page ? '&pageToken=' + page : ''}&key=${CFG.key}`).then(r => r.json());
-        if (r.error) { feed('Chat error: ' + r.error.message.slice(0, 40), '#fca5a5'); setTimeout(poll, 30000); return; }
+        if (r.error) { CHATST = { t: 'CHAT ERR: ' + r.error.message.slice(0, 30), c: '#f87171' }; feed('Chat error: ' + r.error.message.slice(0, 40), '#fca5a5'); setTimeout(poll, 30000); return; }
         page = r.nextPageToken || page;
-        if (!first) for (const m of r.items || []) { const txt = m.snippet?.displayMessage || '', j = parseJoin(txt, m.authorDetails?.displayName || 'Player'); if (j) addPlayer(j.code, j.nick, true); }
+        CHATST = { t: `CHAT ✓ ${++NPOLL}`, c: '#4ade80' };
+        for (const m of r.items || []) { if (first && Date.now() - Date.parse(m.snippet?.publishedAt || 0) > 120000) continue; const txt = m.snippet?.displayMessage || '', j = parseJoin(txt, m.authorDetails?.displayName || 'Player'); if (j) addPlayer(j.code, j.nick, true); }
         first = false; setTimeout(poll, Math.max(CFG.poll, r.pollingIntervalMillis || 0));
       } catch (e) { setTimeout(poll, 15000); } };
     poll();

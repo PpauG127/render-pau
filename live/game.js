@@ -26,7 +26,7 @@ ALIAS.sort((a, b) => b[0].length - a[0].length);
 const norm = s => s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
 const BAD = ['fuck', 'shit', 'nigg', 'puta', 'mierda', 'cabron', 'hitler', 'nazi', 'bitch', 'cunt', 'polla', 'coño', 'pendejo', 'maric', 'fag', 'retard'];
 function parseJoin(text, author) {
-  const m = text.trim().match(/^!join\s+(.+)$/i); if (!m) return null;
+  const m = text.trim().replace(/^[¡!！]\s*/,'!').match(/^!\s*(?:join|unirme|unir|jugar|play)\s+(.+)$/i); if (!m) return null;
   const rest = norm(m[1]);
   for (const [n, c] of ALIAS) { const nn = norm(n); if (rest === nn || rest.startsWith(nn + ' ')) {
       let nick = m[1].trim().slice(nn.length).trim().replace(/[^\p{L}\p{N} _.-]/gu, '').slice(0, 14).trim();
@@ -234,9 +234,10 @@ function loop() {
 
 // ---------- chat de YouTube (API key + id del directo) ----------
 async function chat() {
-  if (!CFG.key || !CFG.video) return;
+  if (!CFG.key || !CFG.video) { if (!CFG.demo) setInterval(() => feed('Chat OFF: missing API key', '#fca5a5'), 20000); return; }
   try {
     const v = await fetch(`https://www.googleapis.com/youtube/v3/videos?part=liveStreamingDetails&id=${CFG.video}&key=${CFG.key}`).then(r => r.json());
+    if (v.error) { feed('API error: ' + v.error.message.slice(0, 40), '#fca5a5'); setTimeout(chat, 30000); return; }
     const chatId = v.items?.[0]?.liveStreamingDetails?.activeLiveChatId; if (!chatId) { feed('Chat: live chat not found (is the stream live?)', '#fca5a5'); setTimeout(chat, 30000); return; }
     feed('Chat connected ✅', '#86efac'); let page = '', first = true;
     const poll = async () => { try {

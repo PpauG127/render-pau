@@ -80,3 +80,4 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: gh release create "a51-${{ github.run_number }}" out/*.mp4 --title "Rescate en el Área 51 (${{ github.run_number }})" --notes "Countryballs - Rescate en el Área 51"
+# render: reintento

@@ -1,0 +1,70 @@
+name: countryballs-a51
+on:
+  workflow_dispatch:
+    inputs:
+      parts: {description: "Máquinas en paralelo", default: "20"}
+  push:
+    branches: [main]
+    paths: ["countryballs/a51/**", ".github/workflows/countryballs-a51.yml"]
+permissions:
+  contents: write
+concurrency:
+  group: "cb-a51-${{ github.ref }}"
+  cancel-in-progress: true
+defaults:
+  run:
+    working-directory: countryballs/a51
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      matrix: ${{ steps.m.outputs.matrix }}
+    steps:
+      - id: m
+        working-directory: .
+        run: |
+          P=${{ github.event.inputs.parts || 20 }}
+          python3 -c "import json;P=$P;print('matrix='+json.dumps({'part':list(range(P))}))" >> "$GITHUB_OUTPUT"
+  render:
+    needs: plan
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      max-parallel: 20
+      matrix: ${{ fromJson(needs.plan.outputs.matrix) }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null
+      - run: pip install -q numpy opencv-python-headless pillow
+      - name: Render part
+        timeout-minutes: 120
+        run: |
+          mkdir -p ../../parts
+          OUT=../../parts python motor.py render ${{ matrix.part }} ${{ github.event.inputs.parts || 20 }}
+      - uses: actions/upload-artifact@v4
+        with: {name: "a51-part-${{ matrix.part }}", path: parts/, retention-days: 1}
+  join:
+    needs: render
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null
+      - uses: actions/download-artifact@v4
+        with: {pattern: "a51-part-*", path: parts, merge-multiple: true}
+      - name: Unir + audio
+        run: |
+          ls ../../parts/part_*.mp4 | sort | sed "s/^/file '/; s/$/'/" > list.txt
+          cat list.txt | wc -l
+          ffmpeg -y -loglevel error -f concat -safe 0 -i list.txt -c copy video.mp4
+          mkdir -p ../../out
+          ffmpeg -y -loglevel error -i video.mp4 -i mix.m4a -map 0:v -map 1:a -c:v copy -c:a copy -shortest -movflags +faststart "../../out/Rescate_en_el_Area_51.mp4"
+          ffprobe -v error -show_entries format=duration:stream=codec_name,width,height -of compact ../../out/Rescate_en_el_Area_51.mp4
+      - uses: actions/upload-artifact@v4
+        with: {name: a51-final, path: out/*.mp4, retention-days: 14}
+      - name: Publicar en Releases
+        working-directory: .
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "a51-${{ github.run_number }}" out/*.mp4 --title "Rescate en el Área 51 (${{ github.run_number }})" --notes "Countryballs - Rescate en el Área 51"

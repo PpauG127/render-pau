@@ -33,167 +33,177 @@ def fila(ids, x0, x1, y=905, d=1, k=.74):
 S = []
 
 # ===================== 0. GANCHO: LA ABDUCCIÓN (segundo 0) =====================
-C0 = {'br': (760, 905, 1, .82), 'es': (520, 905, 1, .8), 'mx': (1440, 905, -1, .8), 'us': (1660, 905, -1, .8),
-      'ar': (330, 800, 1, .62), 'jp': (900, 790, 1, .6), 'fr': (1500, 795, -1, .6), 'gb': (1700, 790, -1, .6)}
+C0 = {'br': (860, 905, 1, .82), 'es': (420, 905, 1, .8), 'mx': (1440, 905, -1, .8), 'us': (1660, 905, -1, .8),
+      'ar': (260, 800, 1, .62), 'jp': (1250, 790, -1, .6), 'fr': (1500, 795, -1, .6), 'gb': (1700, 790, -1, .6)}
 S.append(dict(bg='camp_noche', music='chill', amb='noche', lugar='DESIERTO DE NEVADA · 23:58', hud=True, cast=C0, beats=[
     ('sfx', 'samba'), ('jump', 'br'), ('wait', .3), ('jump', 'br'),
-    ('say', 'br', '¡Noche perfecta! ¡Samba bajo las estrellas!', 'feliz', {}),
-    ('jump', 'br'), ('jump', 'mx'), ('wait', .2),
-    ('say', 'mx', 'Oigan... esa estrella de ahí... ¿se está moviendo?', 'sospecha', {}),
-    ('prop', 'ovni', 'ovni', 2250, 120, 160, 0), ('sfx', 'ufo_hum'), ('sfx', 'theremin'), ('mus', 'tenso'),
-    ('prop', 'ovni', 'ovni', 760, 300, 620, 1.6), ('emo', 'all', 'sorpresa'), ('temblor', .6), ('wait', 1.2),
-    ('say', 'us', '¡¡Eso NO es una estrella!!', 'nervioso', {}),
-    ('rayo', 'ovni', 4.6, 975), ('wait', .3),
-    ('say', 'br', '¿Qué...? ¡Me estoy elevando! ¡SOCORROOO!', 'nervioso', {}),
-    ('abduce', 'br', 'ovni', 2.6), ('go', 'es', 640, 905, .8, .35),
-    ('say', 'es', '¡Brasil! ¡Agárrate a mí!', 'nervioso', {'zoom': True}),
-    ('estado', 'br', 'abducido'), ('wait', .6),
+    ('say', 'br', '¡Uhuuu! ¡Noche perfecta, amigos! ¡Samba bajo las estrellas!', 'feliz', {}),
+    ('jump', 'br'), ('jump', 'mx'), ('jump', 'ar'), ('wait', .2),
+    ('say', 'mx', 'Oigan... oigan... esa estrella de ahí... ¿se está moviendo?', 'sospecha', {}),
+    ('prop', 'ovni', 'ovni', 2250, 120, 160, 0), ('sfx', 'ufo_hum'), ('sfx', 'theremin'), ('mus', 'misterio'),
+    ('prop', 'ovni', 'ovni', 860, 300, 600, 1.6), ('emo', 'all', 'sorpresa'), ('temblor', .6), ('sfx', 'golpe_musical'), ('wait', 1.2),
+    ('say', 'us', '¡¡Eso NO es una estrella!! ¡¡Al suelo!!', 'nervioso', {}),
+    ('rayo', 'ovni', 4.6, 975), ('mus', 'accion'), ('wait', .3),
+    ('say', 'br', '¿Qué...? ¡Ay, ay, ay! ¡Me estoy elevando! ¡SOCORROOO!', 'nervioso', {}),
+    ('abduce', 'br', 'ovni', 2.6), ('go', 'es', 520, 905, .8, .3),
+    ('say', 'es', '¡¡Brasil!! ¡Dame la mano! ¡No llego, no llego!', 'nervioso', {'zoom': True}),
+    ('estado', 'br', 'abducido'), ('wait', .5),
     ('prop', 'ovni', 'ovni', 2500, -260, 160, 1.1), ('sfx', 'whoosh'), ('temblor', .4), ('wait', .9),
     ('say', 'es', '¡¡BRAAASIL!!', 'triste', {'zoom': True}),
-    ('title', 'RESCATE', 'EN EL ÁREA 51', 1.9),
+    ('sfx', 'golpe_musical'), ('title', 'RESCATE', 'EN EL ÁREA 51', 1.9),
 ]))
 
 # ===================== 1. EL PLAN =====================
 C1 = {'es': (700, 905, 1, .82), 'ar': (470, 905, 1, .8), 'mx': (1440, 905, -1, .8), 'us': (1660, 905, -1, .82),
       'fr': (300, 800, 1, .62), 'jp': (900, 790, 1, .6), 'gb': (1580, 790, -1, .6)}
-S.append(dict(bg='camp_noche', music='tenso', amb='noche', lugar='EL CAMPAMENTO', hud=True, cast=C1, beats=[
-    ('say', 'ar', '¿Qué... qué acaba de pasar?', 'nervioso', {}),
-    ('say', 'fr', 'Un platillo volante se ha llevado a Brasil. Eso ha pasado.', 'nervioso', {}),
+S.append(dict(bg='camp_noche', music='misterio', amb='noche', lugar='EL CAMPAMENTO', hud=True, cast=C1, beats=[
+    ('say', 'ar', '¿Qué... qué acaba de pasar? ¡Decime que lo soñé!', 'nervioso', {}),
+    ('say', 'fr', 'Non, non, non. Un platillo volante se ha llevado a Brasil. Delante de nuestras narices.', 'nervioso', {}),
     ('say', 'us', 'Ha ido hacia el norte. Hacia... el Área 51.', 'sospecha', {'zoom': True}),
     ('say', 'mx', '¿El Área 51? ¿Eso existe de verdad?', 'sorpresa', {}),
     ('say', 'us', 'Oficialmente... no.', 'sospecha', {}),
     ('say', 'gb', '¿Y extraoficialmente?', 'sospecha', {}),
     ('say', 'us', 'Extraoficialmente, nadie que entra vuelve a salir.', 'nervioso', {}),
-    ('wait', .5),
-    ('say', 'es', 'Pues nosotros vamos a entrar. Y vamos a salir. Con Brasil.', 'enfadado', {'zoom': True}),
-    ('emo', 'all', 'enfadado'),
-    ('say', 'jp', 'Coged lo que sirva como arma.', 'normal', {}),
+    ('wait', .5), ('mus', 'heroica'),
+    ('say', 'es', 'Pues nosotros vamos a entrar. Y vamos a salir. ¡Con Brasil!', 'enfadado', {'zoom': True}),
+    ('emo', 'all', 'enfadado'), ('sfx', 'golpe_musical'),
+    ('say', 'jp', 'Coged cualquier cosa que sirva como arma.', 'normal', {}),
 ] + [x for c, w in ARMAS for x in [('arma', c, w), ('wait', .2)]] + [
-    ('say', 'mx', '¿Una llave inglesa? ¿En serio?', 'sospecha', {}),
-    ('say', 'gb', 'Yo llevo un paraguas. No te quejes.', 'normal', {}),
-    ('say', 'us', 'Mi jeep está detrás de las rocas. ¡Vamos!', 'enfadado', {}),
+    ('say', 'mx', '¿Una llave inglesa? ¿Contra aliens? ¿En serio?', 'sospecha', {}),
+    ('say', 'gb', 'Yo llevo un paraguas, querido. No te quejes.', 'normal', {}),
+    ('say', 'us', '¡Mi jeep está detrás de las rocas! ¡En marcha!', 'enfadado', {}),
 ] + salen(['us', 'mx', 'gb', 'es', 'ar', 'fr', 'jp'], 'R', .1)))
 
 # ===================== 2. EL JEEP POR EL DESIERTO =====================
 JP = {'mx': (590, 668, 1, .5), 'es': (700, 668, 1, .5), 'fr': (810, 668, 1, .5), 'us': (905, 668, 1, .5),
       'ar': (645, 620, 1, .5), 'gb': (755, 620, 1, .5), 'jp': (860, 620, 1, .5)}
-S.append(dict(bg='desierto_lateral', static=True, escala=1.0, scroll=1100, bache=7, music='epica', amb='jeep', lugar='CARRETERA 375 · RUMBO AL NORTE', hud=True, cast=JP,
+S.append(dict(bg='desierto_lateral', static=True, escala=1.0, scroll=1100, bache=7, music='accion', amb='jeep', lugar='CARRETERA 375 · RUMBO AL NORTE', hud=True, cast=JP,
               props=[('jeep', 'jeep', 900, 770, 900, 'front')], beats=armas(EQUIPO) + [
     ('sfx', 'arranque'), ('wait', .6),
     ('say', 'fr', '¿Y cuál es el plan para entrar en una base secreta?', 'sospecha', {}),
-    ('say', 'us', 'Paso uno: llegar. Paso dos: ya veremos.', 'feliz', {}),
-    ('say', 'gb', 'Me encanta tu planificación.', 'sospecha', {}),
+    ('say', 'us', 'Paso uno: llegar. Paso dos: ¡ya veremos!', 'feliz', {}),
+    ('say', 'gb', 'Ah, maravilloso. Me encanta tu planificación.', 'sospecha', {}),
     ('prop', 'ov2', 'ovni', -300, 160, 170, 0), ('prop', 'ov2', 'ovni', 2300, 90, 170, 2.6), ('sfx', 'ufo_hum'),
-    ('say', 'mx', '¡Miren arriba!', 'sorpresa', {}),
+    ('say', 'mx', '¡Ándale! ¡Miren arriba!', 'sorpresa', {}),
     ('prop', 'ov3', 'ovni', -300, 250, 120, 0), ('prop', 'ov3', 'ovni', 2300, 200, 120, 3.0), ('emo', 'all', 'sorpresa'),
-    ('say', 'ar', '¡Hay más naves! ¡Y todas van hacia la base!', 'nervioso', {}),
+    ('say', 'ar', '¡Hay más naves! ¡Y van todas hacia la base!', 'nervioso', {}),
     ('say', 'jp', 'Entonces Brasil no es el único que se han llevado.', 'sospecha', {}),
-    ('say', 'es', 'Aguanta, Brasil. Ya vamos.', 'triste', {}),
-    ('wait', .8),
+    ('say', 'es', 'Aguanta, Brasil... Ya vamos.', 'triste', {}),
+    ('wait', .6),
 ]))
 
-# ===================== 2b. EL OVNI PATRULLA LA CARRETERA =====================
-S.append(dict(bg='desierto_lateral', static=True, escala=1.0, scroll=0, music='tenso', amb='desierto', light=.8, lugar='A 2 KM DE LA BASE', hud=True, cast=dict(JP),
-              props=[('jeep', 'jeep', 900, 770, 900, 'front'), ('ovni', 'ovni', 2300, 230, 300, 'back')], beats=armas(EQUIPO) + [
+# ===================== 2b. EL OVNI PATRULLA LA CARRETERA (sin rayo: solo pasa por encima) =====================
+S.append(dict(bg='desierto_lateral', static=True, escala=1.0, scroll=0, music='misterio', amb='desierto', light=.8, lugar='A 2 KM DE LA BASE', hud=True, cast=dict(JP),
+              props=[('jeep', 'jeep', 900, 770, 900, 'front'), ('ovni', 'ovni', 2300, 200, 300, 'back')], beats=armas(EQUIPO) + [
     ('sfx', 'frenazo'), ('temblor', .4), ('wait', .3),
-    ('say', 'us', '¡Luces fuera! ¡Que nadie se mueva!', 'nervioso', {'zoom': True}),
-    ('prop', 'ovni', 'ovni', 1700, 260, 300, 1.4), ('sfx', 'ufo_hum'), ('wait', 1.2), ('rayo', 'ovni', 7.0, 900),
-    ('prop', 'ovni', 'ovni', 200, 270, 300, 6.5), ('emo', 'all', 'nervioso'), ('wait', 1.6),
-    ('say', 'mx', 'No respiren... no respiren...', 'nervioso', {}),
-    ('wait', 1.0), ('say', 'ar', 'Si me aspira a mí, decile a mi vieja que la quiero.', 'triste', {}),
-    ('wait', 1.4), ('prop', 'ovni', 'ovni', -400, 200, 300, 1.2), ('wait', 1.0),
+    ('say', 'us', 'Luces fuera. Que nadie se mueva.', 'susurro', {'zoom': True}),
+    ('emo', 'all', 'susurro'),
+    ('prop', 'ovni', 'ovni', 1600, 210, 300, 1.4), ('sfx', 'ufo_hum'), ('wait', 1.2),
+    ('prop', 'ovni', 'ovni', 300, 230, 300, 6.0), ('wait', 1.2),
+    ('say', 'mx', 'No respiren... no respiren...', 'susurro', {}),
+    ('wait', .8), ('say', 'ar', 'Si me lleva a mí... decile a mi vieja que la quiero.', 'susurro', {}),
+    ('wait', 1.0), ('prop', 'ovni', 'ovni', -400, 180, 300, 1.2), ('wait', 1.0),
+    ('emo', 'all', 'normal'),
     ('say', 'gb', 'Se ha ido. Por un pelo.', 'normal', {}),
-    ('emo', 'all', 'normal'), ('say', 'us', 'Seguimos a pie desde aquí. El jeep hace demasiado ruido.', 'normal', {}),
+    ('say', 'us', 'Seguimos a pie. El jeep hace demasiado ruido.', 'normal', {}),
 ] + salen(['us', 'jp', 'gb', 'fr', 'es', 'mx', 'ar'], 'R', .1)))
 
-# ===================== 3. LA VALLA Y EL FOCO =====================
-V3 = fila(['es', 'mx', 'ar', 'us', 'fr', 'gb', 'jp'], 300, 1620, 910, 1, .7)
-S.append(dict(bg='valla', nolibre=True, music='tenso', amb='desierto', light=.95, lugar='PERÍMETRO DEL ÁREA 51', hud=True, cast=V3,
-              props=[('r1', 'roca', 440, 900, 480, 'front'), ('r2', 'roca', 1290, 905, 560, 'front')], beats=armas(EQUIPO) + [
+# ===================== 3. LA VALLA Y EL FOCO (las rocas tapan del foco, no del espectador) =====================
+V3 = fila(['es', 'mx', 'ar', 'us', 'fr', 'gb', 'jp'], 300, 1620, 930, 1, .7)
+S.append(dict(bg='valla', nolibre=True, music='misterio', amb='desierto', light=.95, lugar='PERÍMETRO DEL ÁREA 51', hud=True, cast=V3,
+              props=[('r1', 'roca', 450, 840, 480, 'mid:880'), ('r2', 'roca', 1260, 845, 560, 'mid:880')], beats=armas(EQUIPO) + [
     ('say', 'fr', 'La valla. Y los carteles dicen: "uso de fuerza letal autorizado".', 'nervioso', {}),
     ('say', 'mx', 'Qué bonito. Muy acogedor.', 'sospecha', {}),
-    ('sfx', 'foco_on'), ('say', 'gb', '¡El foco! ¡Detrás de las rocas, ya!', 'nervioso', {'zoom': True}),
-    ('go', 'es', 300, 910, .7, .25), ('go', 'mx', 440, 812, .7, .25), ('go', 'ar', 580, 910, .7, .25),
-    ('go', 'us', 1100, 910, .7, .3), ('go', 'fr', 1230, 910, .7, .3), ('go', 'gb', 1360, 910, .7, .3), ('go', 'jp', 1480, 910, .7, .3),
-    ('wait', .4),
-    ('foco', 1900, 440, 2.6, 1720, 580), ('wait', 2.6), ('foco', 440, 440, 3.6, 1720, 580), ('alerta', 3.4),
-    ('say', 'gb', 'México... tu sombrero. Se ve desde Canadá.', 'nervioso', {}),
-    ('say', 'mx', 'Mi sombrero no se esconde. Es parte de mi identidad.', 'sospecha', {}),
-    ('wait', .2), ('foco', 440, -400, 2.2, 1720, 580), ('wait', 2.0),
-    ('say', 'us', 'Se ha ido. ¡Ahora!', 'enfadado', {}),
-    ('go', 'mx', 900, 910, .7, .4), ('sfx', 'zap'), ('flash',), ('jump', 'mx'), ('fx', '¡BZZZT!', 900, 560, 'thud'), ('emo', 'mx', 'sorpresa'),
-    ('say', 'mx', '¡Está electrificada! ¡Siento los colores de mi bandera!', 'nervioso', {}),
-    ('go', 'mx', 700, 910, .7, .3),
+    ('sfx', 'foco_on'), ('mus', 'tenso'), ('say', 'gb', '¡El foco! ¡Pegaos a las rocas, ya!', 'nervioso', {'zoom': True}),
+    ('go', 'es', 330, 940, .7, .25), ('go', 'mx', 450, 940, .7, .25), ('go', 'ar', 570, 940, .7, .25),
+    ('go', 'us', 1080, 945, .7, .3), ('go', 'fr', 1200, 945, .7, .3), ('go', 'gb', 1320, 945, .7, .3), ('go', 'jp', 1440, 945, .7, .3),
+    ('emo', 'all', 'susurro'), ('wait', .4),
+    ('foco', 1900, 450, 2.6, 1720, 580, 810), ('wait', 2.6), ('foco', 450, 450, 3.6, 1720, 580, 810), ('alerta', 3.4),
+    ('say', 'gb', 'México... tu sombrero. Asoma por encima de la roca.', 'susurro', {}),
+    ('say', 'mx', 'Mi sombrero no se esconde. Es parte de mi identidad.', 'susurro', {}),
+    ('wait', .2), ('foco', 450, -400, 2.2, 1720, 580, 810), ('wait', 2.0),
+    ('emo', 'all', 'normal'), ('say', 'us', 'Se ha ido. ¡Ahora!', 'enfadado', {}),
+    ('go', 'mx', 880, 930, .7, .4), ('sfx', 'zap'), ('flash',), ('jump', 'mx'), ('fx', '¡BZZZT!', 880, 560, 'thud'), ('emo', 'mx', 'sorpresa'),
+    ('say', 'mx', '¡Ayayay! ¡Está electrificada! ¡Siento los colores de mi bandera!', 'nervioso', {}),
+    ('go', 'mx', 700, 930, .7, .3),
     ('say', 'jp', 'Por eso se corta. No se toca.', 'normal', {}),
-    ('go', 'jp', 900, 910, .7, .4), ('golpe', 'jp', 1), ('fx', '¡ZAS!', 960, 560, 'espada'), ('sfx', 'reja'), ('wait', .3),
+    ('go', 'jp', 900, 930, .7, .4), ('golpe', 'jp', 1), ('fx', '¡ZAS!', 960, 560, 'espada'), ('sfx', 'reja'), ('wait', .3),
     ('say', 'jp', 'Abierto. Rápido y en silencio.', 'normal', {}),
 ] + salen(['jp', 'gb', 'fr', 'us', 'ar', 'mx', 'es'], 'R', .1)))
 
 # ===================== 4. EL PATIO: LA BASE ES DE LOS ALIENS =====================
-P4 = fila(['es', 'mx', 'ar', 'fr', 'us', 'gb', 'jp'], 260, 1100, 915, 1, .72)
-S.append(dict(bg='patio_base', nolibre=True, music='tenso', amb='base', lugar='ÁREA 51 · PATIO DE HANGARES', hud=True, cast=P4,
-              props=[('c1', 'cajas', 560, 820, 380, 'front'), ('c2', 'cajas', 1460, 820, 380, 'front')], beats=armas(EQUIPO) + [
+# Las cajas tapan a los aliens (que patrullan por detrás) de los países (agachados delante): nadie desaparece.
+P4 = fila(['es', 'mx', 'ar', 'fr', 'us', 'gb', 'jp'], 260, 1100, 935, 1, .72)
+S.append(dict(bg='patio_base', nolibre=True, music='misterio', amb='base', lugar='ÁREA 51 · PATIO DE HANGARES', hud=True, cast=P4,
+              props=[('c1', 'cajas', 530, 790, 400, 'mid:870'), ('c2', 'cajas', 1450, 790, 440, 'mid:870')], beats=armas(EQUIPO) + [
     ('say', 'gb', 'Qué raro. Ni un solo soldado.', 'sospecha', {}),
-    ('say', 'ar', 'Mejor. Menos trabajo.', 'feliz', {}),
+    ('say', 'ar', 'Mejor, che. Menos trabajo.', 'feliz', {}),
     ('sfx', 'alien_charla'), ('emo', 'all', 'sorpresa'),
-    ('say', 'fr', '¡Viene alguien! ¡Detrás de las cajas!', 'nervioso', {}),
-    ('go', 'es', 460, 915, .72, .3), ('go', 'mx', 580, 915, .72, .3), ('go', 'ar', 700, 915, .72, .3),
-    ('go', 'fr', 1360, 915, .72, .5), ('go', 'us', 1480, 915, .72, .5), ('go', 'gb', 1600, 915, .72, .5), ('go', 'jp', 1720, 915, .72, .5),
-    ('wait', .4),
-    ('emerge', 'zz1', 2150, 880, .7, 1100, 880, .7, 2.2), ('emerge', 'zz2', -250, 880, .7, 900, 880, .7, 2.2),
-] + rayos(['zz1', 'zz2']) + [('sfx', 'alien_charla'), ('wait', .6),
-    ('say', 'mx', '¿Eso... eso es un alien?', 'nervioso', {}),
-    ('say', 'jp', 'No hay soldados porque la base ya no es de los humanos. Es suya.', 'sospecha', {'zoom': True}),
-    ('wait', .4),
+    ('say', 'fr', '¡Viene alguien! ¡Agachaos junto a las cajas!', 'nervioso', {}),
+    ('go', 'es', 360, 945, .72, .3), ('go', 'mx', 490, 945, .72, .3), ('go', 'ar', 620, 945, .72, .3),
+    ('go', 'fr', 1260, 945, .72, .5), ('go', 'us', 1390, 945, .72, .5), ('go', 'gb', 1520, 945, .72, .5), ('go', 'jp', 1650, 945, .72, .5),
+    ('emo', 'all', 'susurro'), ('wait', .3),
+    ('emerge', 'zz1', 2150, 760, .5, 1450, 760, .5, 2.4), ('emerge', 'zz2', -250, 760, .5, 520, 760, .5, 2.4),
+] + rayos(['zz1', 'zz2']) + [('sfx', 'alien_charla'), ('wait', .4),
+    ('say', 'mx', '¿Eso... eso es un alien?', 'susurro', {}),
+    ('say', 'jp', 'No hay soldados porque la base ya no es de los humanos. Es suya.', 'susurro', {'zoom': True}),
+    ('go', 'zz1', 1150, 760, .5, 1.6), ('go', 'zz2', 800, 760, .5, 1.6), ('wait', .8),
     ('say', 'ar', '¡A... a... ACHÍS!', 'sorpresa', {}),
-    ('emo', 'all', 'sorpresa'), ('sfx', 'alien_alerta'), ('mus', 'epica'),
-] + tiro('zz2', (600, 700)) + [
-    ('say', 'us', '¡¡ARGENTINA!!', 'enfadado', {}),
-    ('go', 'jp', 1240, 915, .72, .2)] + tiro('zz1', 'jp', 'def') + pelea('jp', 'zz1', 1, '¡ZAS!', 1100, 520, 'espada') + [
-    ('go', 'es', 760, 915, .72, .2)] + pelea('es', 'zz2', -1, '¡CLONC!', 900, 520) + [
-    ('emerge', 'zz3', 2150, 880, .7, 1500, 880, .7, .6), ('arma', 'zz3', 'rayo')] + tiro('zz3', (1650, 640)) + [
-    ('boom', 1660, 760, 1.0),
-    ('go', 'us', 1350, 915, .72, .2)] + pelea('us', 'zz3', 1, '¡PLONK!', 1500, 520) + [
+    ('emo', 'all', 'sorpresa'), ('sfx', 'alien_alerta'), ('sfx', 'golpe_musical'), ('mus', 'accion'),
+    ('go', 'zz2', 820, 880, .7, .35), ('go', 'zz1', 1120, 880, .7, .35), ('wait', .2),
+] + tiro('zz2', 'ar', 'hit') + [
+    ('say', 'ar', '¡Ay! ¡Me chamuscó el sol!', 'nervioso', {}),
+    ('say', 'us', '¡¡ARGENTINA!! ¡A por ellos!', 'enfadado', {}),
+    ('go', 'jp', 1240, 945, .72, .2)] + tiro('zz1', 'jp', 'def') + pelea('jp', 'zz1', 1, '¡ZAS!', 1120, 520, 'espada') + [
+    ('go', 'es', 720, 945, .72, .2)] + pelea('es', 'zz2', -1, '¡CLONC!', 820, 520) + [
+    ('emerge', 'zz3', 2150, 880, .7, 1560, 880, .7, .5), ('emerge', 'zz4', -250, 880, .7, 300, 880, .7, .5)] + rayos(['zz3', 'zz4']) + tiro('zz3', (1760, 640)) + [
+    ('boom', 1760, 760, 1.0)] + tiro('zz4', 'gb', 'def') + [
+    ('go', 'us', 1420, 945, .72, .2)] + pelea('us', 'zz3', 1, '¡PLONK!', 1560, 520) + [
+    ('go', 'gb', 420, 945, .72, .2)] + pelea('gb', 'zz4', -1, '¡PLAF!', 300, 520) + [
+    ('say', 'gb', 'Disculpe usted.', 'normal', {}),
     ('prop', 'ovp', 'ovni', 2300, 120, 300, 0), ('sfx', 'ufo_hum'), ('prop', 'ovp', 'ovni', 1440, 380, 260, 1.6), ('wait', 1.2),
     ('say', 'mx', '¡Miren! ¡La nave de Brasil! ¡Se mete en ese hangar!', 'sorpresa', {}),
     ('prop', 'ovp', 'ovni', 1440, 560, 120, 1.2), ('wait', 1.2), ('propoff', 'ovp'),
-    ('say', 'es', '¡Al hangar! ¡El de la luz verde!', 'enfadado', {'zoom': True}),
+    ('say', 'es', '¡Al hangar! ¡El de la luz verde! ¡Corred!', 'enfadado', {'zoom': True}),
 ] + salen(['es', 'mx', 'ar', 'fr', 'us', 'gb', 'jp'], 'R', .08)))
 
 # ===================== 5. EL HANGAR: SE LLEVAN A BRASIL =====================
-H5 = fila(['gb', 'es', 'mx', 'fr', 'ar', 'us', 'jp'], 230, 830, 930, 1, .66)
-S.append(dict(bg='hangar_int', music='tenso', amb='hangar', light=.95, lugar='HANGAR 18', hud=True, cast=H5,
-              props=[('c3', 'cajas', 300, 870, 300, 'front')], beats=armas(EQUIPO) + [
-    ('say', 'fr', 'Es la nave que se llevó a Brasil.', 'sospecha', {}),
+H5 = fila(['gb', 'es', 'mx', 'fr', 'ar', 'us', 'jp'], 200, 860, 945, 1, .66)
+S.append(dict(bg='hangar_int', music='misterio', amb='hangar', light=.95, lugar='HANGAR 18', hud=True, cast=H5,
+              props=[('c3', 'cajas', 1020, 820, 300, 'mid:870')], beats=armas(EQUIPO) + [
+    ('emo', 'all', 'susurro'),
+    ('say', 'fr', 'Es la nave que se llevó a Brasil.', 'susurro', {}),
     ('emerge', 'br', 1150, 840, .55, 1450, 880, .6, 3.0), ('acc', 'br', 'burbuja'),
     ('emerge', 'zzc1', 1020, 840, .55, 1320, 880, .6, 3.0), ('emerge', 'zzc2', 1280, 840, .55, 1580, 880, .6, 3.0), ('sfx', 'alien_charla'),
     ('say', 'br', '¡Soltadme! ¡Que yo solo había venido a ver las estrellas!', 'nervioso', {}),
-    ('say', 'es', '¡Brasil! ¡Estamos aquí!', 'nervioso', {}),
-    ('say', 'gb', 'Shhh. Si gritas, nos ven a todos.', 'enfadado', {'look': 'es'}),
+    ('emo', 'es', 'nervioso'), ('say', 'es', '¡Brasil! ¡Estamos aquí!', 'nervioso', {}),
+    ('say', 'gb', 'Shhh. Si gritas, nos ven a todos.', 'susurro', {'look': 'es'}),
     ('sfx', 'ascensor'), ('go', 'br', 1700, 900, .6, 1.4), ('go', 'zzc1', 1560, 900, .6, 1.4), ('go', 'zzc2', 1760, 900, .6, 1.4),
     ('wait', 1.0), ('exit', 'br', 'R', .9), ('exit', 'zzc1', 'R', .9), ('exit', 'zzc2', 'R', .9), ('wait', .6),
-    ('say', 'us', 'Lo bajan al nivel menos cinco. Y ese ascensor está lleno de aliens.', 'nervioso', {}),
-    ('say', 'ar', '¿Y entonces por dónde bajamos?', 'nervioso', {}),
-    ('say', 'mx', 'Por ahí. ¡Por los conductos del aire!', 'feliz', {'zoom': True}),
-] + salen(['mx', 'ar', 'us', 'fr', 'es', 'gb', 'jp'], 'L', .08)))
+    ('say', 'us', 'Lo bajan al nivel menos cinco. Y ese ascensor está lleno de aliens.', 'susurro', {}),
+    ('say', 'ar', '¿Y entonces por dónde bajamos?', 'susurro', {}),
+    ('say', 'mx', '¡Por ahí! ¡Por los conductos del aire!', 'feliz', {'zoom': True}),
+] + salen(['mx', 'ar', 'us', 'fr', 'es', 'gb', 'jp'], 'R', .08)))
 
 # ===================== 5b. CRUZAR EL HANGAR SIN QUE TE VEAN =====================
-H5b = fila(['jp', 'es', 'mx', 'gb', 'fr', 'ar', 'us'], 200, 760, 930, 1, .64)
-S.append(dict(bg='hangar_int', music='tenso', amb='hangar', light=.85, nolibre=True, lugar='HANGAR 18 · A OSCURAS', hud=True, cast=H5b,
-              props=[('c4', 'cajas', 980, 860, 330, 'front'), ('c5', 'cajas', 1560, 860, 330, 'front')], beats=armas(EQUIPO) + [
-    ('emerge', 'zz7', 2150, 870, .62, 1250, 870, .62, 1.6), ('arma', 'zz7', 'rayo'), ('sfx', 'alien_charla'),
-    ('say', 'fr', 'La rejilla del conducto está al fondo. Hay que cruzar sin que nos vea.', 'nervioso', {}),
-    ('foco', 1700, 300, 3.0, 1180, 470), ('wait', .8),
-    ('go', 'jp', 900, 930, .64, .5), ('go', 'es', 1000, 930, .64, .55), ('go', 'mx', 1080, 930, .64, .6), ('wait', .9),
-    ('go', 'zz7', 1350, 870, .62, 1.2), ('wait', .5),
-    ('go', 'gb', 900, 930, .64, .5), ('go', 'fr', 1000, 930, .64, .55), ('go', 'ar', 820, 930, .64, .55), ('go', 'us', 720, 930, .64, .55),
+# El guardia patrulla POR DETRÁS de las cajas; los países cruzan por delante, agachados.
+H5b = fila(['jp', 'es', 'mx', 'gb', 'fr', 'ar', 'us'], 200, 800, 945, 1, .64)
+S.append(dict(bg='hangar_int', music='misterio', amb='hangar', light=.85, nolibre=True, lugar='HANGAR 18 · A OSCURAS', hud=True, cast=H5b,
+              props=[('c4', 'cajas', 980, 800, 340, 'mid:870'), ('c5', 'cajas', 1480, 800, 340, 'mid:870')], beats=armas(EQUIPO) + [
+    ('emerge', 'zz7', 2150, 760, .5, 1700, 760, .5, 1.4), ('arma', 'zz7', 'rayo'), ('sfx', 'alien_charla'), ('emo', 'all', 'susurro'),
+    ('say', 'fr', 'La rejilla del conducto está al fondo. Hay que pasar sin que nos vea.', 'susurro', {}),
+    ('go', 'zz7', 1220, 760, .5, 1.6), ('foco', 1500, 700, 3.0, 1220, 700, 860), ('wait', .8),
+    ('go', 'jp', 940, 945, .64, .5), ('go', 'es', 1060, 945, .64, .55), ('go', 'mx', 1180, 945, .64, .6), ('wait', .9),
+    ('go', 'zz7', 1600, 760, .5, 1.2), ('wait', .5),
+    ('go', 'gb', 820, 945, .64, .5), ('go', 'fr', 700, 945, .64, .55), ('go', 'ar', 580, 945, .64, .55), ('go', 'us', 460, 945, .64, .55),
     ('sfx', 'clonc'), ('emo', 'all', 'sorpresa'), ('wait', .3),
-    ('say', 'us', 'Perdón. Una lata.', 'nervioso', {}),
-    ('go', 'zz7', 1180, 870, .62, .7), ('sfx', 'alien_charla'), ('wait', .4),
-    ('say', 'gb', 'Quietos. Ni un parpadeo.', 'nervioso', {}),
-    ('wait', .8), ('go', 'jp', 1080, 930, .64, .15)] + pelea('jp', 'zz7', 1, '¡ZAS!', 1180, 560, 'espada') + [
-    ('say', 'jp', 'Despejado.', 'normal', {}),
-    ('say', 'mx', 'Japón, a veces me das un poco de miedo.', 'nervioso', {}),
+    ('say', 'us', 'Perdón... una lata.', 'susurro', {}),
+    ('go', 'zz7', 1300, 760, .5, .7), ('sfx', 'alien_charla'), ('wait', .3),
+    ('go', 'zz7', 1300, 900, .62, .45), ('foco', 1300, 1000, 1.2, 1300, 700, 940),
+    ('say', 'gb', 'Quietos. Ni un parpadeo.', 'susurro', {}),
+    ('wait', .5), ('go', 'jp', 1190, 945, .64, .15)] + pelea('jp', 'zz7', 1, '¡ZAS!', 1300, 560, 'espada') + [
+    ('emo', 'all', 'normal'), ('say', 'jp', 'Despejado.', 'normal', {}),
+    ('say', 'mx', 'Japón... a veces me das un poquito de miedo.', 'nervioso', {}),
 ] + salen(['jp', 'es', 'mx', 'gb', 'fr', 'ar', 'us'], 'R', .08)))
 
 # ===================== 6. LOS CONDUCTOS (perspectiva: vienen hacia cámara) =====================
@@ -202,16 +212,20 @@ def gatea(c, x, k, dur=1.6): return [('emerge', c, VP[0], VP[1], .18, x, int(560
 S.append(dict(bg='conducto', static=True, escala=1.0, music='tenso', amb='conducto', light=.9, motas=(200, 220, 230), lugar='CONDUCTOS DE VENTILACIÓN', hud=True, cast={}, beats=
     gatea('mx', 760, .62) + gatea('ar', 1160, .62) + gatea('us', 600, .5) + gatea('gb', 1320, .5) + gatea('es', 960, .72) + [('sfx', 'conducto')] +
     gatea('fr', 860, .42) + gatea('jp', 1060, .42) + [
-    ('say', 'gb', 'Nunca pensé que diría esto, pero echo de menos el jeep.', 'triste', {}),
-    ('say', 'fr', 'Según los planos, la sala de control está justo debajo.', 'normal', {}),
+    ('say', 'gb', 'Nunca pensé que diría esto, pero echo de menos el jeep.', 'susurro', {}),
+    ('say', 'fr', 'Según los planos, la sala de control está justo debajo.', 'susurro', {}),
     ('say', 'ar', 'Esperen... me atasqué. ¡Me atasqué!', 'nervioso', {}),
     ('say', 'us', 'Demasiado asado, Argentina.', 'sospecha', {}),
     ('go', 'us', 1080, 930, .5, .3), ('fx', '¡POP!', 1160, 600, 'pop'), ('go', 'ar', 1260, 930, .62, .2), ('wait', .3),
     ('sfx', 'conducto'), ('wait', .5),
-    ('say', 'mx', 'Oigan... ¿alguien más oye eso?', 'nervioso', {}),
+    ('say', 'mx', 'Oigan... ¿alguien más oye eso?', 'susurro', {}),
     ('emerge', 'zz4', VP[0], VP[1], .15, 960, 760, .5, 1.0), ('sfx', 'alien_charla'), ('emo', 'all', 'sorpresa'),
     ('say', 'ar', '¡Atrás, bicho!', 'enfadado', {}),
     ('go', 'ar', 1040, 930, .62, .2)] + pelea('ar', 'zz4', -1, '¡PUMBA!', 960, 520) + [
+    ('emerge', 'zz5', VP[0], VP[1], .15, 960, 660, .3, .8), ('arma', 'zz5', 'rayo'), ('sfx', 'alien_charla'),
+    ('laser', 'zz5', (700, 820)), ('wait', .35), ('laser', 'zz5', (1250, 820)), ('wait', .35),
+    ('say', 'mx', '¡Nos dispara por el tubo! ¡Agáchense!', 'nervioso', {}),
+    ('laser', 'zz5', (960, 760), 'hit'), ('wait', .3),
     ('sfx', 'golpe_metal'), ('temblor', .5), ('wait', .3),
     ('say', 'us', 'Eso ha sonado a... rejilla rota.', 'nervioso', {}),
     ('sfx', 'crash'), ('temblor', 1.0), ('flash',), ('dark', .6), ('wait', .5),
@@ -219,20 +233,20 @@ S.append(dict(bg='conducto', static=True, escala=1.0, music='tenso', amb='conduc
 
 # ===================== 7. SALA DE CONTROL: EL COMANDANTE ZORG =====================
 def cae(c, x, k=.74): return [('emerge', c, x, -250, k, x, 915, k, .35), ('fx', '¡PUMBA!', x, 520, 'thud'), ('wait', .12)]
-S.append(dict(bg='sala_control', music='tenso', amb='base', lugar='NIVEL -5 · SALA DE CONTROL', hud=True, cast={}, beats=
+S.append(dict(bg='sala_control', music='misterio', amb='base', lugar='NIVEL -5 · SALA DE CONTROL', hud=True, cast={}, beats=
     cae('us', 520) + cae('mx', 760) + cae('gb', 1000) + cae('ar', 1240) + cae('fr', 1460) + cae('es', 300) + cae('jp', 1680) + armas(EQUIPO) + [
-    ('say', 'mx', 'Aterrizaje... perfecto.', 'triste', {}),
+    ('say', 'mx', 'Auch... Aterrizaje... perfecto.', 'triste', {}),
     ('go', 'fr', 1000, 915, .74, .6), ('sfx', 'teclado'),
     ('say', 'fr', 'Dadme diez segundos. No hay sistema que se le resista a Francia.', 'coqueto', {}),
     ('sfx', 'hacker'), ('wait', .5),
-    ('prop', 'pant', 'alien_jefe', 960, 245, 250, 0), ('sfx', 'estatica'), ('flash',), ('emo', 'all', 'sorpresa'), ('mus', 'epica'),
+    ('prop', 'pant', 'alien_jefe', 960, 245, 250, 0), ('sfx', 'estatica'), ('flash',), ('emo', 'all', 'sorpresa'), ('sfx', 'golpe_musical'), ('mus', 'tenso'),
     ('say', 'jefe', 'Terrícolas. Os estaba esperando.', 'normal', {}),
     ('say', 'jefe', 'Vuestro amigo es el espécimen más fascinante de vuestro planeta. Una bola que no deja de bailar.', 'normal', {}),
     ('say', 'jefe', 'En cinco minutos, mi nave despega. Y él viene con nosotros.', 'normal', {}),
     ('reloj', 5), ('sfx', 'zumbador'),
-    ('say', 'es', '¡Brasil no se va a ningún sitio!', 'enfadado', {'zoom': True}),
+    ('say', 'es', '¡Escúchame bien, cabezón! ¡Brasil no se va a ningún sitio!', 'enfadado', {'zoom': True}),
     ('say', 'jefe', 'Eso ya lo veremos. Guardias.', 'normal', {}),
-    ('propoff', 'pant'), ('sfx', 'estatica'), ('sfx', 'alarma'), ('alerta', 3.5),
+    ('propoff', 'pant'), ('sfx', 'estatica'), ('alerta', 3.5), ('mus', 'accion'),
     ('sfx', 'puerta'), ('emerge', 'zz8', 2150, 900, .74, 1500, 900, .74, .5), ('emerge', 'zz9', -250, 900, .74, 420, 900, .74, .5), ('arma', 'zz8', 'rayo'), ('arma', 'zz9', 'rayo'),
 ] + tiro('zz8', (1000, 300)) + [('boom', 1000, 300, .9)] + tiro('zz9', 'es', 'def') + [
     ('go', 'gb', 1380, 915, .74, .2)] + pelea('gb', 'zz8', 1, '¡PLAF!', 1500, 520) + [
@@ -244,19 +258,19 @@ S.append(dict(bg='sala_control', music='tenso', amb='base', lugar='NIVEL -5 · S
 P8 = {'us': (620, 930, 1, .74), 'jp': (800, 935, 1, .74), 'ar': (980, 935, -1, .74), 'es': (1150, 930, -1, .74),
       'mx': (1320, 935, -1, .74), 'fr': (1490, 930, -1, .74), 'gb': (1660, 935, -1, .74)}
 def llega(z, x, k=.55, dur=1.0): return [('emerge', z, 960, 540, .2, x, 810, k, dur), ('arma', z, 'rayo')]
-S.append(dict(bg='pasillo', music='epica', amb='base', light=.95, lugar='PASILLO B', hud=True, humo=(150, 170, 160), cast=P8, beats=armas(EQUIPO) + [
+S.append(dict(bg='pasillo', music='accion', amb='base', light=.95, lugar='PASILLO B', hud=True, humo=(150, 170, 160), cast=P8, beats=armas(EQUIPO) + [
     ('sfx', 'alarma'), ('sfx', 'puerta'),
 ] + llega('zz1', 820) + llega('zz2', 1100) + [('sfx', 'alien_charla'), ('wait', .3)] + tiro('zz1', 'jp', 'def') + tiro('zz2', (1300, 620)) + [
-    ('say', 'us', '¡Son demasiados! ¡Hay que separarse!', 'enfadado', {}),
+    ('say', 'us', '¡Son demasiados! ¡Así no llegamos nunca! ¡Hay que separarse!', 'enfadado', {}),
     ('say', 'jp', 'Nosotros tres los entretenemos. ¡Id a por Brasil!', 'enfadado', {'zoom': True}),
     ('say', 'ar', '¡Dale, andá! ¡Esto lo arreglamos nosotros!', 'enfadado', {}),
-    ('say', 'es', '¡Os debemos una!', 'feliz', {}),
+    ('say', 'es', '¡Os debemos una! ¡Y no os hagáis los héroes!', 'feliz', {}),
 ] + salen(['es', 'mx', 'fr', 'gb'], 'R', .1) + llega('zz3', 960, .6, .8) + tiro('zz3', 'us') + [
     ('estado', 'us', 'herido'), ('say', 'us', '¡Ay! ¡Me ha chamuscado la bandera!', 'nervioso', {}),
     ('go', 'jp', 860, 935, .74, .2)] + pelea('jp', 'zz1', -1, '¡ZAS!', 820, 520, 'espada') + [
     ('go', 'us', 1060, 930, .74, .2)] + pelea('us', 'zz2', 1, '¡PLONK!', 1100, 520) + tiro('zz3', (980, 560), 'def') + [
     ('boom', 700, 560, .8), ('go', 'ar', 960, 935, .74, .2)] + pelea('ar', 'zz3', 1, '¡CLONC!', 960, 520) + [
-    ('say', 'jp', 'Vienen más. Aguantad.', 'enfadado', {}),
+    ('say', 'jp', 'Vienen más. Respirad hondo... y aguantad.', 'enfadado', {}),
 ] + llega('zz4', 860, .6, .8) + llega('zz5', 1060, .6, .8) + [('sfx', 'alien_charla')] + tiro('zz4', 'ar', 'def') + [
     ('say', 'ar', '¡La pala también sirve de escudo, vieja!', 'feliz', {}),
     ('go', 'us', 1000, 930, .74, .2), ('golpe', 'us', 1), ('wait', .14), ('fx', '¡JONRÓN!', 1250, 330, 'batazo'), ('ko', 'zz5', 1), ('wait', .3),
@@ -267,7 +281,7 @@ S.append(dict(bg='pasillo', music='epica', amb='base', light=.95, lugar='PASILLO
 
 # ===================== 8b. LAS CELDAS: CANADÁ =====================
 C8b = {'es': (330, 930, 1, .74), 'mx': (510, 935, 1, .74), 'fr': (690, 930, 1, .74), 'gb': (870, 935, 1, .74), 'ca': (1420, 760, -1, .6)}
-S.append(dict(bg='pasillo', music='tenso', amb='base', light=.62, lugar='NIVEL -5 · CELDAS', hud=True, cast=C8b, beats=armas(['es', 'mx', 'fr', 'gb']) + [
+S.append(dict(bg='pasillo', music='misterio', amb='base', light=.62, lugar='NIVEL -5 · CELDAS', hud=True, cast=C8b, beats=armas(['es', 'mx', 'fr', 'gb']) + [
     ('acc', 'ca', 'burbuja'),
     ('say', 'ca', '¡Eh! ¡Eh, vosotros! ¡Por aquí!', 'nervioso', {}),
     ('emo', 'all', 'sorpresa'),
@@ -281,9 +295,9 @@ S.append(dict(bg='pasillo', music='tenso', amb='base', light=.62, lugar='NIVEL -
 # ===================== 9. EL LABORATORIO: RESCATE =====================
 L9 = {'es': (260, 920, 1, .74), 'mx': (430, 925, 1, .74), 'fr': (600, 920, 1, .74), 'gb': (770, 925, 1, .74),
       'zzc1': (1180, 880, -1, .6), 'zzc2': (1380, 885, -1, .6), 'zzc3': (1560, 880, -1, .6), 'br': (1722, 470, -1, .5)}
-S.append(dict(bg='laboratorio', music='aventura', amb='lab', lugar='NIVEL -5 · LABORATORIO', hud=True, cast=L9, beats=armas(['es', 'mx', 'fr', 'gb']) + [
+S.append(dict(bg='laboratorio', music='misterio', amb='lab', lugar='NIVEL -5 · LABORATORIO', hud=True, cast=L9, beats=armas(['es', 'mx', 'fr', 'gb']) + [
     ('acc', 'br', 'burbuja'),
-    ('say', 'fr', 'Ahí está. Y le están haciendo... experimentos.', 'nervioso', {}),
+    ('say', 'fr', 'Ahí está. ¡Mon Dieu! Le están haciendo... experimentos.', 'nervioso', {}),
     ('laser', 'zzc1', 'br'), ('wait', .5),
     ('say', 'br', '¡Jajaja! ¡Eso hace cosquillas!', 'feliz', {}),
     ('sfx', 'samba'),
@@ -293,18 +307,18 @@ S.append(dict(bg='laboratorio', music='aventura', amb='lab', lugar='NIVEL -5 · 
     ('jump', 'zzc3'), ('jump', 'zzc1'),
     ('say', 'es', 'Brasil, ¿estás bien?', 'nervioso', {}),
     ('say', 'br', 'Estoy dentro de una burbuja, España. He estado mejor.', 'triste', {}),
-    ('sfx', 'alien_alerta'), ('emo', 'all', 'sorpresa'), ('mus', 'epica'),
+    ('sfx', 'alien_alerta'), ('emo', 'all', 'sorpresa'), ('sfx', 'golpe_musical'), ('mus', 'accion'),
     ('go', 'zzc1', 1000, 905, .62, .3), ('go', 'gb', 880, 935, .74, .2)] + pelea('gb', 'zzc1', 1, '¡PLAF!', 1000, 520) + [
     ('go', 'zzc2', 1100, 910, .62, .3), ('go', 'mx', 980, 935, .74, .2)] + pelea('mx', 'zzc2', 1, '¡CLANC!', 1100, 520) + [
     ('go', 'zzc3', 1250, 905, .62, .3), ('go', 'es', 1130, 930, .74, .25)] + pelea('es', 'zzc3', 1, '¡CLONC!', 1250, 520) + [
     ('go', 'fr', 1480, 920, .74, .6), ('sfx', 'teclado'),
     ('say', 'fr', 'El código para abrir la cápsula es... ¿"samba"? En serio...', 'sospecha', {}),
     ('sfx', 'puerta'), ('flash',), ('acc', 'br', None), ('go', 'br', 1660, 925, .76, .5), ('estado', 'br', 'ok'), ('emo', 'all', 'feliz'),
-    ('jump', 'br'), ('jump', 'es'), ('sfx', 'vitores'),
-    ('say', 'br', '¡Sabía que vendríais!', 'feliz', {}),
+    ('jump', 'br'), ('jump', 'es'), ('sfx', 'vitores'), ('mus', 'emotiva'),
+    ('say', 'br', '¡Sabía que vendríais! ¡Lo sabía, lo sabía!', 'feliz', {}),
     ('say', 'es', 'Siempre. Aquí no se deja a nadie atrás.', 'feliz', {'look': 'br'}),
     ('sfx', 'estatica'),
-    ('say', 'jefe', 'Muy conmovedor. Pero nadie sale de mi base.', 'normal', {}),
+    ('mus', 'tenso'), ('say', 'jefe', 'Muy conmovedor. Pero nadie sale de mi base.', 'normal', {}),
     ('say', 'gb', 'Los demás siguen en el pasillo. ¡Vamos!', 'nervioso', {}),
 ] + salen(['es', 'br', 'mx', 'fr', 'gb'], 'L', .1)))
 
@@ -326,16 +340,16 @@ S.append(dict(bg='laboratorio', music='tenso', amb='lab', light=.9, lugar='NIVEL
 # ===================== 10. PASILLO B: ACORRALADOS + LA SAMBA =====================
 P10 = {'us': (760, 935, 1, .76), 'jp': (960, 935, 1, .76), 'ar': (1160, 935, -1, .76),
        'zz1': (560, 820, 1, .58), 'zz2': (1360, 820, -1, .58), 'zz3': (820, 760, 1, .48), 'zz4': (1100, 760, -1, .48)}
-S.append(dict(bg='pasillo', music='epica', amb='base', light=.9, lugar='PASILLO B', hud=True, humo=(150, 170, 160), cast=P10, beats=armas(['us', 'jp', 'ar']) + rayos(['zz1', 'zz2', 'zz3', 'zz4']) + [
-    ('say', 'ar', '¡Nos tienen rodeados!', 'nervioso', {}),
+S.append(dict(bg='pasillo', music='accion', amb='base', light=.9, lugar='PASILLO B', hud=True, humo=(150, 170, 160), cast=P10, beats=armas(['us', 'jp', 'ar']) + rayos(['zz1', 'zz2', 'zz3', 'zz4']) + [
+    ('say', 'ar', '¡Nos tienen rodeados, che! ¡No hay salida!', 'nervioso', {}),
 ] + tiro('zz1', 'jp', 'def') + tiro('zz2', (1250, 600)) + [
-    ('say', 'us', 'Ha sido un honor, chicos.', 'triste', {}),
+    ('say', 'us', 'Chicos... ha sido un honor.', 'triste', {}),
     ('enter', 'br', 'L', 300, .5, 935, .76), ('enter', 'es', 'L', 460, .5, 935, .76), ('enter', 'mx', 'L', 160, .5, 935, .7),
-    ('say', 'br', '¡Música, maestro!', 'feliz', {'zoom': True}),
+    ('mus', 'chill'), ('say', 'br', '¡Música, maestro!', 'feliz', {'zoom': True}),
     ('sfx', 'samba'), ('jump', 'zz1'), ('jump', 'zz2'), ('wait', .25), ('jump', 'zz3'), ('jump', 'zz4'), ('wait', .25), ('jump', 'zz1'), ('jump', 'zz2'),
     ('say', 'mx', '¡Los aliens no pueden resistirse a la samba!', 'feliz', {}),
     ('jump', 'zz3'), ('jump', 'zz4'), ('jump', 'br'),
-    ('say', 'jp', 'Es lo más raro que he visto nunca. ¡Corred!', 'sorpresa', {}),
+    ('say', 'jp', 'Es lo más raro que he visto nunca. ¡Corred!', 'sorpresa', {}), ('mus', 'accion'),
     ('say', 'us', '¡Al hangar! ¡Si despega la nave sin nosotros, nos quedamos aquí para siempre!', 'enfadado', {}),
 ] + salen(['us', 'jp', 'ar', 'br', 'es', 'mx'], 'R', .08)))
 
@@ -343,10 +357,10 @@ S.append(dict(bg='pasillo', music='epica', amb='base', light=.9, lugar='PASILLO 
 H11 = {'es': (260, 935, 1, .76), 'br': (420, 935, 1, .76), 'mx': (580, 935, 1, .74), 'us': (1360, 935, -1, .76), 'jp': (1520, 935, -1, .76),
        'ar': (1680, 935, -1, .74), 'fr': (180, 830, 1, .58), 'gb': (1760, 830, -1, .58)}
 S.append(dict(bg='hangar_bajo', music='epica', amb='hangar', lugar='HANGAR 18 · EL DESPEGUE', hud=True, humo=(120, 200, 140), cast=H11, beats=armas(EQUIPO) + [
-    ('emerge', 'zzj1', 960, 600, .5, 960, 920, 1.2, .9), ('sfx', 'golpe'), ('temblor', .6), ('fx', '¡BOOM!', 960, 420, 'boom'),
+    ('emerge', 'zzj1', 960, 600, .5, 960, 920, 1.2, .9), ('sfx', 'golpe'), ('sfx', 'golpe_musical'), ('temblor', .6), ('fx', '¡BOOM!', 960, 420, 'boom'),
     ('emerge', 'zz5', 2150, 880, .7, 1180, 880, .7, .6), ('emerge', 'zz6', -250, 880, .7, 740, 880, .7, .6),
 ] + rayos(['zz5', 'zz6', 'zzj1']) + [
-    ('say', 'zzj1', '¡Basta! Nadie toca mi nave.', 'enfadado', {}),
+    ('say', 'zzj1', '¡BASTA! Nadie... toca... mi nave.', 'enfadado', {}),
     ('say', 'us', '¿Tu nave? ¡Esto es territorio de los Estados Unidos!', 'enfadado', {}),
     ('say', 'zzj1', 'Ya no.', 'enfadado', {}),
 ] + tiro('zzj1', 'jp', 'def') + tiro('zz5', (1500, 640)) + [
@@ -404,15 +418,16 @@ S.append(dict(bg='base_lejos', static=True, music='heroica', amb='desierto', lug
 ]))
 
 # ===================== 13b. CABINA: NOS PERSIGUEN =====================
-S.append(dict(bg='ufo_cabina', music='epica', amb='nave', lugar='PERSECUCIÓN', hud=True, cast=dict(U12), beats=[
-    ('sfx', 'laser'), ('temblor', .7), ('flash',),
+S.append(dict(bg='ufo_cabina', music='accion', amb='nave', lugar='PERSECUCIÓN', hud=True, cast=dict(U12), beats=[
+    ('sfx', 'laser'), ('temblor', .7), ('flash',), ('boom', 1650, 560, .45),
     ('say', 'fr', '¡Nos persiguen dos naves! ¡Y nos están disparando!', 'nervioso', {}),
+    ('sfx', 'laser'), ('temblor', .6), ('boom', 300, 600, .45), ('emo', 'all', 'sorpresa'),
     ('say', 'jp', 'Sujetaos. Voy a probar una cosa que vi en una película.', 'normal', {}),
     ('sfx', 'whoosh'), ('temblor', 1.2), ('emo', 'all', 'nervioso'),
     ('say', 'gb', '¡Estamos boca abajo! ¡Mi té se va a caer!', 'nervioso', {}),
     ('say', 'mx', '¿Qué té? ¡Si no traías té!', 'sospecha', {}),
 ]))
-S.append(dict(bg='base_lejos', static=True, music='epica', amb='desierto', light=.95, lugar='CIELO DE NEVADA', hud=True, cast={}, beats=[
+S.append(dict(bg='base_lejos', static=True, music='accion', amb='desierto', light=.95, lugar='CIELO DE NEVADA', hud=True, cast={}, beats=[
     ('prop', 'ovni', 'ovni', -300, 300, 300, 0), ('prop', 'ovA', 'ovni', -700, 380, 260, 0), ('prop', 'ovB', 'ovni', -800, 200, 240, 0),
     ('prop', 'ovni', 'ovni', 900, 260, 300, 1.4), ('prop', 'ovA', 'ovni', 400, 340, 260, 1.4), ('prop', 'ovB', 'ovni', 300, 170, 240, 1.4), ('sfx', 'ufo_hum'), ('wait', 1.2),
     ('laser', (480, 340), (880, 280)), ('wait', .3), ('laser', (380, 180), (900, 240)), ('wait', .4),
@@ -422,7 +437,7 @@ S.append(dict(bg='base_lejos', static=True, music='epica', amb='desierto', light
 ]))
 
 # ===================== 13c. SIN ENERGÍA =====================
-S.append(dict(bg='ufo_cabina', music='tenso', amb='nave', light=.7, lugar='SOBRE EL DESIERTO', hud=True, cast=dict(U12), beats=[
+S.append(dict(bg='ufo_cabina', music='misterio', amb='nave', light=.7, lugar='SOBRE EL DESIERTO', hud=True, cast=dict(U12), beats=[
     ('sfx', 'apagon'), ('dark', 1.6), ('emo', 'all', 'sorpresa'), ('wait', .6),
     ('say', 'jp', 'Mala noticia. Nos hemos quedado sin energía.', 'nervioso', {}),
     ('say', 'us', '¿Y la buena noticia?', 'nervioso', {}),
@@ -431,7 +446,7 @@ S.append(dict(bg='ufo_cabina', music='tenso', amb='nave', light=.7, lugar='SOBRE
     ('say', 'es', '¡Brasil! ¡El botón rojo! ¡Púlsalo otra vez!', 'nervioso', {'zoom': True}),
     ('say', 'br', '¿Ahora sí puedo tocar cosas?', 'sospecha', {}),
     ('say', 'gb', '¡¡SÍ!! ¡¡PÚLSALO!!', 'enfadado', {}),
-    ('sfx', 'boton'), ('flash',), ('sfx', 'despegue'), ('temblor', .8), ('emo', 'all', 'feliz'),
+    ('sfx', 'boton'), ('flash',), ('sfx', 'despegue'), ('temblor', .8), ('emo', 'all', 'feliz'), ('mus', 'heroica'), ('sfx', 'golpe_musical'), ('wait', .8),
 ]))
 
 # ===================== 14. CABINA: LIBRES =====================
@@ -459,13 +474,13 @@ S.append(dict(bg='camp_amanecer', music='heroica', amb='amanecer', lugar='EL CAM
     ('say', 'gb', 'Oficialmente... no existe.', 'normal', {}),
     ('emo', 'all', 'feliz'), ('sfx', 'risas'),
     ('say', 'fr', 'Yo me lo quedo. Quedará precioso en París.', 'coqueto', {}),
-    ('say', 'ar', 'Ni loca. Ese platillo se viene a Buenos Aires.', 'enfadado', {}),
+    ('say', 'ar', 'Ni loco. Ese platillo se viene a Buenos Aires, che.', 'enfadado', {}),
     ('say', 'mx', 'Lo justo es echarlo a suertes. Con un partido de fútbol.', 'feliz', {}),
-    ('say', 'br', '¡Esto hay que celebrarlo! ¡Samba!', 'feliz', {'zoom': True}),
-    ('sfx', 'samba'), ('jump', 'br'), ('jump', 'mx'), ('jump', 'es'), ('wait', .25), ('jump', 'ar'), ('jump', 'us'), ('jump', 'fr'), ('jump', 'jp'), ('jump', 'gb'),
+    ('say', 'br', '¡Esto hay que celebrarlo! ¡Samba para todos!', 'feliz', {'zoom': True}),
+    ('mus', 'chill'), ('sfx', 'samba'), ('jump', 'br'), ('jump', 'mx'), ('jump', 'es'), ('wait', .25), ('jump', 'ar'), ('jump', 'us'), ('jump', 'fr'), ('jump', 'jp'), ('jump', 'gb'),
     ('confeti', 2.0), ('wait', .8),
     ('emerge', 'zzc9', 1050, 700, .2, 1050, 900, .5, .8), ('sfx', 'alien_charla'),
-    ('say', 'zzc9', '¿...Samba?', 'feliz', {}),
+    ('mus', 'misterio'), ('say', 'zzc9', '¿...Samba?', 'feliz', {}), ('sfx', 'golpe_musical'),
     ('emo', 'all', 'sorpresa'), ('sfx', 'trueno'), ('wait', .8),
     ('say', 'us', 'Oye... ¿no nos estamos olvidando de alguien?', 'sospecha', {}),
     ('wait', .6), ('say', 'es', '...Canadá.', 'triste', {}),

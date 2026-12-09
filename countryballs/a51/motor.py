@@ -194,7 +194,7 @@ for si, sc in enumerate(S):
                     cams.append((tm, 1.04, 960, 540, True, dict(bg=vs[0], kind='close', ids=[lk], d=sd)))
                 cams.sort(key=lambda c: c[0])
             AUDIO.append(('sfx', t - .02, 'bocadillo'))
-            lines.append(dict(t=t, d=dur, who=who, txt=txt, look=op.get('look'), f=f, ai=len(AUDIO)))
+            lines.append(dict(t=t, d=dur, who=who, txt=txt, look=op.get('look'), f=f, ai=len(AUDIO), emo=emo))
             AUDIO.append(('voz', t, f, dur + 1))
             t += dur + .2
         elif k == 'confe':
@@ -263,7 +263,7 @@ for si, sc in enumerate(S):
         elif k == 'boom':
             booms.append(dict(t=t, x=b[1], y=b[2], s=b[3] if len(b) > 3 else 1.0)); AUDIO.append(('sfx', t, 'explosion')); TEMB.append((t, .6)); FLASH.append(t); PUNCH.append((t, .5))
         elif k == 'foco':
-            focos.append(dict(t=t, d=b[3], x0=b[1], x1=b[2], sx=b[4] if len(b) > 4 else 1500, sy=b[5] if len(b) > 5 else 120))
+            focos.append(dict(t=t, d=b[3], x0=b[1], x1=b[2], sx=b[4] if len(b) > 4 else 1500, sy=b[5] if len(b) > 5 else 120, fy=b[6] if len(b) > 6 else 930))
         elif k == 'sfx': AUDIO.append(('sfx', t, b[1]))
         elif k == 'alerta': ALERTA.append((t, b[1])); AUDIO.append(('sfx', t, 'alarma'))
         elif k == 'flash': FLASH.append(t); AUDIO.append(('sfx', t, 'boom'))
@@ -448,20 +448,20 @@ def wrap(txt, f, maxw):
         if f.getlength(tr) > maxw and cur: lines.append(cur); cur = w
         else: cur = tr
     lines.append(cur); return lines
-def bubble_img(txt, n=None):
+def bubble_img(txt, n=None, susurro=False):
     T_ = txt.upper(); lines = wrap(T_, F_BUBU, 470)
-    key = (T_, n)
+    key = (T_, n, susurro)
     if key in BUBC: return BUBC[key]
     lh = 44; tw = max(F_BUBU.getlength(l) for l in lines); bw = int(tw + 64); bh = int(lh * len(lines) + 34)
     im = Image.new('RGBA', (bw + 14, bh + 14), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
     d.rounded_rectangle((6, 9, bw + 6, bh + 9), radius=14, fill=(0, 0, 0, 70))
-    d.rounded_rectangle((0, 0, bw, bh), radius=14, fill=(255, 255, 255), outline=(150, 28, 40), width=4)
+    d.rounded_rectangle((0, 0, bw, bh), radius=14, fill=(255, 255, 255) if not susurro else (236, 238, 244), outline=(150, 28, 40) if not susurro else (150, 155, 170), width=4)
     left = n if n is not None else 10 ** 6
     for i, l in enumerate(lines):
         if left <= 0: break
         s_ = l[:left]; left -= len(l) + 1
         x0 = bw / 2 - F_BUBU.getlength(l) / 2
-        d.text((x0, 17 + lh * i + lh / 2), s_, font=F_BUBU, anchor='lm', fill=(22, 22, 26))
+        d.text((x0, 17 + lh * i + lh / 2), s_, font=F_BUBU, anchor='lm', fill=(22, 22, 26) if not susurro else (105, 108, 122))
     if n is None or len(BUBC) < 4000: BUBC[key] = (im, bw, bh)
     return (im, bw, bh)
 def fx_img(txt):
@@ -766,7 +766,7 @@ def frame_scene(scn, t):
     fx_capa(pil, scn, t, P, z, 'back')
     speaking = [l for l in scn['lines'] if l['t'] <= t < l['t'] + l['d']]
     spk = speaking[0] if speaking else None
-    acts = sorted([a.sync(t) for a in scn['A'].values() if a.visible(t)], key=lambda a: (a.sc, a.y))
+    acts = sorted([a.sync(t) for a in scn['A'].values() if a.visible(t)], key=lambda a: (a.y, a.sc))
     draws = []
     for a in acts:
         x = a.x_at(t); mv, mt = a.moving(t); R = R0 * a.sc
@@ -814,13 +814,16 @@ def frame_scene(scn, t):
         if a.water is None: dsh.ellipse((gx - gr * .9, gy - gr * .18, gx + gr * .9, gy + gr * .18), fill=(0, 0, 0, 80))
         draws.append((a, X, Y, Rs, sx, sy, look, bl, rot))
     pil.alpha_composite(sh.filter(ImageFilter.GaussianBlur(4)))
+    mids = sorted((float(pr['layer'].split(':')[1]), pn) for pn, pr in scn['props'].items() if pr['layer'].startswith('mid'))
     for (a, X, Y, Rs, sx, sy, look, bl, rot) in draws:
+        while mids and mids[0][0] <= a.y:
+            fx_capa(pil, scn, t, P, z, 'mid', {mids.pop(0)[1]})
         S2 = int(max(40, min(520, Rs * 2.4)) // 4 * 4)
         if str(a.id).startswith('zz'):
             b = alien_img(a.id, S2, look, t)
         else:
             b = (body3d(a.id, S2, a.x_at(t) / (2 * math.pi * R) * (1 if True else 0)) if (sc.get('rodar') and mv) else body(a.id, S2)).copy(); zom = a.acc(t) == 'zombi'
-            draw_eyes(b, S2, ('zombi' if zom else a.emo(t)), look, bl and not zom, False, glasses=(a.acc(t) == 'gafas'), id=a.id)
+            draw_eyes(b, S2, ('zombi' if zom else {'susurro': 'sospecha'}.get(a.emo(t), a.emo(t))), look, bl and not zom, False, glasses=(a.acc(t) == 'gafas'), id=a.id)
             if zom: b = zombify(b, S2, t, a.id)
         wd, ht = int(2 * Rs * sx), int(2 * Rs * sy)
         if wd < 4: continue
@@ -880,6 +883,7 @@ def frame_scene(scn, t):
         if a.water is not None:
             wy = P(0, a.water)[1]; dd = ImageDraw.Draw(pil); rr = Rs * 1.15
             dd.ellipse((X - rr, wy - rr * .16, X + rr, wy + rr * .16), outline=(235, 250, 255, 255), width=max(2, int(Rs * .05)))
+    for _, pn in mids: fx_capa(pil, scn, t, P, z, 'mid', {pn})
     fx_capa(pil, scn, t, P, z, 'front')
     # bocadillos
     if spk:
@@ -889,7 +893,7 @@ def frame_scene(scn, t):
         elif spk['who'] in scn['A']:
             a = scn['A'][spk['who']]; X, Y = P(a.x_at(t), a.y); Rs = R0 * a.sc * z
             nch = int((t - spk['t']) / max(.02, min(.045, spk['d'] * .75 / max(1, len(spk['txt'])))) ) + 1
-            im, bw, bh = bubble_img(spk['txt'], nch if nch < len(spk['txt']) else None)
+            im, bw, bh = bubble_img(spk['txt'], nch if nch < len(spk['txt']) else None, spk.get('emo') == 'susurro')
             bx = int(min(max(X - bw / 2, 20), W - bw - 20)); by = int(max(110, min(H - bh - 140, Y - Rs * 1.05 - bh - 30)))
             if by < 300 and any(r[0] <= t for r in RELOJ) and sc.get('hud'): bx = min(bx, W - 330 - bw)
             if u < 1:
@@ -1204,11 +1208,11 @@ def _apos(scn, who, t, P, z, tip=False):
     if a is None: return P(960, 540)
     a.sync(t); x = a.x_at(t); R = R0 * a.sc; X, Y = P(x, a.y - R * (1.1 if str(who).startswith('zz') else 1.0))
     return (X, Y)
-def fx_capa(pil, scn, t, P, z, capa):
+def fx_capa(pil, scn, t, P, z, capa, names=None):
     sc = scn['sc']
     # props (sprites que se mueven: ovni, jeep, cajas, rocas, pantallas...)
     for pn, pr in scn['props'].items():
-        if pr['layer'] != capa or not (pr['on'] <= t < pr['off']): continue
+        if (pr['layer'] != capa if names is None else pn not in names) or not (pr['on'] <= t < pr['off']): continue
         x, y, s_ = _kf_at(pr['kf'], t)
         if pr['spr'] == 'ovni': y += math.sin(t * 2.4) * 10
         if pr['spr'] == 'jeep' and sc.get('bache'): y += -abs(math.sin(t * 9.0)) * sc['bache'] * .6
@@ -1224,7 +1228,7 @@ def fx_capa(pil, scn, t, P, z, capa):
                 on = int(t * 6 + j) % 3 == 0; ang = math.pi * (j + .5) / n
                 lx = X - im.width * .42 * math.cos(ang); ly = Y + im.height * .08
                 if on: dd.ellipse((lx - 6, ly - 6, lx + 6, ly + 6), fill=(255, 255, 180, 255))
-    if capa == 'back': return
+    if capa in ('back', 'mid'): return
     # haz tractor
     for bm in scn['beams']:
         u = t - bm['t']
@@ -1233,19 +1237,19 @@ def fx_capa(pil, scn, t, P, z, capa):
         X, Y = P(x, y); _, Y1 = P(0, bm['y1']); w = s_ * z; on = min(1, u / .3, (bm['d'] - u) / .3)
         fl = .85 + .15 * math.sin(t * 40)
         def dr(d, k):
-            d.polygon([((X - w * .16) / k, (Y + w * .08) / k), ((X + w * .16) / k, (Y + w * .08) / k), ((X + w * .42) / k, Y1 / k), ((X - w * .42) / k, Y1 / k)], fill=(140, 255, 160, int(110 * on * fl)))
-            d.ellipse(((X - w * .42) / k, (Y1 - w * .06) / k, (X + w * .42) / k, (Y1 + w * .06) / k), fill=(180, 255, 190, int(120 * on)))
+            d.polygon([((X - w * .14) / k, (Y + w * .08) / k), ((X + w * .14) / k, (Y + w * .08) / k), ((X + w * .34) / k, Y1 / k), ((X - w * .34) / k, Y1 / k)], fill=(140, 255, 160, int(110 * on * fl)))
+            d.ellipse(((X - w * .34) / k, (Y1 - w * .06) / k, (X + w * .34) / k, (Y1 + w * .06) / k), fill=(180, 255, 190, int(120 * on)))
         pil.alpha_composite(glow_layer(dr, 8))
         dd = ImageDraw.Draw(pil); rr = np.random.default_rng(7)
         for j in range(26):
-            ph = (rr.uniform() + u * .6) % 1; yy = Y1 + (Y + w * .1 - Y1) * ph; ww = w * (.42 - .26 * ph)
+            ph = (rr.uniform() + u * .6) % 1; yy = Y1 + (Y + w * .1 - Y1) * ph; ww = w * (.34 - .2 * ph)
             xx = X + rr.uniform(-1, 1) * ww * .8; r_ = 3 + 3 * rr.uniform()
             dd.ellipse((xx - r_, yy - r_, xx + r_, yy + r_), fill=(220, 255, 220, int(200 * on)))
     # focos (reflectores que barren el suelo)
     for fc in scn['focos']:
         u = (t - fc['t']) / fc['d']
         if not (0 <= u < 1): continue
-        xf = fc['x0'] + (fc['x1'] - fc['x0']) * (.5 - .5 * math.cos(math.pi * u)); SX, SY = P(fc['sx'], fc['sy']); FX, FY = P(xf, 930)
+        xf = fc['x0'] + (fc['x1'] - fc['x0']) * (.5 - .5 * math.cos(math.pi * u)); SX, SY = P(fc['sx'], fc['sy']); FX, FY = P(xf, fc['fy'])
         def dr(d, k):
             d.polygon([(SX / k, SY / k), ((FX - 170 * z) / k, FY / k), ((FX + 170 * z) / k, FY / k)], fill=(255, 250, 200, 60))
             d.ellipse(((FX - 190 * z) / k, (FY - 45 * z) / k, (FX + 190 * z) / k, (FY + 45 * z) / k), fill=(255, 250, 210, 120))

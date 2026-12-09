@@ -46,7 +46,7 @@ class Actor:
 
 ESTADO = []; MUSCH = []; SCENES = []; AUDIO = []; T = 0.0; RELOJ = []; PLAZAS = []; TEMB = []; FLASH = []; ALERTA = []; CONF = []; PUNCH = []; NOTIF = []
 INT = getattr(G, 'INT', set())
-KW, KWAIT, KT = .8, .9, .9   # aceleradores: caminatas, esperas, títulos
+KW, KWAIT, KT = .72, .74, .85   # aceleradores: caminatas, esperas, títulos
 import glob as _g
 VAR = {}
 for f in []:
@@ -90,6 +90,23 @@ def _layout(cast):
             c = P_[id]; c[0], c[1] = _fixxy(c[0], c[1], c[3])
         if not mov: break
     return {id: tuple(v) for id, v in P_.items()}
+ESCALA = {1: 1.28, 2: 1.28, 3: 1.22, 4: 1.16, 5: 1.1, 6: 1.05, 7: .97}
+def _escala(sc):
+    if 'escala' in sc: return sc['escala']
+    ids = set(c for c in sc['cast'] if not str(c).startswith('zz'))
+    ids |= set(b[1] for b in sc['beats'] if b[0] in ('go', 'emerge', 'enter') and not str(b[1]).startswith('zz') and b[1] not in ('voz', 'jefe'))
+    return ESCALA.get(len(ids), .94) if ids else 1.0
+for _sc in S:
+    m_ = _escala(_sc); _sc['_m'] = m_
+    if m_ != 1.0:
+        _sc['cast'] = {k: (v[0], v[1], v[2], v[3] * m_) + tuple(v[4:]) for k, v in _sc['cast'].items()}
+        nb = []
+        for b in _sc['beats']:
+            if b[0] == 'go': b = b[:4] + (b[4] * m_,) + b[5:]
+            elif b[0] == 'emerge': b = b[:4] + (b[4] * m_,) + b[5:7] + (b[7] * m_,) + b[8:]
+            elif b[0] == 'enter' and len(b) > 6: b = b[:6] + (b[6] * m_,) + b[7:]
+            nb.append(b)
+        _sc['beats'] = nb
 for _sc in S:
     _sc['cast'] = _layout(_sc['cast'])
     nb = []
@@ -176,9 +193,10 @@ for si, sc in enumerate(S):
                     sd = 1 if A[who].x_at(tm) > A[lk].x_at(tm) else -1
                     cams.append((tm, 1.04, 960, 540, True, dict(bg=vs[0], kind='close', ids=[lk], d=sd)))
                 cams.sort(key=lambda c: c[0])
+            AUDIO.append(('sfx', t - .02, 'bocadillo'))
             lines.append(dict(t=t, d=dur, who=who, txt=txt, look=op.get('look'), f=f, ai=len(AUDIO)))
             AUDIO.append(('voz', t, f, dur + 1))
-            t += dur + .32
+            t += dur + .2
         elif k == 'confe':
             _, who, txt, emo = b; f, dur = VOZ[who + '|' + txt]
             t0 = t + .05; inserts.append(dict(t=t0, d=dur + .35, who=who, txt=txt, emo=emo))
@@ -196,7 +214,8 @@ for si, sc in enumerate(S):
             _, who, x0, y0, k0, x, y, kk, dur = b; dur *= KW; a = act(who)
             a.vis.append([t, 1e9]); a.ys = [(0, y0, None, k0)]; a.x0 = x0
             a.moves.append((t, t + dur, x0, x)); a.moves.sort(); a.ymv.append((t, t + dur, y0, y, k0, kk))
-            for j in range(int(dur / .35)): AUDIO.append(('sfx', t + j * .35, 'paso'))
+            if not str(who).startswith('zz'):
+                for j in range(int(dur / .35)): AUDIO.append(('sfx', t + j * .35, 'paso'))
             if not static and t > T + .01: cams.append((t, 1.04, 960, 540, True))
         elif k == 'enter':
             if len(b) > 5: act(b[1]).ys = [(0, b[5], None, b[6])]
@@ -217,7 +236,7 @@ for si, sc in enumerate(S):
             _, who, x, dur = b; a = act(who); a.sync(t); xa = a.x_at(t)
             a.moves.append((t, t + dur, xa, x)); a.moves.sort(); a.bigj.append((t, dur)); AUDIO.append(('sfx', t, 'swish'))
         elif k == 'jump':
-            act(b[1]).jumps.append(t); AUDIO.append(('sfx', t, 'thud'))
+            act(b[1]).jumps.append(t); AUDIO.append(('sfx', t, 'salto'))
         elif k == 'fx':
             _, txt, x, y, sfx = b; fxs.append(dict(t=t, txt=txt, x=x, y=y)); AUDIO.append(('sfx', t, sfx))
             if sfx in ('crash', 'golpe', 'boom'): TEMB.append((t, .35)); FLASH.append(t); PUNCH.append((t, .45))
@@ -246,7 +265,7 @@ for si, sc in enumerate(S):
         elif k == 'foco':
             focos.append(dict(t=t, d=b[3], x0=b[1], x1=b[2], sx=b[4] if len(b) > 4 else 1500, sy=b[5] if len(b) > 5 else 120))
         elif k == 'sfx': AUDIO.append(('sfx', t, b[1]))
-        elif k == 'alerta': ALERTA.append((t, b[1]))
+        elif k == 'alerta': ALERTA.append((t, b[1])); AUDIO.append(('sfx', t, 'alarma'))
         elif k == 'flash': FLASH.append(t); AUDIO.append(('sfx', t, 'boom'))
         elif k == 'punch': PUNCH.append((t, .45)); AUDIO.append(('sfx', t, 'boom'))
         elif k == 'confeti': CONF.append((t, b[1])); AUDIO.append(('sfx', t, 'aplausos')); AUDIO.append(('sfx', t, 'pop'))
@@ -872,6 +891,7 @@ def frame_scene(scn, t):
             nch = int((t - spk['t']) / max(.02, min(.045, spk['d'] * .75 / max(1, len(spk['txt'])))) ) + 1
             im, bw, bh = bubble_img(spk['txt'], nch if nch < len(spk['txt']) else None)
             bx = int(min(max(X - bw / 2, 20), W - bw - 20)); by = int(max(110, min(H - bh - 140, Y - Rs * 1.05 - bh - 30)))
+            if by < 300 and any(r[0] <= t for r in RELOJ) and sc.get('hud'): bx = min(bx, W - 330 - bw)
             if u < 1:
                 s = .6 + .4 * u; im2 = im.resize((max(1, int(im.width * s)), max(1, int(im.height * s)))); paste(pil, im2, int(bx + bw * (1 - s) / 2), int(by + bh * (1 - s)))
             else:

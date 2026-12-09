@@ -75,9 +75,9 @@ S.append(dict(bg='camp_noche', music='tenso', amb='noche', lugar='EL CAMPAMENTO'
 ] + salen(['us', 'mx', 'gb', 'es', 'ar', 'fr', 'jp'], 'R', .1)))
 
 # ===================== 2. EL JEEP POR EL DESIERTO =====================
-JP = {'ar': (660, 600, 1, .5), 'es': (840, 600, 1, .5), 'gb': (1010, 600, 1, .5),
-      'mx': (600, 660, 1, .56), 'fr': (760, 660, 1, .56), 'jp': (920, 660, 1, .56), 'us': (1090, 660, 1, .56)}
-S.append(dict(bg='desierto_lateral', static=True, scroll=1100, bache=7, music='epica', amb='jeep', lugar='CARRETERA 375 · RUMBO AL NORTE', hud=True, cast=JP,
+JP = {'mx': (590, 668, 1, .5), 'es': (700, 668, 1, .5), 'fr': (810, 668, 1, .5), 'us': (905, 668, 1, .5),
+      'ar': (645, 620, 1, .5), 'gb': (755, 620, 1, .5), 'jp': (860, 620, 1, .5)}
+S.append(dict(bg='desierto_lateral', static=True, escala=1.0, scroll=1100, bache=7, music='epica', amb='jeep', lugar='CARRETERA 375 · RUMBO AL NORTE', hud=True, cast=JP,
               props=[('jeep', 'jeep', 900, 770, 900, 'front')], beats=armas(EQUIPO) + [
     ('sfx', 'arranque'), ('wait', .6),
     ('say', 'fr', '¿Y cuál es el plan para entrar en una base secreta?', 'sospecha', {}),
@@ -93,7 +93,7 @@ S.append(dict(bg='desierto_lateral', static=True, scroll=1100, bache=7, music='e
 ]))
 
 # ===================== 2b. EL OVNI PATRULLA LA CARRETERA =====================
-S.append(dict(bg='desierto_lateral', static=True, scroll=0, music='tenso', amb='desierto', light=.8, lugar='A 2 KM DE LA BASE', hud=True, cast=dict(JP),
+S.append(dict(bg='desierto_lateral', static=True, escala=1.0, scroll=0, music='tenso', amb='desierto', light=.8, lugar='A 2 KM DE LA BASE', hud=True, cast=dict(JP),
               props=[('jeep', 'jeep', 900, 770, 900, 'front'), ('ovni', 'ovni', 2300, 230, 300, 'back')], beats=armas(EQUIPO) + [
     ('sfx', 'frenazo'), ('temblor', .4), ('wait', .3),
     ('say', 'us', '¡Luces fuera! ¡Que nadie se mueva!', 'nervioso', {'zoom': True}),
@@ -199,7 +199,7 @@ S.append(dict(bg='hangar_int', music='tenso', amb='hangar', light=.85, nolibre=T
 # ===================== 6. LOS CONDUCTOS (perspectiva: vienen hacia cámara) =====================
 VP = (960, 560)
 def gatea(c, x, k, dur=1.6): return [('emerge', c, VP[0], VP[1], .18, x, int(560 + (930 - 560) * ((k - .3) / .42) ** 1.2), k, dur), ('wait', .25)]
-S.append(dict(bg='conducto', static=True, music='tenso', amb='conducto', light=.9, motas=(200, 220, 230), lugar='CONDUCTOS DE VENTILACIÓN', hud=True, cast={}, beats=
+S.append(dict(bg='conducto', static=True, escala=1.0, music='tenso', amb='conducto', light=.9, motas=(200, 220, 230), lugar='CONDUCTOS DE VENTILACIÓN', hud=True, cast={}, beats=
     gatea('mx', 760, .62) + gatea('ar', 1160, .62) + gatea('us', 600, .5) + gatea('gb', 1320, .5) + gatea('es', 960, .72) + [('sfx', 'conducto')] +
     gatea('fr', 860, .42) + gatea('jp', 1060, .42) + [
     ('say', 'gb', 'Nunca pensé que diría esto, pero echo de menos el jeep.', 'triste', {}),
@@ -356,13 +356,13 @@ S.append(dict(bg='hangar_bajo', music='epica', amb='hangar', lugar='HANGAR 18 ·
     ('say', 'es', '¡Todos a la vez! ¡Ahora!', 'enfadado', {'zoom': True}),
     ('go', 'us', 1120, 935, .76, .25), ('go', 'es', 800, 935, .76, .25), ('go', 'jp', 1180, 935, .76, .25),
     ('golpe', 'es', 1), ('golpe', 'us', -1), ('golpe', 'jp', -1), ('wait', .15), ('fx', '¡KA-BOOM!', 960, 420, 'boom'), ('ko', 'zzj1', 1), ('wait', .8),
-    ('emo', 'all', 'feliz'), ('go', 'us', 1080, 935, .76, .4), ('go', 'jp', 1240, 935, .76, .4), ('go', 'es', 640, 935, .76, .4),
+    ('emo', 'all', 'feliz'), ('go', 'us', 980, 935, .76, .4), ('go', 'jp', 1120, 935, .76, .4), ('go', 'ar', 1250, 935, .74, .4), ('go', 'es', 640, 935, .76, .4),
     ('say', 'mx', '¡Toma! ¡Fuera de aquí, cabezón!', 'feliz', {}),
     ('emerge', 'zzj2', 2200, 900, 1.2, 1560, 920, 1.2, .5), ('arma', 'zzj2', 'rayo'), ('temblor', .8), ('sfx', 'golpe'), ('emo', 'all', 'sorpresa'), ('mus', 'epica'),
     ('say', 'zzj2', '¿Creíais que sería tan fácil, terrícolas?', 'enfadado', {}),
     ('say', 'br', '¡Pero si tiene la corona torcida!', 'nervioso', {}),
     ('say', 'zzj2', '¡Silencio, espécimen!', 'enfadado', {}),
-    ('go', 'gb', 1380, 935, .66, .3)] + tiro('zzj2', 'gb', 'def') + [('boom', 1560, 760, 1.1), ('wait', .2)] + [
+    ('go', 'gb', 1400, 935, .66, .3)] + tiro('zzj2', 'gb', 'def') + [('boom', 1560, 760, 1.1), ('wait', .2)] + [
     ('say', 'gb', 'Un paraguas inglés. Nunca salgas de casa sin él.', 'normal', {'zoom': True}),
     ('ko', 'zzj2', 1), ('fx', '¡ZAS!', 1560, 460, 'boom'), ('wait', .6),
     ('sfx', 'despegue'), ('temblor', 1.0),

@@ -34,7 +34,7 @@ S = []
 
 # ===================== 0. GANCHO: LA ABDUCCIÓN (segundo 0) =====================
 C0 = {'br': (860, 905, 1, .82), 'es': (420, 905, 1, .8), 'mx': (1440, 905, -1, .8), 'us': (1660, 905, -1, .8),
-      'ar': (260, 800, 1, .62), 'jp': (1250, 790, -1, .6), 'fr': (1500, 795, -1, .6), 'gb': (1700, 790, -1, .6)}
+      'ar': (240, 800, 1, .62), 'jp': (400, 790, 1, .6), 'fr': (1500, 795, -1, .6), 'gb': (1700, 790, -1, .6)}
 S.append(dict(bg='camp_noche', music='chill', amb='noche', lugar='DESIERTO DE NEVADA · 23:58', hud=True, cast=C0, beats=[
     ('sfx', 'samba'), ('jump', 'br'), ('wait', .3), ('jump', 'br'),
     ('say', 'br', '¡Uhuuu! ¡Noche perfecta, amigos! ¡Samba bajo las estrellas!', 'feliz', {}),
@@ -124,7 +124,7 @@ S.append(dict(bg='valla', nolibre=True, music='misterio', amb='desierto', light=
     ('wait', .2), ('foco', 450, -400, 2.2, 1720, 580, 810), ('wait', 2.0),
     ('emo', 'all', 'normal'), ('say', 'us', 'Se ha ido. ¡Ahora!', 'enfadado', {}),
     ('go', 'mx', 880, 930, .7, .4), ('sfx', 'zap'), ('flash',), ('jump', 'mx'), ('fx', '¡BZZZT!', 880, 560, 'thud'), ('emo', 'mx', 'sorpresa'),
-    ('say', 'mx', '¡Ayayay! ¡Está electrificada! ¡Siento los colores de mi bandera!', 'nervioso', {}),
+    ('say', 'mx', '¡Ayayay! ¡Está electrificada! ¡Siento los colores de mi bandera!', 'nervioso', {}), ('sfx', 'tonto'),
     ('go', 'mx', 700, 930, .7, .3),
     ('say', 'jp', 'Por eso se corta. No se toca.', 'normal', {}),
     ('go', 'jp', 900, 930, .7, .4), ('golpe', 'jp', 1), ('fx', '¡ZAS!', 960, 560, 'espada'), ('sfx', 'reja'), ('wait', .3),
@@ -148,7 +148,7 @@ S.append(dict(bg='patio_base', nolibre=True, music='misterio', amb='base', lugar
     ('say', 'mx', '¿Eso... eso es un alien?', 'susurro', {}),
     ('say', 'jp', 'No hay soldados porque la base ya no es de los humanos. Es suya.', 'susurro', {'zoom': True}),
     ('go', 'zz1', 1150, 760, .5, 1.6), ('go', 'zz2', 800, 760, .5, 1.6), ('wait', .8),
-    ('say', 'ar', '¡A... a... ACHÍS!', 'sorpresa', {}),
+    ('say', 'ar', '¡A... a... ACHÍS!', 'sorpresa', {}), ('sfx', 'scratch'), ('wait', .5),
     ('emo', 'all', 'sorpresa'), ('sfx', 'alien_alerta'), ('sfx', 'golpe_musical'), ('mus', 'accion'),
     ('go', 'zz2', 820, 880, .7, .35), ('go', 'zz1', 1120, 880, .7, .35), ('wait', .2),
 ] + tiro('zz2', 'ar', 'hit') + [
@@ -287,7 +287,7 @@ S.append(dict(bg='pasillo', music='misterio', amb='base', light=.62, lugar='NIVE
     ('emo', 'all', 'sorpresa'),
     ('say', 'gb', '¿Canadá? ¿Qué haces tú aquí?', 'sorpresa', {}),
     ('say', 'ca', 'Me abdujeron en 2019, eh. Nadie se dio cuenta de que faltaba.', 'triste', {}),
-    ('say', 'mx', 'Ahora que lo dices... no, nadie.', 'sospecha', {}),
+    ('say', 'mx', 'Ahora que lo dices... no, nadie.', 'sospecha', {}), ('sfx', 'tonto'),
     ('say', 'ca', 'Vuestro amigo brasileño está en el laboratorio. ¡Daos prisa! Y cuidado con Zorg: es más duro de lo que parece.', 'nervioso', {}),
     ('say', 'es', 'Volvemos a por ti, Canadá. Te lo prometo.', 'normal', {'look': 'ca'}),
 ] + salen(['es', 'mx', 'fr', 'gb'], 'R', .1)))
@@ -483,6 +483,6 @@ S.append(dict(bg='camp_amanecer', music='heroica', amb='amanecer', lugar='EL CAM
     ('mus', 'misterio'), ('say', 'zzc9', '¿...Samba?', 'feliz', {}), ('sfx', 'golpe_musical'),
     ('emo', 'all', 'sorpresa'), ('sfx', 'trueno'), ('wait', .8),
     ('say', 'us', 'Oye... ¿no nos estamos olvidando de alguien?', 'sospecha', {}),
-    ('wait', .6), ('say', 'es', '...Canadá.', 'triste', {}),
+    ('wait', .6), ('say', 'es', '...Canadá.', 'triste', {}), ('sfx', 'trombon'), ('wait', 1.2),
     ('title', '¿CONTINUARÁ?', 'Suscríbete para la parte 2', 2.4),
 ]))

@@ -7,6 +7,14 @@ export const FORMATS: Record<FormatId, { w: number; h: number }> = {
   long: { w: 1920, h: 1080 },
   short: { w: 1080, h: 1920 },
 };
+/** Output resolution. 'qhd' (1440p) is the default: YouTube then serves it with its
+ *  higher-quality encoder, so even 1080p viewers see a sharper picture. */
+export type Resolution = 'hd' | 'qhd' | '4k';
+const RES_K: Record<Resolution, number> = { hd: 1, qhd: 4 / 3, '4k': 2 };
+export function frameSize(format: FormatId, res: Resolution = 'qhd') {
+  const k = RES_K[res] ?? RES_K.qhd, f = FORMATS[format];
+  return { w: Math.round(f.w * k / 2) * 2, h: Math.round(f.h * k / 2) * 2 };
+}
 
 export interface IslandCfg { x: number; y: number; r: number; /** 0..1 coast irregularity */ rough?: number; /** stretch */ sx?: number; sy?: number; height?: number }
 export interface WorldCfg {
@@ -29,7 +37,9 @@ export interface CivCfg {
   start: { x: number; y: number };
   population?: number;
   /** Economy/social traits, multipliers around 1. */
-  traits?: { growth?: number; industry?: number; science?: number; trade?: number; farming?: number };
+  traits?: { growth?: number; industry?: number; science?: number; trade?: number; farming?: number; military?: number };
+  /** Share of adults that are women (0..1, default 0.5) and share of children (default 0.25). */
+  women?: number; kids?: number;
   /** Starting era index (0 primitive .. 5 future). */
   era?: number;
   food?: number; wood?: number; stone?: number; gold?: number;
@@ -40,7 +50,18 @@ export interface EventBase { t?: number; year?: number; civ?: string; toast?: st
 export type EventCfg = EventBase & (
   | { type: 'era'; era: number }                                     // jump to a new era (technology)
   | { type: 'tech'; name: string; science?: number }                  // named discovery (toast + boost)
-  | { type: 'spawn'; count: number }                                   // add inhabitants
+  | { type: 'spawn'; count: number; sex?: 'male' | 'female' | 'mixed' } // add inhabitants
+  | { type: 'demographics'; men?: number; women?: number; kids?: number } // set exact cohorts
+  | { type: 'war'; with: string; duration?: number; winner?: string; conquer?: boolean; army?: number; enemyArmy?: number; draft?: number; travel?: number }
+  | { type: 'peace'; with: string }
+  | { type: 'conquer'; with: string }                                  // instant takeover of a civ
+  | { type: 'army'; soldiers: number }
+  | { type: 'fortify' }                                                // city walls (era-styled)
+  | { type: 'plague'; name?: string; duration?: number; severity?: number }
+  | { type: 'migrate'; to: string; count?: number; duration?: number }
+  | { type: 'meteor' | 'explosion' | 'quake' | 'volcano'; at?: { x: number; y: number }; size?: number; duration?: number }
+  | { type: 'night'; duration?: number }
+  | { type: 'bubble'; icon?: 'heart' | 'angry' | 'money' | 'sick' | 'happy' | 'sad' | 'sword' | 'question' | 'exclaim' | 'baby'; count?: number; duration?: number }
   | { type: 'population'; target: number; over?: number }              // steer population to target over N seconds
   | { type: 'build'; building: string; at?: { x: number; y: number }; count?: number }
   | { type: 'resources'; food?: number; wood?: number; stone?: number; gold?: number }
@@ -50,7 +71,7 @@ export type EventCfg = EventBase & (
   | { type: 'bridge'; with: string }                                   // connect two islands
   | { type: 'disaster'; kind: 'storm' | 'fire' | 'flood'; duration?: number; at?: { x: number; y: number } }
   | { type: 'weather'; kind: 'clear' | 'rain' | 'snow'; duration?: number }
-  | { type: 'coins'; amount?: number }                                 // visual coin shower over city
+  | { type: 'coins'; amount?: number; duration?: number }             // coin shower (duration = keeps raining)
   | { type: 'set'; stat: string; value: number }                       // hard override of a stat
 );
 
@@ -67,7 +88,11 @@ export interface CameraKey {
 
 export interface TextCfg {
   t: number; d: number; text: string;
-  style?: 'title' | 'subtitle' | 'caption' | 'chapter' | 'label';
+  style?: 'title' | 'subtitle' | 'caption' | 'chapter' | 'label' | 'marker' | 'counter';
+  /** marker: arrow + label pinned to a world target ("civ:<id>", "villager:<civ>:<n>", "boat:<n>") or x/y. */
+  target?: string; x?: number; y?: number;
+  /** counter: live number of a stat ("pop", "women", "soldiers", "casualties", "gold"…) of `civ`. */
+  stat?: string; civ?: string;
   /** Only for one format. */
   format?: FormatId;
 }
@@ -103,6 +128,8 @@ export interface Episode {
   audio?: AudioCfg;
   /** Simulation tuning (rarely needed). */
   sim?: { autoEra?: boolean; maxVisibleVillagers?: number; buildSeconds?: number; randomEvents?: boolean };
+  /** Output resolution: 'hd' 1080p, 'qhd' 1440p (default), '4k'. */
+  resolution?: Resolution;
   /** For a Short cut from the same episode: video window of the long timeline. */
   shortWindow?: { from: number; to: number };
 }

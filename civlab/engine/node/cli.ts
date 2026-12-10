@@ -76,7 +76,7 @@ async function main() {
     fs.mkdirSync(path.dirname(out), { recursive: true });
     const sc = +opt('scale', '1')!; const W = Math.round(scene.W * sc / 2) * 2, H = Math.round(scene.H * sc / 2) * 2;
     const ff = spawn('ffmpeg', ['-y', '-loglevel', 'error', '-f', 'rawvideo', '-pix_fmt', 'rgba', '-s', `${W}x${H}`, '-r', String(fps), '-i', '-',
-      '-c:v', 'libx264', '-preset', opt('preset', 'veryfast')!, '-crf', opt('crf', '19')!, '-pix_fmt', 'yuv420p', '-r', String(fps), out], { stdio: ['pipe', 'inherit', 'inherit'] });
+      '-c:v', 'libx264', '-preset', opt('preset', 'veryfast')!, '-crf', opt('crf', '17')!, '-pix_fmt', 'yuv420p', '-r', String(fps), out], { stdio: ['pipe', 'inherit', 'inherit'] });
     const c = createCanvas(W, H); const g = c.getContext('2d') as any;
     if (sc !== 1) g.scale(sc, sc);
     const tStart = Date.now();

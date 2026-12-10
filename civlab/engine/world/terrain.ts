@@ -8,9 +8,9 @@ import { ihash } from '../core/rng.js';
 import { vnoise } from '../core/noise.js';
 
 /** Pixels per tile of the land texture. */
-export const TPX = 32;
+export const TPX = 48;
 /** Pixels per screen unit of the pre-projected terrain. */
-export const ISO_PPU = 30;
+export const ISO_PPU = 48;
 
 export interface TerrainTex {
   /** Pre-projected (isometric) composites used per frame: sea+land and the animated surf. */

@@ -27,7 +27,7 @@ export const ERAS: Era[] = [
 ];
 export const eraName = (e: number) => ERAS[Math.max(0, Math.min(ERAS.length - 1, Math.floor(e)))].name;
 
-export type BuildingType = 'center' | 'house' | 'farm' | 'workshop' | 'market' | 'dock' | 'tower' | 'mine' | 'bridge';
+export type BuildingType = 'center' | 'house' | 'farm' | 'workshop' | 'market' | 'dock' | 'tower' | 'mine' | 'bridge' | 'barracks';
 
 export interface BuildingDef {
   w: number; h: number;
@@ -54,4 +54,5 @@ export const BUILDINGS: Record<BuildingType, BuildingDef> = {
   tower: { w: 1, h: 1, minEra: 2, place: 'town', buildTime: 1.8 },
   mine: { w: 1, h: 1, minEra: 1, place: 'hill', buildTime: 1.2, work: 'mine' },
   bridge: { w: 1, h: 1, minEra: 0, place: 'free', buildTime: 4 },
+  barracks: { w: 1, h: 1, minEra: 0, place: 'town', buildTime: 1 },
 };

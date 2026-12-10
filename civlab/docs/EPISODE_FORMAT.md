@@ -20,6 +20,7 @@ interfaz y audio. El motor no se modifica por episodio. Tipos exactos en `engine
 | `texts` | Títulos, capítulos y subtítulos. |
 | `ui` | Mostrar/ocultar elementos de la interfaz. |
 | `audio` | Música, volumen y narración. |
+| `resolution` | `hd` (1080p), `qhd` (1440p, por defecto: YouTube lo recodifica con más calidad y se ve más nítido) o `4k`. |
 | `sim` | Ajustes finos: `buildSeconds` (duración visual de cada construcción), `maxVisibleVillagers`, `autoEra`, `randomEvents`. |
 | `extends` | Hereda de otro archivo y sobrescribe claves (así `short.json` reutiliza el mundo del largo). |
 
@@ -42,6 +43,11 @@ interfaz y audio. El motor no se modifica por episodio. Tipos exactos en `engine
   "traits": { "growth": 1, "industry": 1.3, "science": 1.2, "trade": 1, "farming": 0.9 } }
 ```
 El punto de inicio se ajusta solo a la casilla libre más cercana (lejos de montañas y agua).
+
+**Demografía:** `women` = proporción de mujeres entre los adultos (0 = solo hombres, 1 = solo mujeres; por defecto 0,5)
+y `kids` = proporción de niños (por defecto 0,25). Los nacimientos necesitan hombres **y** mujeres; los niños tardan
+~15 años en ser adultos; la mortalidad sube con hambre, crisis y epidemias. Sin mujeres la población solo baja y la
+ciudad se va abandonando (casas en ruinas). `traits.military` multiplica la fuerza en combate.
 
 ## Eras (`era`)
 
@@ -67,8 +73,22 @@ Cada evento lleva `t` (segundo del vídeo) **o** `year`, y casi siempre `civ`. O
 | `bridge` | `with` | Puente entre las dos islas (se construye progresivamente). |
 | `disaster` | `kind`: `storm`/`fire`/`flood`, `duration?`, `at?` | Tormenta (lluvia, relámpagos) o incendio (edificios arden y desaparecen). |
 | `weather` | `kind`: `rain`/`snow`/`clear`, `duration` | Clima visual. |
-| `coins` | `amount?` | Solo efecto visual de monedas. |
-| `set` | `stat`, `value` | Fija una estadística (`pop`, `gold`, `food`, `science`, `era`…). |
+| `coins` | `amount?`, `duration?` | Lluvia de monedas (con `duration` sigue lloviendo por toda la ciudad: "dinero infinito"). |
+| `set` | `stat`, `value` | Fija una estadística (`pop`, `men`, `women`, `kids`, `gold`, `food`, `science`, `era`, `soldiers`…). |
+| `demographics` | `men?`, `women?`, `kids?` | Fija los grupos exactos de población. |
+| `spawn` | `count`, `sex?`: `male`/`female`/`mixed` | Llegan habitantes (p. ej. solo mujeres). |
+| `war` | `with`, `duration?`, `winner?`, `conquer?`, `army?`, `enemyArmy?`, `draft?`, `travel?` | Guerra: se reclutan ejércitos, construyen cuarteles, marchan (o cruzan el mar en barcos de guerra y desembarcan; o cruzan el puente si existe) y combaten. Sin `winner` decide la fuerza (nº × tecnología × murallas); con `winner` el resultado está guionizado. `conquer: true` ⇒ el ganador se queda la ciudad (los edificios cambian de color). `travel` = segundos de marcha/navegación. |
+| `peace` | `with` | Notificación de paz. |
+| `conquer` | `with` | Conquista instantánea sin batalla. |
+| `army` | `soldiers` | Fija el tamaño del ejército antes de una guerra. |
+| `fortify` | — | Murallas alrededor de la ciudad (empalizada → piedra con torres → hormigón → escudo de energía). Dan ventaja defensiva. |
+| `plague` | `name?`, `duration?`, `severity?` | Epidemia: niebla verde, más muertes, menos nacimientos. |
+| `migrate` | `to`, `count`, `duration?` | Emigración en barcos (o por el puente) de una civilización a otra. |
+| `meteor` / `explosion` | `at?`, `size?` | Impacto con cráter, edificios destruidos y temblor de cámara. |
+| `quake` | `duration?`, `size?` | Terremoto: la cámara tiembla y se derrumban casas. |
+| `volcano` | `duration?`, `at?` | Erupción en la montaña más cercana: ceniza, lava, destrucción alrededor. |
+| `night` | `duration` | Se hace de noche (ventanas iluminadas, grillos). |
+| `bubble` | `icon`, `count?`, `duration?` | Bocadillos sobre los habitantes: `heart`, `baby`, `angry`, `sad`, `happy`, `sick`, `money`, `sword`, `question`, `exclaim`. Las crisis, bonanzas y epidemias ya los añaden solos. |
 
 ## `camera`
 
@@ -78,7 +98,8 @@ Cada evento lleva `t` (segundo del vídeo) **o** `year`, y casi siempre `civ`. O
 - Cada clave dice dónde **llega** la cámara en `t`; entre claves se interpola con `ease` (`inOut`, `out`, `in`, `linear`, `back`).
 - `cut: true` ⇒ corte seco en `t` (suena un whoosh).
 - Objetivos: `world`, `civ:<id>`, `island:<id>`, `between:<a>:<b>`, `villager:<civ>:<n>` (sigue a un habitante),
-  `boat:<n>` (sigue a un barco comercial), o coordenadas `x`, `y`.
+  `boat:<n>` (sigue a un barco comercial), `battle:<n>` (campo de la n-ésima batalla), `fleet:<n>` (sigue a la flota
+  invasora), `landing:<n>` (playa del desembarco), o coordenadas `x`, `y`.
 - `view` = unidades visibles en el lado corto de la imagen (menor = más cerca; 5–8 primer plano, 11–18 ciudad, 40+ mundo).
   En Short el mismo `view` se mide sobre el ancho; los objetivos `world`/`island`/`between` se encuadran solos para cada formato.
 - `drift` = balanceo suave (0 = fija).
@@ -88,7 +109,10 @@ Cada evento lleva `t` (segundo del vídeo) **o** `year`, y casi siempre `civ`. O
 ```json
 { "t": 0.4, "d": 5.4, "text": "I GAVE TWO CIVILIZATIONS 1,000 YEARS", "style": "title", "format": "long" }
 ```
-Estilos: `title` (grande, centrado), `chapter` (capítulo), `caption`/`subtitle` (subtítulos abajo, por encima de la zona segura del Short), `label`.
+Estilos: `title` (grande, centrado), `chapter` (capítulo), `caption`/`subtitle` (subtítulos abajo, por encima de la zona segura del Short), `label`,
+`marker` (flecha con texto sobre algo del mundo: `"target": "civ:x"` / `"villager:x:3"` / `"boat:0"` o `x`,`y`) y
+`counter` (número grande en directo de una estadística: `"stat": "women", "civ": "x"`; sirve para `pop`, `men`,
+`women`, `kids`, `births`, `deaths`, `soldiers`, `casualties`, `gold`…).
 
 ## `ui`
 
@@ -96,8 +120,9 @@ Estilos: `title` (grande, centrado), `chapter` (capítulo), `caption`/`subtitle`
 { "t": 228, "show": ["compare"], "compare": "pop" }
 ```
 Elementos: `year`, `civs` (tarjetas), `compare` (barra comparativa), `toasts` (notificaciones), `labels` (cartel
-sobre cada ciudad), `territory` (fronteras). Por defecto todo visible salvo `compare`.
-`compare`: `pop`, `gold`, `science`, `territory`, `food`, `wood`, `stone`, `era`.
+sobre cada ciudad), `territory` (fronteras), `demographics` (hombres/mujeres/niños bajo cada tarjeta). Por defecto todo
+visible salvo `compare` y `demographics`. Durante una guerra aparece solo el marcador de tropas.
+`compare`: `pop`, `men`, `women`, `kids`, `soldiers`, `casualties`, `births`, `deaths`, `gold`, `science`, `territory`, `food`, `wood`, `stone`, `era`.
 
 ## `audio`
 
@@ -112,3 +137,10 @@ sobre cada ciudad), `territory` (fronteras). Por defecto todo visible salvo `com
 
 `short.json` con `"extends": "episode.json"` y sus propios `duration`, `time`, `events`, `camera`, `texts`, `ui`
 (mismo mundo y civilizaciones). También existe `shortWindow: { from, to }` para recortar un tramo del largo.
+
+## Ejemplos incluidos
+
+- `two-islands-1000-years/` — evolución completa de dos civilizaciones (largo + Short).
+- `island-war/short.json` — tres guerras a lo largo de las eras (canoas y garrotes; caballeros, murallas y galeones; tanques por el puente y conquista).
+- `no-women-island/short.json` — isla superpoblada solo de hombres frente a una pequeña isla mixta (demografía, ciudad fantasma).
+- `_feature-test/`, `_sim-sandbox/` — pruebas (las carpetas que empiezan por `_` no se renderizan solas en GitHub).

@@ -45,6 +45,14 @@ export class Camera {
       const W = this.ch.world.W; let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
       for (const kk of this.ch.world.islandTiles[c.island]) { const [sx, sy] = P(kk % W + 0.5, Math.floor(kk / W) + 0.5); x0 = Math.min(x0, sx); x1 = Math.max(x1, sx); y0 = Math.min(y0, sy); y1 = Math.max(y1, sy); }
       res = fit(x0, y0 - 2, x1, y1, 1.08);
+    } else if (tg.startsWith('battle:')) {
+      const bt = this.ch.battles[+tg.split(':')[1] || 0];
+      const [sx, sy] = bt ? P(bt.x, bt.y) : [0, 0]; res = { sx, sy: sy - 0.5, view: 9 };
+    } else if (tg.startsWith('fleet:')) {
+      const p = this.resolve(tg, t); const [sx, sy] = p ? P(p[0], p[1]) : [0, 0]; res = { sx, sy, view: 10 };
+    } else if (tg.startsWith('landing:')) {
+      const bt = this.ch.battles[+tg.split(':')[1] || 0];
+      const [sx, sy] = bt ? P(bt.landX ?? bt.x, bt.landY ?? bt.y) : [0, 0]; res = { sx, sy, view: 14 };
     } else if (tg.startsWith('between:')) {
       const [, a, b] = tg.split(':'); const A = this.ch.civs.find(c => c.id === a)!, B = this.ch.civs.find(c => c.id === b)!;
       const [ax, ay] = P(A.cx, A.cy), [bx, by] = P(B.cx, B.cy);
@@ -76,6 +84,12 @@ export class Camera {
     const dr = (B && !B.cut ? lerp(A.drift ?? 1, B.drift ?? 1, clamp((t - A.t) / Math.max(0.001, B.t - A.t))) : (A.drift ?? 1)) * view * 0.012;
     sx += Math.sin(t * 0.21) * dr; sy += Math.sin(t * 0.17 + 1.3) * dr * 0.6;
     view *= 1 + Math.sin(t * 0.13) * 0.012 * (A.drift ?? 1);
+    // camera shake from explosions / quakes (deterministic)
+    for (const sh of this.ch.shakes) {
+      const age = t - sh.t; if (age < 0 || age > sh.dur) continue;
+      const k = sh.amp * (1 - age / sh.dur) * view * 0.008;
+      sx += (Math.sin(t * 53 + sh.t) + Math.sin(t * 31)) * 0.5 * k; sy += (Math.sin(t * 47 + 1 + sh.t) + Math.sin(t * 29)) * 0.5 * k;
+    }
     const short = Math.min(this.W, this.H);
     return { x: sx, y: sy, view, zoom: short / view };
   }

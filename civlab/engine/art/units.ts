@@ -6,7 +6,7 @@ export type Carry = 'none' | 'wood' | 'wheat' | 'stone' | 'fish' | 'crate';
 export const PERSON_BOUNDS: [number, number, number, number] = [-0.22, -0.5, 0.26, 0.06];
 
 /** frame: 0-3 walk cycle, 4 idle, 5-6 work swing. era tints clothing. */
-export function drawPerson(g: Ctx, civ: string, frame: number, carry: Carry, era: number, v: number) {
+export function drawPerson(g: Ctx, civ: string, frame: number, carry: Carry, era: number, v: number, sex: 'm' | 'f' | 'k' = 'm') {
   const skin = ['#f1c7a1', '#d9a47a', '#a8714b', '#7a4e33'][Math.floor(v * 4)];
   const shirt = era >= 4 ? shade(civ, 1.1) : civ, pants = era >= 3 ? '#3d4a5c' : '#6b5038';
   const walk = frame < 4, ph = (frame % 4) / 4 * Math.PI * 2;
@@ -16,13 +16,22 @@ export function drawPerson(g: Ctx, civ: string, frame: number, carry: Carry, era
   g.strokeStyle = pants; g.lineWidth = 0.055; g.lineCap = 'round';
   const s = walk ? Math.sin(ph) * 0.06 : 0;
   g.beginPath(); g.moveTo(-0.02, -0.14 - bob); g.lineTo(-0.02 + s, 0); g.moveTo(0.03, -0.14 - bob); g.lineTo(0.03 - s, 0); g.stroke();
-  // body
-  g.fillStyle = shirt; g.beginPath(); g.roundRect(-0.07, -0.31 - bob, 0.14, 0.19, 0.05); g.fill();
-  g.fillStyle = shade(shirt, 0.75); g.beginPath(); g.roundRect(0.02, -0.31 - bob, 0.05, 0.19, 0.03); g.fill();
+  // body (women wear a dress in the civ colour; kids a lighter shirt)
+  if (sex === 'f') {
+    const dress = shade(civ, 1.18);
+    g.fillStyle = dress; g.beginPath(); g.moveTo(-0.06, -0.31 - bob); g.lineTo(0.06, -0.31 - bob); g.lineTo(0.1, -0.08 - bob); g.lineTo(-0.1, -0.08 - bob); g.closePath(); g.fill();
+    g.fillStyle = shade(dress, 0.78); g.beginPath(); g.moveTo(0.02, -0.31 - bob); g.lineTo(0.06, -0.31 - bob); g.lineTo(0.1, -0.08 - bob); g.lineTo(0.04, -0.08 - bob); g.closePath(); g.fill();
+  } else {
+    const sh = sex === 'k' ? shade(shirt, 1.3) : shirt;
+    g.fillStyle = sh; g.beginPath(); g.roundRect(-0.07, -0.31 - bob, 0.14, 0.19, 0.05); g.fill();
+    g.fillStyle = shade(sh, 0.75); g.beginPath(); g.roundRect(0.02, -0.31 - bob, 0.05, 0.19, 0.03); g.fill();
+  }
   // head
   g.fillStyle = skin; g.beginPath(); g.arc(0.005, -0.38 - bob, 0.065, 0, 7); g.fill();
-  g.fillStyle = era <= 1 ? '#3b2a1e' : era >= 5 ? '#e8f3f8' : '#4a3626';
+  const hair = ['#3b2a1e', '#6b4226', '#d9a84e', '#1f1a17'][Math.floor(v * 7) % 4];
+  g.fillStyle = era >= 5 && sex !== 'f' ? '#e8f3f8' : hair;
   g.beginPath(); g.arc(0.0, -0.4 - bob, 0.066, Math.PI * 1.05, Math.PI * 1.95); g.fill();
+  if (sex === 'f') { g.beginPath(); g.moveTo(-0.07, -0.41 - bob); g.quadraticCurveTo(-0.1, -0.3 - bob, -0.05, -0.26 - bob); g.lineTo(-0.02, -0.38 - bob); g.closePath(); g.fill(); }
   // arms / tool
   g.strokeStyle = skin; g.lineWidth = 0.035;
   if (frame >= 5) {

@@ -7,10 +7,11 @@ import { C45, SQ, HZ } from '../core/proj.js';
 import { drawBuilding, drawFarm, ZMAX } from './buildings.js';
 import { drawNature, NATURE_BOUNDS } from './nature.js';
 import { drawPerson, drawBoat, PERSON_BOUNDS, BOAT_BOUNDS, type Carry } from './units.js';
+import { drawSoldier, drawVehicle, drawWarship, drawRuin, drawBubble, SOLDIER_BOUNDS, VEHICLE_BOUNDS, WARSHIP_BOUNDS, type Role } from './military.js';
 import { BUILDINGS, type BuildingType } from '../sim/catalog.js';
 import type { NatureKind } from '../world/generate.js';
 
-export const SPX = 96;
+export const SPX = 192;
 export interface Sprite { c: Cnv | any; x0: number; y0: number; x1: number; y1: number; spx?: number; mips?: Cnv[] }
 
 const cache = new Map<string, Sprite>();
@@ -41,21 +42,35 @@ export function buildingSprite(type: BuildingType, era: number, color: string, v
 
 export function farmSprite(era: number, phase: number, v: number): Sprite {
   const q = Math.round(phase * 12) / 12;
-  return bake(`farm:${era}:${q}:${v > 0.5 ? 1 : 0}`, [0, 0, 2, 2], g => drawFarm(g, era, q, v), 48);
+  return bake(`farm:${era}:${q}:${v > 0.5 ? 1 : 0}`, [0, 0, 2, 2], g => drawFarm(g, era, q, v), 96);
 }
 
 export function natureSprite(kind: NatureKind, v: number): Sprite {
   const vq = Math.floor(v * 6) / 6 + 0.08;
-  return bake(`nature:${kind}:${vq.toFixed(2)}`, NATURE_BOUNDS[kind], g => drawNature(g, kind, vq), kind === 'mountain' ? 72 : 64);
+  return bake(`nature:${kind}:${vq.toFixed(2)}`, NATURE_BOUNDS[kind], g => drawNature(g, kind, vq), kind === 'mountain' ? 128 : 128);
 }
 
-export function personSprite(color: string, frame: number, carry: Carry, era: number, v: number): Sprite {
+export function personSprite(color: string, frame: number, carry: Carry, era: number, v: number, sex: 'm' | 'f' | 'k' = 'm'): Sprite {
   const vq = Math.floor(v * 4) / 4 + 0.1;
-  return bake(`person:${color}:${frame}:${carry}:${Math.min(era, 5)}:${vq}`, PERSON_BOUNDS, g => drawPerson(g, color, frame, carry, era, vq), 72);
+  return bake(`person:${color}:${frame}:${carry}:${Math.min(era, 5)}:${vq}:${sex}`, PERSON_BOUNDS, g => drawPerson(g, color, frame, carry, era, vq, sex), 160);
 }
+export function soldierSprite(color: string, era: number, frame: number, role: Role, v: number): Sprite {
+  const vq = Math.floor(v * 3) / 3 + 0.1;
+  return bake(`soldier:${color}:${Math.min(era, 5)}:${frame}:${role}:${vq}`, SOLDIER_BOUNDS, g => drawSoldier(g, color, Math.min(era, 5), frame, role, vq), 160);
+}
+export function vehicleSprite(era: number, color: string, frame: number): Sprite {
+  return bake(`vehicle:${era}:${color}:${frame}`, VEHICLE_BOUNDS, g => drawVehicle(g, era, color, frame), 128);
+}
+export function warshipSprite(era: number, color: string): Sprite {
+  return bake(`warship:${era}:${color}`, WARSHIP_BOUNDS, g => drawWarship(g, era, color), 128);
+}
+export function ruinSprite(v: number): Sprite {
+  const vq = Math.floor(v * 4) / 4; return bake(`ruin:${vq}`, [-0.6, -0.4, 0.6, 0.3], g => drawRuin(g, vq), 128);
+}
+export function bubbleSprite(icon: string): Sprite { return bake(`bubble:${icon}`, [-0.26, -0.46, 0.26, 0.06], g => drawBubble(g, icon), 192); }
 
 export function boatSprite(era: number, color: string, kind: 'trade' | 'fish'): Sprite {
-  return bake(`boat:${era}:${color}:${kind}`, BOAT_BOUNDS, g => drawBoat(g, era, color, kind), 80);
+  return bake(`boat:${era}:${color}:${kind}`, BOAT_BOUNDS, g => drawBoat(g, era, color, kind), 160);
 }
 
 /** Generic cached drawing (icons, UI bits). */

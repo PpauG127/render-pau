@@ -19,6 +19,7 @@ export const ZMAX: Record<string, number[]> = {
   mine: [0.9, 0.9, 0.9, 1.9, 1.9, 1.6],
   farm: [0.6, 0.6, 0.6, 0.6, 0.7, 0.9],
   bridge: [1, 1, 1, 1, 1, 1],
+  barracks: [1.0, 1.0, 1.3, 1.5, 1.2, 1.2],
 };
 
 export function drawBuilding(k: K, type: BuildingType, era: number, civ: string, v: number, dir?: [number, number]) {
@@ -254,6 +255,37 @@ const ART: Partial<Record<BuildingType, (k: K, e: number, c: string, v: number, 
     k.cyl(0.5, 0.6, 0, 0.08, 4.0, WHITE);
     k.dome(0.5, 0.6, 3.9, 0.38, '#bdf3ff', 0.6);
     const g = k.g; const [a, b] = P(0.5, 0.6, 3.95); g.strokeStyle = c; g.lineWidth = 0.06; g.beginPath(); g.ellipse(a, b, 0.4, 0.14, 0, 0, Math.PI * 2); g.stroke();
+  },
+
+  barracks(k, e, c) {
+    if (e <= 1) { // war camp: tent + weapon rack + banner
+      k.shadow(0.15, 0.3, 0.7, 0.6, 0.8);
+      k.cone(0.42, 0.62, 0, 0.3, 0.68, e === 0 ? TENT : '#a77b4f');
+      for (let i = 0; i < 3; i++) k.box(0.68 + i * 0.07, 0.3, 0, 0.025, 0.025, 0.5, '#6b4a2a');
+      k.flag(0.85, 0.85, 0, 0.9, c);
+      return;
+    }
+    if (e === 2) { // stone barracks with crenellations
+      k.shadow(0.08, 0.2, 0.84, 0.72, 1.1);
+      k.box(0.1, 0.25, 0, 0.8, 0.62, 0.7, STONE);
+      for (let i = 0; i < 4; i++) k.box(0.1 + i * 0.22, 0.79, 0.7, 0.12, 0.08, 0.12, STONE);
+      k.poly([[0.42, 0.871, 0], [0.58, 0.871, 0], [0.58, 0.871, 0.32], [0.42, 0.871, 0.32]], '#4a3526', false);
+      k.flag(0.85, 0.5, 0.7, 0.6, c);
+      return;
+    }
+    if (e === 3) { // brick barracks + parade flag
+      k.shadow(0.08, 0.2, 0.84, 0.72, 1.3);
+      k.box(0.1, 0.25, 0, 0.8, 0.62, 0.75, '#9b4c35');
+      k.windowsFront(0.1, 0.9, 0.87, 0.1, 0.7, 4, 2, '#dfe8ee');
+      k.gable(0.1, 0.25, 0.75, 0.8, 0.62, 0.2, SLATE, 0.04);
+      k.flag(0.95, 0.95, 0, 1.3, c);
+      return;
+    }
+    // modern base / drone hangar
+    k.shadow(0.05, 0.15, 0.9, 0.8, 0.8);
+    k.box(0.05, 0.35, 0, 0.9, 0.6, 0.45, e === 5 ? WHITE : '#7d8a6a');
+    k.dome(0.5, 0.6, 0.45, 0.32, e === 5 ? '#bdf3ff' : '#8f9a7d', 0.55);
+    k.poly([[0.05, 0.951, 0.3], [0.95, 0.951, 0.3], [0.95, 0.951, 0.38], [0.05, 0.951, 0.38]], c, false);
   },
 
   mine(k, e) {

@@ -98,15 +98,15 @@ export function precipitation(g: Ctx, W: number, H: number, t: number, kind: 'ra
   if (intensity <= 0) return;
   const n = Math.floor((kind === 'rain' ? 420 : 260) * intensity * (W * H) / (1920 * 1080));
   g.save();
-  if (kind === 'rain') { g.strokeStyle = 'rgba(210,225,255,0.55)'; g.lineWidth = 1.6; g.beginPath(); }
+  if (kind === 'rain') { g.strokeStyle = 'rgba(210,225,255,0.55)'; g.lineWidth = 1.6 * Math.min(W, H) / 1080; g.beginPath(); }
   else g.fillStyle = 'rgba(255,255,255,0.9)';
   for (let i = 0; i < n; i++) {
     const sp = kind === 'rain' ? 1400 : 120, x0 = hash01(i, 1) * (W + 200), y0 = hash01(i, 2) * H;
     const y = (y0 + t * sp * (0.8 + hash01(i, 3) * 0.4)) % (H + 40) - 20;
     const x = (x0 - t * (kind === 'rain' ? 300 : 30) + Math.sin(t + i) * (kind === 'snow' ? 20 : 0)) % (W + 200);
     const xx = x < 0 ? x + W + 200 : x;
-    if (kind === 'rain') { g.moveTo(xx, y); g.lineTo(xx - 6, y + 26); }
-    else { g.beginPath(); g.arc(xx, y, 1.5 + hash01(i, 4) * 2.5, 0, 7); g.fill(); }
+    if (kind === 'rain') { g.moveTo(xx, y); g.lineTo(xx - 6 * H / 1080, y + 26 * H / 1080); }
+    else { g.beginPath(); g.arc(xx, y, (1.5 + hash01(i, 4) * 2.5) * Math.min(W, H) / 1080, 0, 7); g.fill(); }
   }
   if (kind === 'rain') g.stroke();
   g.restore();
@@ -114,15 +114,97 @@ export function precipitation(g: Ctx, W: number, H: number, t: number, kind: 'ra
 
 /** Small birds crossing the sky in V-formation (screen space, ambient). */
 export function birds(g: Ctx, W: number, H: number, t: number, seed: number) {
-  const per = 26, k = Math.floor(t / per), age = t - k * per;
-  if (hash01(seed, k) < 0.35) return;
-  const y0 = H * (0.15 + hash01(seed, k, 1) * 0.5), dir = hash01(seed, k, 2) > 0.5 ? 1 : -1;
+  const per = 26, kk = Math.floor(t / per), age = t - kk * per;
+  if (hash01(seed, kk) < 0.35) return;
+  const y0 = H * (0.15 + hash01(seed, kk, 1) * 0.5), dir = hash01(seed, kk, 2) > 0.5 ? 1 : -1;
   const x0 = dir > 0 ? -100 + age * (W + 200) / 14 : W + 100 - age * (W + 200) / 14;
-  g.strokeStyle = 'rgba(40,40,50,0.7)'; g.lineWidth = 2;
+  const k = Math.min(W, H) / 1080; g.strokeStyle = 'rgba(40,40,50,0.7)'; g.lineWidth = 2 * k;
   for (let i = 0; i < 5; i++) {
-    const x = x0 - dir * Math.abs(i - 2) * 22 - dir * i * 4, y = y0 + Math.abs(i - 2) * 14 + i * 2, f = Math.sin(t * 10 + i) * 5;
-    g.beginPath(); g.moveTo(x - 8, y - f); g.quadraticCurveTo(x - 4, y - 4, x, y); g.quadraticCurveTo(x + 4, y - 4, x + 8, y - f); g.stroke();
+    const x = x0 - dir * (Math.abs(i - 2) * 22 + i * 4) * k, y = y0 + (Math.abs(i - 2) * 14 + i * 2) * k, f = Math.sin(t * 10 + i) * 5 * k;
+    g.beginPath(); g.moveTo(x - 8 * k, y - f); g.quadraticCurveTo(x - 4 * k, y - 4 * k, x, y); g.quadraticCurveTo(x + 4 * k, y - 4 * k, x + 8 * k, y - f); g.stroke();
   }
 }
 
 export { puff };
+
+/** Explosion: flash, fireball, smoke column, debris and a shock ring. age 0..1.3 s. */
+export function explosion(g: Ctx, sx: number, sy: number, z: number, age: number, seed: number, size = 1) {
+  if (age < 0 || age > 1.6) return;
+  const u = age / 1.6, k = size * z;
+  if (age < 0.25) blit(g, puff('rgba(255,250,220,1)'), sx, sy - 0.2 * k, (0.5 + age * 3) * k, false, 1 - age / 0.25);
+  g.save(); g.globalAlpha = Math.max(0, 0.6 - u * 0.9); g.strokeStyle = '#fff2c8'; g.lineWidth = 0.05 * k;
+  g.beginPath(); g.ellipse(sx, sy, (0.3 + u * 1.6) * k, (0.3 + u * 1.6) * k * 0.58, 0, 0, 7); g.stroke(); g.restore();
+  const fire = puff('rgba(255,140,40,1)'), dark = puff('rgba(70,62,58,1)');
+  for (let i = 0; i < 8; i++) {
+    const a = hash01(seed, i) * Math.PI * 2, r = (0.15 + hash01(seed, i, 1) * 0.35) * k * Math.min(1, age * 4);
+    if (age < 0.7) blit(g, fire, sx + Math.cos(a) * r, sy - 0.25 * k + Math.sin(a) * r * 0.6 - age * 0.5 * k, (0.25 - age * 0.2) * k, false, 1 - age / 0.7);
+    blit(g, dark, sx + Math.cos(a) * r * 1.3, sy - (0.3 + age * 0.9) * k + Math.sin(a) * r * 0.4, (0.18 + u * 0.35) * k, false, (1 - u) * 0.55 * clamp(age / 0.2));
+  }
+  g.fillStyle = '#3b3029';
+  for (let i = 0; i < 10; i++) {
+    const a = hash01(seed, i, 5) * Math.PI * 2, v = 1.5 + hash01(seed, i, 6) * 1.5;
+    const x = sx + Math.cos(a) * v * age * k * 0.8, y = sy - 0.2 * k + (Math.sin(a) * 0.4 * v * age - v * age + 4 * age * age) * k * 0.6;
+    if (age < 0.9) { g.globalAlpha = 1 - age / 0.9; g.fillRect(x, y, 0.05 * k, 0.05 * k); }
+  }
+  g.globalAlpha = 1;
+}
+
+/** Projectile in flight between two screen points (u = 0..1). */
+export function projectile(g: Ctx, kind: string, x0: number, y0: number, x1: number, y1: number, u: number, z: number, color: string) {
+  const arc = kind === 'arrow' ? 0.9 : kind === 'shell' ? 1.6 : 0;
+  const pt = (k: number) => [x0 + (x1 - x0) * k, y0 + (y1 - y0) * k - Math.sin(k * Math.PI) * arc * z] as const;
+  const [x, y] = pt(u);
+  if (kind === 'laser') {
+    if (u > 0.95) return;
+    g.save(); g.globalCompositeOperation = 'lighter'; g.strokeStyle = 'rgba(90,230,255,0.9)'; g.lineWidth = 0.05 * z;
+    g.beginPath(); g.moveTo(x0, y0 - 0.3 * z); g.lineTo(x1, y1 - 0.25 * z); g.stroke();
+    g.strokeStyle = 'rgba(255,255,255,0.9)'; g.lineWidth = 0.02 * z; g.stroke(); g.restore(); return;
+  }
+  if (kind === 'bullet') {
+    const [bx, by] = pt(Math.max(0, u - 0.25));
+    g.strokeStyle = 'rgba(255,230,150,0.95)'; g.lineWidth = 0.03 * z; g.beginPath(); g.moveTo(bx, by - 0.3 * z); g.lineTo(x, y - 0.3 * z); g.stroke();
+    if (u < 0.3) blit(g, puff('rgba(255,220,140,1)'), x0, y0 - 0.3 * z, 0.12 * z, false, 1 - u / 0.3);
+    if (u < 0.6) blit(g, puff('rgba(235,235,235,1)'), x0 + 0.05 * z, y0 - 0.32 * z, (0.12 + u * 0.2) * z, false, 0.4 * (1 - u / 0.6));
+    return;
+  }
+  if (kind === 'arrow') {
+    const [px, py] = pt(Math.max(0, u - 0.04)); const ang = Math.atan2(y - py, x - px);
+    g.save(); g.translate(x, y - 0.3 * z); g.rotate(ang); g.strokeStyle = '#5a4030'; g.lineWidth = 0.02 * z; g.beginPath(); g.moveTo(-0.22 * z, 0); g.lineTo(0, 0); g.stroke();
+    g.fillStyle = '#ddd'; g.beginPath(); g.moveTo(0.04 * z, 0); g.lineTo(-0.02 * z, -0.025 * z); g.lineTo(-0.02 * z, 0.025 * z); g.fill(); g.restore(); return;
+  }
+  // shell / stone
+  g.fillStyle = '#2a2a2e'; g.beginPath(); g.arc(x, y - 0.3 * z, 0.06 * z, 0, 7); g.fill();
+  blit(g, puff('rgba(200,200,200,1)'), x - (x1 - x0) * 0.03, y - 0.3 * z, 0.08 * z, false, 0.35);
+  void color;
+}
+
+/** Meteor streak falling towards (sx, sy) — u 0..1 until impact. */
+export function meteor(g: Ctx, sx: number, sy: number, z: number, u: number, W: number) {
+  const fx = sx - W * 0.5 * (1 - u), fy = sy - W * 0.7 * (1 - u);
+  const tail = 0.25;
+  const gx = sx - W * 0.5 * (1 - Math.max(0, u - tail)), gy = sy - W * 0.7 * (1 - Math.max(0, u - tail));
+  const gr = g.createLinearGradient(gx, gy, fx, fy); gr.addColorStop(0, 'rgba(255,160,60,0)'); gr.addColorStop(1, 'rgba(255,230,160,0.95)');
+  g.strokeStyle = gr; g.lineWidth = 0.35 * z; g.lineCap = 'round'; g.beginPath(); g.moveTo(gx, gy); g.lineTo(fx, fy); g.stroke();
+  blit(g, puff('rgba(255,240,200,1)'), fx, fy, 0.45 * z, false, 1);
+}
+
+/** Volcano eruption at a mountain peak: glow, ash column, lava bombs. */
+export function eruption(g: Ctx, sx: number, sy: number, z: number, t: number, age: number, dur: number, seed: number) {
+  const k = clamp(age / 1.5) * clamp((dur - age) / 3);
+  if (k <= 0) return;
+  blit(g, puff('rgba(255,110,30,1)'), sx, sy, 1.2 * z, false, 0.5 * k);
+  for (let i = 0; i < 4; i++) smoke(g, sx + (i - 1.5) * 0.3 * z, sy - 0.2 * z, z * 2.4, t + i * 0.37, seed + i, true, 1.2 * k);
+  for (let i = 0; i < 10; i++) {
+    const per = 1.6, ph = hash01(seed, i) * per, a = (t + ph) % per, vx = (hash01(seed, i, 1) - 0.5) * 3;
+    const x = sx + vx * a * z, y = sy - (3.2 * a - 3 * a * a) * z;
+    blit(g, puff('rgba(255,150,40,1)'), x, y, 0.12 * z, false, k * (1 - a / per));
+  }
+}
+
+/** Ground crater (drawn over terrain). */
+export function crater(g: Ctx, sx: number, sy: number, z: number, size: number, a: number) {
+  g.save(); g.globalAlpha = a;
+  g.fillStyle = 'rgba(60,45,35,0.75)'; g.beginPath(); g.ellipse(sx, sy, 1.4 * size * z, 0.8 * size * z, 0, 0, 7); g.fill();
+  g.fillStyle = 'rgba(30,22,18,0.8)'; g.beginPath(); g.ellipse(sx, sy + 0.05 * z, 0.9 * size * z, 0.48 * size * z, 0, 0, 7); g.fill();
+  g.restore();
+}

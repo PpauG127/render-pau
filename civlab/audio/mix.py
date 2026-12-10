@@ -39,7 +39,7 @@ def looped(a, n, xf=SR * 2):
     return out
 
 def envelope(points, key, n):
-    t = np.array([p['t'] for p in points]); v = np.array([p[key] for p in points], np.float32)
+    t = np.array([p['t'] for p in points]); v = np.array([p.get(key, 0) for p in points], np.float32)
     return np.interp(np.arange(n) / SR, t, v).astype(np.float32)[:, None]
 
 def main(cues_path, out_path):
@@ -47,8 +47,8 @@ def main(cues_path, out_path):
     mix = np.zeros((n, 2), np.float32)
     # ambience
     amb = cs['ambience']
-    for key, gain in (('sea', 0.22), ('wind', 0.12), ('rain', 0.35)):
-        if any(p[key] > 0 for p in amb):
+    for key, gain in (('sea', 0.22), ('wind', 0.12), ('rain', 0.35), ('night', 0.3)):
+        if any(p.get(key, 0) > 0 for p in amb):
             mix += looped(load(LIB['ambience'][key]), n) * envelope(amb, key, n) * gain
     # events
     sfx = np.zeros((n, 2), np.float32)

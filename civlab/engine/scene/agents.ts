@@ -1,12 +1,12 @@
 // Inhabitants and boats as pure functions of time: no per-frame state, so any
 // frame can be computed directly (parallel rendering, scrubbing in the preview).
 import type { Chronicle, Building, Route } from '../sim/sim.js';
-import { isAlive } from '../sim/sim.js';
+import { isAlive, civAt } from '../sim/sim.js';
 import { hash01 } from '../core/rng.js';
 import { along, pathLength } from '../world/nav.js';
 import type { Carry } from '../art/units.js';
 
-export interface Villager { civ: number; i: number; x: number; y: number; dir: number; frame: number; carry: Carry; alpha: number; era: number }
+export interface Villager { civ: number; i: number; x: number; y: number; dir: number; frame: number; carry: Carry; alpha: number; era: number; sex: 'm' | 'f' | 'k' }
 export interface Boat { x: number; y: number; dir: number; era: number; civ: number; kind: 'trade' | 'fish'; moving: boolean }
 
 type Dest = { x: number; y: number; kind: 'home' | 'farm' | 'craft' | 'trade' | 'center' | 'forest' | 'mine' | 'fish' };
@@ -17,7 +17,7 @@ export class Agents {
   private trees: number[][] = [];
   constructor(private ch: Chronicle) {
     ch.civs.forEach((c, ci) => {
-      this.byCiv[ci] = ch.buildings.filter(b => b.civ === ci && b.type !== 'bridge');
+      this.byCiv[ci] = ch.buildings.filter(b => (b.civ === ci || b.owners?.some(o => o.civ === ci)) && b.type !== 'bridge');
       // trees within reach of the town, on the same island
       const W = ch.world.W;
       this.trees[ci] = ch.world.objects.map((o, i) => [o, i] as const)
@@ -30,7 +30,7 @@ export class Agents {
   private dest(ci: number, vi: number, k: number, ts: number): Dest {
     const civ = this.ch.civs[ci];
     const r = (n: number) => hash01(ci, vi, k, n);
-    const ready = (b: Building) => isAlive(b, ts) && b.t1 <= ts;
+    const ready = (b: Building) => isAlive(b, ts) && b.t1 <= ts && civAt(b, ts) === ci;
     const list = this.byCiv[ci];
     const houses = list.filter(b => b.type === 'house' && ready(b));
     const pick = (type: string) => { const l = list.filter(b => b.type === type && ready(b)); return l.length ? l[Math.floor(r(2) * l.length)] : null; };
@@ -64,13 +64,16 @@ export class Agents {
     const path = this.ch.landNav.path(from.x, from.y, to.x, to.y);
     const len = pathLength(path), travel = len / SPEED, el = t - ts;
     const era = Math.round(this.ch.stat(ci, 'era', t));
+    const pop = Math.max(1, this.ch.stat(ci, 'pop', t)), u = hash01(ci, vi, 'sex');
+    const kidsF = this.ch.stat(ci, 'kids', t) / pop, womenF = this.ch.stat(ci, 'women', t) / pop;
+    const sex: 'm' | 'f' | 'k' = u < kidsF * 0.8 ? 'k' : u < kidsF * 0.8 + womenF ? 'f' : 'm';
     if (el < travel && len > 0.05) {
       const [x, y, d] = along(path, el * SPEED);
       const carry: Carry = from.kind === 'forest' ? 'wood' : from.kind === 'farm' ? 'wheat' : from.kind === 'mine' ? 'stone' : from.kind === 'fish' ? 'fish' : from.kind === 'trade' ? 'crate' : 'none';
       // screen direction of travel: +x or +y world → screen right/left
       const [ax, ay] = along(path, Math.max(0, el * SPEED - 0.1));
       const sdx = (x - ax) - (y - ay);
-      return { civ: ci, i: vi, x, y, dir: sdx >= 0 ? 1 : -1, frame: Math.floor(t * 9 + vi) % 4, carry, alpha, era };
+      return { civ: ci, i: vi, x, y, dir: sdx >= 0 ? 1 : -1, frame: Math.floor(t * 9 + vi) % 4, carry: sex === 'k' ? 'none' : carry, alpha, era, sex };
     }
     const work = to.kind === 'farm' || to.kind === 'forest' || to.kind === 'mine';
     if (to.kind === 'home' || to.kind === 'craft' || to.kind === 'trade') {
@@ -80,7 +83,7 @@ export class Agents {
       if (k <= 0) return null;
       alpha *= k;
     }
-    return { civ: ci, i: vi, x: to.x, y: to.y, dir: hash01(vi, k) > 0.5 ? 1 : -1, frame: work ? 5 + (Math.floor(t * 3 + vi) % 2) : 4, carry: 'none', alpha, era };
+    return { civ: ci, i: vi, x: to.x, y: to.y, dir: hash01(vi, k) > 0.5 ? 1 : -1, frame: work && sex !== 'k' ? 5 + (Math.floor(t * 3 + vi) % 2) : 4, carry: 'none', alpha, era, sex };
   }
 
   /** All visible villagers at time t. */
@@ -93,10 +96,10 @@ export class Agents {
   boats(t: number): Boat[] {
     const out: Boat[] = [];
     this.ch.routes.forEach((r, ri) => {
-      if (t < r.t0) return;
+      if (t < r.t0 || (r.t1 != null && t > r.t1 + 8)) return;
       const L = pathLength(r.path); if (L < 0.5) return;
       const era = Math.round(this.ch.stat(r.civ, 'era', t));
-      const n = r.kind === 'fish' ? 1 + Math.min(2, Math.floor(era / 2)) : 1 + Math.min(3, Math.floor(era / 1.5));
+      const n = r.kind === 'fish' ? 1 + Math.min(2, Math.floor(era / 2)) : r.kind === 'migrate' ? 3 : 1 + Math.min(3, Math.floor(era / 1.5));
       for (let j = 0; j < n; j++) {
         const age = t - r.t0 - j * 2.5; if (age < 0) continue;
         out.push(this.boatOn(r, ri, j, n, age, L, era));
@@ -108,6 +111,11 @@ export class Agents {
   private boatOn(r: Route, ri: number, j: number, n: number, age: number, L: number, era: number): Boat {
     const speed = r.kind === 'fish' ? 0.7 : 1.4 + era * 0.35, pause = r.kind === 'fish' ? 0 : 2;
     const civ = r.kind === 'trade' && j % 2 === 1 ? r.b : r.a;
+    if (r.kind === 'migrate') { // one-way trips, staggered; boats fade out on arrival
+      const speed = 1.6, T = L / speed, u = ((age + j * T / n) % (T + 1)) / T;
+      const [x, y] = along(r.path, Math.min(1, u) * L), [ax, ay] = along(r.path, Math.max(0, Math.min(1, u) * L - 0.1));
+      return { x, y, dir: (x - ax) - (y - ay) >= 0 ? 1 : -1, era, civ, kind: 'trade', moving: u < 1 };
+    }
     if (r.kind === 'fish') {
       const d = (age * speed + j * L / n) % L; const [x, y] = along(r.path, d); const [ax, ay] = along(r.path, Math.max(0, d - 0.1));
       return { x, y, dir: (x - ax) - (y - ay) >= 0 ? 1 : -1, era, civ, kind: 'fish', moving: true };

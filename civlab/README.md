@@ -9,7 +9,10 @@ Edad de Piedra al futuro) que se controla **solo con un archivo JSON por episodi
   (reglas de producción, consumo, crecimiento y eventos aleatorios reproducibles con una semilla).
 - Render **determinista**: cualquier fotograma se calcula solo a partir de (episodio, tiempo), así que el vídeo
   se reparte entre muchas máquinas de GitHub Actions y se une sin recodificar.
-- Vista previa en el navegador para revisar escenas sin renderizar.
+- Vista previa en el navegador para revisar escenas sin renderizar (también publicada en GitHub Pages).
+- Sistemas incluidos: eras (Piedra → Futuro), economía, demografía (hombres, mujeres, niños, nacimientos, muertes),
+  guerras (ejércitos por era, marchas, desembarcos navales, asedios, murallas, conquista), comercio, puentes,
+  migraciones, epidemias, meteoritos, volcanes, terremotos, tormentas, noche, bocadillos de emoción, marcadores y contadores.
 
 ```
 civlab/
@@ -56,7 +59,7 @@ tools/render-local.sh two-islands-1000-years long
 
 ## Rendimiento
 
-~80–110 ms por fotograma 1080p en un núcleo. Un vídeo de 8 min (14.400 fotogramas) en 20 máquinas de
+~170 ms por fotograma 1440p en un núcleo. Un vídeo de 8 min (14.400 fotogramas) en 20 máquinas de
 4 núcleos tarda unos pocos minutos de render por máquina. Las claves: terreno pre-proyectado en isométrico,
 sprites cocinados una vez con niveles de detalle (mipmaps) y convertidos a imágenes, y efectos sin estado.
 

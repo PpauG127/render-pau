@@ -1,0 +1,341 @@
+{
+ "id": "island-war",
+ "title": "I Made Two Civilizations Fight for 1,000 Years",
+ "seed": 77,
+ "duration": 58,
+ "mode": "director",
+ "world": {
+  "width": 120,
+  "height": 76,
+  "islands": [
+   {
+    "x": 32,
+    "y": 40,
+    "r": 19
+   },
+   {
+    "x": 86,
+    "y": 38,
+    "r": 19
+   }
+  ],
+  "temperature": 0.55,
+  "moisture": 0.45,
+  "forest": 0.9,
+  "mountains": 0.8
+ },
+ "civs": [
+  {
+   "id": "red",
+   "name": "Ironhold",
+   "color": "#e04a3a",
+   "start": {
+    "x": 31,
+    "y": 41
+   },
+   "population": 160,
+   "era": 0,
+   "traits": {
+    "military": 1.15,
+    "industry": 1.3
+   }
+  },
+  {
+   "id": "blue",
+   "name": "Seaborn",
+   "color": "#2f86e0",
+   "start": {
+    "x": 86,
+    "y": 38
+   },
+   "population": 160,
+   "era": 0,
+   "traits": {
+    "trade": 1.4
+   }
+  }
+ ],
+ "time": [
+  {
+   "t": 0,
+   "year": 0
+  },
+  {
+   "t": 14,
+   "year": 120
+  },
+  {
+   "t": 30,
+   "year": 450
+  },
+  {
+   "t": 38,
+   "year": 820
+  },
+  {
+   "t": 52,
+   "year": 1000
+  },
+  {
+   "t": 58,
+   "year": 1000
+  }
+ ],
+ "events": [
+  {
+   "t": 2,
+   "type": "war",
+   "civ": "red",
+   "with": "blue",
+   "duration": 5,
+   "winner": "blue",
+   "toast": "Ironhold attacks Seaborn by canoe!",
+   "travel": 3.5
+  },
+  {
+   "t": 15,
+   "type": "era",
+   "era": 2,
+   "civ": "red"
+  },
+  {
+   "t": 15.5,
+   "type": "era",
+   "era": 2,
+   "civ": "blue"
+  },
+  {
+   "t": 16.5,
+   "type": "fortify",
+   "civ": "blue"
+  },
+  {
+   "t": 19,
+   "type": "war",
+   "civ": "red",
+   "with": "blue",
+   "duration": 6,
+   "winner": "blue",
+   "toast": "Knights sail to invade Seaborn",
+   "travel": 4.5
+  },
+  {
+   "t": 32,
+   "type": "era",
+   "era": 3,
+   "civ": "red"
+  },
+  {
+   "t": 32.5,
+   "type": "era",
+   "era": 3,
+   "civ": "blue"
+  },
+  {
+   "t": 33,
+   "type": "bridge",
+   "civ": "red",
+   "with": "blue"
+  },
+  {
+   "t": 34,
+   "type": "era",
+   "era": 4,
+   "civ": "red"
+  },
+  {
+   "t": 35,
+   "type": "era",
+   "era": 4,
+   "civ": "blue"
+  },
+  {
+   "t": 39,
+   "type": "war",
+   "civ": "red",
+   "with": "blue",
+   "duration": 7,
+   "winner": "red",
+   "conquer": true,
+   "toast": "Tanks cross the bridge!",
+   "travel": 3.5
+  },
+  {
+   "t": 55,
+   "type": "coins",
+   "civ": "red",
+   "duration": 2
+  }
+ ],
+ "camera": [
+  {
+   "t": 0,
+   "target": "between:red:blue",
+   "drift": 0.4
+  },
+  {
+   "t": 3,
+   "target": "fleet:0"
+  },
+  {
+   "t": 6,
+   "target": "fleet:0"
+  },
+  {
+   "t": 8,
+   "target": "battle:0",
+   "view": 6.5
+  },
+  {
+   "t": 13,
+   "target": "battle:0",
+   "view": 7
+  },
+  {
+   "t": 15,
+   "target": "civ:red",
+   "view": 11,
+   "cut": true
+  },
+  {
+   "t": 16.5,
+   "target": "civ:blue",
+   "view": 11,
+   "cut": true
+  },
+  {
+   "t": 19,
+   "target": "civ:blue",
+   "view": 13
+  },
+  {
+   "t": 20,
+   "target": "fleet:1"
+  },
+  {
+   "t": 24,
+   "target": "fleet:1"
+  },
+  {
+   "t": 26,
+   "target": "battle:1",
+   "view": 7
+  },
+  {
+   "t": 31.5,
+   "target": "battle:1",
+   "view": 7.5
+  },
+  {
+   "t": 32,
+   "target": "civ:red",
+   "view": 12,
+   "cut": true
+  },
+  {
+   "t": 34,
+   "target": "between:red:blue"
+  },
+  {
+   "t": 38,
+   "target": "between:red:blue"
+  },
+  {
+   "t": 43,
+   "target": "battle:2",
+   "view": 7.5
+  },
+  {
+   "t": 52,
+   "target": "battle:2",
+   "view": 8
+  },
+  {
+   "t": 53,
+   "target": "civ:blue",
+   "view": 12,
+   "cut": true
+  },
+  {
+   "t": 58,
+   "target": "civ:blue",
+   "view": 15
+  }
+ ],
+ "texts": [
+  {
+   "t": 0.2,
+   "d": 2.8,
+   "text": "TWO CIVILIZATIONS. 1,000 YEARS OF WAR",
+   "style": "title"
+  },
+  {
+   "t": 8,
+   "d": 2.5,
+   "text": "WAR #1",
+   "style": "chapter"
+  },
+  {
+   "t": 24,
+   "d": 2.5,
+   "text": "WAR #2",
+   "style": "chapter"
+  },
+  {
+   "t": 16.6,
+   "d": 3,
+   "text": "NEW WALLS",
+   "style": "marker",
+   "target": "civ:blue"
+  },
+  {
+   "t": 40,
+   "d": 2.5,
+   "text": "FINAL WAR",
+   "style": "chapter"
+  },
+  {
+   "t": 48,
+   "d": 4,
+   "text": "Soldiers lost",
+   "style": "counter",
+   "stat": "casualties",
+   "civ": "blue"
+  },
+  {
+   "t": 53,
+   "d": 5,
+   "text": "WHO DESERVED TO WIN?",
+   "style": "title"
+  }
+ ],
+ "ui": [
+  {
+   "t": 0,
+   "hide": [
+    "civs"
+   ]
+  },
+  {
+   "t": 3,
+   "show": [
+    "civs"
+   ]
+  },
+  {
+   "t": 52,
+   "show": [
+    "compare"
+   ],
+   "compare": "pop"
+  }
+ ],
+ "audio": {
+  "music": "civ",
+  "musicVolume": 0.3
+ },
+ "sim": {
+  "buildSeconds": 0.8,
+  "maxVisibleVillagers": 60
+ }
+}

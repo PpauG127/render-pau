@@ -48,4 +48,27 @@ def make(name, sr=48000):
         n = int(4 * sr); rng = np.random.default_rng(11); out = _noise(4, sr, 12) * 0.05
         for i in rng.integers(0, n - 2000, 160): out[i:i + 600] += _noise(600 / sr, sr, int(i))[:600] * np.exp(-np.arange(600) / 80) * 0.6
         return out * np.minimum(1, np.arange(n) / sr / 0.3) * np.minimum(1, (n - np.arange(n)) / sr / 0.8)
+    if name == 'horn':  # war horn: low brass swell
+        n = int(2.0 * sr); t = np.arange(n) / sr
+        f = 110 * (1 + 0.02 * np.minimum(1, t / 0.3))
+        saw = sum(np.sin(2 * np.pi * f * h * t) / h ** 1.2 for h in range(1, 10))
+        env = np.minimum(1, t / 0.25) * np.exp(-np.maximum(0, t - 1.3) / 0.25)
+        return (saw * env / np.abs(saw * env).max() * 0.5).astype(np.float32)
+    if name == 'clash':  # sword on shield
+        out = _tone(2900, 0.25, sr, d=0.05, harm=(1, .7, .5, .35)) * 0.5
+        out += _tone(4170, 0.25, sr, d=0.04, harm=(1, .4)) * 0.3
+        out[:int(0.01 * sr)] += _noise(0.01, sr, 4) * 0.4
+        return out / np.abs(out).max() * 0.45
+    if name == 'shot':  # rifle crack
+        n = int(0.35 * sr); out = _noise(0.35, sr, 6) * _env(n, 0.0005, 0.03, sr) * 0.8
+        out += _tone(90, 0.35, sr, d=0.06, harm=(1, .5)) * 0.6
+        return out / np.abs(out).max() * 0.5
+    if name == 'laser':
+        n = int(0.3 * sr); t = np.arange(n) / sr; f = 1800 * np.exp(-t * 9) + 300
+        return (np.sin(2 * np.pi * np.cumsum(f) / sr) * _env(n, 0.002, 0.12, sr) * 0.35).astype(np.float32)
+    if name == 'blast':  # explosion
+        n = int(1.6 * sr); t = np.arange(n) / sr
+        lo = np.convolve(_noise(1.6, sr, 8), np.ones(60) / 60, 'same')
+        out = lo * _env(n, 0.002, 0.35, sr) * 2.2 + np.sin(2 * np.pi * 45 * t) * _env(n, 0.002, 0.3, sr) * 0.8
+        return (out * 0.6).astype(np.float32)
     raise KeyError(name)

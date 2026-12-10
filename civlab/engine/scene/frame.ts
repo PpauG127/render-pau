@@ -3,10 +3,15 @@
 import type { Ctx, Cnv } from '../core/platform.js';
 import { newCanvas, finalize } from '../core/platform.js';
 import type { Chronicle, Building } from '../sim/sim.js';
-import { styleAt, restyleAge } from '../sim/sim.js';
+import { styleAt, restyleAge, civAt } from '../sim/sim.js';
+import { Army } from './army.js';
+import { K } from '../art/draw3d.js';
+import { SQ } from '../core/proj.js';
+import { soldierSprite, vehicleSprite, warshipSprite, ruinSprite, bubbleSprite } from '../art/sprites.js';
+import { shade } from '../core/math.js';
 import type { TerrainTex } from '../world/terrain.js';
 import type { Episode, FormatId } from '../config/schema.js';
-import { FORMATS } from '../config/schema.js';
+import { frameSize } from '../config/schema.js';
 import { P, unP, GROUND, HZ } from '../core/proj.js';
 import { Camera, type Cam } from './camera.js';
 import { Agents } from './agents.js';
@@ -21,16 +26,17 @@ const SWAY = new Set(['oak', 'pine', 'palm', 'snowpine', 'bush', 'grass', 'reed'
 const ROAD_COL = ['#c19a64', '#c19a64', '#aaa196', '#5f646b', '#55595f', '#e3e9ee'];
 
 export class Scene {
-  W: number; H: number; cam: Camera; agents: Agents; hud: Hud;
+  W: number; H: number; cam: Camera; agents: Agents; hud: Hud; army: Army;
   private roadT: Float32Array; private roadCiv: Int8Array;
   private vignette: Cnv;
   private eraLog; private coinLog;
 
   constructor(public ch: Chronicle, public tex: TerrainTex, public ep: Episode, public format: FormatId) {
-    const F = FORMATS[format]; this.W = F.w; this.H = F.h;
+    const F = frameSize(format, ep.resolution); this.W = F.w; this.H = F.h;
     this.agents = new Agents(ch);
+    this.army = new Army(ch);
     const keys = format === 'short' && ep.cameraShort?.length ? ep.cameraShort : ep.camera!;
-    this.cam = new Camera(ch, keys, this.W, this.H, this.agents.resolve);
+    this.cam = new Camera(ch, keys, this.W, this.H, (tg, t) => tg.startsWith('fleet:') ? this.army.fleet(+tg.split(':')[1] || 0, t) : this.agents.resolve(tg, t));
     this.hud = new Hud(ch, ep, this.W, this.H, format);
     const { W, H } = ch.world;
     this.roadT = new Float32Array(W * H).fill(Infinity); this.roadCiv = new Int8Array(W * H);
@@ -75,7 +81,7 @@ export class Scene {
     if (this.hud.vis('territory', t) > 0) this.territory(g, t, z, ox, oy);
     this.mark('territory');
     ground(); this.roads(g, t, vx0, vx1, vy0, vy1);
-    const alive = ch.buildings.filter(b => b.t0 <= t && (b.destroyed == null || b.destroyed + 1.5 > t));
+    const alive = ch.buildings.filter(b => b.t0 <= t && (b.destroyed == null || b.destroyed + 1.5 > t || b.ruin));
     for (const b of alive) {
       if (!inView(b.x, b.y) && b.type !== 'bridge') continue;
       if (b.type === 'farm') {
@@ -87,6 +93,9 @@ export class Scene {
     }
 
     this.mark('roads+farms');
+    // craters
+    screen();
+    for (const e of ch.effects) if (e.kind === 'meteor' && t >= e.t + 1.6) { const [sx, sy] = S(e.x, e.y); fx.crater(g, sx, sy, z, e.size, clamp((t - e.t - 1.6) / 0.3)); }
     // ---- 3. depth-sorted objects ----
     screen();
     type Item = { d: number; f: () => void };
@@ -100,9 +109,12 @@ export class Scene {
       items.push({ d: o.x + o.y, f: () => {
         const [sx, sy] = S(o.x, o.y); const sp = natureSprite(o.kind, o.v); const sc = o.s * z * (o.kind === 'grass' ? 0.6 : 1);
         const fall = t > gone ? clamp((t - gone) / 0.6) : 0;
-        if (sway && SWAY.has(o.kind) || fall > 0) {
-          const k = fall > 0 ? fall * 1.2 * (o.v > 0.5 ? 1 : -1) : Math.sin(t * 1.6 + o.v * 40) * 0.045 + Math.sin(t * 0.7 + o.x * 0.3) * 0.03;
-          g.save(); g.translate(sx, sy); g.transform(1, 0, -k, 1, 0, 0); if (fall) g.globalAlpha = 1 - fall;
+        if (fall > 0) { // tree falls over (rotation about its base) and fades
+          g.save(); g.translate(sx, sy); g.rotate(fall * fall * 1.4 * (o.v > 0.5 ? 1 : -1)); g.globalAlpha = 1 - fall;
+          g.drawImage(level(sp, sc), sp.x0 * sc, sp.y0 * sc, (sp.x1 - sp.x0) * sc, (sp.y1 - sp.y0) * sc); g.restore();
+        } else if (sway && SWAY.has(o.kind)) {
+          const k = Math.sin(t * 1.6 + o.v * 40) * 0.045 + Math.sin(t * 0.7 + o.x * 0.3) * 0.03;
+          g.save(); g.translate(sx, sy); g.transform(1, 0, -k, 1, 0, 0);
           g.drawImage(level(sp, sc), sp.x0 * sc, sp.y0 * sc, (sp.x1 - sp.x0) * sc, (sp.y1 - sp.y0) * sc); g.restore();
         } else blit(g, sp, sx, sy, sc);
       } });
@@ -111,9 +123,11 @@ export class Scene {
       if (b.type === 'farm' || b.type === 'bridge' || !inView(b.x, b.y)) continue;
       items.push({ d: b.x + b.y + (b.w + b.h) / 2, f: () => this.building(g, b, t, z, S) });
     }
+    const vill: { civ: number; x: number; y: number; i: number }[] = [];
     for (const v of this.agents.villagers(t)) {
       if (!inView(v.x, v.y)) continue;
-      items.push({ d: v.x + v.y + 0.05, f: () => { const [sx, sy] = S(v.x, v.y); blit(g, personSprite(ch.civs[v.civ].color, v.frame, v.carry, v.era, hash01(v.civ, v.i)), sx, sy, z * 0.82, v.dir < 0, v.alpha); } });
+      items.push({ d: v.x + v.y + 0.05, f: () => { const [sx, sy] = S(v.x, v.y); blit(g, personSprite(ch.civs[v.civ].color, v.frame, v.carry, v.era, hash01(v.civ, v.i), v.sex), sx, sy, z * 0.82 * (v.sex === 'k' ? 0.66 : 1), v.dir < 0, v.alpha); } });
+      vill.push(v);
     }
     for (const bt of this.agents.boats(t)) {
       if (!inView(bt.x, bt.y)) continue;
@@ -125,10 +139,63 @@ export class Scene {
       } });
     }
     this.mark('collect');
+    // armies
+    const war = this.army.frame(t);
+    for (const tr of war.troops) { if (!inView(tr.x, tr.y)) continue; items.push({ d: tr.x + tr.y + 0.06, f: () => { const [sx, sy] = S(tr.x, tr.y); blit(g, soldierSprite(ch.civs[tr.civ].color, tr.era, tr.frame, tr.role, tr.v), sx, sy, z * 0.85, tr.dir < 0, tr.alpha); } }); }
+    for (const m of war.machines) { if (!inView(m.x, m.y)) continue; items.push({ d: m.x + m.y, f: () => { const [sx, sy0] = S(m.x, m.y); const sy = m.kind === 'warship' ? sy0 + Math.sin(t * 2 + m.x) * 0.02 * z : sy0;
+      if (m.kind === 'warship') { g.strokeStyle = 'rgba(255,255,255,0.45)'; g.lineWidth = 0.05 * z; g.beginPath(); g.moveTo(sx - m.dir * 0.6 * z, sy + 0.05 * z); g.lineTo(sx - m.dir * 1.5 * z, sy - 0.08 * z); g.moveTo(sx - m.dir * 0.6 * z, sy + 0.1 * z); g.lineTo(sx - m.dir * 1.5 * z, sy + 0.25 * z); g.stroke(); }
+      blit(g, m.kind === 'warship' ? warshipSprite(Math.min(5, m.era), ch.civs[m.civ].color) : vehicleSprite(Math.min(5, m.era), ch.civs[m.civ].color, m.frame), sx, sy, z * (m.kind === 'warship' ? 0.95 : 0.8), m.dir < 0, m.alpha); } }); }
+    // city walls (segments sorted with everything else)
+    for (const w of ch.walls) {
+      if (t < w.t0 || (w.destroyed != null && t > w.destroyed + 1.2)) continue;
+      const era = Math.min(5, Math.round(ch.stat(w.civ, 'era', t)));
+      const fade = w.destroyed != null && t > w.destroyed ? 1 - (t - w.destroyed) / 1.2 : 1;
+      if (era >= 5) continue; // energy shield drawn later
+      const n = Math.max(18, Math.round(2 * Math.PI * w.r / 0.8)), built = clamp((t - w.t0) / (w.t1 - w.t0));
+      for (let i = 0; i < n; i++) {
+        if (i / n > built) break;
+        const a0 = i / n * Math.PI * 2, a1 = (i + 1) / n * Math.PI * 2;
+        const x0 = w.cx + Math.cos(a0) * w.r, y0 = w.cy + Math.sin(a0) * w.r, x1 = w.cx + Math.cos(a1) * w.r, y1 = w.cy + Math.sin(a1) * w.r;
+        const tile = Math.floor((y0 + y1) / 2) * world.W + Math.floor((x0 + x1) / 2);
+        if (world.biome[tile] <= 2) continue; // no wall over water
+        if (!inView(x0, y0)) continue;
+        items.push({ d: (x0 + x1 + y0 + y1) / 2, f: () => this.wallSeg(g, x0, y0, x1, y1, era, i % 6 === 0, ch.civs[w.civ].color, z, ox, oy, fade) });
+      }
+    }
     items.sort((a, b) => a.d - b.d);
     for (const it of items) it.f();
 
     this.mark('objects');
+    for (const sh of war.shots) { const [x0, y0] = S(sh.x0, sh.y0), [x1, y1] = S(sh.x1, sh.y1); fx.projectile(g, sh.kind, x0, y0, x1, y1, sh.u, z, ch.civs[sh.civ].color); }
+    for (const bl of war.blasts) { const [sx, sy] = S(bl.x, bl.y); fx.explosion(g, sx, sy, z, bl.age, Math.floor(bl.x * 100 + bl.y), bl.size); }
+    for (const e of ch.effects) {
+      const age = t - e.t; if (age < 0 || age > e.dur + 3) continue; const [sx, sy] = S(e.x, e.y);
+      if (e.kind === 'meteor') { if (age < 1.6) fx.meteor(g, sx, sy, z, age / 1.6, W); else { fx.explosion(g, sx, sy, z, age - 1.6, 7, 2.2 * e.size); if (age < e.dur + 2) fx.smoke(g, sx, sy, z * 1.8, t, 99, true, 1); } }
+      if (e.kind === 'explosion') fx.explosion(g, sx, sy, z, age, 5, 1.6 * e.size);
+      if (e.kind === 'volcano') { const [px, py] = S(e.x - 0.1, e.y, 2.1); fx.eruption(g, px, py, z, t, age, e.dur, 11); }
+      if (e.kind === 'quake' && age < e.dur) for (let i = 0; i < 6; i++) { const c = ch.civs[e.civ]; const [dx, dy] = S(c.cx + (hash01(i, Math.floor(t * 3)) - 0.5) * 8, c.cy + (hash01(i, Math.floor(t * 3), 2) - 0.5) * 8); fx.dust(g, dx, dy, z, t, i * 13, 1.5); }
+    }
+    for (const w of ch.walls) {
+      if (t < w.t0 || (w.destroyed != null && t > w.destroyed + 1.2) || Math.round(ch.stat(w.civ, 'era', t)) < 5) continue;
+      const [sx, sy] = S(w.cx, w.cy); const r = w.r * z, k = clamp((t - w.t0) / (w.t1 - w.t0)) * (w.destroyed != null && t > w.destroyed ? 1 - (t - w.destroyed) / 1.2 : 1);
+      const gr = g.createRadialGradient(sx, sy - r * 0.3, r * 0.2, sx, sy - r * 0.2, r * 1.05); gr.addColorStop(0, 'rgba(120,235,255,0.03)'); gr.addColorStop(0.85, 'rgba(120,235,255,0.12)'); gr.addColorStop(1, 'rgba(160,245,255,0.4)');
+      g.save(); g.globalAlpha = k; g.fillStyle = gr; g.beginPath(); g.ellipse(sx, sy, r * 1.0, r * SQ, 0, 0, Math.PI); g.ellipse(sx, sy, r, r * 0.95, 0, Math.PI, 0); g.fill();
+      g.strokeStyle = `rgba(150,240,255,${0.5 + 0.2 * Math.sin(t * 3)})`; g.lineWidth = 0.06 * z; g.stroke(); g.restore();
+    }
+    // plague haze
+    for (const c of ch.civs) { const sk = ch.stat(c.idx, 'sick', t); if (sk > 0.05) { const [sx, sy] = S(c.cx, c.cy); for (let i = 0; i < 5; i++) blit(g, fx.puff('rgba(140,200,80,1)'), sx + Math.sin(t * 0.5 + i * 2) * 3 * z, sy + Math.cos(t * 0.4 + i) * 1.5 * z - 0.5 * z, 2.2 * z, false, 0.16 * sk); } }
+    // emotion bubbles above villagers
+    for (const bb of ch.bubbles) {
+      if (t < bb.t0 || t > bb.t1) continue;
+      const mine = vill.filter(v => v.civ === bb.civ); if (!mine.length) continue;
+      for (let i = 0; i < bb.count; i++) {
+        const per = 2.2, ph = hash01(bb.t0, i) * per, cyc = Math.floor((t - bb.t0 + ph) / per), age = (t - bb.t0 + ph) % per;
+        const v = mine[Math.floor(hash01(bb.t0, i, cyc) * mine.length)];
+        const pop = Math.min(1, age / 0.18) * Math.min(1, (per - age) / 0.3), [sx, sy] = S(v.x, v.y);
+        if (pop <= 0) continue;
+        blit(g, bubbleSprite(bb.icon), sx, sy - 0.45 * z - Math.sin(age * 3) * 0.03 * z, z * (0.7 + 0.3 * pop), false, pop);
+      }
+    }
     // ---- 4. one-shot effects ----
     for (const e of this.coinLog) { const age = t - e.t; if (age >= 0 && age < 2) { const c = ch.civs[e.civ]; const [sx, sy] = S(c.cx, c.cy, 1); fx.coins(g, sx, sy, z, age, e.t * 7 + e.civ, 18); } }
     for (const e of this.eraLog) { const age = t - e.t; if (age >= 0 && age < 2.2) { const c = ch.civs[e.civ]; const [sx, sy] = S(c.cx, c.cy); fx.eraBurst(g, sx, sy, z, age, c.color); } }
@@ -145,6 +212,18 @@ export class Scene {
     if (storm > 0) { const k = Math.floor(t * 2.5); if (hash01(k, 77) < 0.12) { const a = 1 - (t * 2.5 - k); g.fillStyle = `rgba(235,240,255,${0.5 * a * storm})`; g.fillRect(0, 0, W, H); } }
 
     this.mark('weather');
+    // night: dark blue tint + warm window lights
+    let nk = 0; for (const n of ch.night) nk = Math.max(nk, smooth((t - n.t0) / 2) * smooth((n.t1 - t) / 2));
+    if (nk > 0) {
+      g.fillStyle = `rgba(8,16,48,${0.58 * nk})`; g.fillRect(0, 0, W, H);
+      g.save(); g.globalCompositeOperation = 'lighter';
+      const glow = fx.puff('rgba(255,190,90,1)');
+      for (const b of alive) { if (b.type === 'farm' || b.type === 'bridge' || (b.destroyed != null && t >= b.destroyed) || t < b.t1 || !inView(b.x, b.y)) continue;
+        const e = styleAt(b, t).era; if (e < 1) { if (b.type !== 'center') continue; }
+        const [sx, sy] = S(b.x + b.w / 2, b.y + b.h / 2, (ZMAX[b.type]?.[Math.min(5, e)] ?? 1) * 0.45);
+        blit(g, glow, sx, sy, z * (0.5 + Math.min(1.5, (ZMAX[b.type]?.[Math.min(5, e)] ?? 1) * 0.35)) * (0.9 + 0.1 * Math.sin(t * 3 + b.id)), false, 0.45 * nk); }
+      g.restore();
+    }
     // ---- 6. labels + vignette + HUD ----
     const lv = this.hud.vis('labels', t) * smooth((z - 22) / 14) * smooth((90 - z) / 30);
     if (lv > 0) for (const c of ch.civs) {
@@ -152,6 +231,14 @@ export class Scene {
       civLabel(g, sx, sy, c.name, c.color, ch.stat(c.idx, 'pop', t), Math.min(W, H) / 1080, lv);
     }
     g.drawImage(this.vignette, 0, 0, W, H);
+    for (const tx of this.ep.texts!) {
+      if (tx.style !== 'marker' || (tx.format && tx.format !== this.format)) continue;
+      const age = t - tx.t; if (age < 0 || age > tx.d) continue;
+      let wx = tx.x ?? 0, wy = tx.y ?? 0;
+      if (tx.target) { const p = tx.target.startsWith('civ:') ? (() => { const c = ch.civs.find(c => c.id === tx.target!.slice(4)); return c ? [c.cx, c.cy] as [number, number] : null; })() : this.agents.resolve(tx.target, t); if (p) [wx, wy] = p; }
+      const [sx, sy] = S(wx, wy, tx.target?.startsWith('villager') ? 0.6 : 1.2);
+      this.hud.marker(g, sx, sy, tx.text, age, tx.d);
+    }
     this.mark('labels+vig');
     this.hud.draw(g, t);
     this.mark('hud');
@@ -172,12 +259,16 @@ export class Scene {
   }
 
   private building(g: Ctx, b: Building, t: number, z: number, S: (x: number, y: number, h?: number) => [number, number]) {
-    const c = this.ch.civs[b.civ];
+    const c = this.ch.civs[civAt(b, t)];
     const st = styleAt(b, t), era = Math.min(5, st.era);
     const sp: Sprite = buildingSprite(b.type, era, c.color, b.v, b.dir);
     const [sx, sy] = S(b.x, b.y);
     const [cx, cy] = S(b.x + b.w / 2, b.y + b.h / 2);
-    if (b.destroyed != null && t >= b.destroyed) { fx.smoke(g, cx, cy, z, t, b.id, true, 0.6); return; }
+    if (b.destroyed != null && t >= b.destroyed) {
+      if (b.ruin) { const [rx, ry] = S(b.x + b.w / 2, b.y + b.h / 2); blit(g, ruinSprite(b.v), rx, ry, z * Math.max(b.w, b.h)); }
+      if (t < b.destroyed + 4) fx.smoke(g, cx, cy, z, t, b.id, true, 0.6 * (1 - (t - b.destroyed) / 4));
+      return;
+    }
     if (t < b.t1) {
       // construction: the building rises from the ground inside a clip
       const p = easeOut((t - b.t0) / (b.t1 - b.t0));
@@ -208,6 +299,25 @@ export class Scene {
     if (b.type === 'workshop' && era === 3) { for (const [px, h] of [[0.25, 1.75], [0.55, 1.55]]) { const [hx, hy] = S(b.x + px, b.y + 0.32, h); fx.smoke(g, hx, hy, z, t, b.id * 3 + px * 10, true, 1.3); } }
     if (b.type === 'workshop' && era === 2) { const [hx, hy] = S(b.x + 0.72, b.y + 0.36, 1.05); fx.smoke(g, hx, hy, z, t, b.id, true, 0.8); }
     if (b.type === 'center' && era === 0) { const [fx0, fy0] = S(b.x + 1.25, b.y + 1.4); fx.fire(g, fx0, fy0, z, t, b.id, 0.5); }
+  }
+
+  /** One wall segment between two world points, styled by era (palisade, stone, concrete). */
+  private wallSeg(g: Ctx, x0: number, y0: number, x1: number, y1: number, era: number, tower: boolean, civ: string, z: number, ox: number, oy: number, alpha: number) {
+    g.save(); g.setTransform(z, 0, 0, z, ox, oy); g.globalAlpha = alpha;
+    const k = new K(g); k.lw = 0.02;
+    const h = era <= 1 ? 0.42 : era === 2 ? 0.5 : 0.45, col = era <= 1 ? '#8a5f3a' : era === 2 ? '#b3aca0' : '#c9c6bf';
+    const nx = -(y1 - y0), ny = x1 - x0, L = Math.hypot(nx, ny) || 1, tx = nx / L * 0.09, ty = ny / L * 0.09;
+    const quad = (ax: number, ay: number, bx: number, by: number, za: number, zb: number, c: string) => k.poly([[ax, ay, za], [bx, by, za], [bx, by, zb], [ax, ay, zb]], c);
+    // the face turned towards the viewer (+x+y) is drawn last
+    const faceOut = (tx + ty) > 0;
+    const A = faceOut ? -1 : 1, B = -A;
+    quad(x0 + tx * A, y0 + ty * A, x1 + tx * A, y1 + ty * A, 0, h, shade(col, 0.75));
+    quad(x0 + tx * B, y0 + ty * B, x1 + tx * B, y1 + ty * B, 0, h, col);
+    k.poly([[x0 - tx, y0 - ty, h], [x1 - tx, y1 - ty, h], [x1 + tx, y1 + ty, h], [x0 + tx, y0 + ty, h]], shade(col, 1.15));
+    if (era <= 1) { for (let i = 0; i < 3; i++) { const u = (i + 0.5) / 3, px = x0 + (x1 - x0) * u, py = y0 + (y1 - y0) * u; k.poly([[px - 0.06, py, h], [px + 0.06, py, h], [px, py, h + 0.14]], '#7a5232'); } }
+    else if (era === 2) { for (let i = 0; i < 2; i++) { const u = 0.25 + i * 0.5, px = x0 + (x1 - x0) * u, py = y0 + (y1 - y0) * u; k.box(px - 0.07, py - 0.07, h, 0.14, 0.14, 0.12, col); } }
+    if (tower) { k.cyl(x0, y0, 0, 0.22, h + 0.35, era <= 1 ? '#8a5f3a' : col); k.cone(x0, y0, h + 0.35, 0.27, 0.35, era <= 2 ? civ : '#5d666e'); }
+    g.restore();
   }
 
   private roads(g: Ctx, t: number, vx0: number, vx1: number, vy0: number, vy1: number) {
@@ -253,7 +363,7 @@ export class Scene {
     for (const c of this.ch.civs) {
       const cs: [number, number, number][] = [];
       for (const b of this.ch.buildings) {
-        if (b.civ !== c.idx || b.type === 'bridge' || b.t0 > t || (b.destroyed != null && b.destroyed <= t)) continue;
+        if (civAt(b, t) !== c.idx || b.type === 'bridge' || b.t0 > t || (b.destroyed != null && b.destroyed <= t)) continue;
         const r = (2.6 + (b.type === 'center' ? 2 : 0)) * easeOut((t - b.t0) / 1.5); if (r > 0.05) cs.push([b.x + b.w / 2, b.y + b.h / 2, r]);
       }
       if (!cs.length) continue;

@@ -1,0 +1,86 @@
+name: civlab
+# Civilization Engine renders. Manual: Actions → civlab → Run workflow.
+# Automatic: pushing a changed episode file under civlab/experiments/ renders it
+# (episode.json → long 1920x1080, short*.json → Short 1080x1920). MP4s land in Releases.
+on:
+  workflow_dispatch:
+    inputs:
+      episodes: {description: "Episode folders (comma separated)", default: "two-islands-1000-years"}
+      formats: {description: "long, short or long,short", default: "long,short"}
+      parts: {description: "Machines in parallel (long video)", default: "20"}
+  push:
+    paths: ["civlab/experiments/**/*.json"]
+permissions:
+  contents: write
+concurrency:
+  group: "civlab-${{ github.ref }}"
+  cancel-in-progress: true
+defaults:
+  run:
+    working-directory: civlab
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      matrix: ${{ steps.m.outputs.matrix }}
+      jobs: ${{ steps.m.outputs.jobs }}
+      count: ${{ steps.m.outputs.count }}
+    steps:
+      - uses: actions/checkout@v4
+        with: {fetch-depth: 2}
+      - uses: actions/setup-node@v4
+        with: {node-version: 22, cache: npm, cache-dependency-path: civlab/package-lock.json}
+      - run: npm ci --no-audit --no-fund
+      - id: m
+        run: |
+          if [ "${{ github.event_name }}" = "push" ]; then
+            CHANGED=$(git diff --name-only HEAD~1 HEAD -- experiments | tr '\n' ' ')
+            npx tsx engine/node/ci-plan.ts --changed "$CHANGED" --parts 20 >> "$GITHUB_OUTPUT"
+          else
+            npx tsx engine/node/ci-plan.ts --episodes "${{ inputs.episodes }}" --formats "${{ inputs.formats }}" --parts "${{ inputs.parts }}" >> "$GITHUB_OUTPUT"
+          fi
+          cat "$GITHUB_OUTPUT" | cut -c1-400
+  render:
+    needs: plan
+    if: needs.plan.outputs.count != '0'
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      max-parallel: 20
+      matrix: ${{ fromJson(needs.plan.outputs.matrix) }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: 22, cache: npm, cache-dependency-path: civlab/package-lock.json}
+      - run: which ffmpeg || (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null)
+      - run: npm ci --no-audit --no-fund
+      - name: Render frames ${{ matrix.from }}-${{ matrix.to }}
+        timeout-minutes: 60
+        run: tools/render-part.sh "${{ matrix.ep }}" "${{ matrix.format }}" ${{ matrix.from }} ${{ matrix.to }} "parts/part_$(printf %03d ${{ matrix.part }}).mp4"
+      - uses: actions/upload-artifact@v4
+        with: {name: "cl-${{ matrix.job }}-${{ matrix.part }}", path: civlab/parts/, retention-days: 1}
+  finish:
+    needs: [plan, render]
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix: ${{ fromJson(needs.plan.outputs.jobs) }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: 22, cache: npm, cache-dependency-path: civlab/package-lock.json}
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: which ffmpeg || (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null)
+      - run: npm ci --no-audit --no-fund && pip install -q numpy
+      - uses: actions/download-artifact@v4
+        with: {pattern: "cl-${{ matrix.job }}-*", path: civlab/parts, merge-multiple: true}
+      - name: Join + soundtrack
+        run: tools/finish.sh "${{ matrix.ep }}" "${{ matrix.format }}" parts "out/${{ matrix.job }}.mp4"
+      - uses: actions/upload-artifact@v4
+        with: {name: "civlab-${{ matrix.job }}", path: civlab/out/*.mp4, retention-days: 14}
+      - name: Publish to Releases
+        env: {GH_TOKEN: "${{ github.token }}"}
+        run: |
+          TAG="civlab-${{ matrix.job }}-${{ github.run_number }}"
+          gh release create "$TAG" out/*.mp4 --title "Civilization Lab: ${{ matrix.id }} (${{ matrix.format }}, run ${{ github.run_number }})" --notes "Rendered by Civilization Engine from civlab/experiments/${{ matrix.ep }} (${{ matrix.frames }} frames)."

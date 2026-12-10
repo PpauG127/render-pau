@@ -1,0 +1,9 @@
+{
+  "extends": "../two-islands-1000-years/episode.json",
+  "id": "sim-sandbox",
+  "mode": "simulation",
+  "seed": 7,
+  "events": [ { "year": 300, "type": "trade", "civ": "aurelia", "with": "verdania" } ],
+  "texts": [], "ui": [ { "t": 0, "show": ["compare"], "compare": "pop" } ],
+  "sim": { "autoEra": true, "randomEvents": true }
+}

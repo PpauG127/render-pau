@@ -1,0 +1,557 @@
+{
+ "id": "two-islands-1000-years",
+ "title": "I Gave Two Civilizations 1,000 Years to Evolve",
+ "seed": 42,
+ "fps": 30,
+ "duration": 480,
+ "mode": "director",
+ "world": {
+  "width": 128,
+  "height": 80,
+  "islands": [
+   {
+    "x": 34,
+    "y": 42,
+    "r": 21
+   },
+   {
+    "x": 94,
+    "y": 38,
+    "r": 20
+   }
+  ],
+  "temperature": 0.55,
+  "moisture": 0.5,
+  "forest": 1.1,
+  "mountains": 1
+ },
+ "civs": [
+  {
+   "id": "aurelia",
+   "name": "Aurelia",
+   "color": "#e5533d",
+   "start": {
+    "x": 32,
+    "y": 44
+   },
+   "population": 12,
+   "traits": {
+    "industry": 1.3,
+    "science": 1.2,
+    "farming": 0.9
+   }
+  },
+  {
+   "id": "verdania",
+   "name": "Verdania",
+   "color": "#2f7fe0",
+   "start": {
+    "x": 96,
+    "y": 40
+   },
+   "population": 12,
+   "traits": {
+    "farming": 1.3,
+    "trade": 1.4,
+    "science": 0.9
+   }
+  }
+ ],
+ "time": [
+  {
+   "t": 0,
+   "year": 0
+  },
+  {
+   "t": 30,
+   "year": 20
+  },
+  {
+   "t": 130,
+   "year": 220
+  },
+  {
+   "t": 250,
+   "year": 480
+  },
+  {
+   "t": 370,
+   "year": 760
+  },
+  {
+   "t": 468,
+   "year": 1000
+  },
+  {
+   "t": 480,
+   "year": 1000
+  }
+ ],
+ "events": [
+  {
+   "t": 6,
+   "type": "spawn",
+   "civ": "aurelia",
+   "count": 8
+  },
+  {
+   "year": 45,
+   "type": "era",
+   "era": 1,
+   "civ": "verdania",
+   "toast": "Verdania invented farming"
+  },
+  {
+   "year": 70,
+   "type": "era",
+   "era": 1,
+   "civ": "aurelia",
+   "toast": "Aurelia invented farming"
+  },
+  {
+   "year": 160,
+   "type": "tech",
+   "name": "Sailing",
+   "civ": "verdania"
+  },
+  {
+   "year": 230,
+   "type": "era",
+   "era": 2,
+   "civ": "aurelia"
+  },
+  {
+   "year": 300,
+   "type": "trade",
+   "civ": "verdania",
+   "with": "aurelia"
+  },
+  {
+   "year": 320,
+   "type": "era",
+   "era": 2,
+   "civ": "verdania"
+  },
+  {
+   "year": 400,
+   "type": "crisis",
+   "civ": "aurelia",
+   "name": "The Great Famine",
+   "duration": 18
+  },
+  {
+   "year": 520,
+   "type": "boom",
+   "civ": "verdania",
+   "duration": 20
+  },
+  {
+   "year": 590,
+   "type": "era",
+   "era": 3,
+   "civ": "aurelia"
+  },
+  {
+   "year": 680,
+   "type": "era",
+   "era": 3,
+   "civ": "verdania"
+  },
+  {
+   "year": 720,
+   "type": "disaster",
+   "kind": "storm",
+   "duration": 10
+  },
+  {
+   "year": 800,
+   "type": "bridge",
+   "civ": "aurelia",
+   "with": "verdania"
+  },
+  {
+   "year": 830,
+   "type": "era",
+   "era": 4,
+   "civ": "aurelia"
+  },
+  {
+   "year": 860,
+   "type": "era",
+   "era": 4,
+   "civ": "verdania"
+  },
+  {
+   "year": 950,
+   "type": "era",
+   "era": 5,
+   "civ": "aurelia"
+  },
+  {
+   "year": 975,
+   "type": "era",
+   "era": 5,
+   "civ": "verdania"
+  }
+ ],
+ "audio": {
+  "music": "civ",
+  "musicVolume": 0.28,
+  "narration": null
+ },
+ "camera": [
+  {
+   "t": 0,
+   "target": "world",
+   "view": 95,
+   "drift": 0.5
+  },
+  {
+   "t": 6,
+   "target": "world"
+  },
+  {
+   "t": 12,
+   "target": "civ:aurelia",
+   "view": 11
+  },
+  {
+   "t": 19,
+   "target": "civ:aurelia",
+   "view": 9
+  },
+  {
+   "t": 19.01,
+   "target": "civ:verdania",
+   "view": 11,
+   "cut": true
+  },
+  {
+   "t": 28,
+   "target": "civ:verdania",
+   "view": 9
+  },
+  {
+   "t": 34,
+   "target": "between:aurelia:verdania"
+  },
+  {
+   "t": 40,
+   "target": "civ:verdania",
+   "view": 12
+  },
+  {
+   "t": 52,
+   "target": "civ:verdania",
+   "view": 11
+  },
+  {
+   "t": 52.01,
+   "target": "civ:aurelia",
+   "view": 12,
+   "cut": true
+  },
+  {
+   "t": 66,
+   "target": "civ:aurelia",
+   "view": 10
+  },
+  {
+   "t": 72,
+   "target": "villager:aurelia:3",
+   "view": 7.5
+  },
+  {
+   "t": 84,
+   "target": "villager:aurelia:3",
+   "view": 7.5
+  },
+  {
+   "t": 92,
+   "target": "island:aurelia"
+  },
+  {
+   "t": 100,
+   "target": "civ:verdania",
+   "view": 15,
+   "cut": true
+  },
+  {
+   "t": 114,
+   "target": "island:verdania"
+  },
+  {
+   "t": 124,
+   "target": "world"
+  },
+  {
+   "t": 132,
+   "target": "civ:aurelia",
+   "view": 13
+  },
+  {
+   "t": 150,
+   "target": "civ:aurelia",
+   "view": 11
+  },
+  {
+   "t": 160,
+   "target": "between:aurelia:verdania"
+  },
+  {
+   "t": 172,
+   "target": "between:aurelia:verdania"
+  },
+  {
+   "t": 180,
+   "target": "boat:0",
+   "view": 7
+  },
+  {
+   "t": 192,
+   "target": "boat:0",
+   "view": 7
+  },
+  {
+   "t": 200,
+   "target": "civ:verdania",
+   "view": 14
+  },
+  {
+   "t": 210,
+   "target": "civ:aurelia",
+   "view": 13,
+   "cut": true
+  },
+  {
+   "t": 228,
+   "target": "civ:aurelia",
+   "view": 16
+  },
+  {
+   "t": 238,
+   "target": "world"
+  },
+  {
+   "t": 250,
+   "target": "world"
+  },
+  {
+   "t": 258,
+   "target": "civ:verdania",
+   "view": 13
+  },
+  {
+   "t": 280,
+   "target": "civ:verdania",
+   "view": 17
+  },
+  {
+   "t": 290,
+   "target": "civ:aurelia",
+   "view": 12,
+   "cut": true
+  },
+  {
+   "t": 308,
+   "target": "civ:aurelia",
+   "view": 16
+  },
+  {
+   "t": 322,
+   "target": "world"
+  },
+  {
+   "t": 334,
+   "target": "civ:verdania",
+   "view": 13
+  },
+  {
+   "t": 348,
+   "target": "civ:verdania",
+   "view": 17
+  },
+  {
+   "t": 356,
+   "target": "world"
+  },
+  {
+   "t": 370,
+   "target": "world"
+  },
+  {
+   "t": 380,
+   "target": "between:aurelia:verdania"
+  },
+  {
+   "t": 394,
+   "target": "between:aurelia:verdania"
+  },
+  {
+   "t": 400,
+   "target": "civ:aurelia",
+   "view": 14
+  },
+  {
+   "t": 410,
+   "target": "civ:aurelia",
+   "view": 12
+  },
+  {
+   "t": 410.01,
+   "target": "civ:verdania",
+   "view": 14,
+   "cut": true
+  },
+  {
+   "t": 424,
+   "target": "civ:verdania",
+   "view": 12
+  },
+  {
+   "t": 436,
+   "target": "world"
+  },
+  {
+   "t": 446,
+   "target": "world"
+  },
+  {
+   "t": 450,
+   "target": "civ:aurelia",
+   "view": 13
+  },
+  {
+   "t": 460,
+   "target": "civ:aurelia",
+   "view": 18
+  },
+  {
+   "t": 472,
+   "target": "world",
+   "view": 75
+  },
+  {
+   "t": 480,
+   "target": "world",
+   "view": 80
+  }
+ ],
+ "texts": [
+  {
+   "t": 0.4,
+   "d": 5.4,
+   "text": "I GAVE TWO CIVILIZATIONS 1,000 YEARS",
+   "style": "title"
+  },
+  {
+   "t": 12.5,
+   "d": 4,
+   "text": "AURELIA",
+   "style": "chapter"
+  },
+  {
+   "t": 20,
+   "d": 4,
+   "text": "VERDANIA",
+   "style": "chapter"
+  },
+  {
+   "t": 72.5,
+   "d": 4,
+   "text": "THE AGE OF FARMING",
+   "style": "chapter"
+  },
+  {
+   "t": 134,
+   "d": 4,
+   "text": "THE MIDDLE AGES",
+   "style": "chapter"
+  },
+  {
+   "t": 297,
+   "d": 4,
+   "text": "THE INDUSTRIAL REVOLUTION",
+   "style": "chapter"
+  },
+  {
+   "t": 399,
+   "d": 4,
+   "text": "THE MODERN WORLD",
+   "style": "chapter"
+  },
+  {
+   "t": 448,
+   "d": 4,
+   "text": "THE FUTURE",
+   "style": "chapter"
+  },
+  {
+   "t": 470,
+   "d": 9.5,
+   "text": "WHO WON?",
+   "style": "title"
+  }
+ ],
+ "ui": [
+  {
+   "t": 0,
+   "hide": [
+    "civs",
+    "year",
+    "labels"
+   ]
+  },
+  {
+   "t": 6,
+   "show": [
+    "year",
+    "civs",
+    "labels"
+   ]
+  },
+  {
+   "t": 228,
+   "show": [
+    "compare"
+   ],
+   "compare": "pop"
+  },
+  {
+   "t": 246,
+   "hide": [
+    "compare"
+   ]
+  },
+  {
+   "t": 318,
+   "show": [
+    "compare"
+   ],
+   "compare": "gold"
+  },
+  {
+   "t": 334,
+   "hide": [
+    "compare"
+   ]
+  },
+  {
+   "t": 440,
+   "show": [
+    "compare"
+   ],
+   "compare": "science"
+  },
+  {
+   "t": 452,
+   "compare": "pop"
+  },
+  {
+   "t": 478,
+   "hide": [
+    "compare"
+   ]
+  }
+ ]
+}

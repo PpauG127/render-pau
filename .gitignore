@@ -5,3 +5,9 @@ __pycache__/
 *.mp4
 *.png
 !assets/land.png
+scratch/
+civlab/node_modules/
+civlab/out/
+civlab/parts/
+civlab/preview/app.js
+!civlab/assets/**/*.png

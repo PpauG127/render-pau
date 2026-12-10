@@ -1,0 +1,231 @@
+{
+ "extends": "episode.json",
+ "id": "two-islands-1000-years-short",
+ "duration": 52,
+ "time": [
+  {
+   "t": 0,
+   "year": 0
+  },
+  {
+   "t": 4,
+   "year": 5
+  },
+  {
+   "t": 46,
+   "year": 1000
+  },
+  {
+   "t": 52,
+   "year": 1000
+  }
+ ],
+ "events": [
+  {
+   "year": 30,
+   "type": "era",
+   "era": 1,
+   "civ": "verdania",
+   "toast": "Verdania invented farming"
+  },
+  {
+   "year": 60,
+   "type": "era",
+   "era": 1,
+   "civ": "aurelia",
+   "toast": "Aurelia invented farming"
+  },
+  {
+   "year": 220,
+   "type": "era",
+   "era": 2,
+   "civ": "aurelia"
+  },
+  {
+   "year": 300,
+   "type": "trade",
+   "civ": "verdania",
+   "with": "aurelia"
+  },
+  {
+   "year": 320,
+   "type": "era",
+   "era": 2,
+   "civ": "verdania"
+  },
+  {
+   "year": 420,
+   "type": "crisis",
+   "civ": "aurelia",
+   "name": "The Great Famine",
+   "duration": 3
+  },
+  {
+   "year": 560,
+   "type": "era",
+   "era": 3,
+   "civ": "aurelia"
+  },
+  {
+   "year": 640,
+   "type": "era",
+   "era": 3,
+   "civ": "verdania"
+  },
+  {
+   "year": 780,
+   "type": "bridge",
+   "civ": "aurelia",
+   "with": "verdania"
+  },
+  {
+   "year": 820,
+   "type": "era",
+   "era": 4,
+   "civ": "aurelia"
+  },
+  {
+   "year": 850,
+   "type": "era",
+   "era": 4,
+   "civ": "verdania"
+  },
+  {
+   "year": 940,
+   "type": "era",
+   "era": 5,
+   "civ": "aurelia"
+  },
+  {
+   "year": 960,
+   "type": "era",
+   "era": 5,
+   "civ": "verdania"
+  },
+  {
+   "year": 990,
+   "type": "coins",
+   "civ": "aurelia"
+  }
+ ],
+ "sim": {
+  "buildSeconds": 0.7,
+  "maxVisibleVillagers": 70
+ },
+ "camera": [
+  {
+   "t": 0,
+   "target": "civ:aurelia",
+   "view": 6.5,
+   "drift": 0.4
+  },
+  {
+   "t": 4,
+   "target": "civ:aurelia",
+   "view": 7.9
+  },
+  {
+   "t": 4.01,
+   "target": "civ:verdania",
+   "view": 7.9,
+   "cut": true
+  },
+  {
+   "t": 8,
+   "target": "civ:verdania",
+   "view": 9.4
+  },
+  {
+   "t": 8.01,
+   "target": "civ:aurelia",
+   "view": 9.4,
+   "cut": true
+  },
+  {
+   "t": 16,
+   "target": "civ:aurelia",
+   "view": 11.5
+  },
+  {
+   "t": 16.01,
+   "target": "civ:verdania",
+   "view": 10.8,
+   "cut": true
+  },
+  {
+   "t": 22,
+   "target": "civ:verdania",
+   "view": 13.0
+  },
+  {
+   "t": 27,
+   "target": "between:aurelia:verdania"
+  },
+  {
+   "t": 31,
+   "target": "civ:aurelia",
+   "view": 11.5
+  },
+  {
+   "t": 37,
+   "target": "civ:aurelia",
+   "view": 13.7
+  },
+  {
+   "t": 37.01,
+   "target": "civ:verdania",
+   "view": 12.2,
+   "cut": true
+  },
+  {
+   "t": 42,
+   "target": "civ:verdania",
+   "view": 14.4
+  },
+  {
+   "t": 47,
+   "target": "civ:aurelia",
+   "view": 13.0
+  },
+  {
+   "t": 52,
+   "target": "civ:aurelia",
+   "view": 22
+  }
+ ],
+ "texts": [
+  {
+   "t": 0.2,
+   "d": 3.6,
+   "text": "I GAVE TWO CIVILIZATIONS 1,000 YEARS",
+   "style": "title"
+  },
+  {
+   "t": 47,
+   "d": 5,
+   "text": "WHO WON?",
+   "style": "title"
+  }
+ ],
+ "ui": [
+  {
+   "t": 0,
+   "hide": [
+    "civs"
+   ]
+  },
+  {
+   "t": 3.6,
+   "show": [
+    "civs"
+   ]
+  },
+  {
+   "t": 44,
+   "show": [
+    "compare"
+   ],
+   "compare": "pop"
+  }
+ ]
+}

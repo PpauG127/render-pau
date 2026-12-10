@@ -15,6 +15,7 @@ for i in $(seq 0 $((K - 1))); do
   PIDS+=($!)
 done
 for p in "${PIDS[@]}"; do wait "$p"; done   # fails the job if a piece failed twice
+mkdir -p "$(dirname "$OUT")"
 ls "$TMP"/p*.mp4 | sort | sed "s/^/file '/; s/$/'/" > "$TMP/list.txt"
 ffmpeg -y -v error -f concat -safe 0 -i "$TMP/list.txt" -c copy "$OUT"
 rm -rf "$TMP"

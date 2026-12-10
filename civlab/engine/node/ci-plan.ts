@@ -33,7 +33,7 @@ if (opt('changed')) {
 }
 
 const include: { job: string; ep: string; format: string; part: number; from: number; to: number }[] = [];
-const outputs: { job: string; ep: string; format: string; id: string; frames: number }[] = [];
+const outputs: { job: string; ep: string; format: string; id: string; frames: number; parts: number }[] = [];
 for (const j of jobs) {
   const ep = readEpisode(resolveEpisode(j.ep).file);
   const win = j.format === 'short' && ep.shortWindow ? ep.shortWindow : { from: 0, to: ep.duration };
@@ -41,7 +41,7 @@ for (const j of jobs) {
   const P = j.format === 'short' ? Math.max(2, Math.round(parts / 4)) : parts;
   const per = Math.ceil(N / P);
   const job = `${ep.id}-${j.format}`;
-  outputs.push({ job, ep: j.ep, format: j.format, id: ep.id, frames: N });
+  outputs.push({ job, ep: j.ep, format: j.format, id: ep.id, frames: N, parts: Math.ceil(N / per) });
   for (let i = 0; i * per < N; i++) include.push({ job, ep: j.ep, format: j.format, part: i, from: i * per, to: Math.min(N, (i + 1) * per) });
 }
 console.log('matrix=' + JSON.stringify({ include }));

@@ -44,6 +44,7 @@ jobs:
     needs: plan
     if: needs.plan.outputs.count != '0'
     runs-on: ubuntu-latest
+    timeout-minutes: 30
     strategy:
       fail-fast: false
       max-parallel: 20
@@ -52,9 +53,14 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with: {node-version: 22, cache: npm, cache-dependency-path: civlab/package-lock.json}
-      - name: ffmpeg
-        run: which ffmpeg || for i in 1 2 3 4; do (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null) && break; echo retry; sleep 15; done
       - run: npm ci --no-audit --no-fund
+      - name: ffmpeg (static build from npm; apt only as fallback)
+        run: |
+          if ! which ffmpeg; then
+            F=$(node -p "require('ffmpeg-static')" 2>/dev/null || true)
+            if [ -x "$F" ]; then mkdir -p "$HOME/bin" && ln -sf "$F" "$HOME/bin/ffmpeg" && echo "$HOME/bin" >> "$GITHUB_PATH";
+            else timeout 300 bash -c 'sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null'; fi
+          fi
       - name: Render frames ${{ matrix.from }}-${{ matrix.to }}
         timeout-minutes: 60
         run: |
@@ -84,9 +90,14 @@ jobs:
         with: {node-version: 22, cache: npm, cache-dependency-path: civlab/package-lock.json}
       - uses: actions/setup-python@v5
         with: {python-version: "3.12"}
-      - name: ffmpeg
-        run: which ffmpeg || for i in 1 2 3 4; do (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null) && break; echo retry; sleep 15; done
       - run: npm ci --no-audit --no-fund && pip install -q numpy
+      - name: ffmpeg (static build from npm; apt only as fallback)
+        run: |
+          if ! which ffmpeg; then
+            F=$(node -p "require('ffmpeg-static')" 2>/dev/null || true)
+            if [ -x "$F" ]; then mkdir -p "$HOME/bin" && ln -sf "$F" "$HOME/bin/ffmpeg" && echo "$HOME/bin" >> "$GITHUB_PATH";
+            else timeout 300 bash -c 'sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null'; fi
+          fi
       - uses: actions/download-artifact@v4
         with: {pattern: "cl-${{ matrix.job }}-*", path: civlab/parts, merge-multiple: true}
       - name: Check parts

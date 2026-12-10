@@ -11,3 +11,4 @@ civlab/out/
 civlab/parts/
 civlab/preview/app.js
 !civlab/assets/**/*.png
+civlab/dist/

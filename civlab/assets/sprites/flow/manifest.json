@@ -1,0 +1,551 @@
+{
+ "barracks": [
+  {
+   "file": "civ_barracks_1.png",
+   "era": 1,
+   "variant": "a",
+   "w": 900,
+   "h": 701,
+   "footprint": [
+    1,
+    1
+   ],
+   "widthK": 1.25,
+   "maxH": 1.5
+  },
+  {
+   "file": "civ_barracks_2.png",
+   "era": 2,
+   "variant": "a",
+   "w": 856,
+   "h": 885,
+   "footprint": [
+    1,
+    1
+   ],
+   "widthK": 1.25,
+   "maxH": 1.8
+  },
+  {
+   "file": "civ_barracks_5.png",
+   "era": 5,
+   "variant": "a",
+   "w": 900,
+   "h": 735,
+   "footprint": [
+    1,
+    1
+   ],
+   "widthK": 1.25,
+   "maxH": 1.8
+  },
+  {
+   "file": "civ_barracks_3.png",
+   "era": 3,
+   "variant": "a",
+   "w": 470,
+   "h": 553,
+   "footprint": [
+    1,
+    1
+   ],
+   "widthK": 1.25,
+   "maxH": 1.9
+  },
+  {
+   "file": "civ_barracks_4.png",
+   "era": 4,
+   "variant": "a",
+   "w": 469,
+   "h": 433,
+   "footprint": [
+    1,
+    1
+   ],
+   "widthK": 1.25,
+   "maxH": 1.8
+  }
+ ],
+ "center": [
+  {
+   "file": "civ_center_0.png",
+   "era": 0,
+   "variant": "a",
+   "w": 869,
+   "h": 779,
+   "footprint": [
+    2,
+    2
+   ],
+   "widthK": 1.08,
+   "maxH": 2.0
+  },
+  {
+   "file": "civ_center_1.png",
+   "era": 1,
+   "variant": "a",
+   "w": 900,
+   "h": 779,
+   "footprint": [
+    2,
+    2
+   ],
+   "widthK": 1.08,
+   "maxH": 2.2
+  },
+  {
+   "file": "civ_center_2.png",
+   "era": 2,
+   "variant": "a",
+   "w": 891,
+   "h": 900,
+   "footprint": [
+    2,
+    2
+   ],
+   "widthK": 1.08,
+   "maxH": 2.8
+  },
+  {
+   "file": "civ_center_3.png",
+   "era": 3,
+   "variant": "a",
+   "w": 794,
+   "h": 900,
+   "footprint": [
+    2,
+    2
+   ],
+   "widthK": 1.08,
+   "maxH": 3.2
+  },
+  {
+   "file": "civ_center_4.png",
+   "era": 4,
+   "variant": "a",
+   "w": 443,
+   "h": 900,
+   "footprint": [
+    2,
+    2
+   ],
+   "widthK": 1.08,
+   "maxH": 5.2
+  },
+  {
+   "file": "civ_center_5.png",
+   "era": 5,
+   "variant": "a",
+   "w": 363,
+   "h": 883,
+   "footprint": [
+    2,
+    2
+   ],
+   "widthK": 1.08,
+   "maxH": 6.0
+  }
+ ],
+ "house": [
+  {
+   "file": "civ_house_2a.png",
+   "era": 2,
+   "variant": "a",
+   "w": 825,
+   "h": 875,
+   "footprint": [
+    1,
+    1
+   ],
+   "widthK": 1.18,
+   "maxH": 1.7
+  },
+  {
+   "file": "civ_house_2b.png",
+   "era": 2,
+   "variant": "b",
+   "w": 734,
+   "h": 865,
+   "footprint": [
+    1,
+    1
+   ],
+   "widthK": 1.18,
+   "maxH": 1.7
+  },
+  {
+   "file": "civ_house_3a.png",
+   "era": 3,
+   "variant": "a",
+   "w": 866,
+   "h": 900,
+   "footprint": [
+    1,
+    1
+   ],
+   "widthK": 1.18,
+   "maxH": 2.0
+  },
+  {
+   "file": "civ_house_3b.png",
+   "era": 3,
+   "variant": "b",
+   "w": 714,
+   "h": 900,
+   "footprint": [
+    1,
+    1
+   ],
+   "widthK": 1.18,
+   "maxH": 2.0
+  },
+  {
+   "file": "civ_house_4a.png",
+   "era": 4,
+   "variant": "a",
+   "w": 678,
+   "h": 896,
+   "footprint": [
+    1,
+    1
+   ],
+   "widthK": 1.18,
+   "maxH": 3.0
+  },
+  {
+   "file": "civ_house_4b.png",
+   "era": 4,
+   "variant": "b",
+   "w": 732,
+   "h": 900,
+   "footprint": [
+    1,
+    1
+   ],
+   "widthK": 1.18,
+   "maxH": 3.0
+  },
+  {
+   "file": "civ_house_5a.png",
+   "era": 5,
+   "variant": "a",
+   "w": 589,
+   "h": 900,
+   "footprint": [
+    1,
+    1
+   ],
+   "widthK": 1.18,
+   "maxH": 3.4
+  },
+  {
+   "file": "civ_house_5b.png",
+   "era": 5,
+   "variant": "b",
+   "w": 646,
+   "h": 900,
+   "footprint": [
+    1,
+    1
+   ],
+   "widthK": 1.18,
+   "maxH": 3.4
+  },
+  {
+   "file": "civ_house_0a.png",
+   "era": 0,
+   "variant": "a",
+   "w": 483,
+   "h": 627,
+   "footprint": [
+    1,
+    1
+   ],
+   "widthK": 1.18,
+   "maxH": 1.5
+  },
+  {
+   "file": "civ_house_0b.png",
+   "era": 0,
+   "variant": "b",
+   "w": 441,
+   "h": 463,
+   "footprint": [
+    1,
+    1
+   ],
+   "widthK": 1.18,
+   "maxH": 1.5
+  },
+  {
+   "file": "civ_house_1a.png",
+   "era": 1,
+   "variant": "a",
+   "w": 479,
+   "h": 499,
+   "footprint": [
+    1,
+    1
+   ],
+   "widthK": 1.18,
+   "maxH": 1.5
+  },
+  {
+   "file": "civ_house_1b.png",
+   "era": 1,
+   "variant": "b",
+   "w": 502,
+   "h": 525,
+   "footprint": [
+    1,
+    1
+   ],
+   "widthK": 1.18,
+   "maxH": 1.5
+  }
+ ],
+ "market": [
+  {
+   "file": "civ_market_1.png",
+   "era": 1,
+   "variant": "a",
+   "w": 846,
+   "h": 572,
+   "footprint": [
+    1,
+    1
+   ],
+   "widthK": 1.2,
+   "maxH": 1.4
+  },
+  {
+   "file": "civ_market_2.png",
+   "era": 2,
+   "variant": "a",
+   "w": 538,
+   "h": 762,
+   "footprint": [
+    1,
+    1
+   ],
+   "widthK": 1.2,
+   "maxH": 1.8
+  },
+  {
+   "file": "civ_market_3.png",
+   "era": 3,
+   "variant": "a",
+   "w": 465,
+   "h": 720,
+   "footprint": [
+    1,
+    1
+   ],
+   "widthK": 1.2,
+   "maxH": 2.0
+  },
+  {
+   "file": "civ_market_4.png",
+   "era": 4,
+   "variant": "a",
+   "w": 462,
+   "h": 539,
+   "footprint": [
+    1,
+    1
+   ],
+   "widthK": 1.2,
+   "maxH": 2.2
+  },
+  {
+   "file": "civ_market_5.png",
+   "era": 5,
+   "variant": "a",
+   "w": 471,
+   "h": 503,
+   "footprint": [
+    1,
+    1
+   ],
+   "widthK": 1.2,
+   "maxH": 2.2
+  }
+ ],
+ "mine": [
+  {
+   "file": "civ_mine_1.png",
+   "era": 1,
+   "variant": "a",
+   "w": 728,
+   "h": 743,
+   "footprint": [
+    1,
+    1
+   ],
+   "widthK": 1.3,
+   "maxH": 1.5
+  },
+  {
+   "file": "civ_mine_3.png",
+   "era": 3,
+   "variant": "a",
+   "w": 437,
+   "h": 647,
+   "footprint": [
+    1,
+    1
+   ],
+   "widthK": 1.3,
+   "maxH": 2.4
+  }
+ ],
+ "mountain": [
+  {
+   "file": "civ_mountain_b.png",
+   "era": -1,
+   "variant": "b",
+   "w": 801,
+   "h": 751,
+   "footprint": [
+    0,
+    0
+   ],
+   "widthK": 1.0,
+   "maxH": 9
+  },
+  {
+   "file": "civ_mountain_c.png",
+   "era": -1,
+   "variant": "c",
+   "w": 900,
+   "h": 655,
+   "footprint": [
+    0,
+    0
+   ],
+   "widthK": 1.0,
+   "maxH": 9
+  },
+  {
+   "file": "civ_mountain_a.png",
+   "era": -1,
+   "variant": "a",
+   "w": 482,
+   "h": 491,
+   "footprint": [
+    0,
+    0
+   ],
+   "widthK": 1.0,
+   "maxH": 9
+  }
+ ],
+ "tower": [
+  {
+   "file": "civ_tower_4.png",
+   "era": 4,
+   "variant": "a",
+   "w": 155,
+   "h": 900,
+   "footprint": [
+    1,
+    1
+   ],
+   "widthK": 0.9,
+   "maxH": 4.2
+  },
+  {
+   "file": "civ_tower_5.png",
+   "era": 5,
+   "variant": "a",
+   "w": 241,
+   "h": 900,
+   "footprint": [
+    1,
+    1
+   ],
+   "widthK": 0.9,
+   "maxH": 4.6
+  },
+  {
+   "file": "civ_tower_2.png",
+   "era": 2,
+   "variant": "a",
+   "w": 285,
+   "h": 878,
+   "footprint": [
+    1,
+    1
+   ],
+   "widthK": 0.9,
+   "maxH": 2.6
+  },
+  {
+   "file": "civ_tower_3.png",
+   "era": 3,
+   "variant": "a",
+   "w": 281,
+   "h": 900,
+   "footprint": [
+    1,
+    1
+   ],
+   "widthK": 0.9,
+   "maxH": 3.2
+  }
+ ],
+ "workshop": [
+  {
+   "file": "civ_workshop_4.png",
+   "era": 4,
+   "variant": "a",
+   "w": 488,
+   "h": 555,
+   "footprint": [
+    1,
+    1
+   ],
+   "widthK": 1.25,
+   "maxH": 2.4
+  },
+  {
+   "file": "civ_workshop_5.png",
+   "era": 5,
+   "variant": "a",
+   "w": 480,
+   "h": 524,
+   "footprint": [
+    1,
+    1
+   ],
+   "widthK": 1.25,
+   "maxH": 2.4
+  },
+  {
+   "file": "civ_workshop_1.png",
+   "era": 1,
+   "variant": "a",
+   "w": 846,
+   "h": 811,
+   "footprint": [
+    1,
+    1
+   ],
+   "widthK": 1.25,
+   "maxH": 1.4
+  },
+  {
+   "file": "civ_workshop_3.png",
+   "era": 3,
+   "variant": "a",
+   "w": 781,
+   "h": 859,
+   "footprint": [
+    1,
+    1
+   ],
+   "widthK": 1.25,
+   "maxH": 2.2
+  }
+ ]
+}

@@ -10,6 +10,7 @@ import { drawPerson, drawBoat, PERSON_BOUNDS, BOAT_BOUNDS, type Carry } from './
 import { drawSoldier, drawVehicle, drawWarship, drawRuin, drawBubble, SOLDIER_BOUNDS, VEHICLE_BOUNDS, WARSHIP_BOUNDS, type Role } from './military.js';
 import { BUILDINGS, type BuildingType } from '../sim/catalog.js';
 import type { NatureKind } from '../world/generate.js';
+import { flowSprite } from './flow.js';
 
 export const SPX = 192;
 export interface Sprite { c: Cnv | any; x0: number; y0: number; x1: number; y1: number; spx?: number; mips?: Cnv[] }
@@ -33,6 +34,7 @@ function bake(key: string, b: [number, number, number, number], draw: (g: Ctx) =
 }
 
 export function buildingSprite(type: BuildingType, era: number, color: string, v: number, dir?: [number, number]): Sprite {
+  if (type !== 'dock' && type !== 'farm' && type !== 'bridge') { const f = flowSprite(type, era, color, v); if (f) return f; }
   const d = BUILDINGS[type], vq = type === 'house' ? Math.floor(v * 3) / 3 + 0.15 : 0.5;
   const zmax = ZMAX[type]?.[Math.min(5, era)] ?? 1.5;
   const ext = type === 'dock' ? 1.8 : 0;
@@ -46,6 +48,7 @@ export function farmSprite(era: number, phase: number, v: number): Sprite {
 }
 
 export function natureSprite(kind: NatureKind, v: number): Sprite {
+  if (kind === 'mountain') { const f = flowSprite('mountain', 0, '#000000', v); if (f) return f; }
   const vq = Math.floor(v * 6) / 6 + 0.08;
   return bake(`nature:${kind}:${vq.toFixed(2)}`, NATURE_BOUNDS[kind], g => drawNature(g, kind, vq), kind === 'mountain' ? 128 : 128);
 }

@@ -126,7 +126,7 @@ export class Scene {
     const vill: { civ: number; x: number; y: number; i: number }[] = [];
     for (const v of this.agents.villagers(t)) {
       if (!inView(v.x, v.y)) continue;
-      items.push({ d: v.x + v.y + 0.05, f: () => { const [sx, sy] = S(v.x, v.y); blit(g, personSprite(ch.civs[v.civ].color, v.frame, v.carry, v.era, hash01(v.civ, v.i), v.sex), sx, sy, z * 0.82 * (v.sex === 'k' ? 0.66 : 1), v.dir < 0, v.alpha); } });
+      items.push({ d: v.x + v.y + 0.05, f: () => { const [sx, sy] = S(v.x, v.y); blit(g, personSprite(ch.civs[v.civ].color, v.frame, v.carry, v.era, hash01(v.civ, v.i), v.sex), sx, sy, z * 1.08 * (v.sex === 'k' ? 0.66 : 1), v.dir < 0, v.alpha); } });
       vill.push(v);
     }
     for (const bt of this.agents.boats(t)) {
@@ -141,7 +141,7 @@ export class Scene {
     this.mark('collect');
     // armies
     const war = this.army.frame(t);
-    for (const tr of war.troops) { if (!inView(tr.x, tr.y)) continue; items.push({ d: tr.x + tr.y + 0.06, f: () => { const [sx, sy] = S(tr.x, tr.y); blit(g, soldierSprite(ch.civs[tr.civ].color, tr.era, tr.frame, tr.role, tr.v), sx, sy, z * 0.85, tr.dir < 0, tr.alpha); } }); }
+    for (const tr of war.troops) { if (!inView(tr.x, tr.y)) continue; items.push({ d: tr.x + tr.y + 0.06, f: () => { const [sx, sy] = S(tr.x, tr.y); blit(g, soldierSprite(ch.civs[tr.civ].color, tr.era, tr.frame, tr.role, tr.v), sx, sy, z * 1.08, tr.dir < 0, tr.alpha); } }); }
     for (const m of war.machines) { if (!inView(m.x, m.y)) continue; items.push({ d: m.x + m.y, f: () => { const [sx, sy0] = S(m.x, m.y); const sy = m.kind === 'warship' ? sy0 + Math.sin(t * 2 + m.x) * 0.02 * z : sy0;
       if (m.kind === 'warship') { g.strokeStyle = 'rgba(255,255,255,0.45)'; g.lineWidth = 0.05 * z; g.beginPath(); g.moveTo(sx - m.dir * 0.6 * z, sy + 0.05 * z); g.lineTo(sx - m.dir * 1.5 * z, sy - 0.08 * z); g.moveTo(sx - m.dir * 0.6 * z, sy + 0.1 * z); g.lineTo(sx - m.dir * 1.5 * z, sy + 0.25 * z); g.stroke(); }
       blit(g, m.kind === 'warship' ? warshipSprite(Math.min(5, m.era), ch.civs[m.civ].color) : vehicleSprite(Math.min(5, m.era), ch.civs[m.civ].color, m.frame), sx, sy, z * (m.kind === 'warship' ? 0.95 : 0.8), m.dir < 0, m.alpha); } }); }

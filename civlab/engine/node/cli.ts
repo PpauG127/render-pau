@@ -14,6 +14,7 @@ import { initNode, ROOT } from './platform-node.js';
 import { settle, pending } from '../core/platform.js';
 import { load } from './load.js';
 import { buildCues } from './cues.js';
+import { loadFlowArt } from './overrides.js';
 import type { FormatId } from '../config/schema.js';
 
 const args = process.argv.slice(2);
@@ -24,6 +25,7 @@ const format = (opt('format', 'long') as FormatId);
 async function main() {
   if (!cmd || !epArg) { console.log(fs.readFileSync(new URL(import.meta.url)).toString().split('\n').slice(0, 9).join('\n')); return; }
   initNode();
+  await loadFlowArt();
   const t0 = Date.now();
   const L = load(epArg, format);
   const { scene, ep } = L;

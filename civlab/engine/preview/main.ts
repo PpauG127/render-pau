@@ -7,6 +7,17 @@ import { bakeTerrain } from '../world/terrain.js';
 import { simulate, type Chronicle } from '../sim/sim.js';
 import { Scene } from '../scene/frame.js';
 import { clearSpriteCache } from '../art/sprites.js';
+import { registerFlow, type FlowEntry } from '../art/flow.js';
+
+async function loadFlowArt() {
+  try {
+    const m = await (await fetch('../assets/sprites/flow/manifest.json')).json() as Record<string, FlowEntry[]>;
+    await Promise.all(Object.entries(m).flatMap(([type, list]) => list.map(e => new Promise<void>(res => {
+      const img = new Image(); img.onload = () => { const c = document.createElement('canvas'); c.width = img.width; c.height = img.height; c.getContext('2d')!.drawImage(img, 0, 0); registerFlow(type, { ...e, w: img.width, h: img.height }, c); res(); };
+      img.onerror = () => res(); img.src = '../assets/sprites/flow/' + e.file;
+    }))));
+  } catch { /* no Flow art: procedural fallback */ }
+}
 
 setPlatform({ createCanvas: (w, h) => { const c = document.createElement('canvas'); c.width = w; c.height = h; return c; } });
 
@@ -86,4 +97,4 @@ const q = new URLSearchParams(location.search);
 if (q.get('ep')) $('episode').value = q.get('ep');
 if (q.get('format')) { format = q.get('format') as FormatId; $('format').value = format; }
 if (q.get('t')) t = +q.get('t')!;
-load().then(() => requestAnimationFrame(frame));
+loadFlowArt().then(load).then(() => requestAnimationFrame(frame));

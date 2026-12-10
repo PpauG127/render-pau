@@ -56,7 +56,17 @@ jobs:
       - run: npm ci --no-audit --no-fund
       - name: Render frames ${{ matrix.from }}-${{ matrix.to }}
         timeout-minutes: 60
-        run: tools/render-part.sh "${{ matrix.ep }}" "${{ matrix.format }}" ${{ matrix.from }} ${{ matrix.to }} "parts/part_$(printf %03d ${{ matrix.part }}).mp4"
+        run: |
+          set -o pipefail
+          free -m; nproc
+          tools/render-part.sh "${{ matrix.ep }}" "${{ matrix.format }}" ${{ matrix.from }} ${{ matrix.to }} "parts/part_$(printf %03d ${{ matrix.part }}).mp4" 2>&1 | grep -v '^frame ' | tee render.log
+      - name: Publish failure log (readable without login)
+        if: failure()
+        env: {GH_TOKEN: "${{ github.token }}"}
+        run: |
+          cp render.log "render-${{ matrix.job }}-${{ matrix.part }}.log" || echo "no log" > "render-${{ matrix.job }}-${{ matrix.part }}.log"
+          gh release view civlab-debug >/dev/null 2>&1 || gh release create civlab-debug --prerelease --title "civlab debug logs" --notes "Logs of failed render jobs"
+          gh release upload civlab-debug "render-${{ matrix.job }}-${{ matrix.part }}.log" --clobber
       - uses: actions/upload-artifact@v4
         with: {name: "cl-${{ matrix.job }}-${{ matrix.part }}", path: civlab/parts/, retention-days: 1}
   finish:

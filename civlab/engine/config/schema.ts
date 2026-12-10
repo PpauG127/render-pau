@@ -61,6 +61,13 @@ export type EventCfg = EventBase & (
   | { type: 'migrate'; to: string; count?: number; duration?: number }
   | { type: 'meteor' | 'explosion' | 'quake' | 'volcano'; at?: { x: number; y: number }; size?: number; duration?: number }
   | { type: 'night'; duration?: number }
+  | { type: 'revolt'; as: string; share?: number }                    // part of the civ breaks away as a new (dormant) civ
+  | { type: 'riot'; duration?: number; count?: number; fires?: number }
+  | { type: 'rocket' }
+  | { type: 'ufo'; duration?: number; abduct?: number; size?: number }
+  | { type: 'fireworks'; duration?: number }
+  | { type: 'winter' | 'drought'; duration?: number }
+  | { type: 'discover'; resource?: 'gold' | 'oil' | 'diamonds'; amount?: number; at?: { x: number; y: number } }
   | { type: 'bubble'; icon?: 'heart' | 'angry' | 'money' | 'sick' | 'happy' | 'sad' | 'sword' | 'question' | 'exclaim' | 'baby'; count?: number; duration?: number }
   | { type: 'population'; target: number; over?: number }              // steer population to target over N seconds
   | { type: 'build'; building: string; at?: { x: number; y: number }; count?: number }
@@ -97,7 +104,7 @@ export interface TextCfg {
   format?: FormatId;
 }
 
-export interface UiCfg { t: number; show?: string[]; hide?: string[]; compare?: string }
+export interface UiCfg { t: number; show?: string[]; hide?: string[]; compare?: string; chart?: string }
 
 export interface AudioCfg {
   /** Music file (path relative to repo root, or a key from audio/library.json). */

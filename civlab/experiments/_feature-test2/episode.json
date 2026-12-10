@@ -1,0 +1,38 @@
+{
+  "extends": "../two-islands-1000-years/episode.json",
+  "id": "feature-test2",
+  "duration": 110,
+  "time": [ { "t": 0, "year": 1850 }, { "t": 110, "year": 2150 } ],
+  "civs": [
+    { "id": "aurelia", "name": "Aurelia", "color": "#e5533d", "start": { "x": 32, "y": 44 }, "population": 20000, "era": 3 },
+    { "id": "verdania", "name": "Verdania", "color": "#2f7fe0", "start": { "x": 96, "y": 40 }, "population": 30000, "era": 4 },
+    { "id": "rebels", "name": "Free State", "color": "#3fb27f", "start": { "x": 24, "y": 50 }, "dormant": true }
+  ],
+  "events": [
+    { "t": 4, "type": "discover", "civ": "aurelia", "resource": "gold" },
+    { "t": 12, "type": "winter", "duration": 10 },
+    { "t": 26, "type": "riot", "civ": "aurelia", "duration": 8 },
+    { "t": 34, "type": "revolt", "civ": "aurelia", "as": "rebels", "share": 0.4 },
+    { "t": 42, "type": "war", "civ": "aurelia", "with": "rebels", "duration": 9, "winner": "rebels", "travel": 3 },
+    { "t": 62, "type": "era", "era": 5, "civ": "verdania" },
+    { "t": 68, "type": "rocket", "civ": "verdania" },
+    { "t": 80, "type": "ufo", "civ": "verdania", "duration": 10 },
+    { "t": 92, "type": "night", "duration": 14 },
+    { "t": 94, "type": "fireworks", "civ": "verdania", "duration": 10 },
+    { "t": 100, "type": "drought", "civ": "aurelia", "duration": 8 }
+  ],
+  "camera": [
+    { "t": 0, "target": "civ:aurelia", "view": 12 },
+    { "t": 11, "target": "civ:aurelia", "view": 14 },
+    { "t": 24, "target": "civ:aurelia", "view": 12 },
+    { "t": 34, "target": "island:aurelia" },
+    { "t": 44, "target": "battle:0", "view": 9 },
+    { "t": 58, "target": "battle:0", "view": 10 },
+    { "t": 62, "target": "civ:verdania", "view": 13, "cut": true },
+    { "t": 70, "target": "civ:verdania", "view": 16 },
+    { "t": 92, "target": "civ:verdania", "view": 15 },
+    { "t": 110, "target": "civ:verdania", "view": 17 }
+  ],
+  "texts": [],
+  "ui": [ { "t": 0, "show": ["chart"], "chart": "pop" }, { "t": 20, "hide": ["chart"] } ]
+}

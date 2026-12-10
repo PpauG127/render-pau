@@ -12,7 +12,11 @@ Edad de Piedra al futuro) que se controla **solo con un archivo JSON por episodi
 - Vista previa en el navegador para revisar escenas sin renderizar (también publicada en GitHub Pages).
 - Sistemas incluidos: eras (Piedra → Futuro), economía, demografía (hombres, mujeres, niños, nacimientos, muertes),
   guerras (ejércitos por era, marchas, desembarcos navales, asedios, murallas, conquista), comercio, puentes,
-  migraciones, epidemias, meteoritos, volcanes, terremotos, tormentas, noche, bocadillos de emoción, marcadores y contadores.
+  migraciones, epidemias, meteoritos, volcanes, terremotos, tormentas, noche, bocadillos de emoción, marcadores y contadores,
+  revoluciones y guerras civiles, disturbios, cohetes, ovnis, fuegos artificiales, invierno, sequía, descubrimientos de oro/petróleo,
+  tráfico por las carreteras (carros → coches → autobuses → coches flotantes), aviones entre ciudades y gráficas en directo.
+- Arte fijo (edificios de todas las épocas y montañas) generado con Google Flow: `assets/sprites/flow/` (ver `tools/import_flow.py`);
+  lo que se mueve (personas, árboles, barcos, vehículos) es procedural.
 
 ```
 civlab/

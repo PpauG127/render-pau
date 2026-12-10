@@ -91,3 +91,72 @@ export function drawBoat(g: Ctx, era: number, civ: string, kind: 'trade' | 'fish
   g.fillStyle = '#8fdcf5'; g.beginPath(); g.ellipse(0.1, -0.3, 0.35, 0.12, 0, 0, 7); g.fill();
   g.fillStyle = civ; g.fillRect(-0.6, -0.2, 1.2, 0.04);
 }
+
+export const CAR_BOUNDS: [number, number, number, number] = [-0.45, -0.5, 0.45, 0.12];
+/** Road vehicle facing right. kind: 0 small, 1 large (bus/wagon). */
+export function drawCar(g: Ctx, era: number, civ: string, v: number, kind: number) {
+  const paint = ['#e04a3a', '#2f7fe0', '#f2c230', '#3aa35a', '#f3f3f3', '#26292e'][Math.floor(v * 6)];
+  g.fillStyle = 'rgba(20,30,20,0.28)'; g.beginPath(); g.ellipse(0.02, 0.03, 0.36, 0.07, 0, 0, 7); g.fill();
+  const wheel = (x: number, r = 0.055) => { g.fillStyle = '#1f2226'; g.beginPath(); g.arc(x, -0.03, r, 0, 7); g.fill(); g.fillStyle = '#9aa1a8'; g.beginPath(); g.arc(x, -0.03, r * 0.4, 0, 7); g.fill(); };
+  if (era <= 2) { // ox cart
+    g.fillStyle = '#8a5a34'; g.fillRect(-0.32, -0.2, 0.36, 0.12); g.fillStyle = '#6e4428'; g.fillRect(-0.32, -0.26, 0.36, 0.06);
+    g.fillStyle = '#e3c157'; g.beginPath(); g.ellipse(-0.14, -0.27, 0.15, 0.06, 0, Math.PI, 0); g.fill();
+    g.fillStyle = '#5c3b22'; g.beginPath(); g.arc(-0.14, -0.06, 0.08, 0, 7); g.fill();
+    g.strokeStyle = '#6e4428'; g.lineWidth = 0.025; g.beginPath(); g.moveTo(0.04, -0.15); g.lineTo(0.16, -0.15); g.stroke();
+    g.fillStyle = '#8b6b4a'; g.beginPath(); g.ellipse(0.27, -0.16, 0.12, 0.07, 0, 0, 7); g.fill(); g.beginPath(); g.ellipse(0.38, -0.2, 0.05, 0.04, 0, 0, 7); g.fill();
+    g.fillStyle = '#6b4e33'; for (const x of [0.2, 0.34]) g.fillRect(x, -0.12, 0.025, 0.1);
+    return;
+  }
+  if (era >= 5) { // hover car
+    g.fillStyle = 'rgba(110,230,255,0.4)'; g.beginPath(); g.ellipse(0, -0.02, 0.3, 0.05, 0, 0, 7); g.fill();
+    g.fillStyle = '#eef3f6'; g.beginPath(); g.ellipse(0, -0.17, 0.3, 0.1, 0, 0, 7); g.fill();
+    g.fillStyle = '#8fdcf5'; g.beginPath(); g.ellipse(0.06, -0.24, 0.14, 0.07, 0, 0, 7); g.fill();
+    g.fillStyle = civ; g.fillRect(-0.28, -0.18, 0.56, 0.025);
+    return;
+  }
+  if (kind === 1 && era >= 4) { // bus
+    g.fillStyle = civ; g.beginPath(); g.roundRect(-0.4, -0.34, 0.8, 0.28, 0.05); g.fill();
+    g.fillStyle = '#cfe9f6'; for (let i = 0; i < 5; i++) g.fillRect(-0.34 + i * 0.14, -0.3, 0.1, 0.09);
+    wheel(-0.25); wheel(0.25); return;
+  }
+  if (era === 3) { // vintage car
+    g.fillStyle = '#23262b'; g.beginPath(); g.roundRect(-0.3, -0.18, 0.6, 0.11, 0.03); g.fill();
+    g.beginPath(); g.roundRect(-0.18, -0.32, 0.3, 0.15, 0.04); g.fill();
+    g.fillStyle = '#cfe9f6'; g.fillRect(-0.14, -0.29, 0.1, 0.08); g.fillRect(-0.01, -0.29, 0.09, 0.08);
+    g.fillStyle = '#c9a227'; g.fillRect(0.27, -0.15, 0.03, 0.03);
+    wheel(-0.2, 0.06); wheel(0.2, 0.06); return;
+  }
+  // modern car
+  g.fillStyle = paint; g.beginPath(); g.roundRect(-0.32, -0.19, 0.64, 0.12, 0.05); g.fill();
+  g.beginPath(); g.moveTo(-0.18, -0.19); g.lineTo(-0.1, -0.3); g.lineTo(0.12, -0.3); g.lineTo(0.2, -0.19); g.closePath(); g.fill();
+  g.fillStyle = '#bfe3f2'; g.beginPath(); g.moveTo(-0.13, -0.2); g.lineTo(-0.08, -0.27); g.lineTo(0.1, -0.27); g.lineTo(0.15, -0.2); g.closePath(); g.fill();
+  wheel(-0.2); wheel(0.2);
+}
+
+export const PLANE_BOUNDS: [number, number, number, number] = [-0.9, -0.5, 0.9, 0.3];
+export function drawPlane(g: Ctx, era: number, civ: string) {
+  if (era >= 5) { // sleek drone ship
+    g.fillStyle = '#eef3f6'; g.beginPath(); g.moveTo(0.8, 0); g.lineTo(-0.6, -0.18); g.lineTo(-0.7, 0); g.lineTo(-0.6, 0.18); g.closePath(); g.fill();
+    g.fillStyle = civ; g.fillRect(-0.4, -0.02, 0.8, 0.04); g.fillStyle = '#5be7ff'; g.beginPath(); g.arc(-0.68, 0, 0.06, 0, 7); g.fill(); return;
+  }
+  g.fillStyle = '#f4f6f8'; g.beginPath(); g.ellipse(0, 0, 0.75, 0.1, 0, 0, 7); g.fill();
+  g.fillStyle = '#dfe4e8'; g.beginPath(); g.moveTo(0.1, 0); g.lineTo(-0.15, 0.42); g.lineTo(-0.3, 0.42); g.lineTo(-0.1, 0); g.fill();
+  g.beginPath(); g.moveTo(0.1, 0); g.lineTo(-0.15, -0.3); g.lineTo(-0.28, -0.3); g.lineTo(-0.1, 0); g.fill();
+  g.fillStyle = civ; g.beginPath(); g.moveTo(-0.55, -0.05); g.lineTo(-0.72, -0.32); g.lineTo(-0.62, -0.32); g.lineTo(-0.45, -0.05); g.fill();
+  g.fillStyle = '#7fb3d0'; for (let i = 0; i < 7; i++) g.fillRect(-0.4 + i * 0.12, -0.04, 0.05, 0.03);
+}
+
+export function drawRocket(g: Ctx, civ: string) {
+  g.fillStyle = '#f2f4f6'; g.beginPath(); g.moveTo(0, -1.6); g.quadraticCurveTo(0.14, -1.3, 0.13, -1.0); g.lineTo(0.13, 0); g.lineTo(-0.13, 0); g.lineTo(-0.13, -1.0); g.quadraticCurveTo(-0.14, -1.3, 0, -1.6); g.fill();
+  g.fillStyle = '#c9d1d8'; g.fillRect(0.03, -1.0, 0.1, 1.0);
+  g.fillStyle = civ; g.fillRect(-0.13, -0.75, 0.26, 0.08); g.fillRect(-0.13, -0.2, 0.26, 0.05);
+  g.fillStyle = '#3b4148'; for (const d of [-1, 1]) { g.beginPath(); g.moveTo(d * 0.13, -0.3); g.lineTo(d * 0.26, 0.02); g.lineTo(d * 0.13, 0); g.closePath(); g.fill(); }
+  g.fillStyle = '#7fb3d0'; g.beginPath(); g.arc(0, -1.1, 0.05, 0, 7); g.fill();
+}
+
+export function drawUfo(g: Ctx) {
+  g.fillStyle = '#9fe9c8'; g.beginPath(); g.ellipse(0, -0.12, 0.3, 0.22, 0, Math.PI, 0); g.fill();
+  g.fillStyle = '#aab4bd'; g.beginPath(); g.ellipse(0, -0.05, 0.85, 0.2, 0, 0, 7); g.fill();
+  g.fillStyle = '#d5dde3'; g.beginPath(); g.ellipse(0, -0.1, 0.8, 0.13, 0, 0, 7); g.fill();
+  g.fillStyle = '#6b757e'; g.beginPath(); g.ellipse(0, 0.06, 0.45, 0.08, 0, 0, 7); g.fill();
+}

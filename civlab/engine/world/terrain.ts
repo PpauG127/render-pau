@@ -14,7 +14,7 @@ export const ISO_PPU = 48;
 
 export interface TerrainTex {
   /** Pre-projected (isometric) composites used per frame: sea+land and the animated surf. */
-  iso: { base: Cnv; surf: Cnv; ox: number; oy: number; ppu: number };
+  iso: { base: Cnv; surf: Cnv; snow: Cnv; dry: Cnv; ox: number; oy: number; ppu: number };
   land: Cnv;      // TPX px/tile, alpha = 0 over water
   water: Cnv;     // TPX/4 px/tile, depth-coloured sea
   foamA: Cnv;     // TPX/2 px/tile, white surf band near coast
@@ -147,7 +147,10 @@ export function bakeTerrain(w: World): TerrainTex {
   base.g.globalAlpha = 0.35; base.g.drawImage(foamB, 0, 0, W, H); base.g.globalAlpha = 1;
   base.g.drawImage(land.c, 0, 0, W, H);
   toIso(surf.g, 0.5); surf.g.drawImage(foamA, 0, 0, W, H);
-  const out: TerrainTex = { iso: { base: base.c, surf: surf.c, ox, oy, ppu }, land: land.c, water: water.c, foamA, foamB, waves: waves.c, scale: { land: TPX, water: WS, foam: FS } };
-  finalize(base.c, i => { out.iso.base = i; }); finalize(surf.c, i => { out.iso.surf = i; }); finalize(waves.c, i => { out.waves = i; });
+  // land masks for seasons (winter snow / drought), quarter resolution is plenty
+  const mkMask = (col: string) => { const m = newCanvas(IW / 4, IH / 4); toIso(m.g, 0.25); m.g.drawImage(land.c, 0, 0, W, H); m.g.setTransform(1, 0, 0, 1, 0, 0); m.g.globalCompositeOperation = 'source-in'; m.g.fillStyle = col; m.g.fillRect(0, 0, m.c.width, m.c.height); return m.c; };
+  const snow = mkMask("#f4f8fc"), dry = mkMask("#c8a566");
+  const out: TerrainTex = { iso: { base: base.c, surf: surf.c, snow, dry, ox, oy, ppu }, land: land.c, water: water.c, foamA, foamB, waves: waves.c, scale: { land: TPX, water: WS, foam: FS } };
+  finalize(base.c, i => { out.iso.base = i; }); finalize(snow, i => { out.iso.snow = i; }); finalize(dry, i => { out.iso.dry = i; }); finalize(surf.c, i => { out.iso.surf = i; }); finalize(waves.c, i => { out.waves = i; });
   return out;
 }

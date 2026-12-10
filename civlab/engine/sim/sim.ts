@@ -34,7 +34,7 @@ export const civAt = (b: Building, t: number) => {
   if (!b.owners) return b.civ; let c = b.owners[0].civ; for (const o of b.owners) if (o.t <= t) c = o.civ; return c;
 };
 export interface Wall { civ: number; t0: number; t1: number; cx: number; cy: number; r: number; destroyed?: number }
-export interface Effect { kind: 'meteor' | 'volcano' | 'quake' | 'explosion'; t: number; dur: number; x: number; y: number; civ: number; size: number }
+export interface Effect { kind: 'meteor' | 'volcano' | 'quake' | 'explosion' | 'rocket' | 'ufo' | 'fireworks' | 'riot' | 'sparkle'; t: number; dur: number; x: number; y: number; civ: number; size: number; count?: number }
 export interface Bubble { civ: number; t0: number; t1: number; icon: string; count: number }
 export interface LogEv { t: number; kind: string; civ: number; text?: string; x?: number; y?: number; value?: number; sfx?: string }
 export interface Route { a: number; b: number; t0: number; t1?: number; path: Pt[]; kind: 'trade' | 'fish' | 'migrate'; civ: number }
@@ -50,6 +50,8 @@ export interface CivRun {
   /** Time each visible villager slot first appears. */
   villagerBorn: number[];
   center: Building;
+  /** Time this civ first exists (revolutions create civs mid-video). */
+  appearsAt: number;
 }
 
 export interface Chronicle {
@@ -63,6 +65,7 @@ export interface Chronicle {
   weather: { t0: number; t1: number; kind: string }[];
   battles: Battle[]; walls: Wall[]; effects: Effect[]; bubbles: Bubble[];
   night: { t0: number; t1: number }[];
+  seasons: { t0: number; t1: number; kind: 'winter' | 'drought'; civ: number }[];
   shakes: { t: number; amp: number; dur: number }[];
   year(t: number): number;
   stat(civ: number, s: Stat, t: number): number;
@@ -77,7 +80,7 @@ interface CivState {
   nextBuild: number; cand: number[]; tradeWith: Set<number>;
   eraShown: number;
   men: number; women: number; kids: number; soldiers: number; casualties: number; births: number; deaths: number;
-  sickUntil: number; sickSev: number; nextAbandon: number; peak?: number;
+  sickUntil: number; sickSev: number; nextAbandon: number; peak?: number; dormant: boolean;
 }
 
 export function simulate(ep: Episode, world: World): Chronicle {
@@ -97,7 +100,7 @@ export function simulate(ep: Episode, world: World): Chronicle {
   const routes: Route[] = [];
   const weather: Chronicle['weather'] = [];
   const battles: Battle[] = [], walls: Wall[] = [], effects: Effect[] = [], bubbles: Bubble[] = [];
-  const night: Chronicle['night'] = [], shakes: Chronicle['shakes'] = [];
+  const night: Chronicle['night'] = [], shakes: Chronicle['shakes'] = [], seasons: Chronicle['seasons'] = [];
   const later: { t: number; f: () => void }[] = [];
   const flows: { a: number; b: number; t0: number; t1: number; perSec: number }[] = [];
   const blocked = new Uint8Array(W * H);
@@ -132,10 +135,10 @@ export function simulate(ep: Episode, world: World): Chronicle {
     function score(k: number) { return Math.hypot(k % W - cx, ((k / W) | 0) - cy) + ihash(k, 7, ep.seed) * 1.6; }
     const samples = {} as Record<Stat, Float32Array>;
     for (const s of STATS) samples[s] = new Float32Array(N);
-    const run: CivRun = { idx, id: c.id, name: c.name, color: c.color, cx: cx + 1, cy: cy + 1, island, samples, villagerBorn: [], center: null as any };
+    const run: CivRun = { idx, id: c.id, name: c.name, color: c.color, cx: cx + 1, cy: cy + 1, island, samples, villagerBorn: [], center: null as any, appearsAt: (c as any).dormant ? 1e9 : -1e9 };
     civs.push(run);
     const kidsF = c.kids ?? 0.25, womenF = c.women ?? 0.5, adults = c.population! * (1 - kidsF);
-    st.push({ men: adults * (1 - womenF), women: adults * womenF, kids: c.population! * kidsF, soldiers: 0, casualties: 0, births: 0, deaths: 0, sickUntil: -1, sickSev: 0, nextAbandon: 0,
+    st.push({ dormant: !!(c as any).dormant, men: adults * (1 - womenF), women: adults * womenF, kids: c.population! * kidsF, soldiers: 0, casualties: 0, births: 0, deaths: 0, sickUntil: -1, sickSev: 0, nextAbandon: 0,
       pop: c.population!, food: c.food ?? 100, wood: c.wood ?? 50, stone: c.stone ?? 0, gold: c.gold ?? 0, science: ERAS[c.era!].science, era: c.era!,
       crisisUntil: -1, crisisSev: 0, boomUntil: -1, boomK: 1, nextBuild: 0.3, cand, tradeWith: new Set(), eraShown: c.era! });
   });
@@ -231,6 +234,7 @@ export function simulate(ep: Episode, world: World): Chronicle {
 
   // town centres
   civs.forEach((c, i) => {
+    if (st[i].dormant) { st[i].pop = st[i].men = st[i].women = st[i].kids = 0; c.center = { id: -1, type: 'center', civ: i, x: c.cx - 1, y: c.cy - 1, w: 2, h: 2, t0: 1e9, t1: 1e9, styles: [{ t: 0, era: 0 }], v: 0 } as Building; return; }
     let x = c.cx - 1, y = c.cy - 1;
     if (!fits(i, 'center', x, y)) { const s = findSite(i, 'center', 0); if (s) [x, y] = s; }
     c.center = addBuilding(i, 'center', x, y, -10);
@@ -240,6 +244,7 @@ export function simulate(ep: Episode, world: World): Chronicle {
   });
   // initial houses already standing at t=0
   civs.forEach((c, i) => {
+    if (st[i].dormant) return;
     const n = Math.ceil(st[i].pop / ERAS[st[i].era].houseCap);
     for (let h = 0; h < n; h++) { const b = doBuild(i, 'house', -5); if (b) { b.t1 = -5 + 0.01; } }
   });
@@ -449,6 +454,54 @@ export function simulate(ep: Episode, world: World): Chronicle {
           break;
         }
         case 'night': night.push({ t0: t, t1: t + ((e as any).duration ?? 10) }); break;
+        case 'revolt': {
+          const d = e as any, o = civIdx(d.as); if (o < 0 || !st[o].dormant) break;
+          const share = d.share ?? 0.4, C2 = civs[o];
+          const list = buildings.filter(b => b.civ === c && b.type !== 'center' && b.type !== 'bridge' && b.t0 <= t && (b.destroyed == null || b.destroyed > t))
+            .sort((p, q) => Math.hypot(p.x - C2.cx, p.y - C2.cy) - Math.hypot(q.x - C2.cx, q.y - C2.cy));
+          const take = list.slice(0, Math.max(1, Math.round(list.length * share)));
+          take.forEach((b, i) => { (b.owners ??= [{ t: -1e9, civ: b.civ }]).push({ t: t + 0.5 + i / take.length * 3, civ: o }); b.civ = o; });
+          const hq = take.find(b => b.type === 'tower' || b.type === 'market' || b.type === 'barracks') ?? take[0];
+          C2.center = hq; C2.cx = hq.x + hq.w / 2; C2.cy = hq.y + hq.h / 2; C2.appearsAt = t;
+          const so = st[o]; so.dormant = false; so.era = s.era; so.eraShown = s.era; so.science = s.science; so.nextBuild = t + 4; so.food = s.food * share;
+          addPeople(so, s.pop * share); scalePop(s, s.pop * (1 - share)); so.gold = s.gold * share; s.gold *= 1 - share;
+          so.cand = (world.islandTiles[world.island[Math.floor(C2.cy) * W + Math.floor(C2.cx)]] ?? []).slice().sort((a2, b2) => Math.hypot(a2 % W - C2.cx, ((a2 / W) | 0) - C2.cy) - Math.hypot(b2 % W - C2.cx, ((b2 / W) | 0) - C2.cy));
+          C2.island = civs[c].island;
+          log.push({ t, kind: 'revolt', civ: o, text: typeof e.toast === 'string' ? e.toast : `Revolution! ${C2.name} breaks away from ${name}`, x: C2.cx, y: C2.cy });
+          bubbles.push({ civ: c, t0: t, t1: t + 6, icon: 'angry', count: 8 }); bubbles.push({ civ: o, t0: t + 1, t1: t + 7, icon: 'exclaim', count: 6 });
+          break;
+        }
+        case 'riot': {
+          const d = e as any, dur = d.duration ?? 10;
+          s.crisisUntil = Math.max(s.crisisUntil, t + dur); s.crisisSev = Math.max(s.crisisSev, 0.35);
+          effects.push({ kind: 'riot', t, dur, x: civs[c].cx, y: civs[c].cy, civ: c, size: 1, count: d.count ?? 18 });
+          bubbles.push({ civ: c, t0: t, t1: t + dur, icon: 'angry', count: 10 });
+          destroyNear(c, civs[c].cx, civs[c].cy, townRadius(c, t), t + dur * 0.3, d.fires ?? 3);
+          say(c, 'riot', `Riots break out in ${name}`); break;
+        }
+        case 'rocket': effects.push({ kind: 'rocket', t, dur: 9, x: civs[c].cx + 2.5, y: civs[c].cy + 1.5, civ: c, size: 1 }); shakes.push({ t: t + 1.2, amp: 0.4, dur: 2.5 }); say(c, 'rocket', `${name} launched a rocket into space!`); break;
+        case 'ufo': {
+          const d = e as any, dur = d.duration ?? 10, n = d.abduct ?? Math.round(s.pop * 0.05);
+          effects.push({ kind: 'ufo', t, dur, x: civs[c].cx + 1, y: civs[c].cy + 1, civ: c, size: d.size ?? 1, count: n });
+          flows.push({ a: c, b: -1, t0: t + 2, t1: t + dur - 1, perSec: n / Math.max(1, dur - 3) });
+          bubbles.push({ civ: c, t0: t + 0.5, t1: t + dur, icon: 'exclaim', count: 10 });
+          say(c, 'ufo', `UFO sighted over ${name}!`); break;
+        }
+        case 'fireworks': effects.push({ kind: 'fireworks', t, dur: (e as any).duration ?? 8, x: civs[c].cx, y: civs[c].cy, civ: c, size: 1 }); bubbles.push({ civ: c, t0: t, t1: t + ((e as any).duration ?? 8), icon: 'happy', count: 8 }); break;
+        case 'winter': case 'drought': {
+          const d = e as any; seasons.push({ t0: t, t1: t + (d.duration ?? 15), kind: e.type, civ: ci });
+          if (e.type === 'winter') weather.push({ t0: t, t1: t + (d.duration ?? 15), kind: 'snow' });
+          if (ci < 0 || c === targets[0]) say(c, e.type, e.type === 'winter' ? 'A harsh winter begins' : `Drought in ${name}: the crops fail`);
+          if (ci < 0 && e.type === 'winter') { /* global winter: one toast only */ }
+          break;
+        }
+        case 'discover': {
+          const d = e as any, res = d.resource ?? 'gold';
+          const b = doBuild(c, 'mine', t, d.at); if (b) { effects.push({ kind: 'sparkle', t: b.t1, dur: 6, x: b.x + 0.5, y: b.y + 0.5, civ: c, size: 1 }); (b as any).resource = res; }
+          s.gold += d.amount ?? Math.max(500, s.gold * 0.6); s.boomUntil = Math.max(s.boomUntil, t + 8); s.boomK = 2;
+          log.push({ t: t + 0.5, kind: 'coins', civ: c, value: 200 });
+          say(c, 'discover', `${name} struck ${res === 'oil' ? 'oil' : res === 'diamonds' ? 'diamonds' : 'gold'}!`); break;
+        }
         case 'bubble': { const d = e as any; bubbles.push({ civ: c, t0: t, t1: t + (d.duration ?? 4), icon: d.icon ?? 'heart', count: d.count ?? 6 }); break; }
         case 'population': s.steer = { from: s.pop, to: e.target, t0: t, t1: t + (e.over ?? 10) }; break;
         case 'build': for (let n = 0; n < (e.count ?? 1); n++) doBuild(c, e.building as BuildingType, t + n * 0.25, e.at); if (e.toast) say(c, 'build', e.toast); break;
@@ -495,7 +548,8 @@ export function simulate(ep: Episode, world: World): Chronicle {
         case 'coins': { const dur = (e as any).duration ?? 0; for (let q = 0; q <= dur; q += 0.7) log.push({ t: t + q, kind: 'coins', civ: c, value: e.amount ?? 100, x: q ? civs[c].cx + (hash01(q, c) - 0.5) * townRadius(c, t) * 1.4 : undefined, y: q ? civs[c].cy + (hash01(q, c, 2) - 0.5) * townRadius(c, t) * 1.4 : undefined }); if (dur) bubbles.push({ civ: c, t0: t, t1: t + dur, icon: 'money', count: 8 }); break; }
         case 'set': if (e.stat === 'pop') scalePop(s, e.value); else (s as any)[e.stat] = e.value; if (e.stat === 'era') setEra(c, e.value, t); if (['men', 'women', 'kids'].includes(e.stat)) s.pop = s.men + s.women + s.kids; break;
       }
-      if (['trade', 'bridge', 'war', 'peace', 'conquer', 'migrate'].includes(e.type)) break; // pairwise events apply once
+      if (['trade', 'bridge', 'war', 'peace', 'conquer', 'migrate', 'revolt'].includes(e.type)) break; // pairwise events apply once
+      if ((e.type === 'winter' || e.type === 'drought') && ci < 0) break; // global season: once
     }
   }
 
@@ -505,7 +559,7 @@ export function simulate(ep: Episode, world: World): Chronicle {
     while (ei < evs.length && evs[ei]._t <= t + 1e-6) applyEvent(evs[ei++], t);
     later.sort((p, q) => p.t - q.t);
     while (later.length && later[0].t <= t + 1e-6) later.shift()!.f();
-    for (const fl of flows) if (t >= fl.t0 && t < fl.t1) { const n = Math.min(fl.perSec * DT, st[fl.a].pop); scalePop(st[fl.a], st[fl.a].pop - n); addPeople(st[fl.b], n); }
+    for (const fl of flows) if (t >= fl.t0 && t < fl.t1) { const n = Math.min(fl.perSec * DT, st[fl.a].pop); scalePop(st[fl.a], st[fl.a].pop - n); if (fl.b >= 0) addPeople(st[fl.b], n); }
     // soldiers lost in battle leave the population
     for (const bt of battles) if (t >= bt.tFight0 && t <= bt.tFight1 + DT) for (const [k, side] of [[bt.a, 'a'], [bt.b, 'b']] as const) {
       const now = strengthAt(bt, side, t), prev = strengthAt(bt, side, t - DT); const loss = Math.max(0, prev - now);
@@ -519,6 +573,7 @@ export function simulate(ep: Episode, world: World): Chronicle {
 
     civs.forEach((c, ci) => {
       const s = st[ci], cfg = ep.civs[ci], tr = cfg.traits!;
+      if (s.dormant) { for (const k of STATS) c.samples[k][i] = 0; return; }
       const era = ERAS[s.era];
       const alive = buildings.filter(b => b.civ === ci && (b.destroyed == null || b.destroyed > t));
       const done = alive.filter(b => b.t1 <= t);
@@ -528,7 +583,8 @@ export function simulate(ep: Episode, world: World): Chronicle {
       const capPlanned = 12 + houses.length * era.houseCap;
       const farms = done.filter(b => b.type === 'farm').length;
       const crisis = t < s.crisisUntil, boom = t < s.boomUntil;
-      const fert = (ep.world.fertility ?? 1) * (tr.farming ?? 1);
+      let seasonK = 1; for (const se of seasons) if (t >= se.t0 && t < se.t1 && (se.civ < 0 || se.civ === ci)) seasonK *= se.kind === 'winter' ? 0.5 : 0.25;
+      const fert = (ep.world.fertility ?? 1) * (tr.farming ?? 1) * seasonK;
 
       // economy
       const foodProd = s.pop * (s.era === 0 ? 1.08 : 0.6) + farms * era.farmYield * fert * (crisis ? 0.5 : 1);
@@ -632,7 +688,7 @@ export function simulate(ep: Episode, world: World): Chronicle {
   log.sort((a, b) => a.t - b.t);
   const idx = (t: number) => clamp(t / DT, 0, N - 1);
   return {
-    ep, world, n: N, civs, buildings, roads, treeGone, log, routes, weather, landNav, waterNav, battles, walls, effects, bubbles, night, shakes,
+    ep, world, n: N, civs, buildings, roads, treeGone, log, routes, weather, landNav, waterNav, battles, walls, effects, bubbles, night, shakes, seasons,
     year,
     stat(civ, s, t) { const f = idx(t), i = Math.floor(f), k = f - i, a = civs[civ].samples[s]; return i + 1 < N ? a[i] + (a[i + 1] - a[i]) * k : a[i]; },
     visibleVillagers(civ, t) { return vis(this.stat(civ, 'pop', t)); },

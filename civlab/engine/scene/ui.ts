@@ -95,6 +95,7 @@ export class Hud {
     const a = this.vis('year', t); if (a > 0) { g.globalAlpha = a; this.year(g, t); }
     const c = this.vis('civs', t); if (c > 0) { g.globalAlpha = c; this.cards(g, t, c); }
     const m = this.vis('compare', t); if (m > 0) { g.globalAlpha = m; this.compare(g, t, m); }
+    const ch2 = this.vis('chart', t); if (ch2 > 0) { g.globalAlpha = ch2; this.chart(g, t); }
     g.globalAlpha = 1;
     const d = this.vis('demographics', t); if (d > 0) { g.globalAlpha = d; this.demographics(g, t); g.globalAlpha = 1; }
     this.warBanner(g, t);
@@ -123,7 +124,7 @@ export class Hud {
   }
 
   private cards(g: Ctx, t: number, vis: number) {
-    const { s, W } = this, civs = this.ch.civs;
+    const { s, W } = this, civs = this.ch.civs.filter(c => t >= c.appearsAt);
     const n = civs.length;
     const cw = this.short ? Math.min(470, (1000 - (n - 1) * 20) / n) * s : 380 * s, ch = 132 * s;
     civs.forEach((c, i) => {
@@ -157,9 +158,37 @@ export class Hud {
     });
   }
 
+  /** Line chart of one stat over time (all civs). ui: { show: ['chart'], chart: 'pop' } */
+  private chart(g: Ctx, t: number) {
+    const { s, W, H } = this;
+    let stat = 'pop'; for (const u of this.ep.ui!) { if (u.t > t) break; if (u.chart) stat = u.chart; }
+    const civs = this.ch.civs.filter(c => t >= c.appearsAt);
+    const w = this.short ? 940 * s : 660 * s, h = this.short ? 360 * s : 300 * s;
+    const x = this.short ? W / 2 - w / 2 : 36 * s, y = this.short ? H - 1050 * s : H - h - 36 * s;
+    panel(g, x, y, w, h, 22 * s, s);
+    text(g, (STAT_LABEL[stat] ?? stat.toUpperCase()) + ' OVER TIME', x + 24 * s, y + 30 * s, 22 * s, FONT_UI, 'rgba(255,255,255,0.8)');
+    const px0 = x + 24 * s, px1 = x + w - 110 * s, py0 = y + 58 * s, py1 = y + h - 34 * s, N = 90;
+    let mx = 1, mn = Infinity;
+    const series = civs.map(c => Array.from({ length: N }, (_, i) => { const v = Math.max(0, this.ch.stat(c.idx, stat as Stat, t * i / (N - 1))); mx = Math.max(mx, v); if (v > 0) mn = Math.min(mn, v); return v; }));
+    const logScale = mx / Math.max(1, mn) > 60;
+    const Y = (v: number) => { const k = logScale ? Math.log10(1 + v) / Math.log10(1 + mx) : v / mx; return py1 - (py1 - py0) * k; };
+    g.strokeStyle = 'rgba(255,255,255,0.1)'; g.lineWidth = 1.5 * s;
+    for (let i = 0; i <= 3; i++) { const yy = py0 + (py1 - py0) * i / 3; g.beginPath(); g.moveTo(px0, yy); g.lineTo(px1, yy); g.stroke(); }
+    text(g, 'Year ' + Math.floor(this.ch.year(0)), px0, py1 + 18 * s, 16 * s, FONT_UI_M, 'rgba(255,255,255,0.55)');
+    text(g, 'Year ' + Math.floor(this.ch.year(t)), px1, py1 + 18 * s, 16 * s, FONT_UI_M, 'rgba(255,255,255,0.55)', 'right');
+    series.forEach((ser, ci) => {
+      const col = civs[ci].color;
+      g.save(); g.shadowColor = col; g.shadowBlur = 10 * s; g.strokeStyle = col; g.lineWidth = 4.5 * s; g.lineJoin = 'round'; g.beginPath();
+      ser.forEach((v, i) => { const xx = px0 + (px1 - px0) * i / (N - 1); i ? g.lineTo(xx, Y(v)) : g.moveTo(xx, Y(v)); }); g.stroke(); g.restore();
+      const last = ser[N - 1], ly = Y(last);
+      g.fillStyle = col; g.beginPath(); g.arc(px1, ly, 7 * s, 0, 7); g.fill(); g.strokeStyle = '#fff'; g.lineWidth = 2 * s; g.stroke();
+      text(g, fmt(last), px1 + 14 * s, ly, 24 * s, FONT_TITLE, '#fff');
+    });
+  }
+
   /** Men / women / children per civ, under the cards. */
   private demographics(g: Ctx, t: number) {
-    const { s, W } = this, civs = this.ch.civs, n = civs.length;
+    const { s, W } = this, civs = this.ch.civs.filter(c => t >= c.appearsAt), n = civs.length;
     const cw = this.short ? Math.min(470, (1000 - (n - 1) * 20) / n) * s : 380 * s, h = 58 * s;
     civs.forEach((c, i) => {
       let x: number, y: number;

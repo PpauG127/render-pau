@@ -55,3 +55,4 @@
   "audio": { "music": "civ", "musicVolume": 0.28 },
   "sim": { "buildSeconds": 0.9, "maxVisibleVillagers": 70 }
 }
+

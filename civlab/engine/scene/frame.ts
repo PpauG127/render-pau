@@ -5,6 +5,8 @@ import { newCanvas, finalize } from '../core/platform.js';
 import type { Chronicle, Building } from '../sim/sim.js';
 import { styleAt, restyleAge, civAt } from '../sim/sim.js';
 import { Army } from './army.js';
+import { Traffic } from './traffic.js';
+import { carSprite, planeSprite, rocketSprite, ufoSprite } from '../art/sprites.js';
 import { K } from '../art/draw3d.js';
 import { SQ } from '../core/proj.js';
 import { soldierSprite, vehicleSprite, warshipSprite, ruinSprite, bubbleSprite } from '../art/sprites.js';
@@ -26,7 +28,7 @@ const SWAY = new Set(['oak', 'pine', 'palm', 'snowpine', 'bush', 'grass', 'reed'
 const ROAD_COL = ['#c19a64', '#c19a64', '#aaa196', '#5f646b', '#55595f', '#e3e9ee'];
 
 export class Scene {
-  W: number; H: number; cam: Camera; agents: Agents; hud: Hud; army: Army;
+  W: number; H: number; cam: Camera; agents: Agents; hud: Hud; army: Army; traffic: Traffic;
   private roadT: Float32Array; private roadCiv: Int8Array;
   private vignette: Cnv;
   private eraLog; private coinLog;
@@ -35,6 +37,7 @@ export class Scene {
     const F = frameSize(format, ep.resolution); this.W = F.w; this.H = F.h;
     this.agents = new Agents(ch);
     this.army = new Army(ch);
+    this.traffic = new Traffic(ch);
     const keys = format === 'short' && ep.cameraShort?.length ? ep.cameraShort : ep.camera!;
     this.cam = new Camera(ch, keys, this.W, this.H, (tg, t) => tg.startsWith('fleet:') ? this.army.fleet(+tg.split(':')[1] || 0, t) : this.agents.resolve(tg, t));
     this.hud = new Hud(ch, ep, this.W, this.H, format);
@@ -76,6 +79,10 @@ export class Scene {
     g.drawImage(this.isoLevel(z), bx, by, iso.base.width * k, iso.base.height * k);
     this.waves(g, t, cam, ox, oy);
     g.globalAlpha = 0.45 + 0.35 * Math.sin(t * 1.1 + 1.8); g.drawImage(iso.surf, bx, by, iso.base.width * k, iso.base.height * k); g.globalAlpha = 1;
+    let winter = 0, drought = 0;
+    for (const se of ch.seasons) { const q = smooth((t - se.t0) / 2.5) * smooth((se.t1 - t) / 2.5); if (se.kind === 'winter') winter = Math.max(winter, q); else drought = Math.max(drought, q); }
+    if (winter > 0) { g.globalAlpha = 0.8 * winter; g.drawImage(iso.snow, bx, by, iso.base.width * k, iso.base.height * k); g.globalAlpha = 1; }
+    if (drought > 0) { g.globalAlpha = 0.45 * drought; g.drawImage(iso.dry, bx, by, iso.base.width * k, iso.base.height * k); g.globalAlpha = 1; }
     this.mark('terrain');
     // ---- 2. ground overlays ----
     if (this.hud.vis('territory', t) > 0) this.territory(g, t, z, ox, oy);
@@ -101,13 +108,14 @@ export class Scene {
     type Item = { d: number; f: () => void };
     const items: Item[] = [];
     const sway = z > 34;
+    let winterNow = 0; for (const se of ch.seasons) if (se.kind === 'winter') winterNow = Math.max(winterNow, smooth((t - se.t0) / 2.5) * smooth((se.t1 - t) / 2.5));
     world.objects.forEach((o, i) => {
       const gone = ch.treeGone[i];
       if (t > gone + 0.6 || !inView(o.x, o.y)) return;
       if (o.kind === 'grass' && z < 30) return;
       if (o.kind === 'flower' && z < 40) return;
       items.push({ d: o.x + o.y, f: () => {
-        const [sx, sy] = S(o.x, o.y); const sp = natureSprite(o.kind, o.v); const sc = o.s * z * (o.kind === 'grass' ? 0.6 : 1);
+        const [sx, sy] = S(o.x, o.y); const sp = natureSprite(winterNow > 0.5 && o.kind === 'pine' ? 'snowpine' : o.kind, o.v); const sc = o.s * z * (o.kind === 'grass' ? 0.6 : 1);
         const fall = t > gone ? clamp((t - gone) / 0.6) : 0;
         if (fall > 0) { // tree falls over (rotation about its base) and fades
           g.save(); g.translate(sx, sy); g.rotate(fall * fall * 1.4 * (o.v > 0.5 ? 1 : -1)); g.globalAlpha = 1 - fall;
@@ -139,6 +147,8 @@ export class Scene {
       } });
     }
     this.mark('collect');
+    // road traffic
+    for (const car of this.traffic.cars(t)) { if (!inView(car.x, car.y)) continue; items.push({ d: car.x + car.y, f: () => { const [sx, sy] = S(car.x, car.y, car.era >= 5 ? 0.35 : 0); blit(g, carSprite(car.era, ch.civs[car.civ].color, car.v, car.kind), sx, sy, z * 0.9, car.dir < 0); } }); }
     // armies
     const war = this.army.frame(t);
     for (const tr of war.troops) { if (!inView(tr.x, tr.y)) continue; items.push({ d: tr.x + tr.y + 0.06, f: () => { const [sx, sy] = S(tr.x, tr.y); blit(g, soldierSprite(ch.civs[tr.civ].color, tr.era, tr.frame, tr.role, tr.v), sx, sy, z * 1.08, tr.dir < 0, tr.alpha); } }); }
@@ -182,6 +192,45 @@ export class Scene {
       g.save(); g.globalAlpha = k; g.fillStyle = gr; g.beginPath(); g.ellipse(sx, sy, r * 1.0, r * SQ, 0, 0, Math.PI); g.ellipse(sx, sy, r, r * 0.95, 0, Math.PI, 0); g.fill();
       g.strokeStyle = `rgba(150,240,255,${0.5 + 0.2 * Math.sin(t * 3)})`; g.lineWidth = 0.06 * z; g.stroke(); g.restore();
     }
+    // aircraft (above everything, with a ground shadow)
+    for (const pl of this.traffic.planes(t)) {
+      const [gx, gy] = S(pl.x, pl.y), [ax, ay] = S(pl.x, pl.y, pl.z);
+      g.fillStyle = 'rgba(10,20,30,0.18)'; g.beginPath(); g.ellipse(gx + 0.3 * z, gy, 0.6 * z, 0.12 * z, 0, 0, 7); g.fill();
+      blit(g, planeSprite(pl.era, ch.civs[pl.civ].color), ax, ay, z * 0.9, pl.dir < 0);
+    }
+    for (const e of ch.effects) {
+      const age = t - e.t; if (age < 0 || age > e.dur + 2) continue;
+      const civ = ch.civs[e.civ], [sx, sy] = S(e.x, e.y);
+      if (e.kind === 'fireworks') fx.fireworks(g, sx, sy, z, t, e.t, e.dur, Math.floor(e.t * 10));
+      if (e.kind === 'sparkle') fx.sparkle(g, sx, sy, z, t, age, e.dur, Math.floor(e.t * 10));
+      if (e.kind === 'rocket') {
+        const lift = Math.max(0, age - 1.5), hz = 0.6 * lift * lift * 1.6, fade = clamp((e.dur - age) / 1);
+        const [rx, ry] = S(e.x, e.y, hz);
+        for (let i = 0; i < 14; i++) { const ta = Math.max(0, lift - i * 0.12); const [px, py] = S(e.x, e.y, 0.6 * ta * ta * 1.6); fx.smoke(g, px, py + 0.1 * z, z * 1.4, t + i * 0.1, e.t * 10 + i, false, 0.5); }
+        if (age > 1.1) { fx.fire(g, rx, ry + 0.05 * z, z, t, 3, 0.7); }
+        g.globalAlpha = fade; blit(g, rocketSprite(civ.color), rx, ry, z * 0.9); g.globalAlpha = 1;
+        if (age < 3) { g.strokeStyle = '#7d858d'; g.lineWidth = 0.05 * z; const [bx2, by2] = S(e.x + 0.3, e.y + 0.3), [tx2, ty2] = S(e.x + 0.3, e.y + 0.3, 1.6); g.beginPath(); g.moveTo(bx2, by2); g.lineTo(tx2, ty2); g.stroke(); }
+      }
+      if (e.kind === 'ufo') {
+        const k2 = clamp(age / 1.5) * clamp((e.dur - age) / 1.5), drift = Math.sin(age * 0.7) * 0.8;
+        const [ux, uy] = S(e.x + drift, e.y - drift * 0.5, 3.2 + (1 - k2) * 4 + Math.sin(age * 2) * 0.1);
+        const [gx, gy] = S(e.x + drift, e.y - drift * 0.5);
+        const bk = clamp((age - 1.5) / 0.5) * clamp((e.dur - 1 - age) / 0.5);
+        fx.beam(g, ux, uy + 0.1 * z, gx, gy, z, bk, t);
+        for (let i = 0; i < 6 && bk > 0; i++) { const u = (age * 0.35 + i / 6) % 1; blit(g, personSprite(civ.color, 4, 'none', Math.round(ch.stat(e.civ, 'era', t)), i / 6), gx + Math.sin(i * 2 + age) * 0.4 * z, gy - (uy > gy ? 0 : (gy - uy) * u), z * 0.9, i % 2 === 0, bk * (1 - u)); }
+        g.globalAlpha = Math.min(1, k2 * 1.5); blit(g, ufoSprite(), ux, uy, z * e.size); g.globalAlpha = 1;
+        for (let i = 0; i < 8; i++) { const on = Math.floor(t * 6 + i) % 2; g.fillStyle = on ? '#ffe86b' : '#ff6b6b'; const a = i / 8 * Math.PI * 2; g.beginPath(); g.arc(ux + Math.cos(a) * 0.65 * z * e.size, uy - 0.07 * z + Math.sin(a) * 0.13 * z, 0.035 * z, 0, 7); g.fill(); }
+      }
+      if (e.kind === 'riot' && age < e.dur) {
+        const n = e.count ?? 16;
+        for (let i = 0; i < n; i++) {
+          const a = hash01(e.t, i) * Math.PI * 2, r = 0.6 + hash01(e.t, i, 1) * 2.2, jump = Math.abs(Math.sin(t * 7 + i)) * 0.08;
+          const [px, py] = S(e.x + Math.cos(a) * r + 0.6, e.y + Math.sin(a) * r + 1.2);
+          blit(g, personSprite(civ.color, 5 + (Math.floor(t * 5 + i) % 2), 'none', Math.round(ch.stat(e.civ, 'era', t)), hash01(i, 3)), px, py - jump * z, z * 1.08, i % 2 === 0);
+          if (i % 3 === 0) fx.fire(g, px + 0.12 * z, py - 0.55 * z - jump * z, z, t, i * 7, 0.18);
+        }
+      }
+    }
     // plague haze
     for (const c of ch.civs) { const sk = ch.stat(c.idx, 'sick', t); if (sk > 0.05) { const [sx, sy] = S(c.cx, c.cy); for (let i = 0; i < 5; i++) blit(g, fx.puff('rgba(140,200,80,1)'), sx + Math.sin(t * 0.5 + i * 2) * 3 * z, sy + Math.cos(t * 0.4 + i) * 1.5 * z - 0.5 * z, 2.2 * z, false, 0.16 * sk); } }
     // emotion bubbles above villagers
@@ -221,12 +270,13 @@ export class Scene {
       for (const b of alive) { if (b.type === 'farm' || b.type === 'bridge' || (b.destroyed != null && t >= b.destroyed) || t < b.t1 || !inView(b.x, b.y)) continue;
         const e = styleAt(b, t).era; if (e < 1) { if (b.type !== 'center') continue; }
         const [sx, sy] = S(b.x + b.w / 2, b.y + b.h / 2, (ZMAX[b.type]?.[Math.min(5, e)] ?? 1) * 0.45);
-        blit(g, glow, sx, sy, z * (0.5 + Math.min(1.5, (ZMAX[b.type]?.[Math.min(5, e)] ?? 1) * 0.35)) * (0.9 + 0.1 * Math.sin(t * 3 + b.id)), false, 0.45 * nk); }
+        blit(g, glow, sx, sy, z * (0.45 + Math.min(0.5, (ZMAX[b.type]?.[Math.min(5, e)] ?? 1) * 0.15)) * (0.9 + 0.1 * Math.sin(t * 3 + b.id)), false, 0.28 * nk); }
       g.restore();
     }
     // ---- 6. labels + vignette + HUD ----
     const lv = this.hud.vis('labels', t) * smooth((z - 22) / 14) * smooth((90 - z) / 30);
     if (lv > 0) for (const c of ch.civs) {
+      if (t < c.appearsAt + 2) continue;
       const e = styleAt(c.center, t).era; const [sx, sy] = S(c.cx, c.cy, (ZMAX.center[e] ?? 2) + 0.4);
       civLabel(g, sx, sy, c.name, c.color, ch.stat(c.idx, 'pop', t), Math.min(W, H) / 1080, lv);
     }

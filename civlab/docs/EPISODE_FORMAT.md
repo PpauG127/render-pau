@@ -88,6 +88,13 @@ Cada evento lleva `t` (segundo del vídeo) **o** `year`, y casi siempre `civ`. O
 | `quake` | `duration?`, `size?` | Terremoto: la cámara tiembla y se derrumban casas. |
 | `volcano` | `duration?`, `at?` | Erupción en la montaña más cercana: ceniza, lava, destrucción alrededor. |
 | `night` | `duration` | Se hace de noche (ventanas iluminadas, grillos). |
+| `revolt` | `as`, `share?` | Revolución: una parte de la ciudad (los edificios más cercanos al `start` de la civ `as`) se independiza como nueva civilización con su color, gente y tarjeta. La civ `as` se declara en `civs` con `"dormant": true` (no existe hasta la revuelta). Después se le puede declarar la guerra (guerra civil). |
+| `riot` | `duration?`, `count?`, `fires?` | Disturbios: multitud furiosa con antorchas en el centro, incendios y caída económica (sociedad sin leyes). |
+| `rocket` | — | Lanzamiento de un cohete al espacio desde la ciudad. |
+| `ufo` | `duration?`, `abduct?`, `size?` | Ovni sobre la ciudad con rayo abductor; la población baja en `abduct`. |
+| `fireworks` | `duration?` | Fuegos artificiales sobre la ciudad (mejor de noche). |
+| `winter` / `drought` | `duration?` | Invierno (nieve en el suelo, nevada, menos comida) o sequía (tierra seca, cosechas perdidas). Sin `civ` afecta a todo el mundo. |
+| `discover` | `resource?`: `gold`/`oil`/`diamonds`, `amount?`, `at?` | Descubrimiento: nueva mina con destellos, lluvia de monedas y bonanza. |
 | `bubble` | `icon`, `count?`, `duration?` | Bocadillos sobre los habitantes: `heart`, `baby`, `angry`, `sad`, `happy`, `sick`, `money`, `sword`, `question`, `exclaim`. Las crisis, bonanzas y epidemias ya los añaden solos. |
 
 ## `camera`
@@ -121,7 +128,7 @@ Estilos: `title` (grande, centrado), `chapter` (capítulo), `caption`/`subtitle`
 ```
 Elementos: `year`, `civs` (tarjetas), `compare` (barra comparativa), `toasts` (notificaciones), `labels` (cartel
 sobre cada ciudad), `territory` (fronteras), `demographics` (hombres/mujeres/niños bajo cada tarjeta). Por defecto todo
-visible salvo `compare` y `demographics`. Durante una guerra aparece solo el marcador de tropas.
+visible salvo `compare`, `chart` y `demographics`. `chart` = gráfica de líneas en directo de una estadística (`{ "show": ["chart"], "chart": "pop" }`). Durante una guerra aparece solo el marcador de tropas.
 `compare`: `pop`, `men`, `women`, `kids`, `soldiers`, `casualties`, `births`, `deaths`, `gold`, `science`, `territory`, `food`, `wood`, `stone`, `era`.
 
 ## `audio`

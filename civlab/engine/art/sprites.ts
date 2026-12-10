@@ -6,7 +6,7 @@ import { K } from './draw3d.js';
 import { C45, SQ, HZ } from '../core/proj.js';
 import { drawBuilding, drawFarm, ZMAX } from './buildings.js';
 import { drawNature, NATURE_BOUNDS } from './nature.js';
-import { drawPerson, drawBoat, PERSON_BOUNDS, BOAT_BOUNDS, type Carry } from './units.js';
+import { drawPerson, drawBoat, PERSON_BOUNDS, BOAT_BOUNDS, drawCar, CAR_BOUNDS, drawPlane, PLANE_BOUNDS, drawRocket, drawUfo, type Carry } from './units.js';
 import { drawSoldier, drawVehicle, drawWarship, drawRuin, drawBubble, SOLDIER_BOUNDS, VEHICLE_BOUNDS, WARSHIP_BOUNDS, type Role } from './military.js';
 import { BUILDINGS, type BuildingType } from '../sim/catalog.js';
 import type { NatureKind } from '../world/generate.js';
@@ -105,3 +105,8 @@ export function blit(g: Ctx, s: Sprite, sx: number, sy: number, z: number, flip 
 }
 
 export function clearSpriteCache() { cache.clear(); }
+
+export function carSprite(era: number, color: string, v: number, kind: number): Sprite { const vq = Math.floor(v * 6) / 6 + 0.05; return bake(`car:${Math.min(5, era)}:${color}:${vq}:${kind}`, CAR_BOUNDS, g => drawCar(g, Math.min(5, era), color, vq, kind), 128); }
+export function planeSprite(era: number, color: string): Sprite { return bake(`plane:${era >= 5 ? 5 : 4}:${color}`, PLANE_BOUNDS, g => drawPlane(g, era, color), 128); }
+export function rocketSprite(color: string): Sprite { return bake(`rocket:${color}`, [-0.3, -1.7, 0.3, 0.05], g => drawRocket(g, color), 160); }
+export function ufoSprite(): Sprite { return bake('ufo', [-0.9, -0.4, 0.9, 0.2], g => drawUfo(g), 160); }

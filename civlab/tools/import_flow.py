@@ -39,6 +39,12 @@ def key_magenta(rgb):
     a3 = np.maximum(alpha, 1e-3)[..., None]
     col = np.clip((img - (1 - a3) * bg) / a3, 0, 255)
     col = np.where(alpha[..., None] > 0.98, img, col)
+    # leftover magenta/purple fringe (background mixed with shadows): fade it and remove its tint
+    r, g, b = col[..., 0], col[..., 1], col[..., 2]
+    fr = np.clip((np.minimum(r, b) - g - 45) / 70, 0, 1) * (np.abs(r - b) < 110)
+    alpha = alpha * (1 - fr)
+    grey = (r + g + b)[..., None] / 3
+    col = col * (1 - fr[..., None]) + grey * fr[..., None]
     return np.concatenate([col, alpha[..., None] * 255], -1).astype(np.uint8)
 
 def main(src):

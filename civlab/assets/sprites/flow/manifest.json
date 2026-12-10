@@ -31,7 +31,7 @@
    "era": 5,
    "variant": "a",
    "w": 900,
-   "h": 735,
+   "h": 732,
    "footprint": [
     1,
     1
@@ -123,7 +123,7 @@
    "file": "civ_center_4.png",
    "era": 4,
    "variant": "a",
-   "w": 443,
+   "w": 444,
    "h": 900,
    "footprint": [
     2,

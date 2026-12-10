@@ -38,7 +38,17 @@ se colocan solas; la barra comparativa compara las dos primeras.
 Pixabay Content License, la música de `flagclash/music` es CC0) o `synth:<nombre>` (generado en `audio/synth.py`,
 sin licencia). Para usarlo en un evento concreto: `"sfx": "<nombre>"` en el evento.
 
-## Arte generado (Google Flow u otra herramienta)
+## Arte generado con Google Flow (flujo actual)
+
+1. En Flow (Nano Banana, formato 1:1) generar cada pieza fija con el estilo de los prompts existentes: objeto aislado,
+   vista isométrica desde el sureste, fondo magenta liso #FF00FF, y **las partes que deben tomar el color de la
+   civilización en rojo puro** (tejados, banderas, toldos). Empezar el prompt con una etiqueta `[CIV <tipo> <era><variante>]`.
+2. Descargar las imágenes como `civ_<tipo>_<era><variante>.jpg/png` (si Flow junta dos objetos en una imagen:
+   `civ_pair_<a>+<b>.jpg`, se separan solos).
+3. `python3 tools/import_flow.py <carpeta>` → recorta, limpia el fondo y crea `assets/sprites/flow/manifest.json`.
+   El motor elige la era más cercana disponible y la variante por edificio; si falta una pieza usa el dibujo procedural.
+
+## Arte generado (otra herramienta)
 
 El arte por defecto es procedural (coherente en luz y perspectiva, sin coste). Para sustituir cualquier pieza por
 un PNG ver `assets/sprites/README.md`: la clave `house:2` reemplaza la casa medieval de todas las civilizaciones.

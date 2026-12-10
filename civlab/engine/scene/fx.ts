@@ -208,3 +208,50 @@ export function crater(g: Ctx, sx: number, sy: number, z: number, size: number, 
   g.fillStyle = 'rgba(30,22,18,0.8)'; g.beginPath(); g.ellipse(sx, sy + 0.05 * z, 0.9 * size * z, 0.48 * size * z, 0, 0, 7); g.fill();
   g.restore();
 }
+
+/** Firework bursts over (sx, sy) — additive coloured sparks. */
+export function fireworks(g: Ctx, sx: number, sy: number, z: number, t: number, t0: number, dur: number, seed: number) {
+  const cols = ['255,90,90', '255,210,80', '90,200,255', '140,255,140', '230,120,255', '255,255,255'];
+  g.save(); g.globalCompositeOperation = 'lighter';
+  const every = 0.32;
+  for (let k = Math.floor((t - t0 - 2.2) / every); k <= Math.floor((t - t0) / every); k++) {
+    const tl = t0 + k * every; if (tl < t0 || tl > t0 + dur) continue;
+    const age = t - tl, bx = sx + (hash01(seed, k) - 0.5) * 7 * z, by = sy - (3.2 + hash01(seed, k, 1) * 2.5) * z;
+    const col = cols[Math.floor(hash01(seed, k, 2) * cols.length)];
+    if (age < 0.6) { const u = age / 0.6; g.fillStyle = `rgba(255,230,180,0.9)`; g.beginPath(); g.arc(sx + (bx - sx) * u * 0.2 + (bx - sx) * 0.8 * u, sy + (by - sy) * Math.sqrt(u), 0.05 * z, 0, 7); g.fill(); continue; }
+    const a = age - 0.6; if (a > 1.6) continue;
+    for (let i = 0; i < 28; i++) {
+      const ang = i / 28 * Math.PI * 2 + hash01(seed, k, i) * 0.2, sp = (1.4 + hash01(seed, k, i, 3) * 0.6) * z;
+      const x = bx + Math.cos(ang) * sp * a * (1 - a * 0.25), y = by + Math.sin(ang) * sp * a * (1 - a * 0.25) + 0.9 * z * a * a;
+      g.fillStyle = `rgba(${col},${Math.max(0, 1 - a / 1.6)})`; g.beginPath(); g.arc(x, y, 0.045 * z * (1 - a / 2), 0, 7); g.fill();
+    }
+    if (a < 0.2) blit(g, puff(`rgba(${col},1)`), bx, by, 1.2 * z, false, 0.6 * (1 - a / 0.2));
+  }
+  g.restore();
+}
+
+/** Golden sparkles around a point (discoveries). */
+export function sparkle(g: Ctx, sx: number, sy: number, z: number, t: number, age: number, dur: number, seed: number) {
+  const k = clamp(age / 0.4) * clamp((dur - age) / 1);
+  if (k <= 0) return;
+  g.save(); g.globalCompositeOperation = 'lighter';
+  blit(g, puff('rgba(255,215,90,1)'), sx, sy - 0.4 * z, 1.1 * z, false, 0.35 * k);
+  for (let i = 0; i < 14; i++) {
+    const ph = (t * 1.3 + hash01(seed, i)) % 1, x = sx + (hash01(seed, i, 1) - 0.5) * 1.6 * z, y = sy - (0.2 + ph * 1.4) * z, r = (1 - Math.abs(ph - 0.5) * 2) * 0.09 * z;
+    g.fillStyle = `rgba(255,240,170,${k})`; g.beginPath(); g.moveTo(x, y - r * 2); g.lineTo(x + r * 0.5, y); g.lineTo(x, y + r * 2); g.lineTo(x - r * 0.5, y); g.closePath(); g.fill();
+    g.beginPath(); g.moveTo(x - r * 2, y); g.lineTo(x, y + r * 0.5); g.lineTo(x + r * 2, y); g.lineTo(x, y - r * 0.5); g.closePath(); g.fill();
+  }
+  g.restore();
+}
+
+/** Tractor beam cone from (ux, uy) down to the ground at (gx, gy). */
+export function beam(g: Ctx, ux: number, uy: number, gx: number, gy: number, z: number, k: number, t: number) {
+  if (k <= 0) return;
+  g.save(); g.globalCompositeOperation = 'lighter';
+  const w0 = 0.35 * z, w1 = 1.4 * z;
+  const gr = g.createLinearGradient(0, uy, 0, gy); gr.addColorStop(0, `rgba(150,255,200,${0.55 * k})`); gr.addColorStop(1, `rgba(150,255,200,${0.12 * k})`);
+  g.fillStyle = gr; g.beginPath(); g.moveTo(ux - w0, uy); g.lineTo(ux + w0, uy); g.lineTo(gx + w1, gy); g.lineTo(gx - w1, gy); g.closePath(); g.fill();
+  g.fillStyle = `rgba(180,255,220,${0.25 * k})`; g.beginPath(); g.ellipse(gx, gy, w1, w1 * 0.5, 0, 0, 7); g.fill();
+  for (let i = 0; i < 6; i++) { const u = (t * 0.8 + i / 6) % 1; g.strokeStyle = `rgba(220,255,240,${0.35 * k * (1 - u)})`; g.lineWidth = 0.03 * z; g.beginPath(); g.ellipse(ux + (gx - ux) * (1 - u), uy + (gy - uy) * (1 - u), w0 + (w1 - w0) * (1 - u), (w0 + (w1 - w0) * (1 - u)) * 0.45, 0, 0, 7); g.stroke(); }
+  g.restore();
+}

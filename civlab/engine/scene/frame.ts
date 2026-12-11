@@ -24,7 +24,7 @@ import { ageOf } from '../sim/ages.js';
 import { animalSprite, monsterSprite } from '../art/sprites.js';
 import * as fx from './fx.js';
 import { buildingSprite, natureSprite, personSprite, boatSprite, farmSprite, blit, level, type Sprite } from '../art/sprites.js';
-import { clamp, easeOut, smooth, mix } from '../core/math.js';
+import { easeIn, clamp, easeOut, smooth, mix } from '../core/math.js';
 import { hash01 } from '../core/rng.js';
 import { ZMAX } from '../art/buildings.js';
 
@@ -442,6 +442,35 @@ export class Scene {
       const e = styleAt(c.center, t).era; const [sx, sy] = S(c.cx, c.cy, (ZMAX.center[e] ?? 2) + 0.4);
       const rl = ch.rulers?.[c.idx]?.find(r => t >= r.t0 && t < r.t1);
       civLabel(g, sx, sy, c.name, c.color, ch.stat(c.idx, 'pop', t), Math.min(W, H) / 1080, lv, rl ? `${rl.title} ${rl.name}` : undefined);
+    }
+    // sky threats are drawn over night / age tints so they stay bright
+    for (const e of ch.effects) { if (e.kind !== 'skythreat') continue; const age = t - e.t; if (age < 0) continue;
+      if (age < e.dur + 2.5) {
+        // anchored to the screen (top right → closer) so it is always in shot
+        const u = clamp(age / e.dur), qx = OX + W * (0.24 + 0.14 * u), qy = H * (0.1 + 0.16 * u), r = Math.min(W, H) * (0.04 + 0.07 * u * u) * e.size;
+        if (age < e.dur) {
+          // danger glow over the screen
+          g.save(); g.globalAlpha = 0.25 * u; g.globalCompositeOperation = 'multiply'; g.fillStyle = '#ff5a3a'; g.fillRect(OX, 0, W, H); g.restore();
+          // fiery tail + rock
+          const tl = g.createLinearGradient(qx, qy, qx - r * 5, qy - r * 4.5); tl.addColorStop(0, 'rgba(255,200,90,0.9)'); tl.addColorStop(1, 'rgba(255,80,20,0)');
+          g.fillStyle = tl; g.beginPath(); g.moveTo(qx + r * 0.75, qy - r * 0.6); g.lineTo(qx - r * 5.2, qy - r * 4.8); g.lineTo(qx - r * 0.6, qy + r * 0.75); g.closePath(); g.fill();
+          const gl = g.createRadialGradient(qx, qy, r * 0.5, qx, qy, r * 2.2); gl.addColorStop(0, 'rgba(255,150,60,0.6)'); gl.addColorStop(1, 'rgba(255,60,20,0)'); g.fillStyle = gl; g.beginPath(); g.arc(qx, qy, r * 2.2, 0, 7); g.fill();
+          g.fillStyle = '#7a4a34'; g.beginPath(); for (let i = 0; i < 11; i++) { const a2 = i / 11 * Math.PI * 2, rr2 = r * (0.85 + 0.15 * hash01(i, 5)); g.lineTo(qx + Math.cos(a2) * rr2, qy + Math.sin(a2) * rr2); } g.closePath(); g.fill();
+          g.strokeStyle = 'rgba(255,150,60,0.9)'; g.lineWidth = r * 0.12; g.beginPath(); g.arc(qx, qy, r * 0.95, Math.PI * 0.9, Math.PI * 1.6); g.stroke();
+          g.fillStyle = 'rgba(30,20,20,0.35)'; for (const [cx2, cy2, cr] of [[0.3, -0.2, 0.22], [-0.35, -0.3, 0.15], [0.1, 0.35, 0.12]]) { g.beginPath(); g.arc(qx + cx2 * r, qy + cy2 * r, cr * r, 0, 7); g.fill(); }
+          // rocket climbing towards it
+          const L0 = e.count ?? e.dur - 1.6;
+          if (age >= L0) {
+            const v = easeIn(clamp((age - L0) / (e.dur - L0))), [bx2, by2] = S(e.x, e.y), rx = bx2 + (qx - bx2) * v, ry = by2 + (qy - by2) * v;
+            const RS = Math.max(0.3 * z, r * 0.35); for (let i = 1; i < 18; i++) { const w2 = Math.max(0, v - i * 0.022); const px = bx2 + (qx - bx2) * w2, py = by2 + (qy - by2) * w2; g.fillStyle = `rgba(235,235,240,${0.55 - i * 0.028})`; g.beginPath(); g.arc(px, py, RS * (0.3 + i * 0.05), 0, 7); g.fill(); }
+            g.fillStyle = '#ffffff'; g.beginPath(); g.ellipse(rx, ry, RS * 0.35, RS * 0.9, Math.atan2(qx - bx2, -(qy - by2)), 0, 7); g.fill();
+            g.fillStyle = '#ffb347'; g.beginPath(); g.arc(rx - (qx - bx2) * 0.03, ry - (qy - by2) * 0.03, RS * 0.45, 0, 7); g.fill();
+          }
+        } else {
+          fx.explosion(g, qx, qy, r / 0.5, age - e.dur, 3, 2.5);
+          if (age - e.dur < 0.4) { g.save(); g.globalAlpha = 1 - (age - e.dur) / 0.4; g.fillStyle = '#fff6dc'; g.fillRect(OX, 0, W, H); g.restore(); }
+        }
+      }
     }
     g.drawImage(this.vignette, OX, 0, W, H);
     void split;

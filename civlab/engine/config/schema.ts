@@ -68,6 +68,8 @@ export type EventCfg = EventBase & (
   | { type: 'age'; kind: 'hope' | 'shadows' | 'frost' | 'embers' | 'fury' | 'marvels' | 'sun' | 'rain' | 'bloodmoon'; duration?: number }
   /** A magic biome spreads over an area (terrain colour + its own trees): crystal, candy, corrupted, mushroom, swamp. */
   | { type: 'biome'; kind: 'crystal' | 'candy' | 'corrupted' | 'mushroom' | 'swamp'; at: { x: number; y: number }; radius?: number }
+  /** A giant meteor approaches over `hitAfter` s; a rocket (launched at `launchAfter`) destroys it in the sky + fireworks. */
+  | { type: 'skythreat'; hitAfter?: number; launchAfter?: number; size?: number; fireworks?: number; saved?: string }
   /** Reshape the land: raise an island/mountain or sink land into the sea (renderer swaps the terrain). */
   | { type: 'terraform'; kind: 'island' | 'mountain' | 'sink'; at: { x: number; y: number }; radius?: number; height?: number }
   | { type: 'campaign'; with: string; maxPhases?: number; duration?: number }

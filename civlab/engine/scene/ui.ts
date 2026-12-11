@@ -111,7 +111,7 @@ export class Hud {
         g.restore();
       }
     }
-    const cur = (this.ch.ages ?? []).filter(a => t >= a.t0 + 4 && t < a.t1).pop();
+    const cur = this.vis('toasts', t) > 0.5 ? (this.ch.ages ?? []).filter(a => t >= a.t0 + 4 && t < a.t1).pop() : undefined;
     if (cur) { const name = ageOf(cur.kind).name.toUpperCase(); g.font = `${18 * s}px ${FONT_UI}`; const w = g.measureText(name).width + 36 * s; rr(g, W / 2 - w / 2, H - 60 * s, w, 34 * s, 17 * s, 'rgba(12,18,34,0.78)', 'rgba(255,224,122,0.6)', 1.5 * s); text(g, name, W / 2, H - 43 * s, 18 * s, FONT_UI, '#ffe07a', 'center'); }
   }
 

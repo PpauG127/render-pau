@@ -37,7 +37,7 @@ export const civAt = (b: Building, t: number) => {
   if (!b.owners) return b.civ; let c = b.owners[0].civ; for (const o of b.owners) if (o.t <= t) c = o.civ; return c;
 };
 export interface Wall { civ: number; t0: number; t1: number; cx: number; cy: number; r: number; destroyed?: number }
-export interface Effect { kind: 'meteor' | 'volcano' | 'quake' | 'explosion' | 'rocket' | 'ufo' | 'fireworks' | 'riot' | 'sparkle' | 'tornado' | 'lightning' | 'nuke' | 'lava' | 'blackhole' | 'bless' | 'curse' | 'vanish' | 'zombies' | 'acid' | 'terraform' | 'monster'; t: number; dur: number; x: number; y: number; civ: number; size: number; count?: number;
+export interface Effect { kind: 'meteor' | 'volcano' | 'quake' | 'explosion' | 'rocket' | 'ufo' | 'fireworks' | 'riot' | 'sparkle' | 'tornado' | 'lightning' | 'nuke' | 'lava' | 'blackhole' | 'bless' | 'curse' | 'vanish' | 'zombies' | 'acid' | 'terraform' | 'monster' | 'skythreat'; t: number; dur: number; x: number; y: number; civ: number; size: number; count?: number;
   /** tornado path (tile coords, evenly spaced over dur) / lava tiles [x, y, tReach] */
   path?: [number, number][]; tiles?: [number, number, number][]; color?: string }
 export interface Bubble { civ: number; t0: number; t1: number; icon: string; count: number }
@@ -657,6 +657,16 @@ export function simulate(ep: Episode, world: World): Chronicle {
           } });
           break;
         }
+        case 'skythreat': {
+          // a giant meteor approaches; the town launches a rocket and blows it up in the sky
+          const d = e as any, hit = d.hitAfter ?? 20, launch = d.launchAfter ?? hit - 1.6, C0 = civs[c];
+          effects.push({ kind: 'skythreat', t, dur: hit, x: C0.cx, y: C0.cy, civ: c, size: d.size ?? 1, count: launch });
+          effects.push({ kind: 'fireworks', t: t + hit + 0.4, dur: d.fireworks ?? 7, x: C0.cx, y: C0.cy, civ: c, size: 1.4 });
+          shakes.push({ t: t + hit, amp: 0.9, dur: 1.2 });
+          if (d.toast !== false) say(c, 'disaster', d.toast ?? `A giant meteor is heading for ${name}!`);
+          log.push({ t: t + hit, kind: 'victory', civ: c, text: d.saved ?? `${name} destroyed the meteor!` });
+          break;
+        }
         case 'biome': {
           const d = e as any, nm: Record<string, string> = { crystal: 'A crystal forest grows', candy: 'A candy land appears', corrupted: 'A dark corruption spreads', mushroom: 'Giant mushrooms sprout', swamp: 'A swamp swallows the land' };
           if (d.toast !== false) log.push({ t, kind: d.kind === 'corrupted' ? 'disaster' : 'discover', civ: c, text: d.toast ?? `${nm[d.kind] ?? 'The land changes'} near ${name}`, x: d.at?.x, y: d.at?.y });
@@ -670,7 +680,7 @@ export function simulate(ep: Episode, world: World): Chronicle {
           if (d.kind === 'frost') { seasons.push({ t0: t, t1: t + dur, kind: 'winter', civ: -1 }); weather.push({ t0: t, t1: t + dur, kind: 'snow' }); }
           if (d.kind === 'rain') weather.push({ t0: t, t1: t + dur, kind: 'rain' });
           if (d.kind === 'fury') for (let k = 0; k < 4; k++) later.push({ t: t + dur * (0.15 + k * 0.2), f: () => { const cs = civs.map((_, j) => j).filter(j => !st[j].dormant && st[j].pop > 5); if (cs.length) { const j = cs[Math.floor(hash01(t, k) * cs.length)]; destroyNear(j, civs[j].cx + (hash01(t, k, 2) - 0.5) * 4, civs[j].cy + (hash01(t, k, 3) - 0.5) * 4, 1.5, t + dur * (0.15 + k * 0.2), 2, true); } } });
-          log.push({ t, kind: 'age', civ: c, text: A.name, sub: A.desc, value: dur });
+          if (d.toast !== false) log.push({ t, kind: 'age', civ: c, text: A.name, sub: A.desc, value: dur });
           break;
         }
         case 'night': night.push({ t0: t, t1: t + ((e as any).duration ?? 10) }); break;

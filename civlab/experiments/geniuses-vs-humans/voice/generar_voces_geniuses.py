@@ -157,7 +157,14 @@ if s_.status_code == 200:
     j = s_.json(); print("Plan: %s | caracteres usados %s de %s" % (j.get("tier"), j.get("character_count"), j.get("character_limit")))
 voices = json.load(open(VJ)) if os.path.exists(VJ) else {}
 if "narrator" not in voices:
-    print("Creando la voz del narrador..."); voices["narrator"] = design(); json.dump(voices, open(VJ, "w"), indent=1)
+    # reuse the channel narrator if it was already created (same voice in every video)
+    r = get("/voices")
+    if r.status_code == 200:
+        for v in r.json().get("voices", []):
+            if v.get("name") == "Civilization Lab - Narrator": voices["narrator"] = v["voice_id"]; print("Usando la voz del narrador que ya existe"); break
+if "narrator" not in voices:
+    print("Creando la voz del narrador..."); voices["narrator"] = design()
+json.dump(voices, open(VJ, "w"), indent=1)
 print("Voz lista:", voices["narrator"])
 
 for n, who, text in LINES:

@@ -1,0 +1,420 @@
+{
+ "id": "iq-1000-town",
+ "title": "In This Town, Everyone Has 1,000 IQ",
+ "seed": 31,
+ "fps": 30,
+ "resolution": "hd",
+ "duration": 57,
+ "mode": "director",
+ "world": {
+  "width": 64,
+  "height": 52,
+  "islands": [
+   {
+    "x": 32,
+    "y": 26,
+    "r": 17,
+    "sx": 1.0,
+    "sy": 1.15
+   }
+  ],
+  "temperature": 0.55,
+  "moisture": 0.5,
+  "forest": 0.8,
+  "mountains": 0.5,
+  "rivers": 1
+ },
+ "sim": {
+  "buildSeconds": 0.45,
+  "maxVisibleVillagers": 110,
+  "animals": 1
+ },
+ "civs": [
+  {
+   "id": "iq",
+   "name": "Genius Town",
+   "race": "human",
+   "color": "#2f86e0",
+   "start": {
+    "x": 30,
+    "y": 26
+   },
+   "population": 40,
+   "era": 5
+  }
+ ],
+ "time": [
+  {
+   "t": 0,
+   "year": 2030
+  },
+  {
+   "t": 57,
+   "year": 2031
+  }
+ ],
+ "events": [
+  {
+   "t": 3.8,
+   "type": "population",
+   "civ": "iq",
+   "target": 3000,
+   "over": 3.6
+  },
+  {
+   "t": 4.0,
+   "type": "build",
+   "civ": "iq",
+   "building": "house",
+   "count": 22,
+   "toast": false
+  },
+  {
+   "t": 4.4,
+   "type": "build",
+   "civ": "iq",
+   "building": "tower",
+   "count": 3,
+   "toast": false
+  },
+  {
+   "t": 10.6,
+   "type": "bless",
+   "civ": "iq",
+   "duration": 2.6,
+   "toast": false
+  },
+  {
+   "t": 13.6,
+   "type": "rocket",
+   "civ": "iq"
+  },
+  {
+   "t": 18.3,
+   "type": "age",
+   "kind": "bloodmoon",
+   "duration": 28,
+   "toast": false
+  },
+  {
+   "t": 20.6,
+   "type": "skythreat",
+   "civ": "iq",
+   "hitAfter": 23.0,
+   "launchAfter": 20.4,
+   "size": 1.3,
+   "toast": false,
+   "saved": "Meteor destroyed!"
+  },
+  {
+   "t": 29.2,
+   "type": "bubble",
+   "civ": "iq",
+   "icon": "exclaim",
+   "duration": 3.5,
+   "count": 10
+  },
+  {
+   "t": 32.6,
+   "type": "build",
+   "civ": "iq",
+   "building": "workshop",
+   "count": 3,
+   "toast": false
+  },
+  {
+   "t": 44.0,
+   "type": "fireworks",
+   "civ": "iq",
+   "duration": 10
+  },
+  {
+   "t": 44.2,
+   "type": "bubble",
+   "civ": "iq",
+   "icon": "happy",
+   "duration": 10,
+   "count": 14
+  }
+ ],
+ "camera": [
+  {
+   "t": 0,
+   "target": "civ:iq",
+   "view": 5.5
+  },
+  {
+   "t": 3.8,
+   "target": "civ:iq",
+   "view": 11
+  },
+  {
+   "t": 7.6,
+   "target": "civ:iq",
+   "view": 7,
+   "cut": true
+  },
+  {
+   "t": 10.4,
+   "target": "villager:iq:3",
+   "view": 4.5,
+   "cut": true
+  },
+  {
+   "t": 13.0,
+   "target": "civ:iq",
+   "view": 9,
+   "cut": true
+  },
+  {
+   "t": 16.2,
+   "target": "civ:iq",
+   "view": 13
+  },
+  {
+   "t": 18.3,
+   "target": "civ:iq",
+   "view": 15
+  },
+  {
+   "t": 20.6,
+   "target": "civ:iq",
+   "view": 17
+  },
+  {
+   "t": 27.0,
+   "target": "villager:iq:5",
+   "view": 4.5,
+   "cut": true
+  },
+  {
+   "t": 29.0,
+   "target": "civ:iq",
+   "view": 6,
+   "cut": true
+  },
+  {
+   "t": 32.5,
+   "target": "civ:iq",
+   "view": 8,
+   "cut": true
+  },
+  {
+   "t": 39.8,
+   "target": "civ:iq",
+   "view": 17,
+   "cut": true
+  },
+  {
+   "t": 43.6,
+   "target": "civ:iq",
+   "view": 18
+  },
+  {
+   "t": 49.5,
+   "target": "civ:iq",
+   "view": 9,
+   "cut": true
+  },
+  {
+   "t": 57,
+   "target": "civ:iq",
+   "view": 6
+  }
+ ],
+ "ui": [
+  {
+   "t": 0,
+   "hide": [
+    "civs",
+    "year",
+    "toasts",
+    "labels",
+    "territory"
+   ]
+  }
+ ],
+ "texts": [
+  {
+   "t": 0.2,
+   "d": 3.8,
+   "text": "IQ 1,000 TOWN",
+   "style": "title"
+  },
+  {
+   "t": 0.2,
+   "d": 1.95,
+   "text": "In this town, everyone has",
+   "style": "caption"
+  },
+  {
+   "t": 2.2,
+   "d": 1.95,
+   "text": "an IQ of one thousand.",
+   "style": "caption"
+  },
+  {
+   "t": 4.2,
+   "d": 1.75,
+   "text": "They built the entire",
+   "style": "caption"
+  },
+  {
+   "t": 6.0,
+   "d": 1.75,
+   "text": "city in a single weekend.",
+   "style": "caption"
+  },
+  {
+   "t": 7.8,
+   "d": 2.75,
+   "text": "Traffic jams? Solved. With flying cars.",
+   "style": "caption"
+  },
+  {
+   "t": 10.6,
+   "d": 2.55,
+   "text": "Every disease? Cured before breakfast.",
+   "style": "caption"
+  },
+  {
+   "t": 13.2,
+   "d": 1.55,
+   "text": "Even the kids do",
+   "style": "caption"
+  },
+  {
+   "t": 14.8,
+   "d": 1.55,
+   "text": "rocket science for fun.",
+   "style": "caption"
+  },
+  {
+   "t": 16.4,
+   "d": 1.95,
+   "text": "Life was perfect...",
+   "style": "caption"
+  },
+  {
+   "t": 18.4,
+   "d": 2.35,
+   "text": "until the sky turned red.",
+   "style": "caption"
+  },
+  {
+   "t": 20.8,
+   "d": 2.05,
+   "text": "A meteor the size of",
+   "style": "caption"
+  },
+  {
+   "t": 22.9,
+   "d": 2.05,
+   "text": "a mountain, heading straight for them.",
+   "style": "caption"
+  },
+  {
+   "t": 25.0,
+   "d": 2.15,
+   "text": "Ninety seconds to impact.",
+   "style": "caption"
+  },
+  {
+   "t": 27.2,
+   "d": 1.95,
+   "text": "Normal people would panic.",
+   "style": "caption"
+  },
+  {
+   "t": 29.2,
+   "d": 1.65,
+   "text": "They held a meeting...",
+   "style": "caption"
+  },
+  {
+   "t": 30.9,
+   "d": 1.65,
+   "text": "that lasted four seconds.",
+   "style": "caption"
+  },
+  {
+   "t": 32.6,
+   "d": 2.35,
+   "text": "Then everyone grabbed a screwdriver.",
+   "style": "caption"
+  },
+  {
+   "t": 35.0,
+   "d": 2.45,
+   "text": "In one minute, they built a",
+   "style": "caption"
+  },
+  {
+   "t": 37.5,
+   "d": 2.45,
+   "text": "rocket out of microwaves and garden hoses.",
+   "style": "caption"
+  },
+  {
+   "t": 40.0,
+   "d": 3.55,
+   "text": "Three... two... one...",
+   "style": "caption"
+  },
+  {
+   "t": 43.6,
+   "d": 1.55,
+   "text": "Direct hit!",
+   "style": "caption"
+  },
+  {
+   "t": 45.2,
+   "d": 2.25,
+   "text": "The meteor turned into the",
+   "style": "caption"
+  },
+  {
+   "t": 47.5,
+   "d": 2.25,
+   "text": "biggest fireworks show in history.",
+   "style": "caption"
+  },
+  {
+   "t": 49.8,
+   "d": 3.3,
+   "text": "Now they're working on the hardest problem of",
+   "style": "caption"
+  },
+  {
+   "t": 53.15,
+   "d": 3.3,
+   "text": "all: getting their kids to clean their rooms.",
+   "style": "caption"
+  }
+ ],
+ "audio": {
+  "musicVolume": 0.3,
+  "musicPlan": [
+   {
+    "t": 0,
+    "track": "synth:music_future",
+    "vol": 0.9
+   },
+   {
+    "t": 18.2,
+    "track": "synth:music_tension",
+    "vol": 1.0
+   },
+   {
+    "t": 39.6,
+    "track": null
+   },
+   {
+    "t": 43.5,
+    "track": "flagclash/music/legend_will_rise.ogg",
+    "vol": 1.0
+   }
+  ],
+  "narrationClips": []
+ }
+}

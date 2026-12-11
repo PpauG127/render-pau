@@ -17,6 +17,6 @@ export const AGES: Record<AgeId, AgeDef> = {
   marvels: { name: 'Age of Marvels', desc: 'Genius sparks everywhere', tint: ['#c9a7ff', 0.12], particles: 'sparkle', mods: { science: 2.2, growth: 1.1 } },
   sun: { name: 'Golden Sun', desc: 'Warm years and endless harvests', tint: ['#ffcf6a', 0.16], mods: { food: 1.4, growth: 1.2 } },
   rain: { name: 'Age of Rain', desc: 'It never stops raining', tint: ['#5a7a9a', 0.22], particles: 'rain', mods: { food: 1.1, growth: 0.9, mortality: 1.1 } },
-  bloodmoon: { name: 'Blood Moon', desc: 'A red moon drives everyone to madness', tint: ['#5a0f18', 0.4], night: true, particles: 'ember', mods: { aggression: 2.2, mortality: 1.2 } },
+  bloodmoon: { name: 'Blood Moon', desc: 'A red moon drives everyone to madness', tint: ['#5a0f18', 0.3], night: true, particles: 'ember', mods: { aggression: 2.2, mortality: 1.2 } },
 };
 export const ageOf = (id?: string) => AGES[(id as AgeId) ?? 'hope'] ?? AGES.hope;

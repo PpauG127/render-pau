@@ -151,3 +151,28 @@ visible salvo `compare`, `chart` y `demographics`. `chart` = gráfica de líneas
 - `island-war/short.json` — tres guerras a lo largo de las eras (canoas y garrotes; caballeros, murallas y galeones; tanques por el puente y conquista).
 - `no-women-island/short.json` — isla superpoblada solo de hombres frente a una pequeña isla mixta (demografía, ciudad fantasma).
 - `_feature-test/`, `_sim-sandbox/` — pruebas (las carpetas que empiezan por `_` no se renderizan solas en GitHub).
+
+## Head-to-head experiments (example: `geniuses-vs-humans`)
+
+Mode `simulation`: the outcome comes from the rules; nothing is scripted except the final `campaign` start.
+
+| Field | What it does |
+|---|---|
+| `world.mirror: true` | the right half of the map mirrors the left one (fair, equivalent territories) |
+| `barrier: {x0,y0,x1,y1,untilYear}` | energy wall between the civs; nobody builds across it; it collapses (FX + shake + `barrier` log) at `untilYear` |
+| `sim.popScale` | people per house/farm multiplier (lets 1,000+ people live in the Stone Age) |
+| `sim.randomRate` | random events per civ per 10 years (plague, fire, meteor, quake, famine, baby boom, lab accident, rebellion, crisis, rare material, golden age) |
+| civ `empty: true`, `emptyAt` | starts with nothing; the first shelter is built at `emptyAt` |
+| civ `techPath` | tech tree from `engine/sim/techs.ts` (`genius`, `human`); techs need science + ore/stone/special materials; era follows the number of techs |
+| civ `maxEra` | era cap for that path (humans stop at Modern) |
+| civ `founders: [{name, sex, diesYear}]` | named villagers (slots 0..n); markers `villager:<civ>:<n>`; `founderDeath` log |
+| traits `science`, `growth`, `longevity`, `military`, `industry` | multipliers |
+| event `{type:'campaign', civ, with, duration}` | total war resolved by Lanchester rules: chained battles, reinforcements, robots converted, front advances, capital captured |
+| `hud: {mode:'versus'}` | side stat panels, year + barrier countdown, discovery cards, decade stamps + reports, war panel, final results (`ui show final`) |
+| `camera2` + `ui show split` | split screen: left = `camera`, right = `camera2` |
+| text style `number` | big number + caption at `x`,`y` (0..1 of the screen): `"2|GENIUSES"` |
+| `audio.musicPlan: [{t, track, vol}]` | music sections with crossfades (`synth:music_mystery`, `synth:music_future`, `synth:music_tension`, or a repo file; `null` = silence) |
+| `audio.narrationClips` | one clip per line, written by `tools/place_narration.py` |
+
+Narration workflow: write `narration.json` → `python tools/build_voice_script.py experiments/<slug>` →
+the user runs `voice/GENERAR_VOCES_*.bat` (ElevenLabs, their key) → `python tools/place_narration.py experiments/<slug> <clips folder>`.

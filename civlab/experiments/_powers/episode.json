@@ -1,0 +1,219 @@
+{
+ "id": "_powers",
+ "title": "God powers test",
+ "seed": 9,
+ "fps": 30,
+ "resolution": "hd",
+ "duration": 130,
+ "mode": "director",
+ "world": {
+  "width": 96,
+  "height": 64,
+  "islands": [
+   {
+    "x": 40,
+    "y": 32,
+    "r": 22,
+    "sx": 1.2,
+    "sy": 1.0
+   }
+  ],
+  "temperature": 0.55,
+  "moisture": 0.55,
+  "forest": 1,
+  "mountains": 0.5,
+  "rivers": 1
+ },
+ "civs": [
+  {
+   "id": "a",
+   "name": "Kingdom of Edric",
+   "race": "human",
+   "color": "#3f7fe0",
+   "start": {
+    "x": 34,
+    "y": 30
+   },
+   "population": 900,
+   "era": 2
+  },
+  {
+   "id": "b",
+   "name": "Grozug Horde",
+   "race": "orc",
+   "color": "#d04a32",
+   "start": {
+    "x": 50,
+    "y": 36
+   },
+   "population": 600,
+   "era": 1
+  }
+ ],
+ "time": [
+  {
+   "t": 0,
+   "year": 0
+  },
+  {
+   "t": 130,
+   "year": 130
+  }
+ ],
+ "events": [
+  {
+   "t": 6,
+   "type": "tornado",
+   "civ": "a",
+   "duration": 9
+  },
+  {
+   "t": 18,
+   "type": "storm",
+   "civ": "b",
+   "duration": 8
+  },
+  {
+   "t": 28,
+   "type": "acidrain",
+   "civ": "a",
+   "duration": 9
+  },
+  {
+   "t": 40,
+   "type": "lava",
+   "civ": "b",
+   "duration": 12,
+   "count": 110
+  },
+  {
+   "t": 56,
+   "type": "zombies",
+   "civ": "a",
+   "duration": 14
+  },
+  {
+   "t": 72,
+   "type": "bless",
+   "civ": "b",
+   "duration": 9
+  },
+  {
+   "t": 76,
+   "type": "curse",
+   "civ": "a",
+   "duration": 9
+  },
+  {
+   "t": 88,
+   "type": "blackhole",
+   "civ": "b",
+   "duration": 8
+  },
+  {
+   "t": 98,
+   "type": "terraform",
+   "kind": "island",
+   "civ": "a",
+   "at": {
+    "x": 76,
+    "y": 20
+   },
+   "radius": 10
+  },
+  {
+   "t": 104,
+   "type": "terraform",
+   "kind": "mountain",
+   "civ": "a",
+   "at": {
+    "x": 26,
+    "y": 40
+   },
+   "radius": 5
+  },
+  {
+   "t": 110,
+   "type": "vanish",
+   "civ": "a",
+   "share": 0.5
+  },
+  {
+   "t": 116,
+   "type": "nuke",
+   "civ": "b",
+   "radius": 7
+  }
+ ],
+ "camera": [
+  {
+   "t": 0,
+   "target": "civ:a",
+   "view": 10
+  },
+  {
+   "t": 17,
+   "target": "civ:b",
+   "view": 9,
+   "cut": true
+  },
+  {
+   "t": 27,
+   "target": "civ:a",
+   "view": 10,
+   "cut": true
+  },
+  {
+   "t": 39,
+   "target": "civ:b",
+   "view": 11,
+   "cut": true
+  },
+  {
+   "t": 55,
+   "target": "civ:a",
+   "view": 5,
+   "cut": true
+  },
+  {
+   "t": 71,
+   "target": "between:a:b",
+   "view": 14,
+   "cut": true
+  },
+  {
+   "t": 87,
+   "target": "civ:b",
+   "view": 10,
+   "cut": true
+  },
+  {
+   "t": 97,
+   "target": "",
+   "x": 70,
+   "y": 24,
+   "view": 22,
+   "cut": true
+  },
+  {
+   "t": 103,
+   "target": "",
+   "x": 26,
+   "y": 40,
+   "view": 12,
+   "cut": true
+  },
+  {
+   "t": 109,
+   "target": "between:a:b",
+   "view": 16,
+   "cut": true
+  },
+  {
+   "t": 115,
+   "target": "civ:b",
+   "view": 20,
+   "cut": true
+  }
+ ]
+}

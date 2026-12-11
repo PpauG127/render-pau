@@ -29,6 +29,8 @@ export interface WorldCfg {
   forest?: number; mountains?: number; fertility?: number;
   /** Rivers to carve (count, from mountains to sea). */
   rivers?: number;
+  /** Magic biome regions from the start: [{kind, x, y, r}]. */
+  magic?: { kind: 'crystal' | 'candy' | 'corrupted' | 'mushroom' | 'swamp'; x: number; y: number; r: number }[];
   /** Mirror the left half onto the right half (perfectly equivalent territories). */
   mirror?: boolean;
 }
@@ -56,6 +58,18 @@ export type EventCfg = EventBase & (
   | { type: 'demographics'; men?: number; women?: number; kids?: number } // set exact cohorts
   | { type: 'war'; with: string; duration?: number; winner?: string; conquer?: boolean; army?: number; enemyArmy?: number; draft?: number; travel?: number }
   /** Total war resolved by the rules (chained battles, reinforcements, front line, capital capture). */
+  /** God powers (all accept civ = target, optional at {x,y}, toast). */
+  | { type: 'tornado' | 'lightning' | 'storm' | 'acidrain' | 'lava' | 'nuke' | 'blackhole' | 'bless' | 'curse' | 'vanish' | 'zombies'; at?: { x: number; y: number }; duration?: number; count?: number; radius?: number; severity?: number; share?: number; all?: boolean; size?: number }
+  /** Monsters attack a town; the town fights back (outcome from its strength unless forced). */
+  | { type: 'monster'; kind: 'dragon' | 'crab' | 'serpent'; duration?: number; outcome?: 'slain' | 'escapes'; size?: number }
+  /** A band of raiders attacks the town (real battle). */
+  | { type: 'bandits'; count?: number; duration?: number }
+  /** A world age: changes the look and the rules of the whole world for a while. */
+  | { type: 'age'; kind: 'hope' | 'shadows' | 'frost' | 'embers' | 'fury' | 'marvels' | 'sun' | 'rain' | 'bloodmoon'; duration?: number }
+  /** A magic biome spreads over an area (terrain colour + its own trees): crystal, candy, corrupted, mushroom, swamp. */
+  | { type: 'biome'; kind: 'crystal' | 'candy' | 'corrupted' | 'mushroom' | 'swamp'; at: { x: number; y: number }; radius?: number }
+  /** Reshape the land: raise an island/mountain or sink land into the sea (renderer swaps the terrain). */
+  | { type: 'terraform'; kind: 'island' | 'mountain' | 'sink'; at: { x: number; y: number }; radius?: number; height?: number }
   | { type: 'campaign'; with: string; maxPhases?: number; duration?: number }
   | { type: 'peace'; with: string }
   | { type: 'conquer'; with: string }                                  // instant takeover of a civ
@@ -146,6 +160,9 @@ export interface Episode {
 }
 
 /** Fill defaults + light validation with readable errors. */
+import { raceOf, raceName } from '../sim/races.js';
+import { shade } from '../core/math.js';
+
 export function normalize(ep: Episode): Episode {
   const err = (m: string) => { throw new Error(`episode "${ep.id ?? '?'}": ${m}`); };
   if (!ep.world) err('missing "world"');
@@ -158,6 +175,23 @@ export function normalize(ep: Episode): Episode {
   ep.sim.randomEvents ??= ep.mode === 'simulation';
   ep.sim.maxVisibleVillagers ??= 90;
   ep.sim.buildSeconds ??= 2.4;
+  // races: multiply race traits into the civ's traits (once)
+  for (const c of ep.civs as any[]) {
+    if (c.race && !c._race) { c._race = true; const R = raceOf(c.race); c.traits ??= {}; for (const [k, v] of Object.entries(R.traits)) c.traits[k] = (c.traits[k] ?? 1) * v; }
+  }
+  // kingdoms: every civ gets a dormant splinter kingdom that can break away when a ruler dies
+  if ((ep.sim as any).diplomacy) {
+    const base = ep.civs.filter((c: any) => !c.dormant && !c._splinter);
+    for (const [i, c] of base.entries()) {
+      if (ep.civs.some((d: any) => d._of === c.id)) continue;
+      const R = raceOf((c as any).race), nm = raceName(R, ep.seed * 0.0137 + i * 0.31, i * 0.17 + 0.05, i * 0.23 + 0.11);
+      const kn = R.kingdom[(i + 1) % R.kingdom.length].replace('{n}', nm);
+      ep.civs.push({ ...c, id: c.id + '~', name: kn, color: ['#8e5bd6', '#e0a03a', '#2fb3c9', '#d65b9e', '#9bbf3a', '#e86a4a', '#5a7be0'][(i + ep.civs.length) % 7], population: 0, dormant: true, _splinter: true, _of: c.id, _race: true, founders: undefined } as any);
+    }
+  }
+  // bandits: a hidden civ that only appears during raids
+  if (ep.events?.some((e: any) => e.type === 'bandits') && !ep.civs.some(c => c.id === 'bandits'))
+    ep.civs.push({ id: 'bandits', name: 'Bandits', color: '#4b4038', race: 'human', population: 0, dormant: true, start: ep.civs[0].start, _bandit: true, _race: true } as any);
   const ids = new Set<string>();
   for (const c of ep.civs) {
     if (ids.has(c.id)) err(`duplicate civ id "${c.id}"`); ids.add(c.id);

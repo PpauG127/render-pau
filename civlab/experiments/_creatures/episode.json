@@ -1,0 +1,124 @@
+{
+ "id": "_creatures",
+ "title": "God powers test",
+ "seed": 9,
+ "fps": 30,
+ "resolution": "hd",
+ "duration": 80,
+ "mode": "director",
+ "world": {
+  "width": 96,
+  "height": 64,
+  "islands": [
+   {
+    "x": 40,
+    "y": 32,
+    "r": 22,
+    "sx": 1.2,
+    "sy": 1.0
+   }
+  ],
+  "temperature": 0.55,
+  "moisture": 0.55,
+  "forest": 1,
+  "mountains": 0.5,
+  "rivers": 1
+ },
+ "civs": [
+  {
+   "id": "a",
+   "name": "Kingdom of Edric",
+   "race": "human",
+   "color": "#3f7fe0",
+   "start": {
+    "x": 34,
+    "y": 30
+   },
+   "population": 900,
+   "era": 2
+  },
+  {
+   "id": "b",
+   "name": "Grozug Horde",
+   "race": "orc",
+   "color": "#d04a32",
+   "start": {
+    "x": 50,
+    "y": 36
+   },
+   "population": 600,
+   "era": 1
+  }
+ ],
+ "time": [
+  {
+   "t": 0,
+   "year": 0
+  },
+  {
+   "t": 130,
+   "year": 130
+  }
+ ],
+ "events": [
+  {
+   "t": 8,
+   "type": "monster",
+   "kind": "dragon",
+   "civ": "a",
+   "duration": 14
+  },
+  {
+   "t": 30,
+   "type": "monster",
+   "kind": "crab",
+   "civ": "b",
+   "duration": 14
+  },
+  {
+   "t": 50,
+   "type": "monster",
+   "kind": "serpent",
+   "civ": "a",
+   "duration": 10
+  },
+  {
+   "t": 64,
+   "type": "bandits",
+   "civ": "b",
+   "count": 40
+  }
+ ],
+ "camera": [
+  {
+   "t": 0,
+   "target": "civ:a",
+   "view": 7
+  },
+  {
+   "t": 8,
+   "target": "civ:a",
+   "view": 12
+  },
+  {
+   "t": 29,
+   "target": "civ:b",
+   "view": 11,
+   "cut": true
+  },
+  {
+   "t": 49,
+   "target": "",
+   "x": 19,
+   "y": 37,
+   "view": 9,
+   "cut": true
+  },
+  {
+   "t": 63,
+   "target": "civ:b",
+   "view": 12,
+   "cut": true
+  }
+ ]
+}

@@ -1,6 +1,8 @@
 // Sprite cache: every drawable is rendered once into an offscreen canvas at SPX
 // pixels per tile, then blitted scaled each frame. Optional PNG overrides
 // (e.g. art generated with Google Flow) replace any key — see assets/sprites/README.md.
+import { raceOf } from '../sim/races.js';
+import { drawSheep, drawDeer, drawWolf, drawDragon, drawCrab, drawSerpentHead, drawSerpentCoil } from './creatures.js';
 import { newCanvas, finalize, type Cnv, type Ctx } from '../core/platform.js';
 import { K } from './draw3d.js';
 import { C45, SQ, HZ } from '../core/proj.js';
@@ -33,7 +35,18 @@ function bake(key: string, b: [number, number, number, number], draw: (g: Ctx) =
   return s;
 }
 
-export function buildingSprite(type: BuildingType, era: number, color: string, v: number, dir?: [number, number]): Sprite {
+/** Race tint over a building sprite (colour wash on its opaque pixels). */
+function tinted(base: Sprite, key: string, col: string, a: number): Sprite {
+  return bake(`tint:${key}:${col}`, [base.x0, base.y0, base.x1, base.y1], g => {
+    g.drawImage(base.c, base.x0, base.y0, base.x1 - base.x0, base.y1 - base.y0);
+    // recolour with the 'color' blend (keeps shading), then mask back to the sprite's own shape
+    g.globalCompositeOperation = 'color'; g.globalAlpha = a; g.fillStyle = col; g.fillRect(base.x0, base.y0, base.x1 - base.x0, base.y1 - base.y0);
+    g.globalCompositeOperation = 'destination-in'; g.globalAlpha = 1; g.drawImage(base.c, base.x0, base.y0, base.x1 - base.x0, base.y1 - base.y0);
+  }, base.spx ?? SPX);
+}
+export function buildingSprite(type: BuildingType, era: number, color: string, v: number, dir?: [number, number], race?: string): Sprite {
+  const R = race ? raceOf(race) : null;
+  if (R?.tint && type !== 'farm' && type !== 'bridge') { const b = buildingSprite(type, era, color, v, dir); return tinted(b, `${type}:${era}:${color}:${v.toFixed(2)}:${dir ?? ''}`, R.tint[0], R.tint[1]); }
   if (type !== 'dock' && type !== 'farm' && type !== 'bridge') { const f = flowSprite(type, era, color, v); if (f) return f; }
   const d = BUILDINGS[type], vq = type === 'house' ? Math.floor(v * 3) / 3 + 0.15 : 0.5;
   const zmax = ZMAX[type]?.[Math.min(5, era)] ?? 1.5;
@@ -53,13 +66,13 @@ export function natureSprite(kind: NatureKind, v: number): Sprite {
   return bake(`nature:${kind}:${vq.toFixed(2)}`, NATURE_BOUNDS[kind], g => drawNature(g, kind, vq), kind === 'mountain' ? 128 : 128);
 }
 
-export function personSprite(color: string, frame: number, carry: Carry, era: number, v: number, sex: 'm' | 'f' | 'k' | 'r' = 'm'): Sprite {
-  const vq = Math.floor(v * 4) / 4 + 0.1;
-  return bake(`person:${color}:${frame}:${carry}:${Math.min(era, 5)}:${vq}:${sex}`, PERSON_BOUNDS, g => drawPerson(g, color, frame, carry, era, vq, sex), 160);
+export function personSprite(color: string, frame: number, carry: Carry, era: number, v: number, sex: 'm' | 'f' | 'k' | 'r' = 'm', race = 'human'): Sprite {
+  const vq = Math.floor(v * 4) / 4 + 0.1, R = raceOf(race);
+  return bake(`person:${color}:${frame}:${carry}:${Math.min(era, 5)}:${vq}:${sex}:${race}`, PERSON_BOUNDS, g => { g.scale(R.sx, R.sy); drawPerson(g, color, frame, carry, era, vq, sex, R); }, 160);
 }
-export function soldierSprite(color: string, era: number, frame: number, role: Role, v: number): Sprite {
-  const vq = Math.floor(v * 3) / 3 + 0.1;
-  return bake(`soldier:${color}:${Math.min(era, 5)}:${frame}:${role}:${vq}`, SOLDIER_BOUNDS, g => drawSoldier(g, color, Math.min(era, 5), frame, role, vq), 160);
+export function soldierSprite(color: string, era: number, frame: number, role: Role, v: number, race = 'human'): Sprite {
+  const vq = Math.floor(v * 3) / 3 + 0.1, R = raceOf(race);
+  return bake(`soldier:${color}:${Math.min(era, 5)}:${frame}:${role}:${vq}:${race}`, SOLDIER_BOUNDS, g => { if (role !== 'bot') g.scale(R.sx, R.sy); drawSoldier(g, color, Math.min(era, 5), frame, role, vq, R); }, 160);
 }
 export function vehicleSprite(era: number, color: string, frame: number): Sprite {
   return bake(`vehicle:${era}:${color}:${frame}`, VEHICLE_BOUNDS, g => drawVehicle(g, era, color, frame), 128);
@@ -77,6 +90,16 @@ export function boatSprite(era: number, color: string, kind: 'trade' | 'fish'): 
 }
 
 /** Generic cached drawing (icons, UI bits). */
+export function animalSprite(kind: 'sheep' | 'deer' | 'wolf', frame: number, v: number): Sprite {
+  const vq = Math.floor(v * 3) / 3 + 0.1;
+  return bake(`animal:${kind}:${frame}:${vq}`, [-0.3, -0.5, 0.3, 0.08], g => (kind === 'sheep' ? drawSheep : kind === 'deer' ? drawDeer : drawWolf)(g, frame, vq), 160);
+}
+export function monsterSprite(kind: string, frame: number): Sprite {
+  if (kind === 'dragon') return bake(`dragon:${frame}`, [-1.1, -1.2, 0.8, 0.35], g => drawDragon(g, frame), 128);
+  if (kind === 'crab') return bake(`crab:${frame}`, [-1.0, -1.0, 1.0, 0.25], g => drawCrab(g, frame), 128);
+  if (kind === 'serpentcoil') return bake('serpentcoil', [-0.45, -0.45, 0.45, 0.1], g => drawSerpentCoil(g), 128);
+  return bake(`serpent:${frame}`, [-0.35, -1.35, 0.5, 0.1], g => drawSerpentHead(g, frame / 4), 128);
+}
 export function custom(key: string, b: [number, number, number, number], draw: (g: Ctx) => void, spx = SPX) { return bake(key, b, draw, spx); }
 
 /** Draw a sprite with its origin at screen (sx, sy), z px per tile. flip mirrors horizontally. */

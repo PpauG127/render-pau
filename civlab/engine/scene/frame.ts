@@ -19,6 +19,9 @@ import { Camera, type Cam } from './camera.js';
 import { Agents } from './agents.js';
 import { Hud, civLabel } from './ui.js';
 import { Versus } from './versus.js';
+import { Fauna } from './fauna.js';
+import { ageOf } from '../sim/ages.js';
+import { animalSprite, monsterSprite } from '../art/sprites.js';
 import * as fx from './fx.js';
 import { buildingSprite, natureSprite, personSprite, boatSprite, farmSprite, blit, level, type Sprite } from '../art/sprites.js';
 import { clamp, easeOut, smooth, mix } from '../core/math.js';
@@ -44,6 +47,7 @@ export class Scene {
     const keys = format === 'short' && ep.cameraShort?.length ? ep.cameraShort : ep.camera!;
     this.cam = new Camera(ch, keys, this.W, this.H, (tg, t) => tg.startsWith('fleet:') ? this.army.fleet(+tg.split(':')[1] || 0, t) : this.agents.resolve(tg, t));
     this.hud = new Hud(ch, ep, this.W, this.H, format);
+    this.fauna = new Fauna(ch, (ep.sim as any)?.animals ?? 1);
     if ((ep as any).hud?.mode === 'versus') this.hud.versus = new Versus(ch, ep, this.W, this.H, (k, t) => this.hud.vis(k, t));
     const k2 = (ep as any).camera2 as any[] | undefined;
     if (k2?.length) this.cam2 = new Camera(ch, k2, this.W / 2, this.H, (tg, t) => this.agents.resolve(tg, t));
@@ -63,6 +67,27 @@ export class Scene {
   private mark(name: string) { if (!this.prof) return; this.flush?.(); const n = performance.now(); this.prof[name] = (this.prof[name] ?? 0) + n - (this.prof._last ?? n); this.prof._last = n; }
 
   /** 0..1 split-screen amount at time t (ui: { show: ['split'] }). */
+  /** Race id of a civ ('human' when unset). */
+  race(ci: number) { return (this.ep.civs[ci] as any)?.race ?? 'human'; }
+  /** Race to draw a villager with (zombie plague turns part of a town). */
+  villagerRace(ci: number, i: number, t: number) {
+    for (const e of this.ch.effects) if (e.kind === 'zombies' && e.civ === ci && t >= e.t && t < e.t + e.dur) {
+      const share = e.size * clamp((t - e.t) / (e.dur * 0.4)) * clamp((e.t + e.dur - t) / (e.dur * 0.3));
+      if (hash01(ci, i, 77) < share) return 'zombie';
+    }
+    return this.race(ci);
+  }
+  /** Magic regions (world.magic + 'biome' events): trees inside become crystals, candy trees... */
+  private magicRegions: { kind: string; x: number; y: number; r: number; t: number }[] | null = null;
+  private magicKind(o: { x: number; y: number; kind: string }, t: number): any {
+    if (o.kind !== 'oak' && o.kind !== 'pine' && o.kind !== 'palm' && o.kind !== 'bush') return null;
+    this.magicRegions ??= [...(((this.ch.world as any).magic ?? []) as any[]).map(m => ({ ...m, t: -1e9 })), ...(this.ep.events ?? []).filter((e: any) => e.type === 'biome').map((e: any) => ({ kind: e.kind, x: e.at.x, y: e.at.y, r: e.radius ?? 6, t: e.t ?? 0 }))];
+    let k: string | null = null;
+    for (const m of this.magicRegions) { const d = Math.hypot(o.x - m.x, o.y - m.y); if (d < m.r && t >= m.t + (d / m.r) * 2.5) k = m.kind; }
+    return k == null ? null : ({ crystal: 'crystal', candy: 'candy', corrupted: 'deadtree', mushroom: 'shroom', swamp: 'swamptree' } as any)[k] ?? null;
+  }
+  private townR(ci: number) { return Math.sqrt(this.ch.buildings.filter(b => b.civ === ci).length) * 0.9; }
+
   splitK(t: number) { return this.cam2 ? this.hud.vis('split', t) : 0; }
 
   draw(g: Ctx, t: number) {
@@ -104,9 +129,13 @@ export class Scene {
     screen(); g.fillStyle = '#184d86'; g.fillRect(OX, 0, W, H);
     const iso = this.tex.iso, k = z / iso.ppu;
     const bx = ox - iso.ox * z, by = oy - iso.oy * z;
-    g.drawImage(this.isoLevel(z), bx, by, iso.base.width * k, iso.base.height * k);
+    // terraform: cross-fade between terrain versions
+    let si = 0; for (let i = 1; i < this.stages.length; i++) if (t >= this.stages[i].t) si = i;
+    const fadeK = si > 0 ? clamp((t - this.stages[si].t) / 2.2) : 1;
+    if (fadeK < 1) g.drawImage(this.isoLevel(z, si - 1), bx, by, iso.base.width * k, iso.base.height * k);
+    if (fadeK > 0) { g.globalAlpha = easeOut(fadeK); g.drawImage(this.isoLevel(z, si), bx, by, iso.base.width * k, iso.base.height * k); g.globalAlpha = 1; }
     this.waves(g, t, cam, ox, oy);
-    g.globalAlpha = 0.45 + 0.35 * Math.sin(t * 1.1 + 1.8); g.drawImage(iso.surf, bx, by, iso.base.width * k, iso.base.height * k); g.globalAlpha = 1;
+    g.globalAlpha = 0.45 + 0.35 * Math.sin(t * 1.1 + 1.8); g.drawImage((this.stages[si]?.tex ?? this.tex).iso.surf, bx, by, iso.base.width * k, iso.base.height * k); g.globalAlpha = 1;
     let winter = 0, drought = 0;
     for (const se of ch.seasons) { const q = smooth((t - se.t0) / 2.5) * smooth((se.t1 - t) / 2.5); if (se.kind === 'winter') winter = Math.max(winter, q); else drought = Math.max(drought, q); }
     if (winter > 0) { g.globalAlpha = 0.8 * winter; g.drawImage(iso.snow, bx, by, iso.base.width * k, iso.base.height * k); g.globalAlpha = 1; }
@@ -130,6 +159,12 @@ export class Scene {
     this.mark('roads+farms');
     // craters
     screen();
+    // lava floods (ground level)
+    for (const e of ch.effects) if (e.kind === 'lava' && t >= e.t) for (const [x, y, tr] of e.tiles!) {
+      if (t < tr || !inView(x + 0.5, y + 0.5)) continue;
+      const hot = clamp(1 - (t - tr - e.dur * 0.55) / (e.dur * 0.5)) * clamp((t - tr) / 0.4);
+      fx.lavaTile(g, [S(x, y), S(x + 1, y), S(x + 1, y + 1), S(x, y + 1)], t - tr < 0.4 ? clamp((t - tr) / 0.4) : hot, t, x * 7 + y);
+    }
     for (const e of ch.effects) if (e.kind === 'meteor' && t >= e.t + 1.6) { const [sx, sy] = S(e.x, e.y); fx.crater(g, sx, sy, z, e.size, clamp((t - e.t - 1.6) / 0.3)); }
     // ---- 3. depth-sorted objects ----
     screen();
@@ -143,7 +178,7 @@ export class Scene {
       if (o.kind === 'grass' && z < 30) return;
       if (o.kind === 'flower' && z < 40) return;
       items.push({ d: o.x + o.y, f: () => {
-        const [sx, sy] = S(o.x, o.y); const sp = natureSprite(winterNow > 0.5 && o.kind === 'pine' ? 'snowpine' : o.kind, o.v); const sc = o.s * z * (o.kind === 'grass' ? 0.6 : 1);
+        const [sx, sy] = S(o.x, o.y); const sp = natureSprite(this.magicKind(o, t) ?? (winterNow > 0.5 && o.kind === 'pine' ? 'snowpine' : o.kind), o.v); const sc = o.s * z * (o.kind === 'grass' ? 0.6 : 1);
         const fall = t > gone ? clamp((t - gone) / 0.6) : 0;
         if (fall > 0) { // tree falls over (rotation about its base) and fades
           g.save(); g.translate(sx, sy); g.rotate(fall * fall * 1.4 * (o.v > 0.5 ? 1 : -1)); g.globalAlpha = 1 - fall;
@@ -162,7 +197,7 @@ export class Scene {
     const vill: { civ: number; x: number; y: number; i: number }[] = [];
     for (const v of this.agents.villagers(t)) {
       if (!inView(v.x, v.y)) continue;
-      items.push({ d: v.x + v.y + 0.05, f: () => { const [sx, sy] = S(v.x, v.y); blit(g, personSprite(ch.civs[v.civ].color, v.frame, v.carry, v.era, hash01(v.civ, v.i), v.sex), sx, sy, z * 1.08 * (v.sex === 'k' ? 0.66 : 1), v.dir < 0, v.alpha); } });
+      items.push({ d: v.x + v.y + 0.05, f: () => { const [sx, sy] = S(v.x, v.y); blit(g, personSprite(ch.civs[v.civ].color, v.frame, v.carry, v.era, hash01(v.civ, v.i), v.sex, this.villagerRace(v.civ, v.i, t)), sx, sy, z * 1.08 * (v.sex === 'k' ? 0.66 : 1), v.dir < 0, v.alpha); } });
       vill.push(v);
     }
     for (const bt of this.agents.boats(t)) {
@@ -179,7 +214,7 @@ export class Scene {
     for (const car of this.traffic.cars(t)) { if (!inView(car.x, car.y)) continue; items.push({ d: car.x + car.y, f: () => { const [sx, sy] = S(car.x, car.y, car.era >= 5 ? 0.35 : 0); blit(g, carSprite(car.era, ch.civs[car.civ].color, car.v, car.kind), sx, sy, z * 0.9, car.dir < 0); } }); }
     // armies
     const war = this.army.frame(t);
-    for (const tr of war.troops) { if (!inView(tr.x, tr.y)) continue; items.push({ d: tr.x + tr.y + 0.06, f: () => { const [sx, sy] = S(tr.x, tr.y); blit(g, soldierSprite(ch.civs[tr.civ].color, tr.era, tr.frame, tr.role, tr.v), sx, sy, z * 1.08, tr.dir < 0, tr.alpha); } }); }
+    for (const tr of war.troops) { if (!inView(tr.x, tr.y)) continue; items.push({ d: tr.x + tr.y + 0.06, f: () => { const [sx, sy] = S(tr.x, tr.y); blit(g, soldierSprite(ch.civs[tr.civ].color, tr.era, tr.frame, tr.role, tr.v, this.race(tr.civ)), sx, sy, z * 1.08, tr.dir < 0, tr.alpha); } }); }
     for (const m of war.machines) { if (!inView(m.x, m.y)) continue; items.push({ d: m.x + m.y, f: () => { const [sx, sy0] = S(m.x, m.y); const sy = m.kind === 'warship' ? sy0 + Math.sin(t * 2 + m.x) * 0.02 * z : sy0;
       if (m.kind === 'warship') { g.strokeStyle = 'rgba(255,255,255,0.45)'; g.lineWidth = 0.05 * z; g.beginPath(); g.moveTo(sx - m.dir * 0.6 * z, sy + 0.05 * z); g.lineTo(sx - m.dir * 1.5 * z, sy - 0.08 * z); g.moveTo(sx - m.dir * 0.6 * z, sy + 0.1 * z); g.lineTo(sx - m.dir * 1.5 * z, sy + 0.25 * z); g.stroke(); }
       blit(g, m.kind === 'warship' ? warshipSprite(Math.min(5, m.era), ch.civs[m.civ].color) : vehicleSprite(Math.min(5, m.era), ch.civs[m.civ].color, m.frame), sx, sy, z * (m.kind === 'warship' ? 0.95 : 0.8), m.dir < 0, m.alpha); } }); }
@@ -198,6 +233,28 @@ export class Scene {
         if (world.biome[tile] <= 2) continue; // no wall over water
         if (!inView(x0, y0)) continue;
         items.push({ d: (x0 + x1 + y0 + y1) / 2, f: () => this.wallSeg(g, x0, y0, x1, y1, era, i % 6 === 0, ch.civs[w.civ].color, z, ox, oy, fade) });
+      }
+    }
+    // wildlife
+    if (z > 14) for (const a of this.fauna.at(t, inView)) items.push({ d: a.x + a.y + 0.04, f: () => { const [qx, qy] = S(a.x, a.y); blit(g, animalSprite(a.kind, a.frame, a.v), qx, qy, z * 1.05, a.dir < 0, a.alpha * clamp((z - 14) / 6)); } });
+    // walking monsters (crab, serpent) are depth-sorted with the world
+    for (const e of ch.effects) if (e.kind === 'monster' && e.color !== 'dragon' && t >= e.t && t < e.t + e.dur + 2.5) {
+      const u = clamp((t - e.t) / e.dur), P = e.path!, q = u * (P.length - 1), i0 = Math.min(P.length - 2, Math.floor(q)), f = q - i0;
+      const mx = P[i0][0] + (P[i0 + 1][0] - P[i0][0]) * f, my = P[i0][1] + (P[i0 + 1][1] - P[i0][1]) * f, dead = e.count === 1 && t > e.t + e.dur;
+      const k = clamp((t - e.t) / 1.2) * (dead ? clamp(1 - (t - e.t - e.dur) / 2.5) : t > e.t + e.dur ? clamp(1 - (t - e.t - e.dur) / 1.5) : 1);
+      items.push({ d: mx + my + 0.5, f: () => {
+        const [qx, qy] = S(mx, my), sz = e.size * z * (e.color === 'crab' ? 3.2 : 2.8), fr = Math.floor(t * 6) % 7;
+        if (e.color === 'crab') { g.save(); if (dead) { g.translate(qx, qy); g.rotate(Math.PI * 0.85 * clamp((t - e.t - e.dur) / 0.8)); g.translate(-qx, -qy); } blit(g, monsterSprite('crab', dead ? 4 : fr), qx, qy, sz, (P[P.length - 1][0] - P[0][0]) < 0, k); g.restore(); }
+        else { for (let c2 = 1; c2 <= 3; c2++) { const [cx2, cy2] = S(mx - c2 * 0.7, my - c2 * 0.3); blit(g, monsterSprite('serpentcoil', 0), cx2, cy2 + Math.sin(t * 3 + c2) * 0.08 * z, sz * 0.8, false, k); } blit(g, monsterSprite('serpent', Math.floor(t * 4) % 5), qx, qy + Math.sin(t * 2) * 0.1 * z, sz, false, k * (dead ? 1 - clamp((t - e.t - e.dur) / 1.5) : 1)); }
+      } });
+    }
+    // peaks pushed up by terraform 'mountain' events
+    for (const e of ch.effects) if (e.kind === 'terraform' && e.color === 'mountain' && t >= e.t + 0.3) {
+      const k = easeOut(clamp((t - e.t - 0.3) / 2.4));
+      for (let i = 0; i < 7; i++) {
+        const a = hash01(e.t, i) * 6.28, d = i === 0 ? 0 : (0.25 + hash01(e.t, i, 2) * 0.45) * e.size, px = e.x + Math.cos(a) * d, py = e.y + Math.sin(a) * d * 0.8;
+        if (!inView(px, py)) continue;
+        items.push({ d: px + py, f: () => { const [qx, qy] = S(px, py); blit(g, natureSprite('mountain', hash01(e.t, i, 3)), qx, qy + (1 - k) * 1.2 * z, z * (i === 0 ? 1.5 : 1.0 + hash01(i, 4) * 0.3) * (0.3 + 0.7 * k), i % 2 === 0, k); } });
       }
     }
     // energy barrier: translucent wall segments sorted with the world, dissolving when it falls
@@ -221,6 +278,31 @@ export class Scene {
       const age = t - e.t; if (age < 0 || age > e.dur + 3) continue; const [sx, sy] = S(e.x, e.y);
       if (e.kind === 'meteor') { if (age < 1.6) fx.meteor(g, sx, sy, z, age / 1.6, W); else { fx.explosion(g, sx, sy, z, age - 1.6, 7, 2.2 * e.size); if (age < e.dur + 2) fx.smoke(g, sx, sy, z * 1.8, t, 99, true, 1); } }
       if (e.kind === 'explosion') fx.explosion(g, sx, sy, z, age, 5, 1.6 * e.size);
+      if (e.kind === 'tornado' && age < e.dur + 1) {
+        const P = e.path!, u = clamp(age / e.dur) * (P.length - 1), i0 = Math.min(P.length - 2, Math.floor(u)), f = u - i0;
+        const [tx2, ty2] = S(P[i0][0] + (P[i0 + 1][0] - P[i0][0]) * f, P[i0][1] + (P[i0 + 1][1] - P[i0][1]) * f);
+        fx.tornado(g, tx2, ty2, z, t, clamp(age / 0.8) * clamp((e.dur + 1 - age) / 1), e.size);
+      }
+      if (e.kind === 'monster' && e.color === 'dragon' && age < e.dur + 3) {
+        const P = e.path!, u = clamp(age / e.dur), q = u * (P.length - 1), i0 = Math.min(P.length - 2, Math.floor(q)), f = q - i0;
+        const mx = P[i0][0] + (P[i0 + 1][0] - P[i0][0]) * f, my = P[i0][1] + (P[i0 + 1][1] - P[i0][1]) * f, dx = (P[i0 + 1][0] - P[i0][0]) - (P[i0 + 1][1] - P[i0][1]);
+        const dead = e.count === 1 && age > e.dur, fall = dead ? clamp((age - e.dur) / 1.4) : 0, gone = !dead && age > e.dur ? clamp((age - e.dur) / 2.5) : 0;
+        const alt = 3.2 * (1 - fall * fall) + gone * 6, [gx, gy] = S(mx, my), [ax2, ay2] = S(mx, my, alt);
+        g.save(); g.globalAlpha = 0.25 * (1 - gone); g.fillStyle = '#000'; g.beginPath(); g.ellipse(gx, gy, 0.9 * z * e.size, 0.3 * z * e.size, 0, 0, 7); g.fill(); g.restore();
+        // fire breath every ~1.8 s
+        const br = (age % 1.8) / 1.8; if (!dead && age < e.dur && br > 0.55) { const k2 = Math.sin((br - 0.55) / 0.45 * Math.PI); const hx = ax2 + (dx >= 0 ? 1 : -1) * 0.6 * z * e.size * 1.8;
+          for (let j = 0; j < 9; j++) { const v2 = j / 9; g.fillStyle = `rgba(255,${Math.round(220 - v2 * 160)},40,${0.85 * k2 * (1 - v2 * 0.5)})`; g.beginPath(); g.arc(hx + (gx + (dx >= 0 ? 0.6 : -0.6) * z - hx) * v2, ay2 + (gy - ay2) * v2, (0.12 + v2 * 0.5) * z * k2, 0, 7); g.fill(); }
+          fx.fire(g, gx + (dx >= 0 ? 0.6 : -0.6) * z, gy, z, t, 13, 1.2 * k2); }
+        if (fall >= 1) fx.smoke(g, gx, gy, z * 1.5, t, 41, true, 1);
+        g.save(); if (fall > 0) { g.translate(ax2, ay2); g.rotate(fall * 1.2 * (dx >= 0 ? 1 : -1)); g.translate(-ax2, -ay2); }
+        blit(g, monsterSprite('dragon', Math.floor(t * 10) % 8), ax2, ay2, z * 4.2 * e.size, dx < 0, clamp(age / 1) * (1 - gone)); g.restore();
+      }
+      if (e.kind === 'lightning') fx.lightning(g, sx, sy, z, age, Math.floor(e.t * 100), this.offX + W, H);
+      if (e.kind === 'nuke') { fx.nuke(g, sx, sy, z, age, e.size, this.offX + W, H); if (age > 3 && age < e.dur + 3) fx.smoke(g, sx, sy, z * 2.5, t, 71, true, 1); }
+      if (e.kind === 'blackhole' && age < e.dur + 1) fx.blackhole(g, sx, sy, z, t, clamp(age / 1) * clamp((e.dur + 1 - age) / 1.2), e.size);
+      if ((e.kind === 'bless' || e.kind === 'curse') && age < e.dur + 1) fx.aura(g, sx, sy, z, t, clamp(age / 1) * clamp((e.dur + 1 - age) / 1), e.kind === 'bless', 4 + this.townR(e.civ));
+      if (e.kind === 'vanish') fx.vanish(g, sx, sy, z, age, 3 + this.townR(e.civ), Math.floor(e.t * 10) + e.civ);
+      if (e.kind === 'terraform' && age < 3.5) for (let i = 0; i < 8; i++) { const [dx, dy] = S(e.x + Math.cos(i * 0.8) * e.size * 0.8, e.y + Math.sin(i * 0.8) * e.size * 0.8); fx.dust(g, dx, dy, z, t, i * 17, 2.2 * clamp((3.5 - age) / 1.5)); }
       if (e.kind === 'volcano') { const [px, py] = S(e.x - 0.1, e.y, 2.1); fx.eruption(g, px, py, z, t, age, e.dur, 11); }
       if (e.kind === 'quake' && age < e.dur) for (let i = 0; i < 6; i++) { const c = ch.civs[e.civ]; const [dx, dy] = S(c.cx + (hash01(i, Math.floor(t * 3)) - 0.5) * 8, c.cy + (hash01(i, Math.floor(t * 3), 2) - 0.5) * 8); fx.dust(g, dx, dy, z, t, i * 13, 1.5); }
     }
@@ -297,9 +379,50 @@ export class Scene {
     for (const w of ch.weather) { const k = smooth((t - w.t0) / 1.2) * smooth((w.t1 - t) / 1.2); if (k <= 0) continue; if (w.kind === 'snow') snow = Math.max(snow, k); else rain = Math.max(rain, k); if (w.kind === 'storm') storm = Math.max(storm, k); }
     if (rain + storm > 0) { g.fillStyle = `rgba(20,30,55,${0.28 * Math.max(rain, storm)})`; g.fillRect(0, 0, W, H); }
     fx.precipitation(g, W, H, t, 'rain', rain); fx.precipitation(g, W, H, t, 'snow', snow);
+    // world ages: colour wash + particles (cross-fade in/out over 2.5 s)
+    for (const a of ch.ages ?? []) {
+      const k = smooth((t - a.t0) / 2.5) * smooth((a.t1 - t) / 2.5); if (k <= 0) continue;
+      const A = ageOf(a.kind);
+      if (A.tint) { g.save(); g.globalAlpha = A.tint[1] * k; g.globalCompositeOperation = 'multiply'; g.fillStyle = A.tint[0]; g.fillRect(OX, 0, W, H); g.globalCompositeOperation = 'source-over'; g.globalAlpha = A.tint[1] * k * 0.35; g.fillRect(OX, 0, W, H); g.restore(); }
+      if (a.kind === 'bloodmoon') { const mx = OX + W * 0.82, my = H * 0.16, r = H * 0.07; g.save(); g.globalAlpha = k; const gr = g.createRadialGradient(mx, my, r * 0.6, mx, my, r * 3); gr.addColorStop(0, 'rgba(255,60,50,0.45)'); gr.addColorStop(1, 'rgba(255,0,0,0)'); g.fillStyle = gr; g.fillRect(mx - r * 3, my - r * 3, r * 6, r * 6); g.fillStyle = '#d8392f'; g.beginPath(); g.arc(mx, my, r, 0, 7); g.fill(); g.fillStyle = 'rgba(120,10,10,0.35)'; g.beginPath(); g.arc(mx - r * 0.3, my - r * 0.2, r * 0.25, 0, 7); g.arc(mx + r * 0.35, my + r * 0.3, r * 0.18, 0, 7); g.fill(); g.restore(); }
+      if (A.particles === 'ash' || A.particles === 'ember' || A.particles === 'sparkle') {
+        g.save(); g.globalAlpha = k;
+        for (let i = 0; i < 140; i++) {
+          const sp = A.particles === 'ash' ? 40 : A.particles === 'ember' ? -50 : 0, x = OX + ((hash01(i, 11) * W + Math.sin(t * 0.7 + i) * 30 + t * 15) % W + W) % W, y = ((hash01(i, 12) * H + t * sp) % H + H) % H;
+          if (A.particles === 'ash') { g.fillStyle = `rgba(${200 - (i % 3) * 40},${195 - (i % 3) * 40},${190 - (i % 3) * 40},0.7)`; g.fillRect(x, y, 3, 3); }
+          else if (A.particles === 'ember') { g.fillStyle = `rgba(255,${120 + (i % 4) * 30},40,${0.5 + 0.5 * Math.sin(t * 5 + i)})`; g.beginPath(); g.arc(x, y, 1.8, 0, 7); g.fill(); }
+          else { const tw = Math.max(0, Math.sin(t * 3 + i * 1.7)); g.fillStyle = `rgba(255,240,200,${tw})`; g.beginPath(); g.arc(x, y, 1.2 + tw * 2, 0, 7); g.fill(); }
+        }
+        g.restore();
+      }
+    }
+    for (const e of ch.effects) if (e.kind === 'acid' && t >= e.t && t < e.t + e.dur + 1.5) {
+      const k = clamp((t - e.t) / 1.2) * clamp((e.t + e.dur + 1.5 - t) / 1.5);
+      g.save(); g.globalAlpha = 0.28 * k; g.globalCompositeOperation = 'multiply'; g.fillStyle = '#b6ff6a'; g.fillRect(OX, 0, W, H); g.globalCompositeOperation = 'source-over'; g.globalAlpha = 0.1 * k; g.fillStyle = '#9cff4a'; g.fillRect(OX, 0, W, H); g.restore();
+      g.save(); g.globalAlpha = k; g.strokeStyle = 'rgba(150,255,90,0.55)'; g.lineWidth = 2;
+      for (let i = 0; i < 160; i++) { const x = OX + ((hash01(i, 1) * W + t * 120) % W), y = (hash01(i, 2) * H + t * 900) % H; g.beginPath(); g.moveTo(x, y); g.lineTo(x - 6, y + 22); g.stroke(); }
+      g.restore();
+    }
     if (storm > 0) { const k = Math.floor(t * 2.5); if (hash01(k, 77) < 0.12) { const a = 1 - (t * 2.5 - k); g.fillStyle = `rgba(235,240,255,${0.5 * a * storm})`; g.fillRect(0, 0, W, H); } }
 
     this.mark('weather');
+    // religion / culture map overlay (ui show 'religion' or 'culture')
+    for (const kind of ['religion', 'culture'] as const) {
+      const vk = this.hud.vis(kind, t); if (vk <= 0 || !ch.beliefs) continue;
+      screen(); g.save();
+      for (const c of ch.civs) {
+        if (c.appearsAt > t || ch.stat(c.idx, 'pop', t) < 1) continue;
+        let id = -1; for (const q of ch.beliefs.civ[c.idx][kind]) if (q.t <= t) id = q.id; if (id < 0) continue;
+        const B = ch.beliefs.list[id], r = (2.5 + Math.sqrt(ch.stat(c.idx, 'cap', t)) * 0.35) * z, [qx, qy] = S(c.cx, c.cy);
+        g.globalAlpha = 0.38 * vk; g.fillStyle = B.color; g.beginPath(); g.ellipse(qx, qy, r * 1.15, r * 0.6, 0, 0, 7); g.fill();
+        g.globalAlpha = 0.9 * vk; g.strokeStyle = B.color; g.lineWidth = Math.max(2, 0.08 * z); g.setLineDash([0.3 * z, 0.2 * z]); g.stroke(); g.setLineDash([]);
+        const sc = Math.min(W, H) / 1080, label = B.name.toUpperCase(); g.font = `${18 * sc}px FredokaB`; const tw = g.measureText(label).width + 30 * sc;
+        g.globalAlpha = vk; g.fillStyle = 'rgba(12,18,34,0.8)'; g.beginPath(); g.roundRect(qx - tw / 2, qy + r * 0.62, tw, 30 * sc, 15 * sc); g.fill();
+        g.fillStyle = B.color; g.beginPath(); g.arc(qx - tw / 2 + 15 * sc, qy + r * 0.62 + 15 * sc, 6 * sc, 0, 7); g.fill();
+        g.fillStyle = '#fff'; g.textBaseline = 'middle'; g.textAlign = 'left'; g.fillText(label, qx - tw / 2 + 26 * sc, qy + r * 0.62 + 16 * sc);
+      }
+      g.restore();
+    }
     // night: dark blue tint + warm window lights
     let nk = 0; for (const n of ch.night) nk = Math.max(nk, smooth((t - n.t0) / 2) * smooth((n.t1 - t) / 2));
     if (nk > 0) {
@@ -317,7 +440,8 @@ export class Scene {
     if (lv > 0) for (const c of ch.civs) {
       if (t < c.appearsAt + 2) continue;
       const e = styleAt(c.center, t).era; const [sx, sy] = S(c.cx, c.cy, (ZMAX.center[e] ?? 2) + 0.4);
-      civLabel(g, sx, sy, c.name, c.color, ch.stat(c.idx, 'pop', t), Math.min(W, H) / 1080, lv);
+      const rl = ch.rulers?.[c.idx]?.find(r => t >= r.t0 && t < r.t1);
+      civLabel(g, sx, sy, c.name, c.color, ch.stat(c.idx, 'pop', t), Math.min(W, H) / 1080, lv, rl ? `${rl.title} ${rl.name}` : undefined);
     }
     g.drawImage(this.vignette, OX, 0, W, H);
     void split;
@@ -370,22 +494,26 @@ export class Scene {
 
   private landMips: Cnv[] = [];
   /** Pre-projected terrain at roughly the on-screen resolution. */
-  private isoLevel(z: number): Cnv {
-    const base = this.tex.iso.ppu;
+  fauna: Fauna;
+  /** Terrain versions (terraform events); stage 0 = the original map. */
+  stages: { t: number; tex: TerrainTex; mips?: Cnv[] }[] = [];
+  private isoLevel(z: number, si = 0): Cnv {
+    const st = this.stages[si] ?? { t: 0, tex: this.tex }, mips = si === 0 ? this.landMips : (st.mips ??= []);
+    const base = st.tex.iso.ppu;
     const i = Math.max(0, Math.min(3, Math.floor(Math.log2(base / Math.max(1, z)))));
-    if (i === 0) return this.tex.iso.base;
-    if (!this.landMips[i]) {
-      const prev = i === 1 ? this.tex.iso.base : this.isoLevel(base / 2 ** (i - 1));
+    if (i === 0) return st.tex.iso.base;
+    if (!mips[i]) {
+      const prev = i === 1 ? st.tex.iso.base : this.isoLevel(base / 2 ** (i - 1), si);
       const { c, g } = newCanvas(prev.width / 2, prev.height / 2); (g as any).imageSmoothingQuality = 'high'; g.drawImage(prev, 0, 0, c.width, c.height);
-      this.landMips[i] = c; finalize(c, img => { this.landMips[i] = img; });
+      mips[i] = c; finalize(c, img => { mips[i] = img; });
     }
-    return this.landMips[i];
+    return mips[i];
   }
 
   private building(g: Ctx, b: Building, t: number, z: number, S: (x: number, y: number, h?: number) => [number, number]) {
     const c = this.ch.civs[civAt(b, t)];
     const st = styleAt(b, t), era = Math.min(5, st.era);
-    const sp: Sprite = buildingSprite(b.type, era, c.color, b.v, b.dir);
+    const sp: Sprite = buildingSprite(b.type, era, c.color, b.v, b.dir, this.race(civAt(b, t)));
     const [sx, sy] = S(b.x, b.y);
     const [cx, cy] = S(b.x + b.w / 2, b.y + b.h / 2);
     if (b.destroyed != null && t >= b.destroyed) {

@@ -1,5 +1,7 @@
 // Soldiers, siege vehicles and warships for every era. Drawn around (0,0) = feet /
 // waterline, facing right. No gore: fallen soldiers simply lie down and fade.
+import { RACES, type Race } from '../sim/races.js';
+import { raceFeatures } from './units.js';
 import type { Ctx } from '../core/platform.js';
 import { shade, mix } from '../core/math.js';
 
@@ -9,10 +11,10 @@ export type Role = 'melee' | 'ranged' | 'bot';
 const line = (g: Ctx, col: string, w: number, pts: [number, number][]) => { g.strokeStyle = col; g.lineWidth = w; g.lineCap = 'round'; g.beginPath(); pts.forEach(([x, y], i) => i ? g.lineTo(x, y) : g.moveTo(x, y)); g.stroke(); };
 
 /** frame: 0-3 walk, 4 idle, 5-6 attack (swing / aim+fire), 7 fallen. */
-export function drawSoldier(g: Ctx, civ: string, era: number, frame: number, role: Role, v: number) {
+export function drawSoldier(g: Ctx, civ: string, era: number, frame: number, role: Role, v: number, race?: Race) {
   if (role === 'bot') return drawWarbot(g, civ, frame, v);
   if (frame === 7) { g.save(); g.translate(0.05, -0.04); g.rotate(-Math.PI / 2 + 0.15); g.translate(0, 0.02); }
-  const skin = ['#f1c7a1', '#d9a47a', '#a8714b'][Math.floor(v * 3)];
+  const R = race ?? RACES.human, skin = R.skin[Math.floor(v * R.skin.length) % R.skin.length];
   const walk = frame < 4, ph = (frame % 4) / 4 * Math.PI * 2, bob = walk ? Math.abs(Math.sin(ph)) * 0.025 : 0, s = walk ? Math.sin(ph) * 0.07 : 0;
   const tunic = era >= 4 ? (era === 5 ? '#e9eef2' : '#5d6b45') : era === 3 ? shade(civ, 0.8) : civ;
   const pants = era === 5 ? '#c9d3da' : era === 4 ? '#4d5a3a' : era === 3 ? '#e8e2d2' : '#5b4634';
@@ -26,6 +28,7 @@ export function drawSoldier(g: Ctx, civ: string, era: number, frame: number, rol
   // head + headgear
   const hy = -0.44 - bob;
   g.fillStyle = skin; g.beginPath(); g.arc(0.005, hy, 0.072, 0, 7); g.fill();
+  raceFeatures(g, R, hy, skin);
   if (era === 0) { g.fillStyle = '#3b2a1e'; g.beginPath(); g.arc(0, hy - 0.02, 0.074, Math.PI, 0); g.fill(); }
   if (era === 1) { g.fillStyle = '#8b5a33'; g.beginPath(); g.arc(0, hy - 0.015, 0.078, Math.PI * 1.05, Math.PI * 1.95); g.fill(); }
   if (era === 2) { g.fillStyle = role === 'ranged' ? '#5d7a3a' : '#aeb4bb'; g.beginPath(); g.arc(0, hy - 0.005, 0.082, Math.PI, 0); g.fill(); if (role === 'melee') { g.fillStyle = '#7d848c'; g.fillRect(0.03, hy - 0.02, 0.05, 0.05); g.fillStyle = civ; g.fillRect(-0.01, hy - 0.11, 0.02, 0.05); } }

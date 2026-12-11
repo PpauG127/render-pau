@@ -1,4 +1,5 @@
 // Inhabitants and boats. Drawn around (0,0) = feet / waterline centre, facing right.
+import { RACES, type Race } from '../sim/races.js';
 import type { Ctx } from '../core/platform.js';
 import { shade } from '../core/math.js';
 
@@ -6,9 +7,9 @@ export type Carry = 'none' | 'wood' | 'wheat' | 'stone' | 'fish' | 'crate';
 export const PERSON_BOUNDS: [number, number, number, number] = [-0.22, -0.5, 0.26, 0.06];
 
 /** frame: 0-3 walk cycle, 4 idle, 5-6 work swing. era tints clothing. */
-export function drawPerson(g: Ctx, civ: string, frame: number, carry: Carry, era: number, v: number, sex: 'm' | 'f' | 'k' | 'r' = 'm') {
+export function drawPerson(g: Ctx, civ: string, frame: number, carry: Carry, era: number, v: number, sex: 'm' | 'f' | 'k' | 'r' = 'm', race?: Race) {
   if (sex === 'r') return drawRobot(g, civ, frame, carry, v);
-  const skin = ['#f1c7a1', '#d9a47a', '#a8714b', '#7a4e33'][Math.floor(v * 4)];
+  const R = race ?? RACES.human, skin = R.skin[Math.floor(v * R.skin.length) % R.skin.length];
   const shirt = era >= 4 ? shade(civ, 1.1) : civ, pants = era >= 3 ? '#3d4a5c' : '#6b5038';
   const walk = frame < 4, ph = (frame % 4) / 4 * Math.PI * 2;
   const bob = walk ? Math.abs(Math.sin(ph)) * 0.025 : 0;
@@ -33,6 +34,7 @@ export function drawPerson(g: Ctx, civ: string, frame: number, carry: Carry, era
   g.fillStyle = era >= 5 && sex !== 'f' ? '#e8f3f8' : hair;
   g.beginPath(); g.arc(0.0, -0.4 - bob, 0.066, Math.PI * 1.05, Math.PI * 1.95); g.fill();
   if (sex === 'f') { g.beginPath(); g.moveTo(-0.07, -0.41 - bob); g.quadraticCurveTo(-0.1, -0.3 - bob, -0.05, -0.26 - bob); g.lineTo(-0.02, -0.38 - bob); g.closePath(); g.fill(); }
+  raceFeatures(g, R, -0.38 - bob, skin, sex === 'f');
   // arms / tool
   g.strokeStyle = skin; g.lineWidth = 0.035;
   if (frame >= 5) {
@@ -186,4 +188,12 @@ export function drawUfo(g: Ctx) {
   g.fillStyle = '#aab4bd'; g.beginPath(); g.ellipse(0, -0.05, 0.85, 0.2, 0, 0, 7); g.fill();
   g.fillStyle = '#d5dde3'; g.beginPath(); g.ellipse(0, -0.1, 0.8, 0.13, 0, 0, 7); g.fill();
   g.fillStyle = '#6b757e'; g.beginPath(); g.ellipse(0, 0.06, 0.45, 0.08, 0, 0, 7); g.fill();
+}
+
+/** Ears, tusks, beards: drawn over a head centred at (0, hy). */
+export function raceFeatures(g: Ctx, R: Race, hy: number, skin: string, female = false) {
+  if (R.ears) { g.fillStyle = skin; g.beginPath(); g.moveTo(-0.055, hy - 0.005); g.lineTo(-0.13, hy - 0.06); g.lineTo(-0.06, hy + 0.03); g.closePath(); g.fill(); g.beginPath(); g.moveTo(0.065, hy - 0.005); g.lineTo(0.14, hy - 0.06); g.lineTo(0.07, hy + 0.03); g.closePath(); g.fill(); }
+  if (R.bigEars) { g.fillStyle = skin; g.beginPath(); g.ellipse(-0.09, hy - 0.01, 0.06, 0.03, -0.4, 0, 7); g.fill(); g.beginPath(); g.ellipse(0.1, hy - 0.01, 0.06, 0.03, 0.4, 0, 7); g.fill(); }
+  if (R.tusks) { g.fillStyle = '#f4ecd8'; g.beginPath(); g.moveTo(-0.03, hy + 0.035); g.lineTo(-0.02, hy + 0.0); g.lineTo(-0.012, hy + 0.035); g.fill(); g.beginPath(); g.moveTo(0.022, hy + 0.035); g.lineTo(0.032, hy + 0.0); g.lineTo(0.04, hy + 0.035); g.fill(); }
+  if (R.beard && !female) { g.fillStyle = '#8a4b26'; g.beginPath(); g.moveTo(-0.06, hy + 0.0); g.quadraticCurveTo(0.005, hy + 0.17, 0.07, hy + 0.0); g.lineTo(0.05, hy + 0.03); g.lineTo(-0.04, hy + 0.03); g.closePath(); g.fill(); }
 }

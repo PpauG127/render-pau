@@ -4,6 +4,7 @@ import { setPlatform } from '../core/platform.js';
 import { normalize, type Episode, type FormatId } from '../config/schema.js';
 import { generateWorld } from '../world/generate.js';
 import { bakeTerrain } from '../world/terrain.js';
+import { terrainStages } from '../world/terraform.js';
 import { simulate, type Chronicle } from '../sim/sim.js';
 import { Scene } from '../scene/frame.js';
 import { clearSpriteCache } from '../art/sprites.js';
@@ -57,6 +58,7 @@ function build() {
   if (!ch || !ep || !cache) return;
   clearSpriteCache();
   scene = new Scene(ch, cache.tex, ep, format);
+  scene.stages = terrainStages(ep, cache.world, cache.tex);
   canvas.width = scene.W; canvas.height = scene.H;
   canvas.style.aspectRatio = `${scene.W} / ${scene.H}`;
 }

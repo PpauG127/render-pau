@@ -255,3 +255,124 @@ export function beam(g: Ctx, ux: number, uy: number, gx: number, gy: number, z: 
   for (let i = 0; i < 6; i++) { const u = (t * 0.8 + i / 6) % 1; g.strokeStyle = `rgba(220,255,240,${0.35 * k * (1 - u)})`; g.lineWidth = 0.03 * z; g.beginPath(); g.ellipse(ux + (gx - ux) * (1 - u), uy + (gy - uy) * (1 - u), w0 + (w1 - w0) * (1 - u), (w0 + (w1 - w0) * (1 - u)) * 0.45, 0, 0, 7); g.stroke(); }
   g.restore();
 }
+
+// ---------------- god powers ----------------
+/** Tornado funnel at (sx, sy): rotating dust layers + debris. k = 0..1 intensity. */
+export function tornado(g: Ctx, sx: number, sy: number, z: number, t: number, k: number, size = 1) {
+  const Hh = 5.5 * z * size;
+  g.save(); g.globalAlpha *= k;
+  for (let i = 0; i < 26; i++) {
+    const u = i / 26, y = sy - u * Hh, r = (0.18 + u * u * 1.3) * z * size, wob = Math.sin(t * 3 + u * 5) * 0.25 * z * u;
+    const a = 0.32 + 0.18 * (1 - u);
+    g.fillStyle = `rgba(${135 - u * 30},${125 - u * 25},${118 - u * 20},${a})`;
+    g.beginPath(); g.ellipse(sx + wob, y, r, r * 0.32, 0, 0, 7); g.fill();
+  }
+  // spiral streaks
+  g.strokeStyle = 'rgba(235,230,220,0.35)'; g.lineWidth = Math.max(1, 0.04 * z);
+  for (let j = 0; j < 5; j++) { g.beginPath(); for (let i = 0; i <= 20; i++) { const u = i / 20, r = (0.2 + u * u * 1.2) * z * size, ang = t * 9 + j * 1.25 + u * 9; g.lineTo(sx + Math.cos(ang) * r + Math.sin(t * 3 + u * 5) * 0.25 * z * u, sy - u * Hh + Math.sin(ang) * r * 0.3); } g.stroke(); }
+  // debris
+  for (let i = 0; i < 14; i++) { const ph = (t * 0.6 + hash01(i, 3)) % 1, ang = t * 7 + i * 2.3, r = (0.3 + ph * 1.2) * z * size;
+    g.fillStyle = i % 3 ? '#6b5038' : '#3f6b2e'; g.fillRect(sx + Math.cos(ang) * r, sy - ph * Hh * 0.8 + Math.sin(ang) * r * 0.3, 0.08 * z, 0.05 * z); }
+  g.fillStyle = 'rgba(120,105,85,0.35)'; g.beginPath(); g.ellipse(sx, sy, 0.9 * z * size, 0.32 * z * size, 0, 0, 7); g.fill();
+  g.restore();
+}
+
+/** Lightning bolt from the top of the screen to (sx, sy). age in seconds (0..0.6). */
+export function lightning(g: Ctx, sx: number, sy: number, z: number, age: number, seed: number, W: number, H: number) {
+  if (age > 0.6) return;
+  const k = 1 - age / 0.6, flick = age < 0.25 ? (Math.floor(age * 40) % 2 ? 1 : 0.4) : k;
+  g.save();
+  // sky flash
+  g.globalAlpha = 0.22 * flick * k; g.fillStyle = '#dfe8ff'; g.fillRect(0, 0, W, H);
+  g.globalAlpha = flick; g.lineCap = 'round'; g.lineJoin = 'round';
+  const pts: [number, number][] = []; let x = sx + (hash01(seed, 1) - 0.5) * 3 * z, y = sy - 14 * z;
+  for (let i = 0; i <= 12; i++) { const u = i / 12; pts.push([x + (sx - x) * u + (i && i < 12 ? (hash01(seed, i) - 0.5) * 0.9 * z : 0), y + (sy - y) * u]); }
+  for (const [w, c] of [[0.35, 'rgba(140,170,255,0.45)'], [0.12, '#ffffff']] as const) { g.strokeStyle = c; g.lineWidth = Math.max(1.5, w * z); g.beginPath(); pts.forEach(([a, b], i) => i ? g.lineTo(a, b) : g.moveTo(a, b)); g.stroke(); }
+  const gr = g.createRadialGradient(sx, sy, 0, sx, sy, 1.6 * z); gr.addColorStop(0, 'rgba(255,255,255,0.9)'); gr.addColorStop(1, 'rgba(160,190,255,0)');
+  g.fillStyle = gr; g.beginPath(); g.ellipse(sx, sy, 1.6 * z, 0.7 * z, 0, 0, 7); g.fill();
+  g.restore();
+}
+
+/** Nuclear blast: flash, fireball, rising mushroom cloud and a shock ring. */
+export function nuke(g: Ctx, sx: number, sy: number, z: number, age: number, size: number, W: number, H: number) {
+  const s = size * z;
+  g.save();
+  if (age > 1.1 && age < 2.2) { g.globalAlpha = Math.max(0, 1 - (age - 1.1) / 1.1); g.fillStyle = '#fffbe8'; g.fillRect(0, 0, W, H); g.globalAlpha = 1; }
+  if (age < 1.2) { // falling bomb whistle trail
+    const u = age / 1.2; g.fillStyle = '#2c3036'; g.beginPath(); g.ellipse(sx, sy - (1 - u) * 14 * z, 0.12 * z, 0.25 * z, 0, 0, 7); g.fill(); g.restore(); return;
+  }
+  const a = age - 1.2;
+  // shock ring
+  if (a < 2.5) { const r = a / 2.5 * 14 * s; g.strokeStyle = `rgba(255,240,210,${0.6 * (1 - a / 2.5)})`; g.lineWidth = 0.4 * z; g.beginPath(); g.ellipse(sx, sy, r, r * 0.45, 0, 0, 7); g.stroke(); }
+  const fade = clamp((9 - age) / 2.5);
+  g.globalAlpha = fade;
+  const rise = Math.min(1, a / 3.5), stemH = (2 + rise * 7) * s;
+  // stem
+  const sg = g.createLinearGradient(0, sy, 0, sy - stemH); sg.addColorStop(0, 'rgba(120,90,70,0.85)'); sg.addColorStop(1, 'rgba(200,150,110,0.9)');
+  g.fillStyle = sg; g.beginPath(); g.moveTo(sx - 0.8 * s, sy); g.quadraticCurveTo(sx - 0.4 * s, sy - stemH * 0.5, sx - 0.7 * s, sy - stemH); g.lineTo(sx + 0.7 * s, sy - stemH); g.quadraticCurveTo(sx + 0.4 * s, sy - stemH * 0.5, sx + 0.8 * s, sy); g.closePath(); g.fill();
+  // cap: layered puffs, hot core early
+  const capY = sy - stemH, capR = (1.2 + rise * 2.6) * s;
+  for (let i = 0; i < 14; i++) { const ang = i / 14 * Math.PI * 2, rr = capR * (0.55 + 0.25 * hash01(i, 9)); const px = sx + Math.cos(ang) * capR * 0.75, py = capY + Math.sin(ang) * capR * 0.32;
+    const hot = clamp(1 - a / 3); g.fillStyle = `rgb(${Math.round(150 + 105 * hot)},${Math.round(110 + 60 * hot)},${Math.round(90 - 40 * hot)})`; g.beginPath(); g.arc(px, py, rr, 0, 7); g.fill(); }
+  const core = g.createRadialGradient(sx, capY, 0, sx, capY, capR); core.addColorStop(0, `rgba(255,230,140,${clamp(1 - a / 2.5)})`); core.addColorStop(1, 'rgba(255,120,40,0)');
+  g.fillStyle = core; g.beginPath(); g.arc(sx, capY, capR, 0, 7); g.fill();
+  // ground fireball
+  if (a < 2) { const fb = g.createRadialGradient(sx, sy, 0, sx, sy, 3 * s); fb.addColorStop(0, `rgba(255,250,200,${1 - a / 2})`); fb.addColorStop(0.5, `rgba(255,140,40,${0.8 * (1 - a / 2)})`); fb.addColorStop(1, 'rgba(255,80,20,0)'); g.fillStyle = fb; g.beginPath(); g.ellipse(sx, sy, 3 * s, 1.5 * s, 0, 0, 7); g.fill(); }
+  g.restore();
+}
+
+/** Glowing lava tile (iso diamond corners given), hot 0..1 then cooled rock. */
+export function lavaTile(g: Ctx, pts: [number, number][], hot: number, t: number, seed: number) {
+  g.beginPath(); pts.forEach(([a, b], i) => i ? g.lineTo(a, b) : g.moveTo(a, b)); g.closePath();
+  const [cx, cy] = [(pts[0][0] + pts[2][0]) / 2, (pts[0][1] + pts[2][1]) / 2], w = Math.abs(pts[1][0] - pts[3][0]);
+  // cooled crust underneath, molten blobs on top (rounded, so the grid does not show)
+  g.fillStyle = '#2e2724'; g.fill();
+  g.fillStyle = 'rgba(70,58,52,0.9)'; g.beginPath(); g.ellipse(cx + (hash01(seed, 1) - 0.5) * w * 0.3, cy, w * 0.28, w * 0.12, 0, 0, 7); g.fill();
+  if (hot > 0) {
+    const fl = 0.8 + 0.2 * Math.sin(t * 4 + seed);
+    const gr = g.createRadialGradient(cx, cy, 0, cx, cy, w * 0.62);
+    gr.addColorStop(0, `rgba(255,${Math.round(200 * fl)},90,${hot})`); gr.addColorStop(0.45, `rgba(255,${Math.round(110 * fl)},20,${hot})`); gr.addColorStop(1, 'rgba(190,40,10,0)');
+    g.fillStyle = gr; g.beginPath(); g.ellipse(cx, cy, w * 0.62, w * 0.34, 0, 0, 7); g.fill();
+    g.save(); g.globalCompositeOperation = 'lighter'; g.globalAlpha = 0.25 * hot; g.fillStyle = '#ff6a10'; g.beginPath(); g.ellipse(cx, cy - w * 0.1, w * 0.7, w * 0.45, 0, 0, 7); g.fill(); g.restore();
+    // bubbles
+    const ph = (t * 0.8 + hash01(seed, 2)) % 1; if (ph < 0.4) { g.fillStyle = `rgba(255,230,150,${(0.4 - ph) * 2 * hot})`; g.beginPath(); g.arc(cx + (hash01(seed, 3) - 0.5) * w * 0.4, cy, w * 0.05 * (1 + ph * 3), 0, 7); g.fill(); }
+  }
+}
+
+/** Black hole: dark core, accretion swirl, things being pulled in. */
+export function blackhole(g: Ctx, sx: number, sy: number, z: number, t: number, k: number, size = 1) {
+  const s = size * z * k;
+  g.save();
+  for (let i = 0; i < 3; i++) { const r = (3.5 - i) * s; const gr = g.createRadialGradient(sx, sy, r * 0.2, sx, sy, r); gr.addColorStop(0, 'rgba(20,0,40,0.0)'); gr.addColorStop(0.6, `rgba(150,80,255,${0.12 + i * 0.05})`); gr.addColorStop(1, 'rgba(60,0,120,0)'); g.fillStyle = gr; g.beginPath(); g.ellipse(sx, sy, r, r * 0.45, 0, 0, 7); g.fill(); }
+  g.strokeStyle = 'rgba(230,200,255,0.5)'; g.lineWidth = Math.max(1, 0.05 * z);
+  for (let j = 0; j < 7; j++) { g.beginPath(); for (let i = 0; i <= 24; i++) { const u = i / 24, ang = -t * 3 + j * 0.9 + u * 6, r = (0.3 + (1 - u) * 3) * s; g.lineTo(sx + Math.cos(ang) * r, sy + Math.sin(ang) * r * 0.45); } g.stroke(); }
+  g.fillStyle = '#05000a'; g.beginPath(); g.ellipse(sx, sy, 0.7 * s, 0.35 * s, 0, 0, 7); g.fill();
+  g.strokeStyle = 'rgba(255,220,160,0.8)'; g.lineWidth = Math.max(1, 0.06 * z); g.beginPath(); g.ellipse(sx, sy, 0.72 * s, 0.36 * s, 0, 0, 7); g.stroke();
+  for (let i = 0; i < 16; i++) { const ph = (t * 0.5 + hash01(i, 4)) % 1, ang = -t * 2 + i * 1.7 + ph * 4, r = (1 - ph) * 4 * s; g.fillStyle = i % 2 ? '#8a6a48' : '#4f7a3a'; g.fillRect(sx + Math.cos(ang) * r, sy + Math.sin(ang) * r * 0.45, 0.08 * z, 0.06 * z); }
+  g.restore();
+}
+
+/** Blessing (golden rays) or curse (purple smoke and skulls) over a town. */
+export function aura(g: Ctx, sx: number, sy: number, z: number, t: number, k: number, good: boolean, r: number) {
+  g.save(); g.globalAlpha *= k;
+  if (good) {
+    for (let i = 0; i < 8; i++) { const x = sx + (hash01(i, 2) - 0.5) * r * 1.6 * z, w = (0.4 + hash01(i, 3) * 0.5) * z, a = 0.32 + 0.12 * Math.sin(t * 2 + i);
+      const gr = g.createLinearGradient(0, sy - 12 * z, 0, sy); gr.addColorStop(0, 'rgba(255,240,170,0)'); gr.addColorStop(1, `rgba(255,230,130,${a})`); g.fillStyle = gr; g.beginPath(); g.moveTo(x - w * 0.3, sy - 12 * z); g.lineTo(x + w * 0.3, sy - 12 * z); g.lineTo(x + w, sy); g.lineTo(x - w, sy); g.closePath(); g.fill(); }
+    for (let i = 0; i < 18; i++) { const ph = (t * 0.4 + hash01(i, 5)) % 1; g.fillStyle = `rgba(255,236,150,${1 - ph})`; g.beginPath(); g.arc(sx + (hash01(i, 6) - 0.5) * r * 1.6 * z, sy - ph * 4 * z, 0.06 * z, 0, 7); g.fill(); }
+  } else {
+    for (let i = 0; i < 12; i++) { const ph = (t * 0.25 + hash01(i, 7)) % 1, px = sx + (hash01(i, 8) - 0.5) * r * 1.8 * z, py = sy - ph * 3 * z;
+      g.fillStyle = `rgba(95,30,140,${0.42 * (1 - ph)})`; g.beginPath(); g.arc(px, py, (0.6 + ph * 1.2) * z, 0, 7); g.fill(); }
+    for (let i = 0; i < 4; i++) { const ph = (t * 0.3 + i / 4) % 1, px = sx + (hash01(i, 9) - 0.5) * r * 1.2 * z, py = sy - 1 * z - ph * 3 * z, s2 = 0.22 * z;
+      g.globalAlpha = k * (1 - ph); g.fillStyle = '#e8dcf0'; g.beginPath(); g.arc(px, py, s2, 0, 7); g.fill(); g.fillStyle = '#2a1238'; g.beginPath(); g.arc(px - s2 * 0.35, py - s2 * 0.1, s2 * 0.22, 0, 7); g.arc(px + s2 * 0.35, py - s2 * 0.1, s2 * 0.22, 0, 7); g.fill(); g.globalAlpha = k; }
+  }
+  g.restore();
+}
+
+/** People turning to dust (the great vanishing). */
+export function vanish(g: Ctx, sx: number, sy: number, z: number, age: number, r: number, seed: number) {
+  g.save();
+  for (let i = 0; i < 60; i++) { const v = hash01(seed, i), ph = clamp((age - v * 1.2) / 2.5); if (ph <= 0 || ph >= 1) continue;
+    const x = sx + (hash01(seed, i, 2) - 0.5) * r * 2 * z + ph * 2.2 * z, y = sy + (hash01(seed, i, 3) - 0.5) * r * z - ph * 2.5 * z;
+    g.fillStyle = `rgba(${120 + v * 60},${90 + v * 40},${70},${(1 - ph) * 0.8})`; g.fillRect(x, y, 0.07 * z, 0.07 * z); }
+  g.restore();
+}

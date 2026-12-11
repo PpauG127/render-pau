@@ -66,6 +66,12 @@ export function buildCues(L: Loaded, win: { from: number; to: number }): CueShee
   for (const e of ch.log) {
     const pan = e.civ === 0 ? -0.4 : 0.4;
     switch (e.kind) {
+      case 'age': add(e.t - 0.4, 'decade', 0.9); add(e.t, 'riser', 0.5); break;
+      case 'faith': add(e.t, 'chime', 0.5, pan); break;
+      case 'ruler': add(e.t, (e.text ?? '').includes('has died') ? 'bell' : 'fanfare', 0.45, pan); break;
+      case 'alliance': add(e.t, 'chime', 0.5, pan); break;
+      case 'war': add(e.t, 'horn', 0.7, pan); break;
+      case 'revolt': add(e.t, 'horn', 0.6, pan); add(e.t, 'boom', 0.5, pan); break;
       case 'barrier': add(e.t - 3.2, 'riser', 0.8); add(e.t, 'shatter', 1); add(e.t + 0.1, 'bigboom', 0.9); break;
       case 'founderDeath': add(e.t, 'bell', 0.8, pan); break;
       case 'drought': add(e.t, 'boom', 0.6, pan); add(e.t, 'ui', 0.35, 0); break;
@@ -106,6 +112,23 @@ export function buildCues(L: Loaded, win: { from: number; to: number }): CueShee
     const [, pan] = onScreen(e.t, e.x, e.y);
     if (e.kind === 'meteor') { add(e.t, 'whoosh', 0.7, pan); add(e.t + 1.6, 'bigboom', 1, pan); add(e.t + 1.6, 'blast', 0.8, pan); }
     if (e.kind === 'explosion') { add(e.t, 'blast', 0.9, pan); add(e.t, 'bigboom', 0.7, pan); }
+    // god powers, monsters, terrain
+    if (e.kind === 'tornado') for (let q = 0; q < e.dur; q += 1.8) add(e.t + q, 'whoosh', 0.8, pan);
+    if (e.kind === 'lightning') { add(e.t, 'shot', 0.9, pan); add(e.t + 0.05, 'bigboom', 0.55, pan); }
+    if (e.kind === 'nuke') { add(e.t, 'whoosh', 0.6, pan); add(e.t + 1.15, 'bigboom', 1, pan); add(e.t + 1.2, 'blast', 1, pan); add(e.t + 1.4, 'shatter', 0.6, pan); }
+    if (e.kind === 'lava') { add(e.t, 'boom', 0.8, pan); for (let q = 1; q < e.dur; q += 2.5) add(e.t + q, 'fire', 0.5, pan); }
+    if (e.kind === 'blackhole') { add(e.t - 1.5, 'riser', 0.8, pan); add(e.t, 'bigboom', 0.6, pan); for (let q = 1; q < e.dur; q += 2) add(e.t + q, 'whoosh', 0.6, pan); }
+    if (e.kind === 'bless') { add(e.t, 'chime', 0.9, pan); add(e.t + 0.3, 'fanfare', 0.6, pan); }
+    if (e.kind === 'curse') { add(e.t, 'bell', 0.8, pan); add(e.t, 'boom', 0.5, pan); }
+    if (e.kind === 'vanish') { add(e.t, 'riser', 0.5, pan); add(e.t + 1.5, 'whoosh', 0.8, pan); }
+    if (e.kind === 'acid') add(e.t, 'boom', 0.4, pan);
+    if (e.kind === 'zombies') add(e.t, 'horn', 0.5, pan);
+    if (e.kind === 'terraform') { add(e.t, 'boom', 0.9, pan); add(e.t + 0.3, 'bigboom', 0.6, pan); }
+    if (e.kind === 'monster') {
+      add(e.t, 'horn', 0.8, pan); add(e.t + 0.4, 'boom', 0.6, pan);
+      for (let q = 1.5; q < e.dur; q += e.color === 'dragon' ? 1.8 : 2.2) add(e.t + q, e.color === 'dragon' ? 'fire' : 'hammer', 0.7, pan);
+      if (e.count === 1) { add(e.t + e.dur, 'bigboom', 0.8, pan); add(e.t + e.dur + 0.4, 'fanfare', 0.7, pan); }
+    }
     if (e.kind === 'quake' || e.kind === 'volcano') { for (let t = e.t; t < e.t + e.dur; t += 2.4) add(t, 'rumble', 0.8, pan); if (e.kind === 'volcano') add(e.t, 'bigboom', 0.9, pan); }
   }
   const keys = L.format === 'short' && ep.cameraShort?.length ? ep.cameraShort : ep.camera!;

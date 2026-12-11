@@ -9,6 +9,7 @@ import { clamp, easeOut, easeOutBack, shade, smooth } from '../core/math.js';
 import { eraName } from '../sim/catalog.js';
 import { strengthAt } from '../sim/war.js';
 import type { Versus } from './versus.js';
+import { ageOf } from '../sim/ages.js';
 
 export const fmt = (n: number) => {
   const a = Math.abs(n);
@@ -19,14 +20,14 @@ export const fmt = (n: number) => {
 };
 
 const PANEL = 'rgba(16,24,42,0.80)';
-const TOAST_KINDS = new Set(['era', 'tech', 'trade', 'crisis', 'boom', 'disaster', 'spawn', 'bridge', 'build', 'resources', 'war', 'victory', 'conquest', 'peace', 'plague', 'migrate', 'fortify', 'army', 'demographics']);
+const TOAST_KINDS = new Set(['era', 'tech', 'trade', 'crisis', 'boom', 'disaster', 'spawn', 'bridge', 'build', 'resources', 'war', 'victory', 'conquest', 'peace', 'plague', 'migrate', 'fortify', 'army', 'demographics', 'ruler', 'alliance', 'revolt', 'faith', 'discover']);
 const TOAST_TIME = 3.6;
 /** Vector icons (fonts lack these glyphs). Drawn centred at (x, y), size s. */
 export function icon(g: Ctx, kind: string, x: number, y: number, s: number) {
   g.save(); g.translate(x, y); g.fillStyle = '#fff'; g.strokeStyle = '#fff'; g.lineWidth = s * 0.14; g.lineCap = 'round'; g.lineJoin = 'round';
   const star = (r: number) => { g.beginPath(); for (let i = 0; i < 10; i++) { const a = -Math.PI / 2 + i * Math.PI / 5, rr = i % 2 ? r * 0.45 : r; g.lineTo(Math.cos(a) * rr, Math.sin(a) * rr); } g.closePath(); g.fill(); };
   const tri = (up: boolean) => { g.beginPath(); g.moveTo(-s * 0.36, up ? s * 0.22 : -s * 0.22); g.lineTo(s * 0.36, up ? s * 0.22 : -s * 0.22); g.lineTo(0, up ? -s * 0.32 : s * 0.32); g.closePath(); g.fill(); };
-  const alias: Record<string, string> = { victory: 'era', conquest: 'war', army: 'war', plague: 'disaster', migrate: 'trade', demographics: 'spawn', peace: 'boom' };
+  const alias: Record<string, string> = { victory: 'era', conquest: 'war', army: 'war', plague: 'disaster', migrate: 'trade', demographics: 'spawn', peace: 'boom', ruler: 'era', alliance: 'trade', revolt: 'war', winner: 'era', faith: 'boom', discover: 'tech' };
   kind = alias[kind] ?? kind;
   switch (kind) {
     case 'war': { g.restore(); swordsIcon(g, x, y, s * 0.9); return; }
@@ -93,8 +94,30 @@ export class Hud {
 
   versus: Versus | null = null;
 
+  /** World age: big banner when it starts + a small chip while it lasts. */
+  private ageBanner(g: Ctx, t: number) {
+    const { s, W, H } = this;
+    for (const e of this.ch.log) if (e.kind === 'age') {
+      const age = t - e.t;
+      if (age >= 0 && age < 4) {
+        const k = easeOutBack(clamp(age / 0.5)), out = clamp((4 - age) / 0.5);
+        g.save(); g.globalAlpha = out;
+        const lg = g.createLinearGradient(0, 0, W, 0); lg.addColorStop(0, 'rgba(8,10,24,0)'); lg.addColorStop(0.25, 'rgba(8,10,24,0.75)'); lg.addColorStop(0.75, 'rgba(8,10,24,0.75)'); lg.addColorStop(1, 'rgba(8,10,24,0)');
+        g.fillStyle = lg; g.fillRect(0, H * 0.36, W, 170 * s);
+        g.translate(W / 2, H * 0.36 + 70 * s); g.scale(0.8 + 0.2 * k, 0.8 + 0.2 * k);
+        text(g, 'A NEW AGE BEGINS', 0, -40 * s, 22 * s, FONT_UI, '#ffe07a', 'center');
+        text(g, (e.text ?? '').toUpperCase(), 0, 12 * s, 70 * s, FONT_TITLE, '#fff', 'center', 8 * s);
+        text(g, e.sub ?? '', 0, 62 * s, 24 * s, FONT_UI_M, 'rgba(255,255,255,0.85)', 'center');
+        g.restore();
+      }
+    }
+    const cur = (this.ch.ages ?? []).filter(a => t >= a.t0 + 4 && t < a.t1).pop();
+    if (cur) { const name = ageOf(cur.kind).name.toUpperCase(); g.font = `${18 * s}px ${FONT_UI}`; const w = g.measureText(name).width + 36 * s; rr(g, W / 2 - w / 2, H - 60 * s, w, 34 * s, 17 * s, 'rgba(12,18,34,0.78)', 'rgba(255,224,122,0.6)', 1.5 * s); text(g, name, W / 2, H - 43 * s, 18 * s, FONT_UI, '#ffe07a', 'center'); }
+  }
+
   draw(g: Ctx, t: number) {
     const { s } = this;
+    this.ageBanner(g, t);
     if (this.versus) { this.versus.draw(g, t); this.texts(g, t); return; }
     const a = this.vis('year', t); if (a > 0) { g.globalAlpha = a; this.year(g, t); }
     const c = this.vis('civs', t); if (c > 0) { g.globalAlpha = c; this.cards(g, t, c); }
@@ -141,8 +164,11 @@ export class Hud {
       rr(g, x, y, 12 * s, ch, 6 * s, c.color);
       g.save(); g.beginPath(); g.roundRect(x, y, cw, ch, 22 * s); g.clip(); g.fillStyle = c.color; g.fillRect(x, y, 12 * s, ch); g.restore();
       const pad = 30 * s;
-      text(g, c.name.toUpperCase(), x + pad, y + 30 * s, 30 * s, FONT_TITLE, '#fff');
       const era = this.ch.stat(c.idx, 'era', t);
+      // shrink long kingdom names so they never run into the era label
+      g.font = `${19 * s}px ${FONT_UI_M}`; const ew = g.measureText(eraName(Math.round(era))).width;
+      g.font = `${30 * s}px ${FONT_TITLE}`; const nw = g.measureText(c.name.toUpperCase()).width, room = cw - pad - 30 * s - ew;
+      text(g, c.name.toUpperCase(), x + pad, y + 30 * s, 30 * s * Math.min(1, room / Math.max(1, nw)), FONT_TITLE, '#fff');
       text(g, eraName(Math.round(era)), x + cw - 18 * s, y + 31 * s, 19 * s, FONT_UI_M, shade(c.color, 1.45), 'right');
       personIcon(g, x + pad + 10 * s, y + 76 * s, 30 * s, 'rgba(255,255,255,0.9)');
       text(g, fmt(this.ch.stat(c.idx, 'pop', t)), x + pad + 34 * s, y + 78 * s, 36 * s, FONT_TITLE, '#fff');
@@ -344,9 +370,16 @@ export function wrap(g: Ctx, s: string, size: number, font: string, maxW: number
 }
 
 /** World-space civ banner (drawn above the town centre). */
-export function civLabel(g: Ctx, sx: number, sy: number, name: string, color: string, pop: number, s: number, a: number) {
+export function civLabel(g: Ctx, sx: number, sy: number, name: string, color: string, pop: number, s: number, a: number, ruler?: string) {
   if (a <= 0) return;
   g.save(); g.globalAlpha = a;
+  if (ruler) { // small crown line under the banner
+    g.font = `${17 * s}px ${FONT_UI}`; const rw = g.measureText(ruler).width + 40 * s, ry = sy + 16 * s;
+    rr(g, sx - rw / 2, ry, rw, 28 * s, 14 * s, 'rgba(12,18,34,0.78)');
+    g.fillStyle = '#ffd34a'; const cx = sx - rw / 2 + 16 * s, cy = ry + 15 * s;
+    g.beginPath(); g.moveTo(cx - 8 * s, cy + 5 * s); g.lineTo(cx - 8 * s, cy - 5 * s); g.lineTo(cx - 3 * s, cy); g.lineTo(cx, cy - 7 * s); g.lineTo(cx + 3 * s, cy); g.lineTo(cx + 8 * s, cy - 5 * s); g.lineTo(cx + 8 * s, cy + 5 * s); g.closePath(); g.fill();
+    text(g, ruler, cx + 13 * s, cy, 17 * s, FONT_UI, '#fff');
+  }
   const size = 26 * s; g.font = `${size}px ${FONT_TITLE}`;
   const label = name.toUpperCase(), tw = g.measureText(label).width;
   g.font = `${20 * s}px ${FONT_UI}`; const pw = g.measureText(fmt(pop)).width;

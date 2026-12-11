@@ -4,6 +4,7 @@ import { ROOT } from './platform-node.js';
 import { normalize, type Episode, type FormatId } from '../config/schema.js';
 import { generateWorld } from '../world/generate.js';
 import { bakeTerrain } from '../world/terrain.js';
+import { terrainStages } from '../world/terraform.js';
 import { simulate } from '../sim/sim.js';
 import { Scene } from '../scene/frame.js';
 import { loadOverrides } from './overrides.js';
@@ -34,6 +35,7 @@ export function load(arg: string, format: FormatId) {
   const tex = bakeTerrain(world);
   const ch = simulate(ep, world);
   const scene = new Scene(ch, tex, ep, format);
+  scene.stages = terrainStages(ep, world, tex);
   return { ep, world, tex, ch, scene, dir, format };
 }
 export type Loaded = ReturnType<typeof load>;

@@ -6,7 +6,7 @@ import { clamp, smooth } from '../core/math.js';
 export const enum B { DEEP, WATER, SHALLOW, SAND, GRASS, FOREST, JUNGLE, DESERT, TUNDRA, SNOW, HILL, MOUNTAIN }
 export const BIOME_NAMES = ['deep', 'water', 'shallow', 'sand', 'grass', 'forest', 'jungle', 'desert', 'tundra', 'snow', 'hill', 'mountain'];
 
-export type NatureKind = 'oak' | 'pine' | 'palm' | 'snowpine' | 'cactus' | 'bush' | 'rock' | 'grass' | 'flower' | 'mountain' | 'reed';
+export type NatureKind = 'oak' | 'pine' | 'palm' | 'snowpine' | 'cactus' | 'bush' | 'rock' | 'grass' | 'flower' | 'mountain' | 'reed' | 'crystal' | 'candy' | 'deadtree' | 'shroom' | 'swamptree';
 export interface NatureObj { kind: NatureKind; x: number; y: number; v: number; s: number; tile: number }
 
 /** Samples per tile of the continuous fields (height, temperature, moisture). */
@@ -96,10 +96,11 @@ export function generateWorld(cfg: WorldCfg, seed: number): World {
 
   const world: World = { cfg, seed, W, H, gw, gh, height, temp, moist, biome, tileH, island, objects: [], objByTile: new Map(), islandCount: islandTiles.length, islandTiles };
   placeNature(world);
+  (world as any).magic = (cfg as any).magic ?? [];
   return world;
 }
 
-function classify(h: number, t: number, m: number): B {
+export function classify(h: number, t: number, m: number): B {
   if (h < -0.32) return B.DEEP;
   if (h < -0.1) return B.WATER;
   if (h < 0) return B.SHALLOW;

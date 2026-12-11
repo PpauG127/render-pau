@@ -176,3 +176,34 @@ Mode `simulation`: the outcome comes from the rules; nothing is scripted except 
 
 Narration workflow: write `narration.json` → `python tools/build_voice_script.py experiments/<slug>` →
 the user runs `voice/GENERAR_VOCES_*.bat` (ElevenLabs, their key) → `python tools/place_narration.py experiments/<slug> <clips folder>`.
+
+## Fantasy-world features (WorldBox-style, our own take)
+
+See `experiments/feature-showcase` for everything in one episode; sandboxes: `_kingdoms`, `_powers`, `_creatures`.
+
+**Races** — civ `race`: `human`, `orc` (strong, aggressive, fewer ideas), `elf` (science, very long lives, slow growth),
+`dwarf` (industry, sturdy), `goblin` (breed fast, weak). Changes people (skin, size, ears, tusks, beards), town tint
+and traits (multiplied into the civ's own `traits`). Defined in `engine/sim/races.ts`.
+
+**Kingdoms** — `sim.diplomacy: true`: named kings/queens with reigns (`ch.rulers`), deaths and coronations, succession
+crises that split the realm (a splinter kingdom is created automatically per civ), relations that drift (race, religion,
+borders, aggression), alliances that join wars, automatic wars (`campaign` with `partial`: winners capture towns),
+peace treaties and cooldowns. Labels show the current ruler.
+
+**Religions & cultures** — on with `sim.diplomacy` or `sim.beliefs: true`. Civs found faiths ("Order of the Flame"…) and
+cultures that spread to neighbours/allies. Map overlays: `ui show ["religion"]` / `["culture"]`.
+
+**God powers** (events; `civ` = target, optional `at`, `duration`, `toast`): `tornado`, `lightning`, `storm`, `acidrain`,
+`lava` (`count` tiles), `nuke` (`radius`), `blackhole`, `bless`, `curse`, `vanish` (`share` of everyone), `zombies`
+(spreads to neighbours), `terraform` (`kind: island|mountain|sink`, `at`, `radius`: the map really changes).
+
+**Creatures** — wildlife on by default (`sim.animals: 0` to turn off; 2 = more): sheep at farms, deer and wolves in forests.
+`monster` events: `kind: dragon|crab|serpent`; the town fights back and wins or loses by its strength (`outcome` forces it).
+`bandits` (`count`): a real battle against raiders who loot gold if they win.
+
+**World ages** — `{ "type": "age", "kind": ..., "duration": s }`: `shadows`, `frost`, `embers`, `fury`, `marvels`, `sun`,
+`rain`, `bloodmoon`, `hope` (ends the current one). Each tints the world, adds particles, changes food/growth/science/
+mortality/aggression and shows a banner + chip.
+
+**Magic biomes** — `world.magic: [{kind, x, y, r}]` from the start or `{ "type": "biome", "kind", "at", "radius" }` later:
+`crystal`, `candy`, `corrupted`, `mushroom`, `swamp` (ground colour + their own trees).

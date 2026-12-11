@@ -74,6 +74,13 @@ export function bakeTerrain(w: World): TerrainTex {
       const patch = vnoise(tx * 0.9, ty * 0.9, seed + 3) - 0.5, fine = vnoise(tx * 3, ty * 3, seed + 4) - 0.5;
       const pk = 1 + patch * 0.16 + fine * 0.07;
       c = [c[0] * pk, c[1] * pk, c[2] * pk];
+      // magic biomes painted over the land (soft, wobbly edges)
+      for (const mb of (w as any).magic ?? []) {
+        const d = Math.hypot(tx - mb.x, ty - mb.y) / mb.r; if (d > 1.15) continue;
+        const wob = (vnoise(tx * 0.6, ty * 0.6, seed + 51) - 0.5) * 0.35, kk = smooth((1.05 - d + wob) / 0.25);
+        const MC: Record<string, V3> = { crystal: [170, 220, 240], candy: [245, 170, 205], corrupted: [92, 60, 110], mushroom: [120, 150, 170], swamp: [86, 104, 60] };
+        if (MC[mb.kind]) c = mixc(c, MC[mb.kind], kk * 0.85);
+      }
       // rock & peaks
       const rocky = smooth((h - 0.68) / 0.22);
       c = mixc(c, mixc(PAL.rock, PAL.rockDark, fine + 0.5), rocky);

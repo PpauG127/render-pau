@@ -6,10 +6,12 @@ import type { Episode, EventCfg } from '../config/schema.js';
 import { World, isBuildable, isWater, isLand, B } from '../world/generate.js';
 import { Nav, type Pt } from '../world/nav.js';
 import { hash01, ihash } from '../core/rng.js';
-import { clamp, easeInOut, piecewise, lastLE } from '../core/math.js';
+import { clamp, easeInOut, piecewise, lastLE, shade } from '../core/math.js';
 import { ERAS, BUILDINGS, type BuildingType } from './catalog.js';
 import { ERA_POWER, fightCurves, strengthAt, type Battle } from './war.js';
 import { PATHS, techCost, eraFromTechs, type TechFx } from './techs.js';
+import { raceOf, raceName } from './races.js';
+import { ageOf } from './ages.js';
 
 export const DT = 0.1; // simulation step, video seconds
 const fmtN = (n: number) => n >= 1e6 ? (n / 1e6).toFixed(1) + 'M' : n >= 1e4 ? Math.round(n / 1e3) + 'K' : Math.round(n).toLocaleString('en-US');
@@ -35,7 +37,9 @@ export const civAt = (b: Building, t: number) => {
   if (!b.owners) return b.civ; let c = b.owners[0].civ; for (const o of b.owners) if (o.t <= t) c = o.civ; return c;
 };
 export interface Wall { civ: number; t0: number; t1: number; cx: number; cy: number; r: number; destroyed?: number }
-export interface Effect { kind: 'meteor' | 'volcano' | 'quake' | 'explosion' | 'rocket' | 'ufo' | 'fireworks' | 'riot' | 'sparkle'; t: number; dur: number; x: number; y: number; civ: number; size: number; count?: number }
+export interface Effect { kind: 'meteor' | 'volcano' | 'quake' | 'explosion' | 'rocket' | 'ufo' | 'fireworks' | 'riot' | 'sparkle' | 'tornado' | 'lightning' | 'nuke' | 'lava' | 'blackhole' | 'bless' | 'curse' | 'vanish' | 'zombies' | 'acid' | 'terraform' | 'monster'; t: number; dur: number; x: number; y: number; civ: number; size: number; count?: number;
+  /** tornado path (tile coords, evenly spaced over dur) / lava tiles [x, y, tReach] */
+  path?: [number, number][]; tiles?: [number, number, number][]; color?: string }
 export interface Bubble { civ: number; t0: number; t1: number; icon: string; count: number }
 export interface LogEv { t: number; kind: string; civ: number; text?: string; x?: number; y?: number; value?: number; sfx?: string; sub?: string; icon?: string }
 export interface Route { a: number; b: number; t0: number; t1?: number; path: Pt[]; kind: 'trade' | 'fish' | 'migrate'; civ: number }
@@ -74,6 +78,12 @@ export interface Chronicle {
   shakes: { t: number; amp: number; dur: number }[];
   /** Energy barrier separating the civs until time `t`. */
   barrier?: { x0: number; y0: number; x1: number; y1: number; untilYear: number; t: number };
+  /** Religions and cultures: list + timeline of what each civ follows. */
+  beliefs: { list: { name: string; color: string; kind: 'religion' | 'culture'; civ: number; t: number }[]; civ: { religion: { t: number; id: number }[]; culture: { t: number; id: number }[] }[] };
+  /** World ages over time. */
+  ages: { t0: number; t1: number; kind: string }[];
+  /** Rulers of each civ over time (kingdom mode). */
+  rulers: { name: string; title: string; t0: number; t1: number }[][];
   year(t: number): number;
   stat(civ: number, s: Stat, t: number): number;
   visibleVillagers(civ: number, t: number): number;
@@ -108,6 +118,8 @@ export function simulate(ep: Episode, world: World): Chronicle {
   const log: LogEv[] = [];
   const routes: Route[] = [];
   const weather: Chronicle['weather'] = [];
+  const ages: Chronicle['ages'] = [];
+  const ageMod = (t: number, k: 'food' | 'growth' | 'science' | 'mortality' | 'aggression') => { let m = 1; for (const a of ages) if (t >= a.t0 && t < a.t1) m *= (ageOf(a.kind).mods as any)[k] ?? 1; return m; };
   const battles: Battle[] = [], walls: Wall[] = [], effects: Effect[] = [], bubbles: Bubble[] = [];
   const night: Chronicle['night'] = [], shakes: Chronicle['shakes'] = [], seasons: Chronicle['seasons'] = [];
   const later: { t: number; f: () => void }[] = [];
@@ -402,6 +414,24 @@ export function simulate(ep: Episode, world: World): Chronicle {
     } });
   }
 
+  /** Part of civ c breaks away as the dormant civ o (revolutions, succession crises). */
+  function splitCiv(c: number, o: number, t: number, share: number, text?: string): boolean {
+    const s = st[c], C2 = civs[o], name = civs[c].name;
+          const list = buildings.filter(b => b.civ === c && b.type !== 'center' && b.type !== 'bridge' && b.t0 <= t && (b.destroyed == null || b.destroyed > t))
+            .sort((p, q) => Math.hypot(p.x - C2.cx, p.y - C2.cy) - Math.hypot(q.x - C2.cx, q.y - C2.cy));
+          const take = list.slice(0, Math.max(1, Math.round(list.length * share)));
+          take.forEach((b, i) => { (b.owners ??= [{ t: -1e9, civ: b.civ }]).push({ t: t + 0.5 + i / take.length * 3, civ: o }); b.civ = o; });
+          const hq = take.find(b => b.type === 'tower' || b.type === 'market' || b.type === 'barracks') ?? take[0];
+          C2.center = hq; C2.cx = hq.x + hq.w / 2; C2.cy = hq.y + hq.h / 2; C2.appearsAt = t;
+          const so = st[o]; so.dormant = false; so.era = s.era; so.eraShown = s.era; so.science = s.science; so.nextBuild = t + 4; so.food = s.food * share;
+          addPeople(so, s.pop * share); scalePop(s, s.pop * (1 - share)); so.gold = s.gold * share; s.gold *= 1 - share;
+          so.cand = (world.islandTiles[world.island[Math.floor(C2.cy) * W + Math.floor(C2.cx)]] ?? []).slice().sort((a2, b2) => Math.hypot(a2 % W - C2.cx, ((a2 / W) | 0) - C2.cy) - Math.hypot(b2 % W - C2.cx, ((b2 / W) | 0) - C2.cy));
+          C2.island = civs[c].island;
+          log.push({ t, kind: 'revolt', civ: o, text: text ?? `Revolution! ${C2.name} breaks away from ${name}`, x: C2.cx, y: C2.cy });
+          bubbles.push({ civ: c, t0: t, t1: t + 6, icon: 'angry', count: 8 }); bubbles.push({ civ: o, t0: t + 1, t1: t + 7, icon: 'exclaim', count: 6 });
+          return true;
+  }
+
   function conquer(a: number, b: number, t: number, x: number, y: number, toast?: string | false) {
     const list = buildings.filter(q => q.civ === b && q.t0 <= t && (q.destroyed == null || q.destroyed > t))
       .sort((p, q) => Math.hypot(p.x - x, p.y - y) - Math.hypot(q.x - x, q.y - y));
@@ -447,7 +477,9 @@ export function simulate(ep: Episode, world: World): Chronicle {
 
   function applyEvent(e: EventCfg & { _t: number }, t: number) {
     const ci = civIdx(e.civ);
-    const targets = ci >= 0 ? [ci] : civs.map(c => c.idx);
+    // world-wide events run once; others apply to every civ when no civ is named
+    const ONCE = ['age', 'vanish', 'biome', 'terraform'];
+    const targets = ci >= 0 ? [ci] : ONCE.includes(e.type) ? [civs.findIndex(c => !st[c.idx].dormant)] : civs.map(c => c.idx);
     const say = (civ: number, kind: string, text: string, extra: Partial<LogEv> = {}) => {
       if (e.toast === false) return;
       log.push({ t, kind, civ, text: typeof e.toast === 'string' ? e.toast : text, sfx: e.sfx, ...extra });
@@ -488,24 +520,161 @@ export function simulate(ep: Episode, world: World): Chronicle {
           if (label) say(c, 'disaster', label);
           break;
         }
-        case 'night': night.push({ t0: t, t1: t + ((e as any).duration ?? 10) }); break;
-        case 'revolt': {
-          const d = e as any, o = civIdx(d.as); if (o < 0 || !st[o].dormant) break;
-          const share = d.share ?? 0.4, C2 = civs[o];
-          const list = buildings.filter(b => b.civ === c && b.type !== 'center' && b.type !== 'bridge' && b.t0 <= t && (b.destroyed == null || b.destroyed > t))
-            .sort((p, q) => Math.hypot(p.x - C2.cx, p.y - C2.cy) - Math.hypot(q.x - C2.cx, q.y - C2.cy));
-          const take = list.slice(0, Math.max(1, Math.round(list.length * share)));
-          take.forEach((b, i) => { (b.owners ??= [{ t: -1e9, civ: b.civ }]).push({ t: t + 0.5 + i / take.length * 3, civ: o }); b.civ = o; });
-          const hq = take.find(b => b.type === 'tower' || b.type === 'market' || b.type === 'barracks') ?? take[0];
-          C2.center = hq; C2.cx = hq.x + hq.w / 2; C2.cy = hq.y + hq.h / 2; C2.appearsAt = t;
-          const so = st[o]; so.dormant = false; so.era = s.era; so.eraShown = s.era; so.science = s.science; so.nextBuild = t + 4; so.food = s.food * share;
-          addPeople(so, s.pop * share); scalePop(s, s.pop * (1 - share)); so.gold = s.gold * share; s.gold *= 1 - share;
-          so.cand = (world.islandTiles[world.island[Math.floor(C2.cy) * W + Math.floor(C2.cx)]] ?? []).slice().sort((a2, b2) => Math.hypot(a2 % W - C2.cx, ((a2 / W) | 0) - C2.cy) - Math.hypot(b2 % W - C2.cx, ((b2 / W) | 0) - C2.cy));
-          C2.island = civs[c].island;
-          log.push({ t, kind: 'revolt', civ: o, text: typeof e.toast === 'string' ? e.toast : `Revolution! ${C2.name} breaks away from ${name}`, x: C2.cx, y: C2.cy });
-          bubbles.push({ civ: c, t0: t, t1: t + 6, icon: 'angry', count: 8 }); bubbles.push({ civ: o, t0: t + 1, t1: t + 7, icon: 'exclaim', count: 6 });
+        // ---------------- god powers ----------------
+        case 'tornado': {
+          const d = e as any, dur = d.duration ?? 9, at = d.at ?? { x: civs[c].cx - 6, y: civs[c].cy - 3 };
+          const path: [number, number][] = []; let x = at.x, y = at.y, ang = hash01(t, 1) * 6.28;
+          for (let k = 0; k <= 24; k++) { path.push([x, y]); ang += (hash01(t, k, 2) - 0.5) * 1.1; const tx = civs[c].cx - x, ty = civs[c].cy - y, L = Math.hypot(tx, ty) || 1; x += Math.cos(ang) * 0.45 + tx / L * 0.35; y += Math.sin(ang) * 0.45 + ty / L * 0.35; }
+          effects.push({ kind: 'tornado', t, dur, x: at.x, y: at.y, civ: c, size: d.size ?? 1, path });
+          path.forEach(([px, py], k) => { const tk = t + k / 24 * dur; if (k % 3 === 0) later.push({ t: tk, f: () => destroyNear(c, px, py, 1.4, tk, 2, false) });
+            for (let q = -1; q <= 1; q++) for (let r2 = -1; r2 <= 1; r2++) for (const o of world.objByTile.get((Math.floor(py) + r2) * W + Math.floor(px) + q) ?? []) if (treeGone[o] > tk) treeGone[o] = tk; });
+          later.push({ t: t + dur, f: () => scalePop(s, s.pop * 0.93) });
+          say(c, 'disaster', d.toast ?? `A tornado tears through ${name}!`); shakes.push({ t, amp: 0.25, dur }); break;
+        }
+        case 'lightning': case 'storm': {
+          const d = e as any, n = e.type === 'storm' ? (d.count ?? 9) : 1, dur = d.duration ?? (e.type === 'storm' ? 10 : 1);
+          if (e.type === 'storm') weather.push({ t0: t, t1: t + dur, kind: 'rain' });
+          for (let k = 0; k < n; k++) {
+            const tk = t + (n > 1 ? 0.6 + hash01(t, k, 3) * (dur - 1) : 0), r = townRadius(c, t) + 2;
+            const lx = d.at?.x ?? civs[c].cx + (hash01(t, k, 4) - 0.5) * 2 * r, ly = d.at?.y ?? civs[c].cy + (hash01(t, k, 5) - 0.5) * 2 * r;
+            effects.push({ kind: 'lightning', t: tk, dur: 0.6, x: lx, y: ly, civ: c, size: 1 });
+            later.push({ t: tk, f: () => { if (hash01(tk, 6) < 0.5) destroyNear(c, lx, ly, 0.9, tk, 1, true); } });
+          }
+          say(c, 'disaster', d.toast ?? (n > 1 ? `A lightning storm strikes ${name}` : `Lightning strikes ${name}!`)); break;
+        }
+        case 'acidrain': {
+          const d = e as any, dur = d.duration ?? 10;
+          effects.push({ kind: 'acid', t, dur, x: civs[c].cx, y: civs[c].cy, civ: c, size: 1 });
+          s.sickUntil = Math.max(s.sickUntil, t + dur); s.sickSev = Math.max(s.sickSev, d.severity ?? 0.35);
+          // forests wither under the green rain
+          const r = townRadius(c, t) + 6; world.objects.forEach((o, k) => { if (Math.hypot(o.x - civs[c].cx, o.y - civs[c].cy) < r && hash01(k, 7) < 0.35 && treeGone[k] > t) treeGone[k] = t + 1 + hash01(k, 8) * (dur - 1); });
+          say(c, 'plague', d.toast ?? `Acid rain falls on ${name}`); break;
+        }
+        case 'lava': {
+          const d = e as any, dur = d.duration ?? 12, at = d.at ?? { x: civs[c].cx + 6, y: civs[c].cy - 4 }, n = d.count ?? 90;
+          // lava floods outwards over land tiles, preferring downhill
+          const seen = new Set<number>(), tiles: [number, number, number][] = [];
+          let front: [number, number][] = [[Math.floor(at.x), Math.floor(at.y)]];
+          for (let step = 0; tiles.length < n && front.length; step++) {
+            const nxt: [number, number][] = [];
+            for (const [x, y] of front) {
+              const k = y * W + x; if (seen.has(k) || x < 0 || y < 0 || x >= W || y >= world.H || world.island[k] < 0) continue;
+              seen.add(k); tiles.push([x, y, t + step * (dur * 0.6 / 14)]);
+              for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]] as const) if (hash01(x + dx, y + dy, t) < 0.72 + (world.tileH[k] - (world.tileH[(y + dy) * W + x + dx] ?? 0)) * 3) nxt.push([x + dx, y + dy]);
+            }
+            front = nxt;
+          }
+          effects.push({ kind: 'lava', t, dur, x: at.x, y: at.y, civ: c, size: 1, tiles });
+          for (const [x, y, tr] of tiles) { later.push({ t: tr, f: () => destroyNear(c, x + 0.5, y + 0.5, 0.8, tr, 1, true) }); for (const k2 of world.objByTile.get(y * W + x) ?? []) if (treeGone[k2] > tr) treeGone[k2] = tr; }
+          say(c, 'disaster', d.toast ?? `Rivers of lava flow towards ${name}!`); break;
+        }
+        case 'nuke': {
+          const d = e as any, at = d.at ?? { x: civs[c].cx, y: civs[c].cy }, R0 = d.radius ?? 7;
+          effects.push({ kind: 'nuke', t, dur: 9, x: at.x, y: at.y, civ: c, size: R0 / 7 });
+          shakes.push({ t: t + 1.2, amp: 2.2, dur: 3 });
+          later.push({ t: t + 1.3, f: () => {
+            for (let k = 0; k < civs.length; k++) { destroyNear(k, at.x, at.y, R0, t + 1.3, 999, true); const dd = Math.hypot(civs[k].cx - at.x, civs[k].cy - at.y); if (dd < R0 * 1.6) scalePop(st[k], st[k].pop * clamp(dd / (R0 * 1.6), 0.05, 1)); }
+            world.objects.forEach((o, k) => { if (Math.hypot(o.x - at.x, o.y - at.y) < R0 * 1.3 && treeGone[k] > t + 1.3) treeGone[k] = t + 1.3; });
+          } });
+          say(c, 'disaster', d.toast ?? `A nuclear blast hits ${name}!`); break;
+        }
+        case 'blackhole': {
+          const d = e as any, at = d.at ?? { x: civs[c].cx + 3, y: civs[c].cy + 2 }, dur = d.duration ?? 8, R0 = d.radius ?? 4.5;
+          effects.push({ kind: 'blackhole', t, dur, x: at.x, y: at.y, civ: c, size: R0 / 4.5 });
+          for (let k = 0; k < civs.length; k++) later.push({ t: t + dur * 0.6, f: () => destroyNear(k, at.x, at.y, R0, t + 1.5, 999, false) });
+          world.objects.forEach((o, k) => { const dd = Math.hypot(o.x - at.x, o.y - at.y); if (dd < R0 * 1.2 && treeGone[k] > t) treeGone[k] = t + 1 + (dd / R0) * dur * 0.5; });
+          later.push({ t: t + dur * 0.6, f: () => scalePop(s, s.pop * 0.8) });
+          say(c, 'disaster', d.toast ?? `A black hole opens next to ${name}!`); break;
+        }
+        case 'bless': case 'curse': {
+          const d = e as any, dur = d.duration ?? 12, good = e.type === 'bless';
+          effects.push({ kind: good ? 'bless' : 'curse', t, dur, x: civs[c].cx, y: civs[c].cy, civ: c, size: 1 });
+          if (good) { s.boomUntil = t + dur; s.boomK = 2.5; s.babyUntil = Math.max(s.babyUntil, t + dur * 0.5); }
+          else { s.crisisUntil = t + dur; s.crisisSev = 0.7; s.sickUntil = Math.max(s.sickUntil, t + dur * 0.5); s.sickSev = Math.max(s.sickSev, 0.4); }
+          say(c, good ? 'boom' : 'crisis', d.toast ?? (good ? `The gods bless ${name}` : `${name} has been cursed`)); break;
+        }
+        case 'vanish': {
+          const d = e as any, share = d.share ?? 0.5;
+          for (let k = 0; k < civs.length; k++) if (!st[k].dormant && (d.all !== false || k === c)) { effects.push({ kind: 'vanish', t, dur: 4, x: civs[k].cx, y: civs[k].cy, civ: k, size: share }); later.push({ t: t + 2, f: () => scalePop(st[k], st[k].pop * (1 - share)) }); }
+          log.push({ t, kind: 'disaster', civ: c, text: d.toast ?? `In a blink, ${Math.round(share * 100)}% of all people vanished` }); break;
+        }
+        case 'zombies': {
+          // infection spreads through the town, then jumps to connected neighbours
+          const d = e as any, dur = d.duration ?? 14;
+          const infect = (k: number, tk: number, depth: number) => {
+            effects.push({ kind: 'zombies', t: tk, dur, x: civs[k].cx, y: civs[k].cy, civ: k, size: d.severity ?? 0.6 });
+            st[k].sickUntil = Math.max(st[k].sickUntil, tk + dur); st[k].sickSev = Math.max(st[k].sickSev, d.severity ?? 0.6);
+            log.push({ t: tk, kind: 'plague', civ: k, text: depth ? `The zombie plague reaches ${civs[k].name}!` : (d.toast ?? `Zombies rise in ${civs[k].name}!`) });
+            if (depth < 2) for (let j = 0; j < civs.length; j++) if (j !== k && !st[j].dormant && connected(k, j, tk) && hash01(k, j, tk) < 0.55) later.push({ t: tk + dur * 0.5, f: () => { if (st[j].sickUntil < tk + dur * 0.5) infect(j, tk + dur * 0.5, depth + 1); } });
+          };
+          infect(c, t, 0); break;
+        }
+        case 'terraform': {
+          // the terrain itself is swapped by the renderer (see world/terraform.ts); here: consequences
+          const d = e as any, at = d.at ?? { x: civs[c].cx, y: civs[c].cy }, r = d.radius ?? 5;
+          effects.push({ kind: 'terraform', t, dur: 3, x: at.x, y: at.y, civ: c, size: r, color: d.kind });
+          shakes.push({ t, amp: 0.8, dur: 3 });
+          if (d.kind === 'sink') for (let k = 0; k < civs.length; k++) later.push({ t: t + 1.5, f: () => destroyNear(k, at.x, at.y, r, t + 1.5, 999, false) });
+          if (d.kind === 'mountain' || d.kind === 'sink') world.objects.forEach((o, k) => { if (Math.hypot(o.x - at.x, o.y - at.y) < r && treeGone[k] > t) treeGone[k] = t + 1.2; });
+          if (d.toast !== false) log.push({ t, kind: 'disaster', civ: c, text: d.toast ?? (d.kind === 'island' ? 'A new island rises from the sea!' : d.kind === 'sink' ? 'The ground collapses into the sea!' : 'A mountain bursts out of the ground!') });
           break;
         }
+        // ---------------- monsters & bandits ----------------
+        case 'monster': {
+          const d = e as any, kind = d.kind ?? 'dragon', dur = d.duration ?? 14, C0 = civs[c];
+          const HP: Record<string, number> = { dragon: 1600, crab: 1100, serpent: 800 };
+          // the town fights back: soldiers + armed men, stronger in later eras
+          const defense = (s.soldiers + s.men * 0.25) * ERA_POWER[s.era] * s.mult.military * (ep.civs[c].traits?.military ?? 1);
+          const killAt = HP[kind] / Math.max(1, defense) * 6; // seconds of fighting needed
+          const slain = d.outcome === 'slain' || (d.outcome !== 'escapes' && killAt < dur * 0.8);
+          const tEnd = slain ? t + Math.max(dur * 0.35, Math.min(dur * 0.8, killAt)) : t + dur;
+          let path: [number, number][] = [];
+          const shore = (): [number, number, number, number] => { const k0 = coastTile(C0.island, C0.cx, C0.cy, C0.cx, C0.cy); const x = k0 % W + 0.5, y = ((k0 / W) | 0) + 0.5, L = Math.hypot(x - C0.cx, y - C0.cy) || 1; return [x, y, (x - C0.cx) / L, (y - C0.cy) / L]; };
+          if (kind === 'serpent') { const [x, y, ux, uy] = shore(); path = [[x + ux * 2.2, y + uy * 2.2], [x + ux * 1.4 + uy * 0.8, y + uy * 1.4 - ux * 0.8]]; }
+          else if (kind === 'crab') { const [x, y, ux, uy] = shore(); path = [[x + ux * 3, y + uy * 3], [x, y], [(x + C0.cx) / 2, (y + C0.cy) / 2], [C0.cx + ux, C0.cy + uy]]; }
+          else for (let k = 0; k <= 12; k++) { const a2 = k / 12 * Math.PI * 2.5, r = k === 0 ? 18 : 3.5 + townRadius(c, t) * 0.6; path.push([C0.cx + Math.cos(a2) * r, C0.cy + Math.sin(a2) * r * 0.8]); }
+          effects.push({ kind: 'monster', t, dur: tEnd - t, x: path[0][0], y: path[0][1], civ: c, size: d.size ?? 1, path, color: kind, count: slain ? 1 : 0 });
+          // damage while it rages
+          for (let k = 0; k < 6; k++) { const tk = t + (tEnd - t) * (0.2 + k * 0.12); later.push({ t: tk, f: () => { const [px, py] = monsterAt(path, (tk - t) / (tEnd - t)); destroyNear(c, px, py, kind === 'dragon' ? 1.8 : 1.4, tk, 1, kind === 'dragon'); scalePop(s, s.pop * 0.985); } }); }
+          const nm = kind === 'dragon' ? 'a dragon' : kind === 'crab' ? 'a titan crab' : 'a sea serpent';
+          say(c, 'disaster', d.toast ?? `${name} is attacked by ${nm}!`);
+          later.push({ t: tEnd, f: () => log.push({ t: tEnd, kind: slain ? 'victory' : 'disaster', civ: c, text: slain ? `${name} slew ${nm.replace('a ', 'the ')}!` : `The ${nm.replace('a ', '')} leaves ${name} in ruins` }) });
+          break;
+        }
+        case 'bandits': {
+          const d = e as any, bi = civIdx('bandits'); if (bi < 0) break;
+          const r = townRadius(c, t) + 6, ang = hash01(t, c, 9) * 6.28;
+          const [bx, by] = nearestLand(civs[c].cx + Math.cos(ang) * r, civs[c].cy + Math.sin(ang) * r, civs[c].island) as [number, number];
+          civs[bi].cx = bx; civs[bi].cy = by; civs[bi].island = civs[c].island;
+          const sb = st[bi]; sb.men = d.count ?? 30; sb.soldiers = sb.men; sb.era = Math.max(0, s.era - 1); sb.eraShown = sb.era; sb.pop = sb.men;
+          planBattle(bi, c, t, { duration: d.duration ?? 6, toast: false, at: { x: civs[c].cx + Math.cos(ang) * (townRadius(c, t) * 0.7), y: civs[c].cy + Math.sin(ang) * (townRadius(c, t) * 0.7) } });
+          const bt = battles[battles.length - 1];
+          say(c, 'war', d.toast ?? `Bandits raid ${name}!`);
+          later.push({ t: bt.tFight1 + 0.5, f: () => {
+            if (bt.winner === bi) { const loot = s.gold * 0.3; s.gold -= loot; destroyNear(c, bt.x, bt.y, 3, bt.tFight1 + 0.5, 3); log.push({ t: bt.tFight1 + 0.5, kind: 'disaster', civ: c, text: `The bandits loot ${Math.round(loot)} gold from ${name}` }); }
+            else log.push({ t: bt.tFight1 + 0.5, kind: 'victory', civ: c, text: `${name} drives the bandits away` });
+            st[bi].men = st[bi].pop = st[bi].soldiers = 0;
+          } });
+          break;
+        }
+        case 'biome': {
+          const d = e as any, nm: Record<string, string> = { crystal: 'A crystal forest grows', candy: 'A candy land appears', corrupted: 'A dark corruption spreads', mushroom: 'Giant mushrooms sprout', swamp: 'A swamp swallows the land' };
+          if (d.toast !== false) log.push({ t, kind: d.kind === 'corrupted' ? 'disaster' : 'discover', civ: c, text: d.toast ?? `${nm[d.kind] ?? 'The land changes'} near ${name}`, x: d.at?.x, y: d.at?.y });
+          break;
+        }
+        case 'age': {
+          const d = e as any, A = ageOf(d.kind), dur = d.duration ?? 30;
+          for (const a of ages) if (a.t1 > t) a.t1 = t; // a new age ends the previous one
+          if (d.kind !== 'hope') ages.push({ t0: t, t1: t + dur, kind: d.kind });
+          if (A.night) night.push({ t0: t, t1: t + dur });
+          if (d.kind === 'frost') { seasons.push({ t0: t, t1: t + dur, kind: 'winter', civ: -1 }); weather.push({ t0: t, t1: t + dur, kind: 'snow' }); }
+          if (d.kind === 'rain') weather.push({ t0: t, t1: t + dur, kind: 'rain' });
+          if (d.kind === 'fury') for (let k = 0; k < 4; k++) later.push({ t: t + dur * (0.15 + k * 0.2), f: () => { const cs = civs.map((_, j) => j).filter(j => !st[j].dormant && st[j].pop > 5); if (cs.length) { const j = cs[Math.floor(hash01(t, k) * cs.length)]; destroyNear(j, civs[j].cx + (hash01(t, k, 2) - 0.5) * 4, civs[j].cy + (hash01(t, k, 3) - 0.5) * 4, 1.5, t + dur * (0.15 + k * 0.2), 2, true); } } });
+          log.push({ t, kind: 'age', civ: c, text: A.name, sub: A.desc, value: dur });
+          break;
+        }
+        case 'night': night.push({ t0: t, t1: t + ((e as any).duration ?? 10) }); break;
+        case 'revolt': { const d = e as any, o = civIdx(d.as); if (o >= 0 && st[o].dormant) splitCiv(c, o, t, d.share ?? 0.4, typeof e.toast === 'string' ? e.toast : undefined); break; }
         case 'riot': {
           const d = e as any, dur = d.duration ?? 10;
           s.crisisUntil = Math.max(s.crisisUntil, t + dur); s.crisisSev = Math.max(s.crisisSev, 0.35);
@@ -591,9 +760,13 @@ export function simulate(ep: Episode, world: World): Chronicle {
   /** Total war resolved by the rules: battles chain one after another, the winner of each
    *  battle pushes the front toward the loser's capital, losers draft reinforcements,
    *  shields defend home, and a capital that falls is conquered. Nothing is scripted. */
-  function campaign(a0: number, b0: number, t: number, e: { maxPhases?: number; duration?: number }) {
+  function campaign(a0: number, b0: number, t: number, e: { maxPhases?: number; duration?: number; draft?: boolean; partial?: boolean; allies?: [number[], number[]] }): number {
     // planning copies: soldiers (people), warbots, men at home, worker robots
-    const P = [a0, b0].map(k => ({ sol: st[k].soldiers, bot: st[k].warbots, men: st[k].men, rob: st[k].robots, conv: !!st[k].mult.warbots }));
+    const P = [a0, b0].map((k, side) => {
+      const s = st[k], help = (e.allies?.[side] ?? []).reduce((acc, j) => acc + Math.max(st[j].soldiers, st[j].men * 0.12), 0);
+      const sol = e.draft ? Math.max(s.soldiers, s.men * [0.3, 0.3, 0.25, 0.2, 0.15, 0.12][s.era] * Math.min(1.6, (ep.civs[k].traits?.military ?? 1))) : s.soldiers;
+      return { sol: sol + help, bot: s.warbots, men: s.men + help, rob: s.robots, conv: !!s.mult.warbots };
+    });
     const pi = (k: number) => k === a0 ? 0 : 1;
     const unitsOf = (k: number) => P[pi(k)].sol + P[pi(k)].bot;
     const setUnits = (k: number, n: number) => { const q = P[pi(k)], tot = Math.max(1e-6, unitsOf(k)), r = clamp(n / tot, 0, 1); q.men -= q.sol * (1 - r); q.sol *= r; q.bot *= r; };
@@ -640,9 +813,18 @@ export function simulate(ep: Episode, world: World): Chronicle {
           const tc = bt.tFight1 + 0.8;
           later.push({ t: tc, f: () => conquer(att, def, tc, civs[def].cx, civs[def].cy, `${civs[att].name} captured the capital of ${civs[def].name}!`) });
           log.push({ t: tc + 1, kind: 'winner', civ: att, text: `${civs[att].name} wins the war`, value: phase });
-          return;
+          return tc + 2;
         }
-        later.push({ t: bt.tFight1 + 0.5, f: () => destroyNear(def, fx + bt.dir[0] * 2, fy + bt.dir[1] * 2, 4, bt.tFight1 + 0.5, 4) });
+        if (e.partial) {
+          // the winner takes the towns around the battlefield
+          const tc = bt.tFight1 + 0.6, hx = bt.x, hy = bt.y, winC = att, loseC = def;
+          later.push({ t: tc, f: () => {
+            const take = buildings.filter(q => civAt(q, tc) === loseC && q.type !== 'center' && q.t0 <= tc && (q.destroyed == null || q.destroyed > tc) && Math.hypot(q.x - hx, q.y - hy) < 5.5);
+            take.forEach((q, i) => { (q.owners ??= [{ t: -1e9, civ: q.civ }]).push({ t: tc + i * 0.15, civ: winC }); q.civ = att; });
+            if (take.length) { const moved = st[loseC].pop * Math.min(0.3, take.length * 0.03); scalePop(st[loseC], st[loseC].pop - moved); addPeople(st[winC], moved * 0.7);
+              log.push({ t: tc, kind: 'conquest', civ: winC, text: `${civs[winC].name} captured ${take.length} buildings from ${civs[loseC].name}`, x: hx, y: hy }); }
+          } });
+        } else later.push({ t: bt.tFight1 + 0.5, f: () => destroyNear(def, fx + bt.dir[0] * 2, fy + bt.dir[1] * 2, 4, bt.tFight1 + 0.5, 4) });
       } else {
         // a failed attack: the defender counter-attacks from where it stands
         att = def;
@@ -652,11 +834,18 @@ export function simulate(ep: Episode, world: World): Chronicle {
         const tc = tt;
         later.push({ t: tc, f: () => conquer(att, def, tc, civs[def].cx, civs[def].cy, `${civs[def].name} surrenders!`) });
         log.push({ t: tc + 1, kind: 'winner', civ: att, text: `${civs[att].name} wins the war`, value: phase });
-        return;
+        return tc + 2;
       }
     }
     const w = power(a0) >= power(b0) ? a0 : b0;
     log.push({ t: tt, kind: 'winner', civ: w, text: `${civs[w].name} wins the war`, value: phase });
+    return tt;
+  }
+
+  /** Position along a monster path (u = 0..1). */
+  function monsterAt(path: [number, number][], u: number): [number, number] {
+    const q = clamp(u, 0, 1) * (path.length - 1), i = Math.min(path.length - 2, Math.floor(q)), f = q - i;
+    return [path[i][0] + (path[i + 1][0] - path[i][0]) * f, path[i][1] + (path[i + 1][1] - path[i][1]) * f];
   }
 
   /** Seeded random events with real consequences (simulation mode). */
@@ -671,13 +860,15 @@ export function simulate(ep: Episode, world: World): Chronicle {
     for (const [k, w] of pool) { if ((r -= w) < 0) { kind = k; break; } }
     const ev = (o: any) => applyEvent({ civ: c.id, _t: t, ...o }, t);
     const name = c.name;
+    // durations: seconds of video, but never longer than a few simulated years (fast timelines)
+    const D = (sec: number, yrs: number) => Math.min(sec, Math.max(0.6, timeOfYear(year(t) + yrs) - t));
     switch (kind) {
-      case 'plague': ev({ type: 'plague', duration: 10, severity: 0.5 + hash01(t, 2) * 0.4, name: ['A mystery fever', 'The Grey Cough', 'A deadly plague'][Math.floor(hash01(t, 3) * 3)] }); break;
+      case 'plague': ev({ type: 'plague', duration: D(10, 4), severity: 0.5 + hash01(t, 2) * 0.4, name: ['A mystery fever', 'The Grey Cough', 'A deadly plague'][Math.floor(hash01(t, 3) * 3)] }); break;
       case 'fire': ev({ type: 'disaster', kind: 'fire' }); break;
       case 'meteor': ev({ type: 'meteor', size: 0.9 }); s.special += 25 + hash01(t, 4) * 25; log.push({ t: t + 2.5, kind: 'resources', civ: ci, text: 'The meteor contained rare crystals!' }); break;
       case 'quake': ev({ type: 'quake', duration: 5 }); break;
-      case 'famine': ev({ type: 'drought', duration: 12, toast: `Famine! The harvest fails in ${name}` }); break;
-      case 'babyboom': s.babyUntil = t + 10; bubbles.push({ civ: ci, t0: t, t1: t + 10, icon: 'baby', count: 8 }); log.push({ t, kind: 'spawn', civ: ci, text: `Baby boom in ${name}!` }); break;
+      case 'famine': ev({ type: 'drought', duration: D(12, 3), toast: `Famine! The harvest fails in ${name}` }); break;
+      case 'babyboom': s.babyUntil = t + D(10, 5); bubbles.push({ civ: ci, t0: t, t1: t + 10, icon: 'baby', count: 8 }); log.push({ t, kind: 'spawn', civ: ci, text: `Baby boom in ${name}!` }); break;
       case 'lab': {
         const b = buildings.filter(q => q.civ === ci && (q.type === 'workshop' || q.type === 'tower') && q.t1 <= t && !q.destroyed)[0];
         const x = b ? b.x + 0.5 : c.cx + 2, y = b ? b.y + 0.5 : c.cy + 1;
@@ -687,13 +878,114 @@ export function simulate(ep: Episode, world: World): Chronicle {
         log.push({ t: t + 3, kind: 'tech', civ: ci, text: 'The accident led to a breakthrough!' });
         break;
       }
-      case 'rebellion': ev({ type: 'riot', duration: 9 }); break;
-      case 'crisis': ev({ type: 'crisis', duration: 12, severity: 0.5, name: 'An economic crisis' }); break;
+      case 'rebellion': ev({ type: 'riot', duration: D(9, 2) }); break;
+      case 'crisis': ev({ type: 'crisis', duration: D(12, 5), severity: 0.5, name: 'An economic crisis' }); break;
       case 'material': {
         const res = hash01(t, 5) < 0.5 ? 'Aetherium' : 'Star Iron';
         ev({ type: 'discover', resource: 'gold', toast: `${name} found ${res}, a strange glowing ore!` }); s.special += 40 + hash01(t, 6) * 40; s.ore += 60; break;
       }
-      case 'golden': ev({ type: 'boom', duration: 12, strength: 2 }); break;
+      case 'golden': ev({ type: 'boom', duration: D(12, 8), strength: 2 }); break;
+    }
+  }
+
+  // ---- kingdoms: rulers, succession, diplomacy, alliances, automatic wars ----
+  const DIP = !!(ep.sim as any).diplomacy;
+  // ---- religions & cultures: founded by civs, spread to neighbours, allies and trade partners ----
+  const BEL = DIP || !!(ep.sim as any).beliefs;
+  const beliefs: Chronicle['beliefs'] = { list: [], civ: civs.map(() => ({ religion: [], culture: [] })) };
+  const FAITH_A = ['Faith', 'Order', 'Way', 'Cult', 'Church', 'Path', 'Temple'], FAITH_B = ['Sun', 'Moon', 'Flame', 'Stone', 'Deep', 'Stars', 'Storm', 'Great Tree', 'Serpent', 'Dawn', 'Iron God', 'Tide'];
+  const BCOL = ['#ffd34a', '#9b7bff', '#ff7a3a', '#9aa3ad', '#2fb3c9', '#f2f2ff', '#6fa8ff', '#5fd18a', '#c94f8a', '#ffb36b', '#b0b6c2', '#3fd0b0'];
+  const belNow = (ci: number, k: 'religion' | 'culture', t: number) => { const l = beliefs.civ[ci][k]; let id = -1; for (const q of l) if (q.t <= t) id = q.id; return id; };
+  let lastBelYear = -1;
+  function spreadBeliefs(t: number) {
+    const yNow = Math.floor(year(t)); if (yNow === lastBelYear) return; lastBelYear = yNow;
+    civs.forEach((c, ci) => {
+      if (st[ci].dormant || st[ci].pop < 8 || c.appearsAt > t) return;
+      if (belNow(ci, 'culture', t) < 0) { const id = beliefs.list.length; beliefs.list.push({ name: `${c.name.split(' ').slice(-1)[0]} culture`, color: shade(c.color, 1.3), kind: 'culture', civ: ci, t }); beliefs.civ[ci].culture.push({ t, id }); }
+      if (belNow(ci, 'religion', t) < 0 && st[ci].era >= 1 && hash01(ep.seed, ci, yNow, 41) < 0.04) {
+        const id = beliefs.list.length, nm = `${FAITH_A[Math.floor(hash01(ci, yNow, 42) * FAITH_A.length)]} of the ${FAITH_B[Math.floor(hash01(ci, yNow, 43) * FAITH_B.length)]}`;
+        beliefs.list.push({ name: nm, color: BCOL[id % BCOL.length], kind: 'religion', civ: ci, t }); beliefs.civ[ci].religion.push({ t, id });
+        log.push({ t, kind: 'faith', civ: ci, text: `${c.name} founds the ${nm}`, x: c.cx, y: c.cy });
+      }
+    });
+    for (let a = 0; a < civs.length; a++) for (let b = 0; b < civs.length; b++) {
+      if (a === b || st[a].dormant || st[b].dormant || st[a].pop < 8 || st[b].pop < 8 || !connected(a, b, t)) continue;
+      const near = Math.hypot(civs[a].cx - civs[b].cx, civs[a].cy - civs[b].cy) < townRadius(a, t) + townRadius(b, t) + 10 || allied.has(pk(a, b));
+      if (!near) continue;
+      const w = st[a].pop / (st[a].pop + st[b].pop);
+      for (const [k, rate] of [['religion', 0.05], ['culture', 0.02]] as const) {
+        const ra = belNow(a, k, t), rb = belNow(b, k, t);
+        if (ra >= 0 && ra !== rb && hash01(ep.seed, a, b, yNow, k.length) < rate * w * 2) {
+          beliefs.civ[b][k].push({ t, id: ra });
+          if (k === 'religion') log.push({ t, kind: 'faith', civ: b, text: `The ${beliefs.list[ra].name} spreads to ${civs[b].name}`, x: civs[b].cx, y: civs[b].cy });
+        }
+      }
+    }
+  }
+  const raceOfCiv = (ci: number) => raceOf((ep.civs[ci] as any).race);
+  const rulerName = (ci: number, k: number) => raceName(raceOfCiv(ci), hash01(ep.seed, ci, k, 1), hash01(ep.seed, ci, k, 2), hash01(ep.seed, ci, k, 3));
+  const reignYears = (ci: number, k: number) => (14 + hash01(ep.seed, ci, k, 4) * 34) * Math.sqrt((ep.civs[ci].traits as any)?.longevity ?? 1);
+  /** rulers per civ: [{name, from (t), to (t)}] */
+  const rulers: { name: string; title: string; t0: number; t1: number }[][] = civs.map(() => []);
+  const crown = (ci: number, t: number) => {
+    const k = rulers[ci].length, fem = hash01(ep.seed, ci, k, 5) < 0.4, name = rulerName(ci, k);
+    const t1 = timeOfYear(year(t) + reignYears(ci, k));
+    rulers[ci].push({ name, title: fem ? 'Queen' : 'King', t0: t, t1: isFinite(t1) ? t1 : 1e9 });
+    return rulers[ci][k];
+  };
+  const rel = new Map<string, number>(), allied = new Set<string>();
+  const pk = (a: number, b: number) => a < b ? `${a}:${b}` : `${b}:${a}`;
+  const atWar = new Map<number, number>(); // civ -> busy until t
+  let lastDipYear = -1;
+  const active = (ci: number, t: number) => !st[ci].dormant && st[ci].pop > 8 && civs[ci].appearsAt <= t;
+  function diplomacy(t: number) {
+    const yNow = Math.floor(year(t)); if (yNow === lastDipYear) return; lastDipYear = yNow;
+    // rulers die; heirs are crowned; big realms may split
+    civs.forEach((c, ci) => {
+      if (!active(ci, t)) return;
+      if (!rulers[ci].length) { crown(ci, t); return; }
+      const r = rulers[ci][rulers[ci].length - 1]; if (t < r.t1) return;
+      log.push({ t, kind: 'ruler', civ: ci, text: `${r.title} ${r.name} of ${c.name} has died`, x: c.cx, y: c.cy });
+      const nb = buildings.filter(b => civAt(b, t) === ci && b.t0 <= t && (b.destroyed == null || b.destroyed > t) && b.type !== 'farm').length;
+      const spl = ep.civs.findIndex((d: any) => d._of === c.id);
+      if (spl >= 0 && st[spl].dormant && nb >= 18 && hash01(ep.seed, ci, rulers[ci].length, 6) < 0.45) {
+        // succession crisis: the far side of the realm crowns its own ruler
+        const far = buildings.filter(b => civAt(b, t) === ci && b.type !== 'center' && b.type !== 'farm' && b.t0 <= t && b.destroyed == null).sort((p, q) => Math.hypot(q.x - c.cx, q.y - c.cy) - Math.hypot(p.x - c.cx, p.y - c.cy))[0];
+        if (far) { civs[spl].cx = far.x; civs[spl].cy = far.y; }
+        if (splitCiv(ci, spl, t + 1, 0.35 + hash01(t, ci) * 0.15, `Succession crisis! ${civs[spl].name} breaks away from ${c.name}`)) {
+          const r2 = crown(spl, t + 1); log.push({ t: t + 1.5, kind: 'ruler', civ: spl, text: `${r2.title} ${r2.name} rules ${civs[spl].name}` });
+          rel.set(pk(ci, spl), -70);
+        }
+      }
+      const r3 = crown(ci, t + 0.5); log.push({ t: t + 0.6, kind: 'ruler', civ: ci, text: `Long live ${r3.title} ${r3.name}!` });
+    });
+    // relations drift; neighbours with clashing temperaments go to war, friends ally
+    for (let a = 0; a < civs.length; a++) for (let b = a + 1; b < civs.length; b++) {
+      if (!active(a, t) || !active(b, t) || !connected(a, b, t)) continue;
+      const key = pk(a, b), A = civs[a], B = civs[b];
+      const dist = Math.hypot(A.cx - B.cx, A.cy - B.cy), reach = townRadius(a, t) + townRadius(b, t) + 8;
+      const same = ((ep.civs[a] as any).race ?? 'human') === ((ep.civs[b] as any).race ?? 'human');
+      const agg = (((ep.civs[a].traits as any)?.aggression ?? 1) + ((ep.civs[b].traits as any)?.aggression ?? 1)) * ageMod(t, 'aggression');
+      let r = rel.get(key) ?? (same ? 20 : -10);
+      const fa = belNow(a, 'religion', t), fb = belNow(b, 'religion', t);
+      r += (fa >= 0 && fa === fb ? 1.2 : fa >= 0 && fb >= 0 ? -0.6 : 0) + (same ? 1.5 : -0.8) - (dist < reach ? 1.4 * agg / 2 : 0) + (allied.has(key) ? 2 : 0) + (hash01(ep.seed, a, b, yNow) - 0.5) * 5;
+      r = clamp(r, -100, 100); rel.set(key, r);
+      if (!allied.has(key) && r > 55) { allied.add(key); log.push({ t, kind: 'alliance', civ: a, text: `${A.name} and ${B.name} form an alliance`, x: (A.cx + B.cx) / 2, y: (A.cy + B.cy) / 2 }); }
+      if (allied.has(key) && r < 10) { allied.delete(key); log.push({ t, kind: 'alliance', civ: a, text: `The alliance of ${A.name} and ${B.name} is broken` }); }
+      const busy = (atWar.get(a) ?? -1) > t || (atWar.get(b) ?? -1) > t;
+      if (!busy && !allied.has(key) && r < -55 && t < ep.duration - 25 && st[a].men > 15 && st[b].men > 15) {
+        const pa = st[a].pop * ERA_POWER[st[a].era] * (ep.civs[a].traits?.military ?? 1), pb = st[b].pop * ERA_POWER[st[b].era] * (ep.civs[b].traits?.military ?? 1);
+        const [att, def] = pa >= pb ? [a, b] : [b, a];
+        log.push({ t, kind: 'war', civ: att, text: `${civs[att].name} declares war on ${civs[def].name}!`, x: civs[def].cx, y: civs[def].cy });
+        // allies of each side join
+        const friends = (k: number) => civs.map((_, j) => j).filter(j => j !== a && j !== b && active(j, t) && allied.has(pk(k, j)));
+        for (const j of friends(att)) log.push({ t: t + 0.8, kind: 'alliance', civ: j, text: `${civs[j].name} joins the war beside ${civs[att].name}` });
+        for (const j of friends(def)) log.push({ t: t + 0.8, kind: 'alliance', civ: j, text: `${civs[j].name} comes to defend ${civs[def].name}` });
+        const end = campaign(att, def, t + 1.5, { maxPhases: 2 + Math.floor(hash01(t, a, b) * 3), duration: 7, draft: true, partial: true, allies: [friends(att), friends(def)] });
+        const cool = timeOfYear(year(end) + 20 + hash01(t, b) * 25); atWar.set(a, cool); atWar.set(b, cool);
+        rel.set(key, 10);
+        later.push({ t: end + 1, f: () => { if (active(att, end) && active(def, end)) log.push({ t: end + 1, kind: 'peace', civ: att, text: `${civs[att].name} and ${civs[def].name} sign a peace treaty` }); } });
+      }
     }
   }
 
@@ -701,6 +993,8 @@ export function simulate(ep: Episode, world: World): Chronicle {
   for (let i = 0; i < N; i++) {
     const t = i * DT, y0 = year(t), dy = Math.max(0, year(t + DT) - y0);
     while (ei < evs.length && evs[ei]._t <= t + 1e-6) applyEvent(evs[ei++], t);
+    if (DIP && dy > 0) diplomacy(t);
+    if (BEL && dy > 0) spreadBeliefs(t);
     later.sort((p, q) => p.t - q.t);
     while (later.length && later[0].t <= t + 1e-6) later.shift()!.f();
     for (const fl of flows) if (t >= fl.t0 && t < fl.t1) { const n = Math.min(fl.perSec * DT, st[fl.a].pop); scalePop(st[fl.a], st[fl.a].pop - n); if (fl.b >= 0) addPeople(st[fl.b], n); }
@@ -736,7 +1030,8 @@ export function simulate(ep: Episode, world: World): Chronicle {
 
       // economy
       const M = s.mult, workers = Math.max(0, s.men + s.women - s.soldiers) + s.robots * 1.5;
-      const foodProd = (s.pop * (s.era === 0 ? 1.08 : 0.6) + s.robots * 0.6 + farms * era.farmYield * PS * fert * (crisis ? 0.5 : 1)) * M.food * (s.era === 0 ? seasonK : 1);
+      const AF = ageMod(t, 'food');
+      const foodProd = AF * (s.pop * (s.era === 0 ? 1.08 : 0.6) + s.robots * 0.6 + farms * era.farmYield * PS * fert * (crisis ? 0.5 : 1)) * M.food * (s.era === 0 ? seasonK : 1);
       const foodCons = s.pop;
       s.food = Math.min(Math.max(0, s.food + (foodProd - foodCons) * dy * 0.5), 60 + s.pop * 1.5 + farms * 40);
       const ratio = s.pop < 1 ? 1 : foodProd / Math.max(1, foodCons) + (s.food > s.pop ? 0.2 : 0);
@@ -747,12 +1042,12 @@ export function simulate(ep: Episode, world: World): Chronicle {
         if (t >= s.steer.t1) s.steer = undefined;
       } else if (dy > 0) {
         // demography: births need both women and men; kids grow up in ~15 years; adults die of age/hunger/disease
-        const room = clamp(1 - s.pop / Math.max(1, cap), 0, 1);
-        const G = (tr.growth ?? 1) * era.growth * M.growth * (crisis ? 0.35 : 1) * (boom ? 1.3 : 1) * (sick ? 0.5 : 1) * (t < s.babyUntil ? 3 : 1);
+        const room = DIP ? clamp((cap * 1.15 - s.pop) / (cap * 0.6), 0, 1) : clamp(1 - s.pop / Math.max(1, cap), 0, 1);
+        const G = ageMod(t, 'growth') * (tr.growth ?? 1) * era.growth * M.growth * (crisis ? 0.35 : 1) * (boom ? 1.3 : 1) * (sick ? 0.5 : 1) * (t < s.babyUntil ? 3 : 1);
         const pairs = Math.min(s.women, s.men * 2);
         const births = Math.min(pairs * 0.092 * G * room * clamp(ratio, 0, 1) * dy, pairs * 0.6);
         const hunger = ratio >= 1 ? 1 : 1 + (1 - ratio) * 3;
-        const mort = Math.min(0.5, 0.017 / (1 + s.era * 0.3) / M.longevity / ((tr as any).longevity ?? 1) * hunger * (sick ? 1 + 8 * s.sickSev : 1) * (crisis ? 1 + s.crisisSev : 1) * dy);
+        const mort = Math.min(0.5, ageMod(t, 'mortality') * 0.017 / (1 + s.era * 0.3) / M.longevity / ((tr as any).longevity ?? 1) * hunger * (sick ? 1 + 8 * s.sickSev : 1) * (crisis ? 1 + s.crisisSev : 1) * dy);
         const mature = s.kids / 15 * Math.min(dy, 15);
         const dA = (s.men + s.women) * mort, dK = s.kids * mort * 0.5;
         const adults = Math.max(1e-6, s.men + s.women);
@@ -782,7 +1077,7 @@ export function simulate(ep: Episode, world: World): Chronicle {
       if (s.era >= 3) s.special += mines * 0.03 * M.prod * dy;
       const tradeK = 1 + s.tradeWith.size * 0.6 * (tr.trade ?? 1);
       s.gold = Math.max(0, s.gold + s.pop * era.income * tradeK * dy * (crisis ? -0.8 : 1) * (boom ? s.boomK : 1));
-      s.science += (Math.pow(s.pop, 0.8) * 0.06 * (tr.science ?? 1) + Math.pow(s.robots, 0.8) * 0.05) * M.science * dy * (1 + s.era * 0.4) * (crisis ? 0.5 : 1) * (sick ? 0.7 : 1);
+      s.science += ageMod(t, 'science') * (Math.pow(s.pop, 0.8) * 0.06 * (tr.science ?? 1) + Math.pow(s.robots, 0.8) * 0.05) * M.science * dy * (1 + s.era * 0.4) * (crisis ? 0.5 : 1) * (sick ? 0.7 : 1);
       // tech tree: unlock the next tech of this civ's path when science and materials allow it
       const path = PATHS[(cfg as any).techPath ?? ''];
       if (path) {
@@ -871,6 +1166,7 @@ export function simulate(ep: Episode, world: World): Chronicle {
   const idx = (t: number) => clamp(t / DT, 0, N - 1);
   return {
     barrier: bar ? { ...bar, t: barrierT } : undefined,
+    rulers, ages, beliefs,
     ep, world, n: N, civs, buildings, roads, treeGone, log, routes, weather, landNav, waterNav, battles, walls, effects, bubbles, night, shakes, seasons,
     year,
     stat(civ, s, t) { const f = idx(t), i = Math.floor(f), k = f - i, a = civs[civ].samples[s]; return i + 1 < N ? a[i] + (a[i + 1] - a[i]) * k : a[i]; },

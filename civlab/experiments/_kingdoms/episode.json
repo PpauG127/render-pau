@@ -1,0 +1,209 @@
+{
+ "id": "_kingdoms",
+ "title": "Kingdoms test",
+ "seed": 77,
+ "fps": 30,
+ "resolution": "hd",
+ "duration": 240,
+ "mode": "simulation",
+ "world": {
+  "width": 110,
+  "height": 80,
+  "islands": [
+   {
+    "x": 55,
+    "y": 40,
+    "r": 34,
+    "sx": 1.3,
+    "sy": 0.95,
+    "rough": 0.35
+   }
+  ],
+  "temperature": 0.55,
+  "moisture": 0.5,
+  "forest": 0.8,
+  "mountains": 0.6,
+  "rivers": 2,
+  "magic": [
+   {
+    "kind": "crystal",
+    "x": 56,
+    "y": 20,
+    "r": 6
+   }
+  ]
+ },
+ "sim": {
+  "diplomacy": true,
+  "randomEvents": true,
+  "autoEra": true,
+  "maxVisibleVillagers": 70
+ },
+ "civs": [
+  {
+   "id": "hum",
+   "name": "Kingdom of Aldric",
+   "race": "human",
+   "color": "#3f7fe0",
+   "start": {
+    "x": 30,
+    "y": 32
+   },
+   "population": 60
+  },
+  {
+   "id": "orc",
+   "name": "Grozug Horde",
+   "race": "orc",
+   "color": "#d04a32",
+   "start": {
+    "x": 78,
+    "y": 30
+   },
+   "population": 60
+  },
+  {
+   "id": "elf",
+   "name": "Sylwen Realm",
+   "race": "elf",
+   "color": "#3fbf7a",
+   "start": {
+    "x": 40,
+    "y": 56
+   },
+   "population": 60
+  },
+  {
+   "id": "dwa",
+   "name": "Halls of Brakmund",
+   "race": "dwarf",
+   "color": "#c79a3a",
+   "start": {
+    "x": 72,
+    "y": 54
+   },
+   "population": 60
+  }
+ ],
+ "time": [
+  {
+   "t": 0,
+   "year": 0
+  },
+  {
+   "t": 240,
+   "year": 600
+  }
+ ],
+ "camera": [
+  {
+   "t": 0,
+   "target": "world"
+  },
+  {
+   "t": 40,
+   "target": "",
+   "x": 56,
+   "y": 22,
+   "view": 12,
+   "cut": true
+  },
+  {
+   "t": 58,
+   "target": "world",
+   "cut": true
+  },
+  {
+   "t": 124,
+   "target": "",
+   "x": 46,
+   "y": 60,
+   "view": 14,
+   "cut": true
+  },
+  {
+   "t": 148,
+   "target": "",
+   "x": 82,
+   "y": 36,
+   "view": 16,
+   "cut": true
+  },
+  {
+   "t": 168,
+   "target": "world",
+   "cut": true
+  }
+ ],
+ "events": [
+  {
+   "t": 60,
+   "type": "age",
+   "kind": "frost",
+   "duration": 20
+  },
+  {
+   "t": 95,
+   "type": "age",
+   "kind": "bloodmoon",
+   "duration": 16
+  },
+  {
+   "t": 125,
+   "type": "biome",
+   "kind": "candy",
+   "civ": "elf",
+   "at": {
+    "x": 46,
+    "y": 62
+   },
+   "radius": 7
+  },
+  {
+   "t": 150,
+   "type": "biome",
+   "kind": "corrupted",
+   "civ": "orc",
+   "at": {
+    "x": 84,
+    "y": 36
+   },
+   "radius": 7
+  },
+  {
+   "t": 170,
+   "type": "age",
+   "kind": "marvels",
+   "duration": 20
+  },
+  {
+   "t": 205,
+   "type": "age",
+   "kind": "embers",
+   "duration": 20
+  }
+ ],
+ "ui": [
+  {
+   "t": 110,
+   "show": [
+    "religion"
+   ]
+  },
+  {
+   "t": 145,
+   "hide": [
+    "religion"
+   ],
+   "show": [
+    "culture"
+   ]
+  },
+  {
+   "t": 160,
+   "hide": [
+    "culture"
+   ]
+  }
+ ]
+}

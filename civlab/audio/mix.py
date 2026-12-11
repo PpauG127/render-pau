@@ -61,14 +61,36 @@ def main(cues_path, out_path):
     mix += sfx * 0.9
     # narration + ducking
     duck = np.ones((n, 1), np.float32)
-    if cs.get('narration'):
-        nar = load(os.path.join(cs['episodeDir'], cs['narration'])); m = min(len(nar), n)
+    nar = None
+    if cs.get('narration'): nar = load(os.path.join(cs['episodeDir'], cs['narration']))
+    if cs.get('narrationClips'):  # [{t, file, gain}] placed one by one
+        nar = np.zeros((n, 2), np.float32)
+        for c in cs['narrationClips']:
+            p = os.path.join(cs['episodeDir'], c['file'])
+            if not os.path.exists(p): continue
+            a = load(p); i = int(c['t'] * SR); m2 = min(len(a), n - i)
+            if m2 > 0 and i >= 0: nar[i:i + m2] += a[:m2] * c.get('gain', 1.0)
+    if nar is not None:
+        m = min(len(nar), n)
         mix[:m] += nar[:m] * 1.0
         rms = np.sqrt(np.convolve((nar[:m] ** 2).mean(1), np.ones(SR // 10) / (SR // 10), 'same'))
         d = 1 - 0.55 * np.clip(rms / 0.05, 0, 1)
         k = np.ones(SR // 4) / (SR // 4); duck[:m, 0] = np.convolve(d, k, 'same')
     # music
     music = cs.get('music')
+    if cs.get('musicPlan'):  # [{t, track, vol}] sections with 2.5 s crossfades; track null = silence
+        plan = cs['musicPlan']; mus = np.zeros((n, 2), np.float32)
+        for i, sec in enumerate(plan):
+            t0 = sec['t']; t1 = plan[i + 1]['t'] if i + 1 < len(plan) else cs['duration'] + 1
+            if not sec.get('track'): continue
+            xf = sec.get('xf', 2.5); a0 = max(0, int((t0 - xf / 2) * SR)); a1 = min(n, int((t1 + xf / 2) * SR))
+            src = load(sec['track']); seg = looped(src[int(sec.get('offset', 0) * SR):] if sec.get('offset') else src, a1 - a0, SR * 2)
+            k = np.ones(a1 - a0, np.float32); r = int(xf * SR)
+            if t0 > 0: k[:r] = np.linspace(0, 1, min(r, len(k)))[:len(k[:r])]
+            if i + 1 < len(plan): k[-r:] = np.minimum(k[-r:], np.linspace(1, 0, min(r, len(k))))
+            mus[a0:a1] += seg * k[:, None] * sec.get('vol', 1.0)
+        mix += mus * duck * cs.get('musicVolume', 0.3)
+        music = None
     if music:
         tracks = LIB['playlists'].get(music, [music]) if not str(music).endswith(('.ogg', '.mp3', '.wav', '.m4a')) else [music]
         mus = np.concatenate([load(tk) for tk in tracks]) if len(tracks) > 1 else load(tracks[0])

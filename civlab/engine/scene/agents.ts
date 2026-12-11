@@ -1,12 +1,13 @@
 // Inhabitants and boats as pure functions of time: no per-frame state, so any
 // frame can be computed directly (parallel rendering, scrubbing in the preview).
+import { clamp } from '../core/math.js';
 import type { Chronicle, Building, Route } from '../sim/sim.js';
 import { isAlive, civAt } from '../sim/sim.js';
 import { hash01 } from '../core/rng.js';
 import { along, pathLength } from '../world/nav.js';
 import type { Carry } from '../art/units.js';
 
-export interface Villager { civ: number; i: number; x: number; y: number; dir: number; frame: number; carry: Carry; alpha: number; era: number; sex: 'm' | 'f' | 'k' }
+export interface Villager { civ: number; i: number; x: number; y: number; dir: number; frame: number; carry: Carry; alpha: number; era: number; sex: 'm' | 'f' | 'k' | 'r'; name?: string }
 export interface Boat { x: number; y: number; dir: number; era: number; civ: number; kind: 'trade' | 'fish'; moving: boolean }
 
 type Dest = { x: number; y: number; kind: 'home' | 'farm' | 'craft' | 'trade' | 'center' | 'forest' | 'mine' | 'fish' };
@@ -56,7 +57,7 @@ export class Agents {
     // villagers beyond the current visible count leave (fade out)
     const vis = this.ch.visibleVillagers(ci, t);
     let alpha = Math.min(1, (t - born) / 0.8);
-    if (vi >= vis) { alpha = Math.min(alpha, 1 - (vi - vis + 1) * 0.5); if (alpha <= 0) return null; }
+    if (vi >= vis && !(civ.founders[vi] && t < civ.founders[vi].diesAt)) { alpha = Math.min(alpha, 1 - (vi - vis + 1) * 0.5); if (alpha <= 0) return null; }
     const L = 5 + hash01(ci, vi, 'L') * 5, off = hash01(ci, vi, 'o') * L;
     const k = Math.floor((t + off) / L), ts = k * L - off;
     const to = this.dest(ci, vi, k, ts);
@@ -66,7 +67,11 @@ export class Agents {
     const era = Math.round(this.ch.stat(ci, 'era', t));
     const pop = Math.max(1, this.ch.stat(ci, 'pop', t)), u = hash01(ci, vi, 'sex');
     const kidsF = this.ch.stat(ci, 'kids', t) / pop, womenF = this.ch.stat(ci, 'women', t) / pop;
-    const sex: 'm' | 'f' | 'k' = u < kidsF * 0.8 ? 'k' : u < kidsF * 0.8 + womenF ? 'f' : 'm';
+    const rob = this.ch.stat(ci, 'robots', t) * 0.5, robF = rob / (pop + rob);
+    const fd = civ.founders[vi];
+    if (fd && t > fd.diesAt) { alpha *= clamp(1 - (t - fd.diesAt) / 1.5); if (alpha <= 0) return null; }
+    let sex: 'm' | 'f' | 'k' | 'r' = fd ? fd.sex : hash01(ci, vi, 'rob') < robF ? 'r' : u < kidsF * 0.8 ? 'k' : u < kidsF * 0.8 + womenF ? 'f' : 'm';
+    if (!fd && sex !== 'r' && vi < civ.founders.length + 2 && robF > 0.5) sex = 'r';
     if (el < travel && len > 0.05) {
       const [x, y, d] = along(path, el * SPEED);
       const carry: Carry = from.kind === 'forest' ? 'wood' : from.kind === 'farm' ? 'wheat' : from.kind === 'mine' ? 'stone' : from.kind === 'fish' ? 'fish' : from.kind === 'trade' ? 'crate' : 'none';

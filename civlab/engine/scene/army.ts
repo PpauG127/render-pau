@@ -6,7 +6,7 @@ import { hash01 } from '../core/rng.js';
 import { clamp, lerp, easeInOut } from '../core/math.js';
 import { along, pathLength } from '../world/nav.js';
 
-export interface Trooper { x: number; y: number; dir: number; frame: number; alpha: number; civ: number; era: number; role: 'melee' | 'ranged'; v: number }
+export interface Trooper { x: number; y: number; dir: number; frame: number; alpha: number; civ: number; era: number; role: 'melee' | 'ranged' | 'bot'; v: number }
 export interface Machine { x: number; y: number; dir: number; frame: number; alpha: number; civ: number; era: number; kind: 'vehicle' | 'warship' }
 export interface Shot { kind: 'arrow' | 'bullet' | 'laser' | 'shell'; x0: number; y0: number; x1: number; y1: number; u: number; civ: number; age: number }
 export interface Blast { x: number; y: number; age: number; size: number }
@@ -104,12 +104,13 @@ export class Army {
       };
       for (const s of [0, 1] as const) {
         const civ = s === 0 ? bt.a : bt.b, era = s === 0 ? bt.eraA : bt.eraB;
+        const wb = this.ch.stat(civ, 'warbots', bt.t0) * 1.5, sol = this.ch.stat(civ, 'soldiers', bt.t0), botF = wb / Math.max(1e-6, wb + sol);
         for (let j = 0; j < pr.V[s]; j++) {
           const p = pos(s, j, t); if (!p) continue;
-          const role = era >= 3 || (era === 2 && j >= pr.V[s] * 0.6) ? 'ranged' : 'melee';
+          const role = hash01(bt.id, s, j, 12) < botF ? 'bot' : era >= 3 || (era === 2 && j >= pr.V[s] * 0.6) ? 'ranged' : 'melee';
           troops.push({ ...p, civ, era, role, v: hash01(bt.id, s, j, 10) });
           // ranged fire
-          if (role === 'ranged' && t >= bt.tFight0 && t < bt.tFight1 && p.frame !== 7) {
+          if (role !== 'melee' && t >= bt.tFight0 && t < bt.tFight1 && p.frame !== 7) {
             const per = era === 2 ? 1.6 : era === 3 ? 1.9 : era === 4 ? 0.7 : 0.9, ph = hash01(bt.id, s, j, 11) * per;
             const k = Math.floor((t - bt.tFight0 + ph) / per), tf = bt.tFight0 - ph + k * per;
             const fly = era === 2 ? 0.75 : era === 3 ? 0.2 : era === 4 ? 0.14 : 0.12;

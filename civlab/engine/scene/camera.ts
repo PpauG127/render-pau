@@ -68,6 +68,9 @@ export class Camera {
     return res;
   }
 
+  /** Same keyframes framed for a viewport of a different width (split screen). */
+  atSize(t: number, w: number): Cam { const W0 = this.W; this.W = w; const c = this.at(t); this.W = W0; return c; }
+
   at(t: number): Cam {
     const ks = this.keys;
     let i = 0; while (i + 1 < ks.length && ks[i + 1].t <= t) i++;

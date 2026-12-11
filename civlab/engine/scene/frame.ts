@@ -18,6 +18,7 @@ import { P, unP, GROUND, HZ } from '../core/proj.js';
 import { Camera, type Cam } from './camera.js';
 import { Agents } from './agents.js';
 import { Hud, civLabel } from './ui.js';
+import { Versus } from './versus.js';
 import * as fx from './fx.js';
 import { buildingSprite, natureSprite, personSprite, boatSprite, farmSprite, blit, level, type Sprite } from '../art/sprites.js';
 import { clamp, easeOut, smooth, mix } from '../core/math.js';
@@ -28,7 +29,9 @@ const SWAY = new Set(['oak', 'pine', 'palm', 'snowpine', 'bush', 'grass', 'reed'
 const ROAD_COL = ['#c19a64', '#c19a64', '#aaa196', '#5f646b', '#55595f', '#e3e9ee'];
 
 export class Scene {
-  W: number; H: number; cam: Camera; agents: Agents; hud: Hud; army: Army; traffic: Traffic;
+  W: number; H: number; cam: Camera; cam2: Camera | null = null;
+  /** Current viewport (split screen draws the world twice). */
+  private offX = 0; private vw = 0; agents: Agents; hud: Hud; army: Army; traffic: Traffic;
   private roadT: Float32Array; private roadCiv: Int8Array;
   private vignette: Cnv;
   private eraLog; private coinLog;
@@ -41,6 +44,9 @@ export class Scene {
     const keys = format === 'short' && ep.cameraShort?.length ? ep.cameraShort : ep.camera!;
     this.cam = new Camera(ch, keys, this.W, this.H, (tg, t) => tg.startsWith('fleet:') ? this.army.fleet(+tg.split(':')[1] || 0, t) : this.agents.resolve(tg, t));
     this.hud = new Hud(ch, ep, this.W, this.H, format);
+    if ((ep as any).hud?.mode === 'versus') this.hud.versus = new Versus(ch, ep, this.W, this.H, (k, t) => this.hud.vis(k, t));
+    const k2 = (ep as any).camera2 as any[] | undefined;
+    if (k2?.length) this.cam2 = new Camera(ch, k2, this.W / 2, this.H, (tg, t) => this.agents.resolve(tg, t));
     const { W, H } = ch.world;
     this.roadT = new Float32Array(W * H).fill(Infinity); this.roadCiv = new Int8Array(W * H);
     for (const r of ch.roads) if (r.t < this.roadT[r.k]) { this.roadT[r.k] = r.t; this.roadCiv[r.k] = r.civ; }
@@ -56,16 +62,38 @@ export class Scene {
   flush: (() => void) | null = null;
   private mark(name: string) { if (!this.prof) return; this.flush?.(); const n = performance.now(); this.prof[name] = (this.prof[name] ?? 0) + n - (this.prof._last ?? n); this.prof._last = n; }
 
+  /** 0..1 split-screen amount at time t (ui: { show: ['split'] }). */
+  splitK(t: number) { return this.cam2 ? this.hud.vis('split', t) : 0; }
+
   draw(g: Ctx, t: number) {
     if (this.prof) this.prof._last = performance.now();
-    const cam = this.cam.at(t);
-    const { W, H } = this, z = cam.zoom;
-    const ox = W / 2 - cam.x * z, oy = H / 2 - cam.y * z;
+    const sk = this.splitK(t);
+    if (sk <= 0) { this.offX = 0; this.vw = this.W; this.world(g, t, this.cam.at(t)); }
+    else {
+      // split screen: the left half slides in over the main view; each half has its own camera
+      const half = this.W / 2, edge = this.W - half * easeOut(sk);
+      const camL = (this.cam as any).atSize(t, half), camR = this.cam2!.at(t);
+      g.save(); g.beginPath(); g.rect(0, 0, edge, this.H); g.clip();
+      this.offX = 0; this.vw = half; this.world(g, t, camL, true); g.restore();
+      g.save(); g.beginPath(); g.rect(edge, 0, this.W - edge, this.H); g.clip();
+      this.offX = edge; this.vw = half; this.world(g, t, camR, true); g.restore();
+      this.offX = 0; this.vw = this.W;
+      g.setTransform(1, 0, 0, 1, 0, 0);
+      const gl = g.createLinearGradient(edge - 10, 0, edge + 10, 0); gl.addColorStop(0, 'rgba(0,0,0,0)'); gl.addColorStop(0.5, 'rgba(255,255,255,0.95)'); gl.addColorStop(1, 'rgba(0,0,0,0)');
+      g.fillStyle = gl; g.fillRect(edge - 10, 0, 20, this.H);
+    }
+    g.setTransform(1, 0, 0, 1, 0, 0);
+    this.overlay(g, t);
+  }
+
+  private world(g: Ctx, t: number, cam: Cam, split = false) {
+    const W = this.vw, H = this.H, z = cam.zoom, OX = this.offX;
+    const ox = OX + W / 2 - cam.x * z, oy = H / 2 - cam.y * z;
     const S = (x: number, y: number, h = 0): [number, number] => { const [a, b] = P(x, y, h); return [a * z + ox, b * z + oy]; };
     const ground = () => g.setTransform(GROUND.a * z, GROUND.b * z, GROUND.c * z, GROUND.d * z, ox, oy);
     const screen = () => g.setTransform(1, 0, 0, 1, 0, 0);
     // visible world rectangle
-    const corners = [[0, 0], [W, 0], [0, H], [W, H]].map(([sx, sy]) => unP((sx - ox) / z, (sy - oy) / z));
+    const corners = [[OX, 0], [OX + W, 0], [OX, H], [OX + W, H]].map(([sx, sy]) => unP((sx - ox) / z, (sy - oy) / z));
     const vx0 = Math.min(...corners.map(c => c[0])) - 3, vx1 = Math.max(...corners.map(c => c[0])) + 3;
     const vy0 = Math.min(...corners.map(c => c[1])) - 3, vy1 = Math.max(...corners.map(c => c[1])) + 8;
     const inView = (x: number, y: number) => x > vx0 && x < vx1 && y > vy0 && y < vy1 && (x + y) > vx0 + vy0 && (x + y) < vx1 + vy1;
@@ -73,7 +101,7 @@ export class Scene {
     (g as any).imageSmoothingQuality = 'low';
 
     // ---- 1. sea + land ----
-    screen(); g.fillStyle = '#184d86'; g.fillRect(0, 0, W, H);
+    screen(); g.fillStyle = '#184d86'; g.fillRect(OX, 0, W, H);
     const iso = this.tex.iso, k = z / iso.ppu;
     const bx = ox - iso.ox * z, by = oy - iso.oy * z;
     g.drawImage(this.isoLevel(z), bx, by, iso.base.width * k, iso.base.height * k);
@@ -170,6 +198,17 @@ export class Scene {
         if (world.biome[tile] <= 2) continue; // no wall over water
         if (!inView(x0, y0)) continue;
         items.push({ d: (x0 + x1 + y0 + y1) / 2, f: () => this.wallSeg(g, x0, y0, x1, y1, era, i % 6 === 0, ch.civs[w.civ].color, z, ox, oy, fade) });
+      }
+    }
+    // energy barrier: translucent wall segments sorted with the world, dissolving when it falls
+    const bar = ch.barrier;
+    if (bar && t < bar.t + 6) {
+      const L = Math.hypot(bar.x1 - bar.x0, bar.y1 - bar.y0), n = Math.ceil(L / 0.5);
+      for (let i = 0; i < n; i++) {
+        const u0 = i / n, u1 = (i + 1) / n;
+        const x0 = bar.x0 + (bar.x1 - bar.x0) * u0, y0 = bar.y0 + (bar.y1 - bar.y0) * u0, x1 = bar.x0 + (bar.x1 - bar.x0) * u1, y1 = bar.y0 + (bar.y1 - bar.y0) * u1;
+        if (!inView(x0, y0) && !inView(x1, y1)) continue;
+        items.push({ d: (x0 + x1 + y0 + y1) / 2 + 0.01, f: () => this.barrierSeg(g, S, x0, y0, x1, y1, (u0 + u1) / 2, t, bar.t, z) });
       }
     }
     items.sort((a, b) => a.d - b.d);
@@ -280,7 +319,8 @@ export class Scene {
       const e = styleAt(c.center, t).era; const [sx, sy] = S(c.cx, c.cy, (ZMAX.center[e] ?? 2) + 0.4);
       civLabel(g, sx, sy, c.name, c.color, ch.stat(c.idx, 'pop', t), Math.min(W, H) / 1080, lv);
     }
-    g.drawImage(this.vignette, 0, 0, W, H);
+    g.drawImage(this.vignette, OX, 0, W, H);
+    void split;
     for (const tx of this.ep.texts!) {
       if (tx.style !== 'marker' || (tx.format && tx.format !== this.format)) continue;
       const age = t - tx.t; if (age < 0 || age > tx.d) continue;
@@ -290,8 +330,42 @@ export class Scene {
       this.hud.marker(g, sx, sy, tx.text, age, tx.d);
     }
     this.mark('labels+vig');
+  }
+
+  private overlay(g: Ctx, t: number) {
     this.hud.draw(g, t);
     this.mark('hud');
+  }
+
+  /** One slice of the energy barrier. u = position along the wall (0..1). */
+  private barrierSeg(g: Ctx, S: (x: number, y: number, h?: number) => [number, number], x0: number, y0: number, x1: number, y1: number, u: number, t: number, tFall: number, z: number) {
+    const HMAX = 5.5;
+    // falling: flicker, then the wall collapses from the middle outwards and burns into sparks
+    let h = HMAX, a = 1;
+    const age = t - tFall;
+    if (age > -1.2 && age < 0) a = 0.55 + 0.45 * Math.abs(Math.sin(t * 40 + u * 9)) ;
+    if (age >= 0) {
+      const delay = Math.abs(u - 0.5) * 2.2, k = clamp((age - delay) / 1.1);
+      h = HMAX * (1 - easeOut(k)); a = 1 - k * 0.6;
+      if (k >= 1) return;
+    }
+    const pulse = 0.5 + 0.5 * Math.sin(t * 2.4 - u * 30);
+    const [ax, ay] = S(x0, y0), [bx, by] = S(x1, y1), [cx, cy] = S(x1, y1, h), [dx, dy] = S(x0, y0, h);
+    g.save(); g.globalAlpha = a;
+    const gr = g.createLinearGradient(0, ay, 0, dy);
+    gr.addColorStop(0, `rgba(120,240,255,${0.55 + 0.2 * pulse})`); gr.addColorStop(0.35, 'rgba(110,170,255,0.26)'); gr.addColorStop(1, 'rgba(170,120,255,0.02)');
+    g.fillStyle = gr; g.beginPath(); g.moveTo(ax, ay); g.lineTo(bx, by); g.lineTo(cx, cy); g.lineTo(dx, dy); g.closePath(); g.fill();
+    // scanning hex lines
+    g.strokeStyle = 'rgba(190,250,255,0.35)'; g.lineWidth = Math.max(1, 0.03 * z);
+    for (let j = 1; j < 5; j++) { const hh = ((j / 5 + t * 0.12 + u * 0.4) % 1) * h; const [p, q] = S(x0, y0, hh), [r2, s2] = S(x1, y1, hh); g.beginPath(); g.moveTo(p, q); g.lineTo(r2, s2); g.stroke(); }
+    g.strokeStyle = 'rgba(220,255,255,0.95)'; g.lineWidth = Math.max(1.5, 0.07 * z);
+    g.beginPath(); g.moveTo(ax, ay); g.lineTo(bx, by); g.stroke();
+    g.globalCompositeOperation = 'lighter'; g.strokeStyle = 'rgba(120,230,255,0.35)'; g.lineWidth = Math.max(3, 0.25 * z); g.beginPath(); g.moveTo(ax, ay); g.lineTo(bx, by); g.stroke();
+    if (age >= 0) { // sparks rising from the collapsing edge
+      for (let i = 0; i < 3; i++) { const v = hash01(u * 1000 | 0, i), ph = (age * 0.8 + v) % 1; const [px, py] = S(x0 + (x1 - x0) * v, y0 + (y1 - y0) * v, h + ph * 2.5);
+        g.fillStyle = `rgba(200,250,255,${(1 - ph) * 0.9})`; g.beginPath(); g.arc(px, py, Math.max(1.2, 0.06 * z), 0, 7); g.fill(); }
+    }
+    g.restore();
   }
 
   private landMips: Cnv[] = [];
@@ -454,7 +528,7 @@ export class Scene {
     const a = smooth((z - 40) / 25); if (a <= 0) return;
     const offX = ((ox + t * 14 * z / 60) % tile + tile) % tile - tile, offY = ((oy + t * 6 * z / 60) % tile + tile) % tile - tile;
     g.globalAlpha = (0.09 + 0.04 * Math.sin(t * 0.8)) * a;
-    for (let y = offY; y < this.H; y += tile) for (let x = offX; x < this.W; x += tile) g.drawImage(this.tex.waves, x, y, tile, tile);
+    for (let y = offY; y < this.H; y += tile) for (let x = offX + Math.floor(this.offX / tile) * tile; x < this.offX + this.vw; x += tile) g.drawImage(this.tex.waves, x, y, tile, tile);
     g.globalAlpha = 1;
   }
 

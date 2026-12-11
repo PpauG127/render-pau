@@ -14,7 +14,7 @@ const jobs: Job[] = [];
 const fmtOf = (file: string) => (path.basename(file).startsWith('short') ? 'short' : 'long');
 
 if (opt('changed')) {
-  for (const f of opt('changed').split(/\s+/).filter(f => /civlab\/experiments\/.+\.json$/.test(f) && !/experiments\/_/.test(f))) {
+  for (const f of opt('changed').split(/\s+/).filter(f => /civlab\/experiments\/.+\/(episode|short[^/]*)\.json$/.test(f) && !/experiments\/_/.test(f))) {
     const rel = f.replace(/^civlab\/experiments\//, '');
     jobs.push({ ep: rel, format: fmtOf(rel) });
   }

@@ -4,12 +4,13 @@ import type { Ctx } from '../core/platform.js';
 import { shade, mix } from '../core/math.js';
 
 export const SOLDIER_BOUNDS: [number, number, number, number] = [-0.45, -0.75, 0.55, 0.1];
-export type Role = 'melee' | 'ranged';
+export type Role = 'melee' | 'ranged' | 'bot';
 
 const line = (g: Ctx, col: string, w: number, pts: [number, number][]) => { g.strokeStyle = col; g.lineWidth = w; g.lineCap = 'round'; g.beginPath(); pts.forEach(([x, y], i) => i ? g.lineTo(x, y) : g.moveTo(x, y)); g.stroke(); };
 
 /** frame: 0-3 walk, 4 idle, 5-6 attack (swing / aim+fire), 7 fallen. */
 export function drawSoldier(g: Ctx, civ: string, era: number, frame: number, role: Role, v: number) {
+  if (role === 'bot') return drawWarbot(g, civ, frame, v);
   if (frame === 7) { g.save(); g.translate(0.05, -0.04); g.rotate(-Math.PI / 2 + 0.15); g.translate(0, 0.02); }
   const skin = ['#f1c7a1', '#d9a47a', '#a8714b'][Math.floor(v * 3)];
   const walk = frame < 4, ph = (frame % 4) / 4 * Math.PI * 2, bob = walk ? Math.abs(Math.sin(ph)) * 0.025 : 0, s = walk ? Math.sin(ph) * 0.07 : 0;
@@ -174,3 +175,27 @@ export function drawBubble(g: Ctx, icon: string) {
 }
 
 export const civTint = (c: string) => mix(c, '#ffffff', 0.15);
+
+/** Combat robot: gunmetal armour, civ-colour stripes, red visor and a plasma rifle. */
+export function drawWarbot(g: Ctx, civ: string, frame: number, v: number) {
+  if (frame === 7) { // wrecked: lying parts with sparks
+    g.fillStyle = 'rgba(20,20,20,0.35)'; g.beginPath(); g.ellipse(0, 0, 0.22, 0.06, 0, 0, 7); g.fill();
+    g.fillStyle = '#4a525c'; g.beginPath(); g.roundRect(-0.2, -0.08, 0.24, 0.08, 0.03); g.fill();
+    g.fillStyle = '#5c6570'; g.beginPath(); g.roundRect(0.06, -0.09, 0.1, 0.08, 0.03); g.fill();
+    g.fillStyle = '#ff7b3a'; g.beginPath(); g.arc(-0.05, -0.09, 0.02, 0, 7); g.fill(); return;
+  }
+  const walk = frame < 4, ph = (frame % 4) / 4 * Math.PI * 2, bob = walk ? Math.abs(Math.sin(ph)) * 0.02 : 0, s = walk ? Math.sin(ph) * 0.07 : 0;
+  const armor = '#59636f', lite = '#7d8895';
+  g.fillStyle = 'rgba(20,30,20,0.32)'; g.beginPath(); g.ellipse(0.02, 0.01, 0.13, 0.045, 0, 0, 7); g.fill();
+  g.strokeStyle = '#3a4048'; g.lineWidth = 0.06; g.lineCap = 'round';
+  g.beginPath(); g.moveTo(-0.04, -0.16 - bob); g.lineTo(-0.04 + s, 0); g.moveTo(0.05, -0.16 - bob); g.lineTo(0.05 - s, 0); g.stroke();
+  g.fillStyle = armor; g.beginPath(); g.roundRect(-0.1, -0.38 - bob, 0.2, 0.24, 0.05); g.fill();
+  g.fillStyle = lite; g.beginPath(); g.roundRect(-0.1, -0.38 - bob, 0.12, 0.08, 0.04); g.fill();
+  g.fillStyle = civ; g.fillRect(-0.09, -0.27 - bob, 0.18, 0.035);
+  g.fillStyle = armor; g.beginPath(); g.roundRect(-0.07, -0.52 - bob, 0.14, 0.12, 0.04); g.fill();
+  g.fillStyle = '#ff3b3b'; g.beginPath(); g.roundRect(-0.05 + v * 0.02, -0.48 - bob, 0.09, 0.025, 0.012); g.fill();
+  g.fillStyle = 'rgba(255,80,80,0.35)'; g.beginPath(); g.arc(0.0, -0.468 - bob, 0.05, 0, 7); g.fill();
+  // plasma rifle
+  g.fillStyle = '#2b3138'; g.beginPath(); g.roundRect(-0.02, -0.3 - bob, 0.3, 0.05, 0.02); g.fill();
+  g.fillStyle = '#7ef0ff'; g.beginPath(); g.arc(0.27, -0.275 - bob, 0.022, 0, 7); g.fill();
+}

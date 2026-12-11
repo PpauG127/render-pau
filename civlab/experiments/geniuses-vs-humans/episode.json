@@ -1,0 +1,991 @@
+{
+ "id": "geniuses-vs-humans",
+ "title": "2 Geniuses vs 1,000 Humans: Who Will Win After 100 Years?",
+ "seed": 2100,
+ "fps": 60,
+ "resolution": "hd",
+ "duration": 482,
+ "mode": "simulation",
+ "world": {
+  "width": 128,
+  "height": 80,
+  "mirror": true,
+  "islands": [
+   {
+    "x": 64,
+    "y": 40,
+    "r": 30,
+    "sx": 1.75,
+    "sy": 1.05,
+    "rough": 0.3
+   }
+  ],
+  "temperature": 0.55,
+  "moisture": 0.5,
+  "forest": 1.0,
+  "mountains": 0.7,
+  "rivers": 0
+ },
+ "barrier": {
+  "x0": 64,
+  "y0": 0,
+  "x1": 64,
+  "y1": 80,
+  "untilYear": 100
+ },
+ "sim": {
+  "autoEra": false,
+  "randomEvents": true,
+  "randomRate": 1.3,
+  "maxVisibleVillagers": 150,
+  "popScale": 30
+ },
+ "civs": [
+  {
+   "id": "blue",
+   "name": "The Geniuses",
+   "color": "#2f86e0",
+   "start": {
+    "x": 38,
+    "y": 40
+   },
+   "population": 2,
+   "kids": 0,
+   "women": 0.5,
+   "era": 0,
+   "empty": true,
+   "emptyAt": 20,
+   "techPath": "genius",
+   "food": 0,
+   "wood": 0,
+   "founders": [
+    {
+     "name": "Leo",
+     "sex": "m",
+     "diesYear": 71
+    },
+    {
+     "name": "Ada",
+     "sex": "f",
+     "diesYear": 78
+    }
+   ],
+   "traits": {
+    "science": 60,
+    "growth": 1.6,
+    "longevity": 1.8,
+    "industry": 1.2,
+    "military": 1.6
+   }
+  },
+  {
+   "id": "red",
+   "name": "The Thousand",
+   "color": "#e04a3a",
+   "start": {
+    "x": 90,
+    "y": 40
+   },
+   "population": 1000,
+   "kids": 0,
+   "women": 0.5,
+   "era": 0,
+   "empty": true,
+   "emptyAt": 20,
+   "techPath": "human",
+   "food": 0,
+   "wood": 0,
+   "traits": {
+    "science": 1,
+    "growth": 0.6,
+    "industry": 1,
+    "military": 1
+   },
+   "maxEra": 4
+  }
+ ],
+ "time": [
+  {
+   "t": 0,
+   "year": 0
+  },
+  {
+   "t": 20,
+   "year": 0
+  },
+  {
+   "t": 400,
+   "year": 100
+  },
+  {
+   "t": 482,
+   "year": 101
+  }
+ ],
+ "events": [
+  {
+   "t": 402,
+   "type": "campaign",
+   "civ": "red",
+   "with": "blue",
+   "duration": 14
+  }
+ ],
+ "audio": {
+  "musicVolume": 0.3,
+  "musicPlan": [
+   {
+    "t": 0,
+    "track": "synth:music_mystery"
+   },
+   {
+    "t": 20,
+    "track": "flagclash/music/a_knights_challenge.ogg",
+    "vol": 0.9
+   },
+   {
+    "t": 121,
+    "track": "synth:music_tension",
+    "vol": 0.9
+   },
+   {
+    "t": 134,
+    "track": "flagclash/music/legend_will_rise.ogg",
+    "vol": 0.9
+   },
+   {
+    "t": 184,
+    "track": "synth:music_tension",
+    "vol": 0.9
+   },
+   {
+    "t": 203,
+    "track": "flagclash/music/great_labyrinth.ogg",
+    "vol": 0.9
+   },
+   {
+    "t": 231,
+    "track": "synth:music_future",
+    "vol": 0.8
+   },
+   {
+    "t": 286,
+    "track": "flagclash/music/laments_of_the_war.ogg",
+    "vol": 0.9
+   },
+   {
+    "t": 324,
+    "track": "flagclash/music/determined_pursuit_loop.ogg",
+    "vol": 0.85
+   },
+   {
+    "t": 362,
+    "track": "synth:music_tension",
+    "vol": 1.0
+   },
+   {
+    "t": 396.5,
+    "track": null
+   },
+   {
+    "t": 400.3,
+    "track": "flagclash/music/the_final_battle.ogg",
+    "vol": 1.0
+   },
+   {
+    "t": 464,
+    "track": "flagclash/music/legend_will_rise.ogg",
+    "vol": 0.9
+   }
+  ],
+  "narrationClips": []
+ },
+ "camera": [
+  {
+   "t": 0,
+   "target": "civ:blue",
+   "view": 6
+  },
+  {
+   "t": 5.5,
+   "target": "civ:blue",
+   "view": 7
+  },
+  {
+   "t": 7.5,
+   "target": "world"
+  },
+  {
+   "t": 12,
+   "target": "",
+   "view": 14,
+   "x": 64,
+   "y": 40
+  },
+  {
+   "t": 17.5,
+   "target": "",
+   "view": 17,
+   "x": 64,
+   "y": 40
+  },
+  {
+   "t": 19.5,
+   "target": "world"
+  },
+  {
+   "t": 21.2,
+   "target": "villager:blue:0",
+   "view": 6.5,
+   "cut": true
+  },
+  {
+   "t": 29.5,
+   "target": "civ:red",
+   "view": 10,
+   "cut": true
+  },
+  {
+   "t": 34.5,
+   "target": "civ:red",
+   "view": 8.5
+  },
+  {
+   "t": 39.8,
+   "target": "civ:blue",
+   "view": 7.5,
+   "cut": true
+  },
+  {
+   "t": 46.6,
+   "target": "civ:blue",
+   "view": 8.5
+  },
+  {
+   "t": 47.4,
+   "target": "civ:red",
+   "view": 11,
+   "cut": true
+  },
+  {
+   "t": 50.8,
+   "target": "civ:blue",
+   "view": 7,
+   "cut": true
+  },
+  {
+   "t": 54,
+   "target": "between:blue:red"
+  },
+  {
+   "t": 58,
+   "target": "world"
+  },
+  {
+   "t": 61.2,
+   "target": "civ:red",
+   "view": 11,
+   "cut": true
+  },
+  {
+   "t": 66.8,
+   "target": "civ:blue",
+   "view": 7,
+   "cut": true
+  },
+  {
+   "t": 72.2,
+   "target": "civ:red",
+   "view": 10,
+   "cut": true
+  },
+  {
+   "t": 77,
+   "target": "civ:blue",
+   "view": 9,
+   "cut": true
+  },
+  {
+   "t": 88.8,
+   "target": "civ:blue",
+   "view": 7.5
+  },
+  {
+   "t": 93.5,
+   "target": "world"
+  },
+  {
+   "t": 96,
+   "target": "world"
+  },
+  {
+   "t": 101,
+   "target": "civ:red",
+   "view": 13,
+   "cut": true
+  },
+  {
+   "t": 106.2,
+   "target": "villager:blue:1",
+   "view": 6,
+   "cut": true
+  },
+  {
+   "t": 110.4,
+   "target": "civ:red",
+   "view": 9,
+   "cut": true
+  },
+  {
+   "t": 114.2,
+   "target": "civ:blue",
+   "view": 8,
+   "cut": true
+  },
+  {
+   "t": 121,
+   "target": "civ:blue",
+   "view": 11
+  },
+  {
+   "t": 127,
+   "target": "civ:blue",
+   "view": 9
+  },
+  {
+   "t": 131.4,
+   "target": "civ:red",
+   "view": 12,
+   "cut": true
+  },
+  {
+   "t": 134,
+   "target": "world"
+  },
+  {
+   "t": 140.6,
+   "target": "civ:blue",
+   "view": 8,
+   "cut": true
+  },
+  {
+   "t": 148,
+   "target": "villager:blue:2",
+   "view": 5.5
+  },
+  {
+   "t": 152,
+   "target": "civ:blue",
+   "view": 9
+  },
+  {
+   "t": 155,
+   "target": "civ:red",
+   "view": 11,
+   "cut": true
+  },
+  {
+   "t": 163.4,
+   "target": "civ:blue",
+   "view": 10,
+   "cut": true
+  },
+  {
+   "t": 168,
+   "target": "civ:blue",
+   "view": 7.5
+  },
+  {
+   "t": 171,
+   "target": "world"
+  },
+  {
+   "t": 172,
+   "target": "world"
+  },
+  {
+   "t": 180.8,
+   "target": "",
+   "view": 13,
+   "cut": true,
+   "x": 64,
+   "y": 40
+  },
+  {
+   "t": 185.8,
+   "target": "civ:blue",
+   "view": 15,
+   "cut": true
+  },
+  {
+   "t": 190.4,
+   "target": "",
+   "view": 9,
+   "x": 39.2,
+   "y": 43
+  },
+  {
+   "t": 194.6,
+   "target": "",
+   "view": 6.5,
+   "x": 39.2,
+   "y": 43
+  },
+  {
+   "t": 198.2,
+   "target": "civ:blue",
+   "view": 10
+  },
+  {
+   "t": 203.2,
+   "target": "civ:blue",
+   "view": 7.5
+  },
+  {
+   "t": 209,
+   "target": "world"
+  },
+  {
+   "t": 210,
+   "target": "world"
+  },
+  {
+   "t": 216.6,
+   "target": "civ:red",
+   "view": 15,
+   "cut": true
+  },
+  {
+   "t": 223,
+   "target": "civ:red",
+   "view": 10
+  },
+  {
+   "t": 228.2,
+   "target": "civ:red",
+   "view": 8,
+   "cut": true
+  },
+  {
+   "t": 231,
+   "target": "civ:blue",
+   "view": 12,
+   "cut": true
+  },
+  {
+   "t": 236,
+   "target": "civ:blue",
+   "view": 8
+  },
+  {
+   "t": 241,
+   "target": "villager:blue:6",
+   "view": 5
+  },
+  {
+   "t": 246.5,
+   "target": "world"
+  },
+  {
+   "t": 248,
+   "target": "world"
+  },
+  {
+   "t": 252.5,
+   "target": "civ:blue",
+   "view": 9,
+   "cut": true
+  },
+  {
+   "t": 256.4,
+   "target": "civ:blue",
+   "view": 6.5
+  },
+  {
+   "t": 259.4,
+   "target": "civ:red",
+   "view": 10,
+   "cut": true
+  },
+  {
+   "t": 263,
+   "target": "civ:blue",
+   "view": 9,
+   "cut": true
+  },
+  {
+   "t": 270,
+   "target": "civ:blue",
+   "view": 10
+  },
+  {
+   "t": 277.8,
+   "target": "civ:red",
+   "view": 9,
+   "cut": true
+  },
+  {
+   "t": 283.4,
+   "target": "civ:blue",
+   "view": 7,
+   "cut": true
+  },
+  {
+   "t": 285.5,
+   "target": "world"
+  },
+  {
+   "t": 286,
+   "target": "world"
+  },
+  {
+   "t": 289,
+   "target": "villager:blue:0",
+   "view": 5,
+   "cut": true
+  },
+  {
+   "t": 296,
+   "target": "civ:blue",
+   "view": 10
+  },
+  {
+   "t": 303.6,
+   "target": "civ:red",
+   "view": 13,
+   "cut": true
+  },
+  {
+   "t": 312.2,
+   "target": "civ:blue",
+   "view": 10,
+   "cut": true
+  },
+  {
+   "t": 315.6,
+   "target": "villager:blue:1",
+   "view": 5
+  },
+  {
+   "t": 320,
+   "target": "civ:blue",
+   "view": 12
+  },
+  {
+   "t": 324,
+   "target": "world"
+  },
+  {
+   "t": 328,
+   "target": "civ:red",
+   "view": 9,
+   "cut": true
+  },
+  {
+   "t": 333.2,
+   "target": "civ:blue",
+   "view": 11,
+   "cut": true
+  },
+  {
+   "t": 336.4,
+   "target": "civ:red",
+   "view": 12,
+   "cut": true
+  },
+  {
+   "t": 343,
+   "target": "civ:red",
+   "view": 8.5
+  },
+  {
+   "t": 348,
+   "target": "civ:red",
+   "view": 7
+  },
+  {
+   "t": 354,
+   "target": "civ:blue",
+   "view": 11,
+   "cut": true
+  },
+  {
+   "t": 362,
+   "target": "world"
+  },
+  {
+   "t": 369.8,
+   "target": "between:blue:red"
+  },
+  {
+   "t": 376,
+   "target": "civ:blue",
+   "view": 9,
+   "cut": true
+  },
+  {
+   "t": 381.4,
+   "target": "civ:blue",
+   "view": 11
+  },
+  {
+   "t": 385,
+   "target": "between:blue:red",
+   "cut": true
+  },
+  {
+   "t": 390,
+   "target": "",
+   "view": 11,
+   "x": 64,
+   "y": 40
+  },
+  {
+   "t": 395,
+   "target": "",
+   "view": 16,
+   "x": 64,
+   "y": 40,
+   "drift": 0.2
+  },
+  {
+   "t": 399.5,
+   "target": "",
+   "view": 20,
+   "x": 64,
+   "y": 40,
+   "drift": 0.2
+  },
+  {
+   "t": 402.5,
+   "target": "battle:0",
+   "view": 14
+  },
+  {
+   "t": 406.5,
+   "target": "battle:0",
+   "view": 8
+  },
+  {
+   "t": 414,
+   "target": "battle:0",
+   "view": 10
+  },
+  {
+   "t": 420.5,
+   "target": "between:blue:red"
+  },
+  {
+   "t": 423.5,
+   "target": "civ:blue",
+   "view": 9,
+   "cut": true
+  },
+  {
+   "t": 426,
+   "target": "battle:1",
+   "view": 9,
+   "cut": true
+  },
+  {
+   "t": 434,
+   "target": "battle:1",
+   "view": 13
+  },
+  {
+   "t": 441,
+   "target": "battle:2",
+   "view": 13
+  },
+  {
+   "t": 446,
+   "target": "battle:2",
+   "view": 8
+  },
+  {
+   "t": 455,
+   "target": "civ:red",
+   "view": 10
+  },
+  {
+   "t": 461,
+   "target": "civ:red",
+   "view": 13
+  },
+  {
+   "t": 466,
+   "target": "world"
+  },
+  {
+   "t": 482,
+   "target": "world"
+  }
+ ],
+ "texts": [
+  {
+   "t": 0.6,
+   "d": 4.8,
+   "text": "2|GENIUSES",
+   "style": "number",
+   "civ": "blue",
+   "x": 0.25,
+   "y": 0.42
+  },
+  {
+   "t": 1.6,
+   "d": 3.8,
+   "text": "1,000|HUMANS",
+   "style": "number",
+   "civ": "red",
+   "x": 0.75,
+   "y": 0.42
+  },
+  {
+   "t": 6.2,
+   "d": 1.4,
+   "text": "NO WEAPONS",
+   "style": "label"
+  },
+  {
+   "t": 7.7,
+   "d": 1.4,
+   "text": "NO BUILDINGS",
+   "style": "label"
+  },
+  {
+   "t": 9.2,
+   "d": 1.5,
+   "text": "NO TECHNOLOGY",
+   "style": "label"
+  },
+  {
+   "t": 12.6,
+   "d": 5.2,
+   "text": "100 YEARS",
+   "style": "title"
+  },
+  {
+   "t": 18.0,
+   "d": 2.0,
+   "text": "INTELLIGENCE vs NUMBERS",
+   "style": "chapter"
+  },
+  {
+   "t": 21.8,
+   "d": 6.5,
+   "text": "LEO",
+   "style": "marker",
+   "target": "villager:blue:0"
+  },
+  {
+   "t": 22.6,
+   "d": 6.0,
+   "text": "ADA",
+   "style": "marker",
+   "target": "villager:blue:1"
+  },
+  {
+   "t": 25.5,
+   "d": 3.8,
+   "text": "1,000 HUMANS",
+   "style": "marker",
+   "target": "civ:red"
+  },
+  {
+   "t": 40.6,
+   "d": 5.5,
+   "text": "AETHERIUM",
+   "style": "marker",
+   "x": 44.5,
+   "y": 34.5
+  },
+  {
+   "t": 106.4,
+   "d": 3.8,
+   "text": "ADA",
+   "style": "marker",
+   "target": "villager:blue:1"
+  },
+  {
+   "t": 289.2,
+   "d": 2.4,
+   "text": "LEO",
+   "style": "marker",
+   "target": "villager:blue:0"
+  },
+  {
+   "t": 315.8,
+   "d": 1.4,
+   "text": "ADA",
+   "style": "marker",
+   "target": "villager:blue:1"
+  },
+  {
+   "t": 400.6,
+   "d": 3.2,
+   "text": "THE BARRIER IS DOWN",
+   "style": "title"
+  },
+  {
+   "t": 466.4,
+   "d": 0.1,
+   "text": "",
+   "style": "caption"
+  }
+ ],
+ "ui": [
+  {
+   "t": 0,
+   "show": [
+    "split"
+   ],
+   "hide": [
+    "civs",
+    "year",
+    "toasts",
+    "labels"
+   ]
+  },
+  {
+   "t": 5.5,
+   "hide": [
+    "split"
+   ]
+  },
+  {
+   "t": 19.6,
+   "show": [
+    "civs",
+    "year",
+    "toasts",
+    "labels"
+   ]
+  },
+  {
+   "t": 21.2,
+   "show": [
+    "split"
+   ]
+  },
+  {
+   "t": 29.5,
+   "hide": [
+    "split"
+   ]
+  },
+  {
+   "t": 77,
+   "show": [
+    "split"
+   ]
+  },
+  {
+   "t": 88.8,
+   "hide": [
+    "split"
+   ]
+  },
+  {
+   "t": 151,
+   "show": [
+    "split"
+   ]
+  },
+  {
+   "t": 155,
+   "hide": [
+    "split"
+   ]
+  },
+  {
+   "t": 270,
+   "show": [
+    "split"
+   ]
+  },
+  {
+   "t": 277.8,
+   "hide": [
+    "split"
+   ]
+  },
+  {
+   "t": 354,
+   "show": [
+    "split"
+   ]
+  },
+  {
+   "t": 362,
+   "hide": [
+    "split"
+   ]
+  },
+  {
+   "t": 376,
+   "show": [
+    "split"
+   ]
+  },
+  {
+   "t": 385,
+   "hide": [
+    "split"
+   ]
+  },
+  {
+   "t": 466.4,
+   "show": [
+    "final"
+   ],
+   "hide": [
+    "toasts"
+   ]
+  }
+ ],
+ "hud": {
+  "mode": "versus"
+ },
+ "camera2": [
+  {
+   "t": 0,
+   "target": "civ:red",
+   "view": 9
+  },
+  {
+   "t": 5,
+   "target": "civ:red",
+   "view": 11
+  },
+  {
+   "t": 21,
+   "target": "civ:red",
+   "view": 11
+  },
+  {
+   "t": 77,
+   "target": "civ:red",
+   "view": 14
+  },
+  {
+   "t": 151,
+   "target": "civ:red",
+   "view": 11
+  },
+  {
+   "t": 270,
+   "target": "civ:red",
+   "view": 9
+  },
+  {
+   "t": 354,
+   "target": "civ:red",
+   "view": 12
+  },
+  {
+   "t": 376,
+   "target": "civ:red",
+   "view": 10
+  }
+ ]
+}

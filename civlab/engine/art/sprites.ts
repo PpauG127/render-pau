@@ -53,7 +53,7 @@ export function natureSprite(kind: NatureKind, v: number): Sprite {
   return bake(`nature:${kind}:${vq.toFixed(2)}`, NATURE_BOUNDS[kind], g => drawNature(g, kind, vq), kind === 'mountain' ? 128 : 128);
 }
 
-export function personSprite(color: string, frame: number, carry: Carry, era: number, v: number, sex: 'm' | 'f' | 'k' = 'm'): Sprite {
+export function personSprite(color: string, frame: number, carry: Carry, era: number, v: number, sex: 'm' | 'f' | 'k' | 'r' = 'm'): Sprite {
   const vq = Math.floor(v * 4) / 4 + 0.1;
   return bake(`person:${color}:${frame}:${carry}:${Math.min(era, 5)}:${vq}:${sex}`, PERSON_BOUNDS, g => drawPerson(g, color, frame, carry, era, vq, sex), 160);
 }

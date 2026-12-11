@@ -6,7 +6,8 @@ export type Carry = 'none' | 'wood' | 'wheat' | 'stone' | 'fish' | 'crate';
 export const PERSON_BOUNDS: [number, number, number, number] = [-0.22, -0.5, 0.26, 0.06];
 
 /** frame: 0-3 walk cycle, 4 idle, 5-6 work swing. era tints clothing. */
-export function drawPerson(g: Ctx, civ: string, frame: number, carry: Carry, era: number, v: number, sex: 'm' | 'f' | 'k' = 'm') {
+export function drawPerson(g: Ctx, civ: string, frame: number, carry: Carry, era: number, v: number, sex: 'm' | 'f' | 'k' | 'r' = 'm') {
+  if (sex === 'r') return drawRobot(g, civ, frame, carry, v);
   const skin = ['#f1c7a1', '#d9a47a', '#a8714b', '#7a4e33'][Math.floor(v * 4)];
   const shirt = era >= 4 ? shade(civ, 1.1) : civ, pants = era >= 3 ? '#3d4a5c' : '#6b5038';
   const walk = frame < 4, ph = (frame % 4) / 4 * Math.PI * 2;
@@ -50,6 +51,32 @@ export function drawPerson(g: Ctx, civ: string, frame: number, carry: Carry, era
     if (carry === 'fish') { g.fillStyle = '#8fb8d0'; g.beginPath(); g.ellipse(0, cy, 0.08, 0.03, 0, 0, 7); g.fill(); }
     if (carry === 'crate') { g.fillStyle = '#c69a5c'; g.fillRect(-0.06, cy - 0.05, 0.12, 0.1); g.strokeStyle = '#7a5a34'; g.lineWidth = 0.015; g.strokeRect(-0.06, cy - 0.05, 0.12, 0.1); }
   }
+}
+
+/** Worker robot: white shell, civ-colour panels, glowing visor. Same frames as people. */
+export function drawRobot(g: Ctx, civ: string, frame: number, carry: Carry, v: number) {
+  const walk = frame < 4, ph = (frame % 4) / 4 * Math.PI * 2, bob = walk ? Math.abs(Math.sin(ph)) * 0.02 : 0;
+  const shell = '#e9eef3', dark = '#8d98a6', s = walk ? Math.sin(ph) * 0.055 : 0;
+  g.fillStyle = 'rgba(20,30,20,0.3)'; g.beginPath(); g.ellipse(0.02, 0.01, 0.11, 0.04, 0, 0, 7); g.fill();
+  g.strokeStyle = dark; g.lineWidth = 0.05; g.lineCap = 'round';
+  g.beginPath(); g.moveTo(-0.03, -0.13 - bob); g.lineTo(-0.03 + s, 0); g.moveTo(0.04, -0.13 - bob); g.lineTo(0.04 - s, 0); g.stroke();
+  g.fillStyle = shell; g.beginPath(); g.roundRect(-0.085, -0.32 - bob, 0.17, 0.2, 0.04); g.fill();
+  g.fillStyle = shade(shell, 0.82); g.beginPath(); g.roundRect(0.03, -0.32 - bob, 0.055, 0.2, 0.03); g.fill();
+  g.fillStyle = civ; g.fillRect(-0.06, -0.25 - bob, 0.09, 0.05);
+  g.fillStyle = '#7ef0ff'; g.beginPath(); g.arc(-0.015, -0.27 - bob, 0.012, 0, 7); g.fill();
+  // head + visor + antenna
+  g.fillStyle = shell; g.beginPath(); g.roundRect(-0.065, -0.45 - bob, 0.13, 0.11, 0.035); g.fill();
+  g.fillStyle = '#1b2633'; g.beginPath(); g.roundRect(-0.05, -0.425 - bob, 0.1, 0.045, 0.02); g.fill();
+  g.fillStyle = '#6ff3ff'; g.beginPath(); g.roundRect(-0.04 + (v * 0.02), -0.415 - bob, 0.05, 0.022, 0.01); g.fill();
+  g.strokeStyle = dark; g.lineWidth = 0.012; g.beginPath(); g.moveTo(0.02, -0.45 - bob); g.lineTo(0.035, -0.51 - bob); g.stroke();
+  g.fillStyle = civ; g.beginPath(); g.arc(0.035, -0.515 - bob, 0.018, 0, 7); g.fill();
+  g.strokeStyle = dark; g.lineWidth = 0.032;
+  if (frame >= 5) {
+    const up = frame === 5;
+    g.beginPath(); g.moveTo(0.05, -0.28); g.lineTo(up ? 0.13 : 0.16, up ? -0.4 : -0.2); g.stroke();
+    g.fillStyle = '#ffd86b'; g.beginPath(); g.arc(up ? 0.13 : 0.16, up ? -0.4 : -0.2, 0.025, 0, 7); g.fill();
+  } else { g.beginPath(); g.moveTo(0.0, -0.27 - bob); g.lineTo(-s * 0.8, -0.16 - bob); g.stroke(); }
+  if (carry !== 'none') { g.fillStyle = carry === 'wood' ? '#9b6a3f' : carry === 'stone' ? '#9b958c' : carry === 'wheat' ? '#e8c45a' : '#c69a5c'; g.beginPath(); g.roundRect(-0.09, -0.55 - bob, 0.18, 0.07, 0.03); g.fill(); }
 }
 
 export const BOAT_BOUNDS: [number, number, number, number] = [-0.9, -1.2, 0.9, 0.3];

@@ -8,6 +8,7 @@ import type { Episode, FormatId } from '../config/schema.js';
 import { clamp, easeOut, easeOutBack, shade, smooth } from '../core/math.js';
 import { eraName } from '../sim/catalog.js';
 import { strengthAt } from '../sim/war.js';
+import type { Versus } from './versus.js';
 
 export const fmt = (n: number) => {
   const a = Math.abs(n);
@@ -21,7 +22,7 @@ const PANEL = 'rgba(16,24,42,0.80)';
 const TOAST_KINDS = new Set(['era', 'tech', 'trade', 'crisis', 'boom', 'disaster', 'spawn', 'bridge', 'build', 'resources', 'war', 'victory', 'conquest', 'peace', 'plague', 'migrate', 'fortify', 'army', 'demographics']);
 const TOAST_TIME = 3.6;
 /** Vector icons (fonts lack these glyphs). Drawn centred at (x, y), size s. */
-function icon(g: Ctx, kind: string, x: number, y: number, s: number) {
+export function icon(g: Ctx, kind: string, x: number, y: number, s: number) {
   g.save(); g.translate(x, y); g.fillStyle = '#fff'; g.strokeStyle = '#fff'; g.lineWidth = s * 0.14; g.lineCap = 'round'; g.lineJoin = 'round';
   const star = (r: number) => { g.beginPath(); for (let i = 0; i < 10; i++) { const a = -Math.PI / 2 + i * Math.PI / 5, rr = i % 2 ? r * 0.45 : r; g.lineTo(Math.cos(a) * rr, Math.sin(a) * rr); } g.closePath(); g.fill(); };
   const tri = (up: boolean) => { g.beginPath(); g.moveTo(-s * 0.36, up ? s * 0.22 : -s * 0.22); g.lineTo(s * 0.36, up ? s * 0.22 : -s * 0.22); g.lineTo(0, up ? -s * 0.32 : s * 0.32); g.closePath(); g.fill(); };
@@ -44,26 +45,26 @@ function icon(g: Ctx, kind: string, x: number, y: number, s: number) {
 
 export const STAT_LABEL: Record<string, string> = { men: 'MEN', women: 'WOMEN', kids: 'CHILDREN', soldiers: 'ARMY', casualties: 'CASUALTIES', births: 'BIRTHS', deaths: 'DEATHS', pop: 'POPULATION', gold: 'WEALTH', science: 'TECHNOLOGY', territory: 'TERRITORY', food: 'FOOD', wood: 'WOOD', stone: 'STONE', era: 'ERA' };
 
-function rr(g: Ctx, x: number, y: number, w: number, h: number, r: number, fill: string | CanvasGradient, stroke?: string, lw = 2) {
+export function rr(g: Ctx, x: number, y: number, w: number, h: number, r: number, fill: string | CanvasGradient, stroke?: string, lw = 2) {
   g.beginPath(); g.roundRect(x, y, w, h, r); g.fillStyle = fill as any; g.fill();
   if (stroke) { g.strokeStyle = stroke; g.lineWidth = lw; g.stroke(); }
 }
-function panel(g: Ctx, x: number, y: number, w: number, h: number, r: number, s: number) {
+export function panel(g: Ctx, x: number, y: number, w: number, h: number, r: number, s: number) {
   g.save(); g.shadowColor = 'rgba(0,0,0,0.35)'; g.shadowBlur = 18 * s; g.shadowOffsetY = 6 * s;
   rr(g, x, y, w, h, r, PANEL); g.restore();
   const gr = g.createLinearGradient(0, y, 0, y + h); gr.addColorStop(0, 'rgba(255,255,255,0.10)'); gr.addColorStop(0.5, 'rgba(255,255,255,0)');
   rr(g, x, y, w, h, r, gr, 'rgba(255,255,255,0.14)', 1.5 * s);
 }
-function text(g: Ctx, s: string, x: number, y: number, size: number, font: string, color = '#fff', align: CanvasTextAlign = 'left', stroke = 0) {
+export function text(g: Ctx, s: string, x: number, y: number, size: number, font: string, color = '#fff', align: CanvasTextAlign = 'left', stroke = 0) {
   g.font = `${size}px ${font}`; g.textAlign = align; g.textBaseline = 'middle';
   if (stroke) { g.lineJoin = 'round'; g.strokeStyle = 'rgba(10,14,28,0.95)'; g.lineWidth = stroke; g.strokeText(s, x, y); }
   g.fillStyle = color; g.fillText(s, x, y);
 }
-function personIcon(g: Ctx, x: number, y: number, s: number, col: string) {
+export function personIcon(g: Ctx, x: number, y: number, s: number, col: string) {
   g.fillStyle = col; g.beginPath(); g.arc(x, y - s * 0.32, s * 0.22, 0, 7); g.fill();
   g.beginPath(); g.roundRect(x - s * 0.32, y - s * 0.06, s * 0.64, s * 0.46, s * 0.2); g.fill();
 }
-function coinIcon(g: Ctx, x: number, y: number, s: number) {
+export function coinIcon(g: Ctx, x: number, y: number, s: number) {
   g.fillStyle = '#c98a12'; g.beginPath(); g.arc(x, y + s * 0.04, s * 0.34, 0, 7); g.fill();
   g.fillStyle = '#ffd54a'; g.beginPath(); g.arc(x, y, s * 0.34, 0, 7); g.fill();
   g.fillStyle = '#c98a12'; g.font = `${s * 0.42}px ${FONT_TITLE}`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('$', x, y + s * 0.02);
@@ -90,8 +91,11 @@ export class Hud {
     let st = 'pop'; for (const u of this.ep.ui!) { if (u.t > t) break; if (u.compare) st = u.compare; } return st;
   }
 
+  versus: Versus | null = null;
+
   draw(g: Ctx, t: number) {
     const { s } = this;
+    if (this.versus) { this.versus.draw(g, t); this.texts(g, t); return; }
     const a = this.vis('year', t); if (a > 0) { g.globalAlpha = a; this.year(g, t); }
     const c = this.vis('civs', t); if (c > 0) { g.globalAlpha = c; this.cards(g, t, c); }
     const m = this.vis('compare', t); if (m > 0) { g.globalAlpha = m; this.compare(g, t, m); }
@@ -317,6 +321,13 @@ export class Hud {
         g.translate(W / 2, cy); g.scale(sc, sc);
         text(g, tx.text.toUpperCase(), 0, -62 * s, 34 * s, FONT_UI, '#fff', 'center', 8 * s);
         text(g, fmt(v), 0, 10 * s, 120 * s, FONT_TITLE, ci.color === '#ffffff' ? '#ffe07a' : shade(ci.color, 1.25), 'center', 18 * s);
+      } else if (st === 'number') {
+        // big number + caption at a screen position (x, y as 0..1 fractions); "2|GENIUSES"
+        const [big, cap] = tx.text.split('|'); const civ = this.ch.civs.find(c => c.id === tx.civ);
+        const px = (tx.x ?? 0.5) * W, py = (tx.y ?? 0.5) * H, sc = 0.6 + 0.4 * easeOutBack(clamp(age / 0.5));
+        g.translate(px, py); g.scale(sc, sc);
+        text(g, big, 0, 0, 200 * s, FONT_TITLE, civ ? shade(civ.color, 1.35) : '#ffe07a', 'center', 22 * s);
+        if (cap) text(g, cap, 0, 130 * s, 54 * s, FONT_TITLE, '#fff', 'center', 12 * s);
       } else if (st === 'label') {
         text(g, tx.text, W / 2, this.short ? H * 0.6 : H * 0.75, 44 * s, FONT_UI, '#fff', 'center', 9 * s);
       }
@@ -325,7 +336,7 @@ export class Hud {
   }
 }
 
-function wrap(g: Ctx, s: string, size: number, font: string, maxW: number): string[] {
+export function wrap(g: Ctx, s: string, size: number, font: string, maxW: number): string[] {
   g.font = `${size}px ${font}`;
   const words = s.split(' '), out: string[] = []; let cur = '';
   for (const w of words) { const n = cur ? cur + ' ' + w : w; if (g.measureText(n).width > maxW && cur) { out.push(cur); cur = w; } else cur = n; }
@@ -351,7 +362,7 @@ export function civLabel(g: Ctx, sx: number, sy: number, name: string, color: st
   g.restore();
 }
 
-function sexIcon(g: Ctx, k: string, x: number, y: number, s: number, col: string) {
+export function sexIcon(g: Ctx, k: string, x: number, y: number, s: number, col: string) {
   g.save(); g.strokeStyle = col; g.fillStyle = col; g.lineWidth = s * 0.13; g.lineCap = 'round';
   if (k === 'k') { g.beginPath(); g.arc(x, y - s * 0.12, s * 0.18, 0, 7); g.fill(); g.beginPath(); g.roundRect(x - s * 0.18, y + s * 0.06, s * 0.36, s * 0.26, s * 0.1); g.fill(); g.restore(); return; }
   g.beginPath(); g.arc(x - (k === 'm' ? s * 0.06 : 0), y + (k === 'm' ? s * 0.06 : -s * 0.08), s * 0.22, 0, 7); g.stroke();
@@ -360,7 +371,7 @@ function sexIcon(g: Ctx, k: string, x: number, y: number, s: number, col: string
   else { g.moveTo(x, y + s * 0.14); g.lineTo(x, y + s * 0.42); g.moveTo(x - s * 0.13, y + s * 0.29); g.lineTo(x + s * 0.13, y + s * 0.29); }
   g.stroke(); g.restore();
 }
-function swordsIcon(g: Ctx, x: number, y: number, s: number) {
+export function swordsIcon(g: Ctx, x: number, y: number, s: number) {
   g.save(); g.lineCap = 'round';
   for (const d of [1, -1]) {
     g.strokeStyle = '#e8edf2'; g.lineWidth = s * 0.1; g.beginPath(); g.moveTo(x - d * s * 0.3, y + s * 0.3); g.lineTo(x + d * s * 0.3, y - s * 0.3); g.stroke();

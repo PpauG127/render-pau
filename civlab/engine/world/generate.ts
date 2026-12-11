@@ -35,7 +35,7 @@ export function generateWorld(cfg: WorldCfg, seed: number): World {
   const s1 = seed * 31 + 3, s2 = seed * 17 + 5, s3 = seed * 13 + 9, s4 = seed * 11 + 2;
 
   for (let j = 0; j < gh; j++) for (let i = 0; i < gw; i++) {
-    const x = i / SUB, y = j / SUB;
+    const y = j / SUB, x = cfg.mirror && i > (gw - 1) / 2 ? (gw - 1 - i) / SUB : i / SUB;
     // warped coordinates for organic coasts
     const wx = x + (fbm(x * 0.06, y * 0.06, s1, 3) - 0.5) * 10;
     const wy = y + (fbm(x * 0.06 + 40, y * 0.06 + 40, s1, 3) - 0.5) * 10;

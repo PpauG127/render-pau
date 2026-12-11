@@ -29,6 +29,8 @@ export interface WorldCfg {
   forest?: number; mountains?: number; fertility?: number;
   /** Rivers to carve (count, from mountains to sea). */
   rivers?: number;
+  /** Mirror the left half onto the right half (perfectly equivalent territories). */
+  mirror?: boolean;
 }
 
 export interface CivCfg {
@@ -53,6 +55,8 @@ export type EventCfg = EventBase & (
   | { type: 'spawn'; count: number; sex?: 'male' | 'female' | 'mixed' } // add inhabitants
   | { type: 'demographics'; men?: number; women?: number; kids?: number } // set exact cohorts
   | { type: 'war'; with: string; duration?: number; winner?: string; conquer?: boolean; army?: number; enemyArmy?: number; draft?: number; travel?: number }
+  /** Total war resolved by the rules (chained battles, reinforcements, front line, capital capture). */
+  | { type: 'campaign'; with: string; maxPhases?: number; duration?: number }
   | { type: 'peace'; with: string }
   | { type: 'conquer'; with: string }                                  // instant takeover of a civ
   | { type: 'army'; soldiers: number }
@@ -95,7 +99,7 @@ export interface CameraKey {
 
 export interface TextCfg {
   t: number; d: number; text: string;
-  style?: 'title' | 'subtitle' | 'caption' | 'chapter' | 'label' | 'marker' | 'counter';
+  style?: 'title' | 'subtitle' | 'caption' | 'chapter' | 'label' | 'marker' | 'counter' | 'number';
   /** marker: arrow + label pinned to a world target ("civ:<id>", "villager:<civ>:<n>", "boat:<n>") or x/y. */
   target?: string; x?: number; y?: number;
   /** counter: live number of a stat ("pop", "women", "soldiers", "casualties", "gold"…) of `civ`. */

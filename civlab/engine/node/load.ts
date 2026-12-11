@@ -8,6 +8,7 @@ import { terrainStages } from '../world/terraform.js';
 import { simulate } from '../sim/sim.js';
 import { Scene } from '../scene/frame.js';
 import { loadOverrides } from './overrides.js';
+import { TownScene } from '../town/scene.js';
 
 export function resolveEpisode(arg: string): { file: string; dir: string } {
   let file = arg;
@@ -29,13 +30,21 @@ export function readEpisode(file: string): Episode {
 
 export function load(arg: string, format: FormatId) {
   const { file, dir } = resolveEpisode(arg);
-  const ep: Episode = normalize(readEpisode(file));
+  const raw: any = readEpisode(file);
+  if (raw.kind === 'town') {
+    // close-up story Shorts: no world, no simulation
+    raw.fps ??= 30;
+    const scene = new TownScene(raw, format === 'short' ? 'short' : 'long');
+    const ch: any = { buildings: [], year: () => 0 };
+    return { ep: raw as Episode, world: null as any, tex: null as any, ch, scene: scene as unknown as Scene, dir, format, town: true };
+  }
+  const ep: Episode = normalize(raw);
   loadOverrides();
   const world = generateWorld(ep.world, ep.seed);
   const tex = bakeTerrain(world);
   const ch = simulate(ep, world);
   const scene = new Scene(ch, tex, ep, format);
   scene.stages = terrainStages(ep, world, tex);
-  return { ep, world, tex, ch, scene, dir, format };
+  return { ep, world, tex, ch, scene, dir, format, town: false };
 }
 export type Loaded = ReturnType<typeof load>;

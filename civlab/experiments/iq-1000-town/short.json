@@ -1,395 +1,1053 @@
 {
+ "kind": "town",
  "id": "iq-1000-town",
  "title": "In This Town, Everyone Has 1,000 IQ",
- "seed": 31,
+ "series": "In This Town",
  "fps": 30,
- "resolution": "hd",
- "duration": 57,
- "mode": "director",
- "world": {
-  "width": 64,
-  "height": 52,
-  "islands": [
-   {
-    "x": 32,
-    "y": 26,
-    "r": 17,
-    "sx": 1.0,
-    "sy": 1.15
-   }
-  ],
-  "temperature": 0.55,
-  "moisture": 0.5,
-  "forest": 0.8,
-  "mountains": 0.5,
-  "rivers": 1
+ "duration": 56,
+ "cast": {
+  "milo": {
+   "height": 1.25,
+   "skin": "#f1c7a1",
+   "hair": "#6b4226",
+   "hairStyle": "messy",
+   "top": "#e2483d",
+   "pants": "#3d5a80",
+   "shoes": "#f2f2f2",
+   "hoodie": true
+  },
+  "teacher": {
+   "height": 1.72,
+   "skin": "#d9a47a",
+   "hair": "#8a8f99",
+   "hairStyle": "bun",
+   "top": "#9b6bd6",
+   "pants": "#3d4a5c",
+   "coat": true,
+   "glasses": true
+  },
+  "dog": {
+   "kind": "dog",
+   "fur": "#c98d52",
+   "glasses": true
+  },
+  "oldman": {
+   "height": 1.6,
+   "skin": "#f6d5b8",
+   "hair": "#e7e7e7",
+   "hairStyle": "bald",
+   "top": "#5aa67a",
+   "pants": "#5b4a3a",
+   "glasses": true,
+   "bowtie": true
+  },
+  "g1": {
+   "height": 1.75,
+   "skin": "#8d5a3b",
+   "hair": "#1d1d24",
+   "hairStyle": "short",
+   "top": "#4f7ad6",
+   "pants": "#2f3640",
+   "coat": true,
+   "glasses": true
+  },
+  "g2": {
+   "height": 1.62,
+   "skin": "#f1c7a1",
+   "hair": "#c58a3c",
+   "hairStyle": "long",
+   "top": "#3fa7b8",
+   "pants": "#3d4a5c",
+   "glasses": true,
+   "dress": true
+  },
+  "g3": {
+   "height": 1.68,
+   "skin": "#d9a47a",
+   "hair": "#2b1d14",
+   "hairStyle": "curly",
+   "top": "#f08a4b",
+   "pants": "#556070",
+   "glasses": true,
+   "bowtie": true
+  },
+  "kid1": {
+   "height": 1.2,
+   "skin": "#b97f55",
+   "hair": "#1d1d24",
+   "hairStyle": "spiky",
+   "top": "#5aa67a",
+   "pants": "#3d4a5c",
+   "glasses": true
+  },
+  "kid2": {
+   "height": 1.18,
+   "skin": "#f6d5b8",
+   "hair": "#e3c27a",
+   "hairStyle": "bun",
+   "top": "#d6546a",
+   "pants": "#3d4a5c",
+   "glasses": true,
+   "dress": true
+  }
  },
- "sim": {
-  "buildSeconds": 0.45,
-  "maxVisibleVillagers": 110,
-  "animals": 1
- },
- "civs": [
+ "shots": [
   {
-   "id": "iq",
-   "name": "Genius Town",
-   "race": "human",
-   "color": "#2f86e0",
-   "start": {
-    "x": 30,
-    "y": 26
+   "t": 0,
+   "set": "street",
+   "cam": {
+    "x": 0,
+    "zoom": 300,
+    "toX": 1.4,
+    "toZoom": 330
    },
-   "population": 40,
-   "era": 5
-  }
- ],
- "time": [
-  {
-   "t": 0,
-   "year": 2030
+   "actors": [
+    {
+     "who": "g1",
+     "x": -1.6,
+     "keys": [
+      {
+       "at": 3.6,
+       "x": 0.6
+      }
+     ],
+     "badge": "IQ 1000"
+    },
+    {
+     "who": "g2",
+     "x": 1.2,
+     "act": "read",
+     "face": "focused",
+     "badge": "IQ 1000"
+    },
+    {
+     "who": "g3",
+     "x": 2.6,
+     "flip": true,
+     "act": "talk",
+     "badge": "IQ 1000"
+    }
+   ],
+   "crowd": {
+    "n": 4,
+    "x0": -2.2,
+    "x1": 3.2,
+    "z": 0.55,
+    "act": "think"
+   },
+   "props": [
+    {
+     "kind": "equation",
+     "x": -0.6,
+     "y": -2.6,
+     "text": "E = mc\u00b2",
+     "z": 0.9
+    },
+    {
+     "kind": "equation",
+     "x": 1.8,
+     "y": -3.1,
+     "text": "a\u00b2 + b\u00b2 = c\u00b2",
+     "z": 0.9
+    },
+    {
+     "kind": "equation",
+     "x": 0.4,
+     "y": -3.6,
+     "text": "1 + 1 = 10",
+     "z": 0.9
+    },
+    {
+     "kind": "books",
+     "x": 1.5,
+     "y": 0,
+     "z": -0.1
+    }
+   ]
   },
   {
-   "t": 57,
-   "year": 2031
-  }
- ],
- "events": [
-  {
-   "t": 3.8,
-   "type": "population",
-   "civ": "iq",
-   "target": 3000,
-   "over": 3.6
+   "t": 3.6,
+   "set": "home",
+   "cam": {
+    "x": 0.2,
+    "y": -0.9,
+    "zoom": 520,
+    "toZoom": 600
+   },
+   "props": [
+    {
+     "kind": "board",
+     "x": 0.75,
+     "y": 0,
+     "text": "(x + 1)\u00b2 =|x\u00b2 + 2x + 1",
+     "z": 0.2
+    },
+    {
+     "kind": "baby",
+     "x": 0.05,
+     "y": 0,
+     "text": "write"
+    }
+   ]
   },
   {
-   "t": 4.0,
-   "type": "build",
-   "civ": "iq",
-   "building": "house",
-   "count": 22,
-   "toast": false
+   "t": 6.6,
+   "set": "park",
+   "cam": {
+    "x": 0,
+    "y": -0.9,
+    "zoom": 480,
+    "toZoom": 540
+   },
+   "actors": [
+    {
+     "who": "dog",
+     "x": 0.55,
+     "flip": true,
+     "act": "sit",
+     "keys": [
+      {
+       "at": 1.8,
+       "face": "smug"
+      }
+     ]
+    },
+    {
+     "who": "oldman",
+     "x": -0.7,
+     "act": "think",
+     "keys": [
+      {
+       "at": 1.9,
+       "act": "facepalm",
+       "face": "worried"
+      }
+     ],
+     "say": [
+      {
+       "at": 2.0,
+       "d": 1.2,
+       "text": "Checkmate... again?!"
+      }
+     ]
+    }
+   ],
+   "props": [
+    {
+     "kind": "chess",
+     "x": -0.05,
+     "y": 0,
+     "z": -0.05
+    }
+   ]
   },
   {
-   "t": 4.4,
-   "type": "build",
-   "civ": "iq",
-   "building": "tower",
-   "count": 3,
-   "toast": false
+   "t": 9.4,
+   "set": "street",
+   "cam": {
+    "x": 0,
+    "y": -0.85,
+    "zoom": 640,
+    "toZoom": 720
+   },
+   "actors": [
+    {
+     "who": "milo",
+     "x": 0,
+     "act": "hold",
+     "face": "happy",
+     "badge": "IQ 100"
+    }
+   ],
+   "crowd": {
+    "n": 3,
+    "x0": -2,
+    "x1": 2,
+    "z": 0.7,
+    "act": "read",
+    "seed": 5
+   },
+   "props": [
+    {
+     "kind": "sandwich",
+     "x": 0.27,
+     "y": -0.62,
+     "size": 1.1,
+     "z": -0.2
+    }
+   ]
   },
   {
-   "t": 10.6,
-   "type": "bless",
-   "civ": "iq",
-   "duration": 2.6,
-   "toast": false
+   "t": 12.4,
+   "set": "street",
+   "cam": {
+    "x": 0.4,
+    "y": -0.85,
+    "zoom": 520
+   },
+   "actors": [
+    {
+     "who": "milo",
+     "x": -0.2,
+     "act": "shrug",
+     "face": "smug",
+     "badge": "IQ 100"
+    }
+   ],
+   "props": [
+    {
+     "kind": "meter",
+     "x": 1.05,
+     "y": -0.6,
+     "text": "low",
+     "z": -0.1
+    }
+   ]
   },
   {
-   "t": 13.6,
-   "type": "rocket",
-   "civ": "iq"
+   "t": 15.8,
+   "set": "classroom",
+   "cam": {
+    "x": 0,
+    "y": -1.4,
+    "zoom": 300,
+    "toZoom": 330
+   },
+   "actors": [
+    {
+     "who": "teacher",
+     "x": -1.4,
+     "act": "point",
+     "say": [
+      {
+       "at": 0.6,
+       "d": 3.0,
+       "text": "Milo, what's 2 + 2?"
+      }
+     ]
+    },
+    {
+     "who": "milo",
+     "x": 1.5,
+     "flip": true,
+     "act": "idle",
+     "face": "worried"
+    },
+    {
+     "who": "kid1",
+     "x": 0.3,
+     "z": 0.35,
+     "flip": true,
+     "act": "write"
+    },
+    {
+     "who": "kid2",
+     "x": -0.4,
+     "z": 0.45,
+     "flip": true,
+     "act": "read",
+     "face": "focused"
+    }
+   ],
+   "props": [
+    {
+     "kind": "desk",
+     "x": 0.3,
+     "y": -0.19,
+     "z": 0.3
+    },
+    {
+     "kind": "desk",
+     "x": -0.4,
+     "y": -0.25,
+     "z": 0.4
+    }
+   ]
   },
   {
-   "t": 18.3,
-   "type": "age",
-   "kind": "bloodmoon",
-   "duration": 28,
-   "toast": false
+   "t": 19.6,
+   "set": "classroom",
+   "cam": {
+    "x": 0.9,
+    "y": -1.0,
+    "zoom": 420,
+    "toX": 0.4,
+    "toZoom": 360
+   },
+   "actors": [
+    {
+     "who": "milo",
+     "x": 1.5,
+     "flip": true,
+     "act": "talk",
+     "face": "neutral",
+     "say": [
+      {
+       "at": 0.2,
+       "d": 1.4,
+       "text": "...four?"
+      }
+     ],
+     "keys": [
+      {
+       "at": 2.4,
+       "act": "sad",
+       "face": "sad"
+      }
+     ]
+    },
+    {
+     "who": "kid1",
+     "x": 0.3,
+     "z": 0.35,
+     "act": "laugh",
+     "say": [
+      {
+       "at": 1.4,
+       "d": 2.2,
+       "text": "He didn't even show the quantum proof!"
+      }
+     ]
+    },
+    {
+     "who": "kid2",
+     "x": -0.4,
+     "z": 0.45,
+     "act": "laugh"
+    }
+   ],
+   "crowd": {
+    "n": 3,
+    "x0": -1.6,
+    "x1": 0.9,
+    "z": 0.75,
+    "act": "laugh",
+    "kids": true,
+    "seed": 9
+   },
+   "props": [
+    {
+     "kind": "desk",
+     "x": 0.3,
+     "y": -0.19,
+     "z": 0.3
+    },
+    {
+     "kind": "desk",
+     "x": -0.4,
+     "y": -0.25,
+     "z": 0.4
+    }
+   ]
   },
   {
-   "t": 20.6,
-   "type": "skythreat",
-   "civ": "iq",
-   "hitAfter": 23.0,
-   "launchAfter": 20.4,
-   "size": 1.3,
-   "toast": false,
-   "saved": "Meteor destroyed!"
+   "t": 23.4,
+   "set": "street",
+   "cam": {
+    "x": -0.6,
+    "y": -0.9,
+    "zoom": 460,
+    "toX": 1.2
+   },
+   "opts": {
+    "night": 1
+   },
+   "actors": [
+    {
+     "who": "milo",
+     "x": -1.6,
+     "act": "sad",
+     "face": "sad",
+     "keys": [
+      {
+       "at": 3.4,
+       "x": 1.6
+      }
+     ]
+    }
+   ],
+   "fx": [
+    {
+     "kind": "tears",
+     "at": 0.5,
+     "d": 3,
+     "x": 0.2,
+     "y": -1.05
+    }
+   ]
   },
   {
-   "t": 29.2,
-   "type": "bubble",
-   "civ": "iq",
-   "icon": "exclaim",
-   "duration": 3.5,
-   "count": 10
+   "t": 26.8,
+   "set": "gate",
+   "cam": {
+    "x": 0,
+    "y": -1.9,
+    "zoom": 240,
+    "toZoom": 270
+   },
+   "opts": {
+    "sign": "PULL"
+   },
+   "crowd": {
+    "n": 7,
+    "x0": -2.4,
+    "x1": 2.4,
+    "z": 0.15,
+    "act": "surprised",
+    "face": "worried",
+    "seed": 3
+   },
+   "fx": [
+    {
+     "kind": "question",
+     "at": 1.5,
+     "d": 2.5,
+     "x": 0,
+     "y": -4.3
+    }
+   ]
   },
   {
-   "t": 32.6,
-   "type": "build",
-   "civ": "iq",
-   "building": "workshop",
-   "count": 3,
-   "toast": false
+   "t": 30.8,
+   "set": "gate",
+   "cam": {
+    "x": 0,
+    "y": -1.3,
+    "zoom": 360,
+    "toZoom": 390,
+    "shake": [
+     [
+      1.2,
+      1
+     ],
+     [
+      2.4,
+      1
+     ]
+    ]
+   },
+   "opts": {
+    "sign": "PULL"
+   },
+   "actors": [
+    {
+     "who": "g1",
+     "x": -0.75,
+     "act": "push"
+    },
+    {
+     "who": "g3",
+     "x": 0.0,
+     "act": "push"
+    },
+    {
+     "who": "g2",
+     "x": 0.75,
+     "act": "push"
+    }
+   ]
   },
   {
-   "t": 44.0,
-   "type": "fireworks",
-   "civ": "iq",
-   "duration": 10
+   "t": 34.4,
+   "set": "gate",
+   "cam": {
+    "x": 0.8,
+    "y": -1.4,
+    "zoom": 300,
+    "toX": -0.2
+   },
+   "opts": {
+    "sign": "PULL"
+   },
+   "actors": [
+    {
+     "who": "g2",
+     "x": -1.9,
+     "act": "write",
+     "face": "focused"
+    }
+   ],
+   "props": [
+    {
+     "kind": "robot",
+     "x": 0.6,
+     "text": "push",
+     "at": 0
+    },
+    {
+     "kind": "laser",
+     "x": 3.2,
+     "y": -1.6,
+     "to": [
+      0.2,
+      -2.6
+     ],
+     "at": 1.4,
+     "d": 2.6
+    },
+    {
+     "kind": "board",
+     "x": -1.2,
+     "text": "F = m \u00d7 a|PUSH = ???",
+     "z": 0.3
+    },
+    {
+     "kind": "paper",
+     "x": -1.2,
+     "y": 0,
+     "at": 2.4,
+     "d": 2.0
+    }
+   ]
   },
   {
-   "t": 44.2,
-   "type": "bubble",
-   "civ": "iq",
-   "icon": "happy",
-   "duration": 10,
-   "count": 14
-  }
- ],
- "camera": [
-  {
-   "t": 0,
-   "target": "civ:iq",
-   "view": 5.5
+   "t": 38.8,
+   "set": "gate",
+   "cam": {
+    "x": 0,
+    "y": -1.3,
+    "zoom": 300
+   },
+   "opts": {
+    "sign": "PULL"
+   },
+   "crowd": {
+    "n": 5,
+    "x0": -1.8,
+    "x1": 1.8,
+    "z": 0.1,
+    "act": "sad",
+    "face": "sad",
+    "seed": 3
+   }
   },
   {
-   "t": 3.8,
-   "target": "civ:iq",
-   "view": 11
+   "t": 40.6,
+   "set": "gate",
+   "cam": {
+    "x": 1.0,
+    "y": -1.2,
+    "zoom": 330,
+    "toX": 0.3,
+    "toY": -1.6,
+    "toZoom": 520
+   },
+   "opts": {
+    "sign": "PULL"
+   },
+   "actors": [
+    {
+     "who": "milo",
+     "x": 3.2,
+     "keys": [
+      {
+       "at": 2.2,
+       "x": 0.75
+      },
+      {
+       "at": 2.4,
+       "act": "read",
+       "face": "focused",
+       "flip": true
+      }
+     ]
+    }
+   ],
+   "crowd": {
+    "n": 4,
+    "x0": -2.5,
+    "x1": -1.0,
+    "z": 0.5,
+    "act": "sad",
+    "seed": 3
+   },
+   "fx": [
+    {
+     "kind": "question",
+     "at": 2.8,
+     "d": 1.4,
+     "x": 0.55,
+     "y": -1.75
+    }
+   ]
   },
   {
-   "t": 7.6,
-   "target": "civ:iq",
-   "view": 7,
-   "cut": true
+   "t": 44.8,
+   "set": "gate",
+   "cam": {
+    "x": 0.3,
+    "y": -1.3,
+    "zoom": 420,
+    "shake": [
+     [
+      1.0,
+      1.5
+     ]
+    ]
+   },
+   "opts": {
+    "sign": "PULL",
+    "doorKeys": [
+     [
+      0.4,
+      0
+     ],
+     [
+      1.4,
+      1
+     ]
+    ]
+   },
+   "actors": [
+    {
+     "who": "milo",
+     "x": 0.75,
+     "flip": true,
+     "act": "pull",
+     "keys": [
+      {
+       "at": 1.5,
+       "act": "surprised",
+       "face": "surprised"
+      }
+     ]
+    }
+   ],
+   "fx": [
+    {
+     "kind": "flash",
+     "at": 1.0
+    }
+   ]
   },
   {
-   "t": 10.4,
-   "target": "villager:iq:3",
-   "view": 4.5,
-   "cut": true
+   "t": 46.4,
+   "set": "gate",
+   "cam": {
+    "x": 0,
+    "y": -1.7,
+    "zoom": 260
+   },
+   "opts": {
+    "sign": "PULL",
+    "door": 1
+   },
+   "actors": [
+    {
+     "who": "milo",
+     "x": 0.6,
+     "act": "idle",
+     "face": "surprised"
+    }
+   ],
+   "crowd": {
+    "n": 6,
+    "x0": -2.4,
+    "x1": 2.4,
+    "z": 0.35,
+    "act": "surprised",
+    "face": "surprised",
+    "seed": 3
+   }
   },
   {
-   "t": 13.0,
-   "target": "civ:iq",
-   "view": 9,
-   "cut": true
+   "t": 47.8,
+   "set": "plaza",
+   "cam": {
+    "x": 0,
+    "y": -1.1,
+    "zoom": 380,
+    "toZoom": 460
+   },
+   "actors": [
+    {
+     "who": "milo",
+     "x": 0,
+     "act": "cheer",
+     "face": "happy",
+     "badge": "GENIUS"
+    },
+    {
+     "who": "g1",
+     "x": -1.0,
+     "z": 0.3,
+     "act": "cheer"
+    },
+    {
+     "who": "g2",
+     "x": 1.05,
+     "z": 0.3,
+     "act": "cheer",
+     "flip": true
+    },
+    {
+     "who": "dog",
+     "x": -0.55,
+     "z": -0.05,
+     "act": "jump"
+    }
+   ],
+   "crowd": {
+    "n": 6,
+    "x0": -2.4,
+    "x1": 2.4,
+    "z": 0.75,
+    "act": "cheer",
+    "seed": 11
+   },
+   "fx": [
+    {
+     "kind": "confetti",
+     "at": 0.2,
+     "d": 5
+    }
+   ]
   },
   {
-   "t": 16.2,
-   "target": "civ:iq",
-   "view": 13
-  },
-  {
-   "t": 18.3,
-   "target": "civ:iq",
-   "view": 15
-  },
-  {
-   "t": 20.6,
-   "target": "civ:iq",
-   "view": 17
-  },
-  {
-   "t": 27.0,
-   "target": "villager:iq:5",
-   "view": 4.5,
-   "cut": true
-  },
-  {
-   "t": 29.0,
-   "target": "civ:iq",
-   "view": 6,
-   "cut": true
-  },
-  {
-   "t": 32.5,
-   "target": "civ:iq",
-   "view": 8,
-   "cut": true
-  },
-  {
-   "t": 39.8,
-   "target": "civ:iq",
-   "view": 17,
-   "cut": true
-  },
-  {
-   "t": 43.6,
-   "target": "civ:iq",
-   "view": 18
-  },
-  {
-   "t": 49.5,
-   "target": "civ:iq",
-   "view": 9,
-   "cut": true
-  },
-  {
-   "t": 57,
-   "target": "civ:iq",
-   "view": 6
-  }
- ],
- "ui": [
-  {
-   "t": 0,
-   "hide": [
-    "civs",
-    "year",
-    "toasts",
-    "labels",
-    "territory"
+   "t": 52.6,
+   "set": "street",
+   "cam": {
+    "x": 0,
+    "y": -0.85,
+    "zoom": 640,
+    "toZoom": 700
+   },
+   "actors": [
+    {
+     "who": "milo",
+     "x": 0,
+     "act": "hold",
+     "face": "happy",
+     "keys": [
+      {
+       "at": 1.7,
+       "act": "surprised",
+       "face": "surprised"
+      },
+      {
+       "at": 2.6,
+       "act": "facepalm",
+       "face": "smug"
+      }
+     ],
+     "badge": "GENIUS"
+    }
+   ],
+   "props": [
+    {
+     "kind": "sandwich",
+     "x": 0.27,
+     "y": -0.62,
+     "size": 1.1,
+     "z": -0.2,
+     "text": "fall",
+     "at": 1.5,
+     "d": 9
+    },
+    {
+     "kind": "sandwich",
+     "x": 0.27,
+     "y": -0.62,
+     "size": 1.1,
+     "z": -0.2,
+     "at": 0,
+     "d": 1.5
+    }
    ]
   }
  ],
  "texts": [
   {
    "t": 0.2,
-   "d": 3.8,
-   "text": "IQ 1,000 TOWN",
-   "style": "title"
+   "d": 1.74,
+   "text": "In this town, everyone has"
   },
   {
-   "t": 0.2,
-   "d": 1.95,
-   "text": "In this town, everyone has",
-   "style": "caption"
+   "t": 2.0,
+   "d": 1.74,
+   "text": "an IQ of one thousand."
   },
   {
-   "t": 2.2,
-   "d": 1.95,
-   "text": "an IQ of one thousand.",
-   "style": "caption"
+   "t": 3.8,
+   "d": 1.44,
+   "text": "Babies solve calculus before"
   },
   {
-   "t": 4.2,
-   "d": 1.75,
-   "text": "They built the entire",
-   "style": "caption"
+   "t": 5.3,
+   "d": 1.44,
+   "text": "they can walk."
   },
   {
-   "t": 6.0,
-   "d": 1.75,
-   "text": "city in a single weekend.",
-   "style": "caption"
+   "t": 6.8,
+   "d": 2.74,
+   "text": "Even the dogs play chess."
   },
   {
-   "t": 7.8,
-   "d": 2.75,
-   "text": "Traffic jams? Solved. With flying cars.",
-   "style": "caption"
+   "t": 9.6,
+   "d": 2.94,
+   "text": "Everyone... except Milo."
   },
   {
-   "t": 10.6,
-   "d": 2.55,
-   "text": "Every disease? Cured before breakfast.",
-   "style": "caption"
+   "t": 12.6,
+   "d": 1.64,
+   "text": "Milo's IQ is a"
   },
   {
-   "t": 13.2,
-   "d": 1.55,
-   "text": "Even the kids do",
-   "style": "caption"
+   "t": 14.3,
+   "d": 1.64,
+   "text": "perfectly normal one hundred."
   },
   {
-   "t": 14.8,
-   "d": 1.55,
-   "text": "rocket science for fun.",
-   "style": "caption"
+   "t": 16.0,
+   "d": 1.21,
+   "text": "At school, the teacher"
   },
   {
-   "t": 16.4,
-   "d": 1.95,
-   "text": "Life was perfect...",
-   "style": "caption"
+   "t": 17.27,
+   "d": 1.21,
+   "text": "asked him what two"
   },
   {
-   "t": 18.4,
-   "d": 2.35,
-   "text": "until the sky turned red.",
-   "style": "caption"
+   "t": 18.53,
+   "d": 1.21,
+   "text": "plus two is."
   },
   {
-   "t": 20.8,
-   "d": 2.05,
-   "text": "A meteor the size of",
-   "style": "caption"
+   "t": 19.8,
+   "d": 1.84,
+   "text": "He said four. And"
   },
   {
-   "t": 22.9,
-   "d": 2.05,
-   "text": "a mountain, heading straight for them.",
-   "style": "caption"
+   "t": 21.7,
+   "d": 1.84,
+   "text": "the whole class laughed."
   },
   {
-   "t": 25.0,
-   "d": 2.15,
-   "text": "Ninety seconds to impact.",
-   "style": "caption"
+   "t": 23.6,
+   "d": 1.64,
+   "text": "Milo felt like"
   },
   {
-   "t": 27.2,
-   "d": 1.95,
-   "text": "Normal people would panic.",
-   "style": "caption"
+   "t": 25.3,
+   "d": 1.64,
+   "text": "he didn't belong."
   },
   {
-   "t": 29.2,
-   "d": 1.65,
-   "text": "They held a meeting...",
-   "style": "caption"
+   "t": 27.0,
+   "d": 1.27,
+   "text": "Then one morning, the"
   },
   {
-   "t": 30.9,
-   "d": 1.65,
-   "text": "that lasted four seconds.",
-   "style": "caption"
+   "t": 28.33,
+   "d": 1.27,
+   "text": "biggest problem in the"
   },
   {
-   "t": 32.6,
-   "d": 2.35,
-   "text": "Then everyone grabbed a screwdriver.",
-   "style": "caption"
+   "t": 29.67,
+   "d": 1.27,
+   "text": "town's history showed up."
   },
   {
-   "t": 35.0,
-   "d": 2.45,
-   "text": "In one minute, they built a",
-   "style": "caption"
+   "t": 31.0,
+   "d": 1.14,
+   "text": "The front gate was"
   },
   {
-   "t": 37.5,
-   "d": 2.45,
-   "text": "rocket out of microwaves and garden hoses.",
-   "style": "caption"
+   "t": 32.2,
+   "d": 1.14,
+   "text": "stuck. Nobody could get"
   },
   {
-   "t": 40.0,
-   "d": 3.55,
-   "text": "Three... two... one...",
-   "style": "caption"
+   "t": 33.4,
+   "d": 1.14,
+   "text": "in or out."
+  },
+  {
+   "t": 34.6,
+   "d": 2.14,
+   "text": "The geniuses built robots."
+  },
+  {
+   "t": 36.8,
+   "d": 2.14,
+   "text": "Lasers. A forty-page equation."
+  },
+  {
+   "t": 39.0,
+   "d": 1.74,
+   "text": "Nothing worked."
+  },
+  {
+   "t": 40.8,
+   "d": 1.34,
+   "text": "Then Milo walked up"
+  },
+  {
+   "t": 42.2,
+   "d": 1.34,
+   "text": "to the gate... and"
   },
   {
    "t": 43.6,
-   "d": 1.55,
-   "text": "Direct hit!",
-   "style": "caption"
+   "d": 1.34,
+   "text": "read the sign."
   },
   {
-   "t": 45.2,
-   "d": 2.25,
-   "text": "The meteor turned into the",
-   "style": "caption"
+   "t": 45.0,
+   "d": 1.54,
+   "text": "He pulled."
   },
   {
-   "t": 47.5,
-   "d": 2.25,
-   "text": "biggest fireworks show in history.",
-   "style": "caption"
+   "t": 46.6,
+   "d": 1.34,
+   "text": "Silence."
   },
   {
-   "t": 49.8,
-   "d": 3.3,
-   "text": "Now they're working on the hardest problem of",
-   "style": "caption"
+   "t": 48.0,
+   "d": 1.54,
+   "text": "And for the first time"
   },
   {
-   "t": 53.15,
-   "d": 3.3,
-   "text": "all: getting their kids to clean their rooms.",
-   "style": "caption"
+   "t": 49.6,
+   "d": 1.54,
+   "text": "ever, the whole town called"
+  },
+  {
+   "t": 51.2,
+   "d": 1.54,
+   "text": "Milo a genius."
+  },
+  {
+   "t": 52.8,
+   "d": 1.54,
+   "text": "He still can't hold"
+  },
+  {
+   "t": 54.4,
+   "d": 1.54,
+   "text": "a sandwich, though."
+  }
+ ],
+ "sfx": [
+  {
+   "t": 22.0,
+   "sfx": "bell",
+   "gain": 0.4
+  },
+  {
+   "t": 30.0,
+   "sfx": "horn",
+   "gain": 0.5
+  },
+  {
+   "t": 45.9,
+   "sfx": "shatter",
+   "gain": 0.6
+  },
+  {
+   "t": 46.6,
+   "sfx": "heartbeat",
+   "gain": 0.5
   }
  ],
  "audio": {
@@ -401,16 +1059,21 @@
     "vol": 0.9
    },
    {
-    "t": 18.2,
-    "track": "synth:music_tension",
-    "vol": 1.0
+    "t": 23.4,
+    "track": "synth:music_mystery",
+    "vol": 0.9
    },
    {
-    "t": 39.6,
+    "t": 38.8,
+    "track": "synth:music_tension",
+    "vol": 0.8
+   },
+   {
+    "t": 44.8,
     "track": null
    },
    {
-    "t": 43.5,
+    "t": 47.6,
     "track": "flagclash/music/legend_will_rise.ogg",
     "vol": 1.0
    }

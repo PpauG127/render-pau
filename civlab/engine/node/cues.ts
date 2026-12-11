@@ -14,6 +14,11 @@ export interface CueSheet {
 
 export function buildCues(L: Loaded, win: { from: number; to: number }): CueSheet {
   const shift = <T extends { t: number }>(a?: T[]) => a?.map(x => ({ ...x, t: x.t - win.from }));
+  if (L.town) {
+    const e: any = L.ep;
+    return { duration: win.to - win.from, fps: e.fps ?? 30, music: e.audio?.music, musicVolume: e.audio?.musicVolume ?? 0.3, narration: e.audio?.narration,
+      musicPlan: shift(e.audio?.musicPlan), narrationClips: shift(e.audio?.narrationClips), episodeDir: L.dir, ambience: [], events: (L.scene as any).cues(win) };
+  }
   const { scene, ch, ep } = L;
   const events: Cue[] = [];
   const last: Record<string, number> = {};

@@ -31,22 +31,22 @@ SAMPLE = ("Two geniuses versus one thousand humans. Both start with absolutely n
 
 LINES = [
 [1, "narrator", "[excited] In this town, everyone has an IQ of one thousand."],
-[2, "narrator", "They built the entire city in a single weekend."],
-[3, "narrator", "Traffic jams? Solved. With flying cars."],
-[4, "narrator", "Every disease? Cured before breakfast."],
-[5, "narrator", "Even the kids do rocket science for fun."],
-[6, "narrator", "Life was perfect..."],
-[7, "narrator", "[ominous] until the sky turned red."],
-[8, "narrator", "A meteor the size of a mountain, heading straight for them."],
-[9, "narrator", "Ninety seconds to impact."],
-[10, "narrator", "Normal people would panic."],
-[11, "narrator", "They held a meeting... that lasted four seconds."],
-[12, "narrator", "Then everyone grabbed a screwdriver."],
-[13, "narrator", "In one minute, they built a rocket out of microwaves and garden hoses."],
-[14, "narrator", "[whispers] Three... two... one..."],
-[15, "narrator", "[shouting] Direct hit!"],
-[16, "narrator", "[excited] The meteor turned into the biggest fireworks show in history."],
-[17, "narrator", "Now they're working on the hardest problem of all: getting their kids to clean their rooms."]
+[2, "narrator", "Babies solve calculus before they can walk."],
+[3, "narrator", "Even the dogs play chess."],
+[4, "narrator", "Everyone... except Milo."],
+[5, "narrator", "Milo's IQ is a perfectly normal one hundred."],
+[6, "narrator", "At school, the teacher asked him what two plus two is."],
+[7, "narrator", "He said four. And the whole class laughed."],
+[8, "narrator", "[sad] Milo felt like he didn't belong."],
+[9, "narrator", "Then one morning, the biggest problem in the town's history showed up."],
+[10, "narrator", "The front gate was stuck. Nobody could get in or out."],
+[11, "narrator", "The geniuses built robots. Lasers. A forty-page equation."],
+[12, "narrator", "Nothing worked."],
+[13, "narrator", "Then Milo walked up to the gate... and read the sign."],
+[14, "narrator", "He pulled."],
+[15, "narrator", "[whispers] Silence."],
+[16, "narrator", "[excited] And for the first time ever, the whole town called Milo a genius."],
+[17, "narrator", "[laughs] He still can't hold a sandwich, though."]
 ]
 
 def post(path, body, tries=4):

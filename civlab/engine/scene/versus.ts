@@ -14,7 +14,7 @@ import { PATHS } from '../sim/techs.js';
 import { fmt, panel, rr, text, personIcon, coinIcon, icon, swordsIcon, wrap } from './ui.js';
 
 const CARD_T = 3.3;
-const TOASTS = new Set(['disaster', 'plague', 'crisis', 'boom', 'drought', 'riot', 'discover', 'resources', 'spawn', 'founderDeath', 'tech', 'campaign', 'conquest']);
+const TOASTS = new Set(['disaster', 'plague', 'crisis', 'boom', 'drought', 'riot', 'discover', 'resources', 'spawn', 'founderDeath', 'tech', 'campaign', 'conquest', 'birth']);
 const BAD = new Set(['disaster', 'plague', 'crisis', 'drought', 'riot', 'founderDeath', 'conquest']);
 
 export interface VersusCfg { mode: 'versus'; decades?: boolean; countdownLabel?: string; techTotal?: number }
@@ -281,11 +281,12 @@ export class Versus {
       const x = W / 2 - w / 2, y = (warOn ? 270 : 178) * s + i * (h + 10 * s) - (1 - inK) * 24 * s;
       g.save(); g.globalAlpha = outK * clamp(age / 0.2);
       const civ = this.ch.civs[e.civ];
-      const col = BAD.has(e.kind) ? '#ff5a5a' : e.kind === 'boom' || e.kind === 'spawn' ? '#5ee08a' : e.kind === 'discover' || e.kind === 'resources' ? '#c27bff' : civ?.color ?? '#ffe07a';
+      const col = BAD.has(e.kind) ? '#ff5a5a' : e.kind === 'boom' || e.kind === 'spawn' || e.kind === 'birth' ? '#5ee08a' : e.kind === 'discover' || e.kind === 'resources' ? '#c27bff' : civ?.color ?? '#ffe07a';
       panel(g, x, y, w, h, h / 2, s);
       g.beginPath(); g.arc(x + h / 2, y + h / 2, h / 2 - 7 * s, 0, 7); g.fillStyle = col; g.fill();
       if (e.kind === 'discover' || e.kind === 'resources') statIcon(g, 'special', x + h / 2, y + h / 2, 34 * s, 1, '#fff');
       else if (e.kind === 'founderDeath') statIcon(g, 'death', x + h / 2, y + h / 2, 34 * s, 1, '#fff');
+      else if (e.kind === 'birth') statIcon(g, 'birth', x + h / 2, y + h / 2, 34 * s, 1, '#fff');
       else icon(g, e.kind === 'drought' || e.kind === 'riot' ? 'disaster' : e.kind === 'campaign' ? 'war' : e.kind, x + h / 2, y + h / 2, 40 * s);
       g.fillStyle = civ?.color ?? '#fff'; g.beginPath(); g.arc(x + w - 22 * s, y + h / 2, 7 * s, 0, 7); g.fill();
       text(g, e.text!, x + h + 8 * s, y + h / 2 + 1 * s, size, FONT_UI, '#fff');

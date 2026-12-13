@@ -73,6 +73,7 @@ export function buildCues(L: Loaded, win: { from: number; to: number }): CueShee
     switch (e.kind) {
       case 'age': add(e.t - 0.4, 'decade', 0.9); add(e.t, 'riser', 0.5); break;
       case 'faith': add(e.t, 'chime', 0.5, pan); break;
+      case 'birth': add(e.t, 'chime', 0.45, pan); add(e.t + 0.15, 'pop', 0.35, pan); break;
       case 'ruler': add(e.t, (e.text ?? '').includes('has died') ? 'bell' : 'fanfare', 0.45, pan); break;
       case 'alliance': add(e.t, 'chime', 0.5, pan); break;
       case 'war': add(e.t, 'horn', 0.7, pan); break;

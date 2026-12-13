@@ -1055,7 +1055,9 @@ export function simulate(ep: Episode, world: World): Chronicle {
         const room = DIP ? clamp((cap * 1.15 - s.pop) / (cap * 0.6), 0, 1) : clamp(1 - s.pop / Math.max(1, cap), 0, 1);
         const G = ageMod(t, 'growth') * (tr.growth ?? 1) * era.growth * M.growth * (crisis ? 0.35 : 1) * (boom ? 1.3 : 1) * (sick ? 0.5 : 1) * (t < s.babyUntil ? 3 : 1);
         const pairs = Math.min(s.women, s.men * 2);
-        const births = Math.min(pairs * 0.092 * G * room * clamp(ratio, 0, 1) * dy, pairs * 0.6);
+        let births = Math.min(pairs * 0.092 * G * room * clamp(ratio, 0, 1) * dy, pairs * 0.6);
+        // trait familySize: children per couple per year, regardless of era (big families from day one)
+        const fam = (tr as any).familySize ?? 0; if (fam > 0) births = Math.max(births, pairs * fam * room * clamp(ratio, 0, 1) * (sick ? 0.5 : 1) * dy);
         const hunger = ratio >= 1 ? 1 : 1 + (1 - ratio) * 3;
         const mort = Math.min(0.5, ageMod(t, 'mortality') * 0.017 / (1 + s.era * 0.3) / M.longevity / ((tr as any).longevity ?? 1) * hunger * (sick ? 1 + 8 * s.sickSev : 1) * (crisis ? 1 + s.crisisSev : 1) * dy);
         const mature = s.kids / 15 * Math.min(dy, 15);
@@ -1065,6 +1067,13 @@ export function simulate(ep: Episode, world: World): Chronicle {
         s.women = Math.max(0, s.women + mature * 0.5 - dA * s.women / adults);
         s.kids = Math.max(0, s.kids + births - mature - dK);
         s.births += births; s.deaths += dA + dK;
+        // small civs: every newborn is news (civ option announceBirths: up to this population)
+        const ab = (cfg as any).announceBirths ?? 0;
+        if (ab && Math.floor(s.births) > Math.floor(s.births - births) && s.pop < ab && t > 0 && Math.round(s.pop) > ((s as any).lastBirthN ?? 0)) {
+          const n = Math.max(1, Math.round(s.pop)); (s as any).lastBirthN = n;
+          log.push({ t, kind: 'birth', civ: ci, text: n <= 3 ? `A baby is born! ${c.name}: ${n} people` : `Another baby! ${c.name}: ${n} people`, x: c.cx, y: c.cy });
+          bubbles.push({ civ: ci, t0: t, t1: t + 4, icon: 'heart', count: 3 });
+        }
         s.pop = s.men + s.women + s.kids;
       }
       // abandoned homes when the population collapses (ghost towns)

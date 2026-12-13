@@ -86,6 +86,11 @@ export class Scene {
     for (const m of this.magicRegions) { const d = Math.hypot(o.x - m.x, o.y - m.y); if (d < m.r && t >= m.t + (d / m.r) * 2.5) k = m.kind; }
     return k == null ? null : ({ crystal: 'crystal', candy: 'candy', corrupted: 'deadtree', mushroom: 'shroom', swamp: 'swamptree' } as any)[k] ?? null;
   }
+  /** Founders (and a civ's 'heroScale' people) are drawn larger. */
+  heroScale(ci: number, i: number, t: number) {
+    const f = this.ch.civs[ci].founders?.[i]; if (f && t < f.diesAt + 1.5) return (this.ep.civs[ci] as any).founderScale ?? 1.7;
+    return (this.ep.civs[ci] as any).peopleScale ?? 1;
+  }
   private townR(ci: number) { return Math.sqrt(this.ch.buildings.filter(b => b.civ === ci).length) * 0.9; }
 
   splitK(t: number) { return this.cam2 ? this.hud.vis('split', t) : 0; }
@@ -197,7 +202,13 @@ export class Scene {
     const vill: { civ: number; x: number; y: number; i: number }[] = [];
     for (const v of this.agents.villagers(t)) {
       if (!inView(v.x, v.y)) continue;
-      items.push({ d: v.x + v.y + 0.05, f: () => { const [sx, sy] = S(v.x, v.y); blit(g, personSprite(ch.civs[v.civ].color, v.frame, v.carry, v.era, hash01(v.civ, v.i), v.sex, this.villagerRace(v.civ, v.i, t)), sx, sy, z * 1.08 * (v.sex === 'k' ? 0.66 : 1), v.dir < 0, v.alpha); } });
+      items.push({ d: v.x + v.y + 0.05, f: () => {
+        const [sx, sy] = S(v.x, v.y), hero = this.heroScale(v.civ, v.i, t);
+        if (hero > 1) { // named founders: bigger, with a soft glow under their feet so the eye finds them
+          g.save(); const gr = g.createRadialGradient(sx, sy, 0, sx, sy, 0.6 * z * hero); gr.addColorStop(0, 'rgba(255,240,170,0.55)'); gr.addColorStop(1, 'rgba(255,240,170,0)'); g.fillStyle = gr; g.beginPath(); g.ellipse(sx, sy, 0.6 * z * hero, 0.3 * z * hero, 0, 0, 7); g.fill(); g.restore();
+        }
+        blit(g, personSprite(ch.civs[v.civ].color, v.frame, v.carry, v.era, hash01(v.civ, v.i), v.sex, this.villagerRace(v.civ, v.i, t)), sx, sy, z * 1.08 * (v.sex === 'k' ? 0.66 : 1) * hero, v.dir < 0, v.alpha);
+      } });
       vill.push(v);
     }
     for (const bt of this.agents.boats(t)) {

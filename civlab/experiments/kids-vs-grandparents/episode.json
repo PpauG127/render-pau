@@ -1,0 +1,238 @@
+{
+ "id": "kids-vs-grandparents",
+ "title": "1,000 Kids vs 1,000 Grandparents",
+ "seed": 1960,
+ "fps": 60,
+ "resolution": "hd",
+ "duration": 462,
+ "mode": "simulation",
+ "world": {
+  "width": 128,
+  "height": 80,
+  "mirror": true,
+  "islands": [
+   {
+    "x": 64,
+    "y": 40,
+    "r": 30,
+    "sx": 1.6,
+    "sy": 1.05
+   }
+  ],
+  "temperature": 0.55,
+  "moisture": 0.5,
+  "forest": 1.0,
+  "mountains": 1.0,
+  "rivers": 2
+ },
+ "sim": {
+  "diplomacy": true,
+  "randomEvents": true,
+  "randomRate": 1.0,
+  "autoEra": true,
+  "maxVisibleVillagers": 160,
+  "popScale": 30
+ },
+ "civs": [
+  {
+   "id": "kids",
+   "name": "The Kids",
+   "race": "human",
+   "color": "#3fa9f5",
+   "start": {
+    "x": 40,
+    "y": 40
+   },
+   "population": 1000,
+   "kids": 1.0,
+   "women": 0.5,
+   "empty": true,
+   "emptyAt": 20,
+   "traits": {
+    "science": 0.7,
+    "industry": 0.8,
+    "military": 0.8
+   }
+  },
+  {
+   "id": "old",
+   "name": "The Grandparents",
+   "race": "human",
+   "color": "#b07ad8",
+   "start": {
+    "x": 88,
+    "y": 40
+   },
+   "population": 1000,
+   "kids": 0.0,
+   "women": 0.55,
+   "empty": true,
+   "emptyAt": 20,
+   "traits": {
+    "science": 1.6,
+    "industry": 1.4,
+    "farming": 1.4,
+    "military": 0.7,
+    "growth": 0.0,
+    "longevity": 0.45,
+    "aggression": 1.6
+   }
+  }
+ ],
+ "time": [
+  {
+   "t": 0,
+   "year": 0
+  },
+  {
+   "t": 20,
+   "year": 0
+  },
+  {
+   "t": 410,
+   "year": 75
+  },
+  {
+   "t": 482,
+   "year": 85
+  }
+ ],
+ "events": [
+  {
+   "t": 61.6,
+   "type": "campaign",
+   "civ": "old",
+   "with": "kids",
+   "declare": true,
+   "maxPhases": 2
+  },
+  {
+   "t": 228.0,
+   "type": "campaign",
+   "civ": "kids",
+   "with": "old",
+   "declare": true,
+   "maxPhases": 6
+  }
+ ],
+ "hud": {
+  "mode": "versus",
+  "decadeStep": 10,
+  "sides": [
+   [
+    "kids",
+    "kids~"
+   ],
+   [
+    "old",
+    "old~"
+   ]
+  ],
+  "sideNames": [
+   "1,000 Kids",
+   "1,000 Grandparents"
+  ]
+ },
+ "camera": "auto",
+ "autoCamera": {
+  "hookEnd": 20
+ },
+ "ui": [
+  {
+   "t": 0,
+   "hide": [
+    "civs",
+    "year",
+    "toasts"
+   ]
+  },
+  {
+   "t": 19.6,
+   "show": [
+    "civs",
+    "year",
+    "toasts"
+   ]
+  },
+  {
+   "t": 449,
+   "show": [
+    "final"
+   ],
+   "hide": [
+    "toasts"
+   ]
+  }
+ ],
+ "texts": [
+  {
+   "t": 0.6,
+   "d": 4.8,
+   "text": "1,000|KIDS",
+   "style": "number",
+   "civ": "kids",
+   "x": 0.27,
+   "y": 0.2
+  },
+  {
+   "t": 1.4,
+   "d": 4.0,
+   "text": "1,000|GRANDPARENTS",
+   "style": "number",
+   "civ": "old",
+   "x": 0.73,
+   "y": 0.2
+  },
+  {
+   "t": 12.6,
+   "d": 5,
+   "text": "WHO SURVIVES?",
+   "style": "title"
+  }
+ ],
+ "audio": {
+  "musicVolume": 0.3,
+  "musicPlan": [
+   {
+    "t": 0,
+    "track": "synth:music_mystery"
+   },
+   {
+    "t": 20,
+    "track": "flagclash/music/legend_will_rise.ogg",
+    "vol": 0.8
+   },
+   {
+    "t": 58,
+    "track": "flagclash/music/fantasy_battlegrounds.ogg",
+    "vol": 0.85
+   },
+   {
+    "t": 96,
+    "track": "flagclash/music/sigil.ogg",
+    "vol": 0.8
+   },
+   {
+    "t": 222,
+    "track": "flagclash/music/the_final_battle.ogg",
+    "vol": 0.9
+   },
+   {
+    "t": 280,
+    "track": "flagclash/music/great_labyrinth.ogg",
+    "vol": 0.8
+   },
+   {
+    "t": 400,
+    "track": "flagclash/music/determined_pursuit_loop.ogg",
+    "vol": 0.85
+   },
+   {
+    "t": 448,
+    "track": "flagclash/music/legend_will_rise.ogg",
+    "vol": 0.9
+   }
+  ],
+  "narrationClips": []
+ }
+}

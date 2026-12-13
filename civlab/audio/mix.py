@@ -84,6 +84,7 @@ def main(cues_path, out_path):
             t0 = sec['t']; t1 = plan[i + 1]['t'] if i + 1 < len(plan) else cs['duration'] + 1
             if not sec.get('track'): continue
             xf = sec.get('xf', 2.5); a0 = max(0, int((t0 - xf / 2) * SR)); a1 = min(n, int((t1 + xf / 2) * SR))
+            if a1 - a0 < SR: continue  # section starts after the end of the video
             src = load(sec['track']); seg = looped(src[int(sec.get('offset', 0) * SR):] if sec.get('offset') else src, a1 - a0, SR * 2)
             k = np.ones(a1 - a0, np.float32); r = int(xf * SR)
             if t0 > 0: k[:r] = np.linspace(0, 1, min(r, len(k)))[:len(k[:r])]

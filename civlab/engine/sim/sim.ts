@@ -491,7 +491,14 @@ export function simulate(ep: Episode, world: World): Chronicle {
         case 'tech': s.science += e.science ?? 0; say(c, 'tech', `${name} discovered ${e.name}`); break;
         case 'spawn': addPeople(s, e.count, (e as any).sex ?? 'mixed'); say(c, 'spawn', `+${e.count} ${(e as any).sex === 'female' ? 'women' : (e as any).sex === 'male' ? 'men' : 'settlers'} arrive`); break;
         case 'demographics': { const d = e as any; if (d.men != null) s.men = d.men; if (d.women != null) s.women = d.women; if (d.kids != null) s.kids = d.kids; s.pop = s.men + s.women + s.kids; if (d.toast) say(c, 'demographics', d.toast); break; }
-        case 'campaign': { const o = civIdx((e as any).with); if (o >= 0) campaign(c, o, t, e as any); break; }
+        case 'campaign': { const o = civIdx((e as any).with); if (o < 0) break;
+          if ((e as any).declare) { // a scripted declaration: the sim still decides who wins
+            const key = pk(c, o); if (allied.has(key)) { allied.delete(key); log.push({ t: t - 0.6, kind: 'alliance', civ: c, text: `The alliance of ${civs[c].name} and ${civs[o].name} is broken` }); }
+            rel.set(key, -60); log.push({ t, kind: 'war', civ: c, text: `${civs[c].name} declares war on ${civs[o].name}!`, x: civs[o].cx, y: civs[o].cy });
+            const end = campaign(c, o, t + 1.5, { maxPhases: (e as any).maxPhases ?? 4, duration: (e as any).duration ?? 7, draft: true, partial: (e as any).partial ?? true });
+            const cool = timeOfYear(year(end) + 25); atWar.set(c, cool); atWar.set(o, cool); rel.set(key, 0);
+          } else campaign(c, o, t, e as any);
+          break; }
         case 'war': { const o = civIdx((e as any).with); if (o >= 0) planBattle(c, o, t, e); break; }
         case 'peace': { const o = civIdx((e as any).with); say(c, 'peace', `${name} and ${o >= 0 ? civs[o].name : 'its enemies'} signed peace`); break; }
         case 'conquer': { const o = civIdx((e as any).with); if (o >= 0) conquer(c, o, t, civs[o].cx, civs[o].cy, e.toast); break; }
@@ -971,14 +978,15 @@ export function simulate(ep: Episode, world: World): Chronicle {
     });
     // relations drift; neighbours with clashing temperaments go to war, friends ally
     for (let a = 0; a < civs.length; a++) for (let b = a + 1; b < civs.length; b++) {
-      if (!active(a, t) || !active(b, t) || !connected(a, b, t)) continue;
+      if (!active(a, t) || !active(b, t) || (!connected(a, b, t) && !(ep.sim as any)?.navalWars)) continue;
       const key = pk(a, b), A = civs[a], B = civs[b];
       const dist = Math.hypot(A.cx - B.cx, A.cy - B.cy), reach = townRadius(a, t) + townRadius(b, t) + 8;
+      const trading = routes.some(q => q.kind === 'trade' && q.t0 <= t && (q.t1 == null || q.t1 > t) && ((q.a === a && q.b === b) || (q.a === b && q.b === a)));
       const same = ((ep.civs[a] as any).race ?? 'human') === ((ep.civs[b] as any).race ?? 'human');
       const agg = (((ep.civs[a].traits as any)?.aggression ?? 1) + ((ep.civs[b].traits as any)?.aggression ?? 1)) * ageMod(t, 'aggression');
       let r = rel.get(key) ?? (same ? 20 : -10);
       const fa = belNow(a, 'religion', t), fb = belNow(b, 'religion', t);
-      r += (fa >= 0 && fa === fb ? 1.2 : fa >= 0 && fb >= 0 ? -0.6 : 0) + (same ? 1.5 : -0.8) - (dist < reach ? 1.4 * agg / 2 : 0) + (allied.has(key) ? 2 : 0) + (hash01(ep.seed, a, b, yNow) - 0.5) * 5;
+      r += (fa >= 0 && fa === fb ? 1.2 : fa >= 0 && fb >= 0 ? -0.6 : 0) + (same ? 1.5 : -0.8) - (dist < reach ? 1.4 * agg / 2 : 0) + (allied.has(key) ? 2 : 0) + (trading ? 0.6 : 0) - ((ep.sim as any)?.navalWars && !connected(a, b, t) ? 0.9 : 0) + (hash01(ep.seed, a, b, yNow) - 0.5) * 5;
       r = clamp(r, -100, 100); rel.set(key, r);
       if (!allied.has(key) && r > 55) { allied.add(key); log.push({ t, kind: 'alliance', civ: a, text: `${A.name} and ${B.name} form an alliance`, x: (A.cx + B.cx) / 2, y: (A.cy + B.cy) / 2 }); }
       if (allied.has(key) && r < 10) { allied.delete(key); log.push({ t, kind: 'alliance', civ: a, text: `The alliance of ${A.name} and ${B.name} is broken` }); }

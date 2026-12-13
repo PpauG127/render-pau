@@ -632,7 +632,7 @@ export function simulate(ep: Episode, world: World): Chronicle {
           const HP: Record<string, number> = { dragon: 1600, crab: 1100, serpent: 800 };
           // the town fights back: soldiers + armed men, stronger in later eras
           const defense = (s.soldiers + s.men * 0.25) * ERA_POWER[s.era] * s.mult.military * (ep.civs[c].traits?.military ?? 1);
-          const killAt = HP[kind] / Math.max(1, defense) * 6; // seconds of fighting needed
+          const sz = d.size ?? 1, seen = effects.filter(f => f.kind === 'monster' && f.civ === c).length, learn = 1 + (d.learn ?? 0) * seen, killAt = (d.hp ?? HP[kind]) * sz * sz / Math.max(1, defense * learn) * 6; // seconds of fighting needed
           const slain = d.outcome === 'slain' || (d.outcome !== 'escapes' && killAt < dur * 0.8);
           const tEnd = slain ? t + Math.max(dur * 0.35, Math.min(dur * 0.8, killAt)) : t + dur;
           let path: [number, number][] = [];
@@ -642,7 +642,7 @@ export function simulate(ep: Episode, world: World): Chronicle {
           else for (let k = 0; k <= 12; k++) { const a2 = k / 12 * Math.PI * 2.5, r = k === 0 ? 18 : 3.5 + townRadius(c, t) * 0.6; path.push([C0.cx + Math.cos(a2) * r, C0.cy + Math.sin(a2) * r * 0.8]); }
           effects.push({ kind: 'monster', t, dur: tEnd - t, x: path[0][0], y: path[0][1], civ: c, size: d.size ?? 1, path, color: kind, count: slain ? 1 : 0 });
           // damage while it rages
-          for (let k = 0; k < 6; k++) { const tk = t + (tEnd - t) * (0.2 + k * 0.12); later.push({ t: tk, f: () => { const [px, py] = monsterAt(path, (tk - t) / (tEnd - t)); destroyNear(c, px, py, kind === 'dragon' ? 1.8 : 1.4, tk, 1, kind === 'dragon'); scalePop(s, s.pop * 0.985); } }); }
+          for (let k = 0; k < 6; k++) { const tk = t + (tEnd - t) * (0.2 + k * 0.12); later.push({ t: tk, f: () => { const [px, py] = monsterAt(path, (tk - t) / (tEnd - t)); destroyNear(c, px, py, kind === 'dragon' ? 1.8 : 1.4, tk, 1, kind === 'dragon'); scalePop(s, s.pop * (1 - (slain ? 0.012 : 0.03) * Math.min(2, sz))); } }); }
           const nm = kind === 'dragon' ? 'a dragon' : kind === 'crab' ? 'a titan crab' : 'a sea serpent';
           say(c, 'disaster', d.toast ?? `${name} is attacked by ${nm}!`);
           later.push({ t: tEnd, f: () => log.push({ t: tEnd, kind: slain ? 'victory' : 'disaster', civ: c, text: slain ? `${name} slew ${nm.replace('a ', 'the ')}!` : `The ${nm.replace('a ', '')} leaves ${name} in ruins` }) });

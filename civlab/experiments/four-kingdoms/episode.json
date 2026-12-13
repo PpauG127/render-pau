@@ -1,0 +1,195 @@
+{
+ "id": "four-kingdoms",
+ "title": "4 Kingdoms, 1 Continent",
+ "seed": 4041,
+ "fps": 60,
+ "resolution": "hd",
+ "duration": 450,
+ "mode": "simulation",
+ "world": {
+  "width": 128,
+  "height": 80,
+  "islands": [
+   {
+    "x": 64,
+    "y": 40,
+    "r": 36,
+    "sx": 1.6,
+    "sy": 1.0
+   }
+  ],
+  "temperature": 0.5,
+  "moisture": 0.5,
+  "forest": 1.0,
+  "mountains": 1.2,
+  "rivers": 3
+ },
+ "sim": {
+  "diplomacy": true,
+  "randomEvents": true,
+  "randomRate": 1.0,
+  "autoEra": true,
+  "maxVisibleVillagers": 150,
+  "popScale": 4,
+  "maxEra": 2
+ },
+ "civs": [
+  {
+   "id": "hu",
+   "name": "Kingdom of Valen",
+   "race": "human",
+   "color": "#3f7fe0",
+   "start": {
+    "x": 30,
+    "y": 26
+   },
+   "population": 100,
+   "empty": true,
+   "emptyAt": 20
+  },
+  {
+   "id": "or",
+   "name": "Gorrak Horde",
+   "race": "orc",
+   "color": "#d04a32",
+   "start": {
+    "x": 98,
+    "y": 26
+   },
+   "population": 100,
+   "empty": true,
+   "emptyAt": 20
+  },
+  {
+   "id": "el",
+   "name": "Elarion",
+   "race": "elf",
+   "color": "#3fbf7a",
+   "start": {
+    "x": 30,
+    "y": 55
+   },
+   "population": 100,
+   "empty": true,
+   "emptyAt": 20
+  },
+  {
+   "id": "dw",
+   "name": "Durn Holds",
+   "race": "dwarf",
+   "color": "#e0a030",
+   "start": {
+    "x": 98,
+    "y": 55
+   },
+   "population": 100,
+   "empty": true,
+   "emptyAt": 20
+  }
+ ],
+ "time": [
+  {
+   "t": 0,
+   "year": 0
+  },
+  {
+   "t": 20,
+   "year": 0
+  },
+  {
+   "t": 410,
+   "year": 300
+  },
+  {
+   "t": 492,
+   "year": 335
+  }
+ ],
+ "events": [],
+ "camera": "auto",
+ "autoCamera": {
+  "hookEnd": 20
+ },
+ "ui": [
+  {
+   "t": 0,
+   "hide": [
+    "civs",
+    "year",
+    "toasts"
+   ]
+  },
+  {
+   "t": 19.6,
+   "show": [
+    "civs",
+    "year",
+    "toasts"
+   ]
+  }
+ ],
+ "texts": [
+  {
+   "t": 0.6,
+   "d": 5,
+   "text": "4|KINGDOMS",
+   "style": "number",
+   "x": 0.3,
+   "y": 0.2
+  },
+  {
+   "t": 1.4,
+   "d": 4.2,
+   "text": "1|CONTINENT",
+   "style": "number",
+   "x": 0.7,
+   "y": 0.2
+  },
+  {
+   "t": 12.6,
+   "d": 5,
+   "text": "300 YEARS",
+   "style": "title"
+  }
+ ],
+ "audio": {
+  "musicVolume": 0.3,
+  "musicPlan": [
+   {
+    "t": 0,
+    "track": "synth:music_mystery"
+   },
+   {
+    "t": 20,
+    "track": "flagclash/music/a_knights_challenge.ogg",
+    "vol": 0.85
+   },
+   {
+    "t": 140,
+    "track": "flagclash/music/fantasy_battlegrounds.ogg",
+    "vol": 0.85
+   },
+   {
+    "t": 255,
+    "track": "flagclash/music/sigil.ogg",
+    "vol": 0.85
+   },
+   {
+    "t": 330,
+    "track": "flagclash/music/laments_of_the_war.ogg",
+    "vol": 0.85
+   },
+   {
+    "t": 380,
+    "track": "flagclash/music/the_final_battle.ogg",
+    "vol": 0.9
+   },
+   {
+    "t": 428,
+    "track": "flagclash/music/legend_will_rise.ogg",
+    "vol": 0.9
+   }
+  ],
+  "narrationClips": []
+ }
+}

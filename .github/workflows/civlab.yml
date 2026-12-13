@@ -13,8 +13,8 @@ on:
 permissions:
   contents: write
 concurrency:
-  group: "civlab-${{ github.ref }}"
-  cancel-in-progress: true
+  group: "civlab-${{ github.run_id }}"
+  cancel-in-progress: false
 defaults:
   run:
     working-directory: civlab

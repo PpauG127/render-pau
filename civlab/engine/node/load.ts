@@ -9,6 +9,7 @@ import { simulate } from '../sim/sim.js';
 import { Scene } from '../scene/frame.js';
 import { loadOverrides } from './overrides.js';
 import { TownScene } from '../town/scene.js';
+import { autoCamera } from '../scene/autodirector.js';
 
 export function resolveEpisode(arg: string): { file: string; dir: string } {
   let file = arg;
@@ -43,6 +44,11 @@ export function load(arg: string, format: FormatId) {
   const world = generateWorld(ep.world, ep.seed);
   const tex = bakeTerrain(world);
   const ch = simulate(ep, world);
+  if ((ep as any).autoCamera) {
+    const A = autoCamera(ch, ep); ep.camera = A.camera;
+    if (!(ep as any).camera2?.length && A.camera2.length) (ep as any).camera2 = A.camera2;
+    ep.ui = [...(ep.ui ?? []), ...A.ui].sort((a: any, b: any) => a.t - b.t);
+  }
   const scene = new Scene(ch, tex, ep, format);
   scene.stages = terrainStages(ep, world, tex);
   return { ep, world, tex, ch, scene, dir, format, town: false };

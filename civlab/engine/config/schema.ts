@@ -171,6 +171,7 @@ export function normalize(ep: Episode): Episode {
   if (!ep.civs?.length) err('needs at least one civ in "civs"');
   if (!ep.time?.length) ep.time = [{ t: 0, year: 0 }, { t: ep.duration, year: 1000 }];
   ep.fps ??= 30;
+  if ((ep as any).camera === 'auto') { (ep as any).autoCamera ??= true; ep.camera = []; }
   ep.events ??= []; ep.camera ??= []; ep.texts ??= []; ep.ui ??= [];
   ep.audio ??= {}; ep.sim ??= {};
   ep.sim.autoEra ??= ep.mode === 'simulation';

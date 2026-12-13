@@ -17,30 +17,41 @@ const CARD_T = 3.3;
 const TOASTS = new Set(['disaster', 'plague', 'crisis', 'boom', 'drought', 'riot', 'discover', 'resources', 'spawn', 'founderDeath', 'tech', 'campaign', 'conquest', 'birth']);
 const BAD = new Set(['disaster', 'plague', 'crisis', 'drought', 'riot', 'founderDeath', 'conquest']);
 
-export interface VersusCfg { mode: 'versus'; decades?: boolean; countdownLabel?: string; techTotal?: number }
+export interface VersusCfg { mode: 'versus'; decades?: boolean; decadeStep?: number; sides?: string[][]; sideNames?: string[]; countdownLabel?: string; techTotal?: number }
 
 export class Versus {
   cards: { e: LogEv; t0: number; d: number }[] = [];
   decadeTimes: { t: number; year: number }[] = [];
   private s: number;
+  /** Each side = a group of civs (a race can split into several kingdoms); stats are summed. */
+  groups: number[][]; names: string[]; colors: string[];
+  sideOf(ci: number) { return this.groups.findIndex(g => g.includes(ci)); }
   constructor(private ch: Chronicle, private ep: Episode, private W: number, private H: number, private vis: (k: string, t: number) => number) {
     this.s = Math.min(W, H) / 1080;
+    const cfg0 = (ep as any).hud as VersusCfg;
+    this.groups = cfg0?.sides ? cfg0.sides.map(ids => ids.map(id => ch.civs.findIndex(c => c.id === id)).filter(i => i >= 0)) : [[0], [1]];
+    this.names = cfg0?.sideNames ?? this.groups.map(g => ch.civs[g[0]].name);
+    this.colors = this.groups.map(g => ch.civs[g[0]].color);
     // discovery cards per civ, queued so they never overlap
     for (const ci of [0, 1]) {
       let free = -1e9;
-      for (const e of ch.log) if (e.kind === 'discovery' && e.civ === ci) {
+      for (const e of ch.log) if (e.kind === 'discovery' && this.sideOf(e.civ) === ci) {
         const t0 = Math.max(e.t, free + 0.15), d = t0 > e.t + 0.1 ? CARD_T - 0.6 : CARD_T;
         this.cards.push({ e, t0, d }); free = t0 + d;
       }
     }
     const cfg = (ep as any).hud as VersusCfg;
     if (cfg?.decades !== false) {
-      const keys = ep.time; const y0 = Math.ceil(keys[0].year / 10) * 10 + 10, y1 = (ep as any).barrier?.untilYear ?? keys[keys.length - 1].year;
-      for (let y = y0; y <= y1; y += 10) { const t = this.timeOf(y); if (t != null) this.decadeTimes.push({ t, year: y }); }
+      const keys = ep.time; const st = cfg.decadeStep ?? 10, y0 = Math.ceil(keys[0].year / st) * st + st, y1 = (ep as any).barrier?.untilYear ?? keys[keys.length - 1].year;
+      for (let y = y0; y <= y1; y += st) { const t = this.timeOf(y); if (t != null) this.decadeTimes.push({ t, year: y }); }
     }
   }
   private timeOf(y: number) { const k = this.ep.time; for (let i = 0; i + 1 < k.length; i++) if (k[i + 1].year >= y && k[i + 1].year > k[i].year) return k[i].t + (y - k[i].year) / (k[i + 1].year - k[i].year) * (k[i + 1].t - k[i].t); return null; }
-  private st(ci: number, k: Stat, t: number) { return Math.max(0, this.ch.stat(ci, k, Math.max(0, t))); }
+  private st(side: number, k: Stat, t: number) {
+    const g = this.groups[side] ?? [side], tt = Math.max(0, t);
+    if (k === 'era' || k === 'tech' || k === 'mood' || k === 'sick') { let best = g[0], bp = -1; for (const ci of g) { const p = this.ch.stat(ci, 'pop', tt); if (p > bp) { bp = p; best = ci; } } return Math.max(0, this.ch.stat(best, k, tt)); }
+    let v = 0; for (const ci of g) v += Math.max(0, this.ch.stat(ci, k, tt)); return v;
+  }
 
   draw(g: Ctx, t: number) {
     g.save();
@@ -81,7 +92,7 @@ export class Versus {
 
   // ---------- side panels ----------
   private side(g: Ctx, t: number, ci: number, vis: number) {
-    const { s, W } = this, c = this.ch.civs[ci], left = ci === 0;
+    const { s, W } = this, c = { name: this.names[ci], color: this.colors[ci] }, left = ci === 0;
     const w = 318 * s, x0 = left ? 22 * s : W - 22 * s - w, slide = (1 - easeOut(vis)) * 60 * s * (left ? -1 : 1);
     const x = x0 + slide, y = 26 * s;
     g.save(); g.globalAlpha = vis;
@@ -128,13 +139,13 @@ export class Versus {
     }
     ry += 3 * 34 * s;
     // tech level bar
-    const path = PATHS[(this.ep.civs[ci] as any).techPath ?? ''] ?? [], nt = St('tech'), tot = path.length || 16;
+    const path = PATHS[(this.ep.civs[this.groups[ci][0]] as any).techPath ?? ''] ?? [], noTree = !path.length, nt = noTree ? St('era') : St('tech'), tot = noTree ? 5 : path.length;
     statIcon(g, 'tech', x + pad + 10 * s, ry + 17 * s, 24 * s);
-    text(g, 'Tech', x + pad + 32 * s, ry + 18 * s, 17 * s, FONT_UI_M, 'rgba(255,255,255,0.72)');
+    text(g, noTree ? 'Era' : 'Tech', x + pad + 32 * s, ry + 18 * s, 17 * s, FONT_UI_M, 'rgba(255,255,255,0.72)');
     const bx = x + pad + 80 * s, bw = w - pad * 2 - 80 * s - 50 * s;
     rr(g, bx, ry + 11 * s, bw, 14 * s, 7 * s, 'rgba(255,255,255,0.12)');
     rr(g, bx, ry + 11 * s, bw * clamp(nt / tot), 14 * s, 7 * s, shade(c.color, 1.25));
-    text(g, `${Math.round(nt)}/${tot}`, x + w - pad, ry + 18 * s, 20 * s, FONT_TITLE, '#fff', 'right');
+    text(g, noTree ? `${Math.round(nt) + 1}/6` : `${Math.round(nt)}/${tot}`, x + w - pad, ry + 18 * s, 20 * s, FONT_TITLE, '#fff', 'right');
     ry += 34 * s;
     // military power bar (relative to the stronger side)
     const m0 = this.st(0, 'military', t), m1 = this.st(1, 'military', t), mx = Math.max(1, m0, m1), mv = ci === 0 ? m0 : m1;
@@ -144,7 +155,7 @@ export class Versus {
     if (mv > 0) rr(g, bx, ry + 11 * s, Math.max(14 * s, bw * mv / mx), 14 * s, 7 * s, '#ff8a5c');
     text(g, mv > 0 ? fmt(mv) : '0', x + w - pad, ry + 18 * s, 20 * s, FONT_TITLE, '#ffb89a', 'right');
     // status chip (plague / crisis / golden age)
-    const sick = St('sick') > 0.5, mood = this.ch.stat(ci, 'mood', t);
+    const sick = St('sick') > 0.5, mood = St('mood');
     const chip = sick ? ['EPIDEMIC', '#9be36b'] : mood < -0.3 ? ['CRISIS', '#ff5a5a'] : mood > 0.3 ? ['GOLDEN AGE', '#ffd34a'] : null;
     if (chip) { const p = 0.75 + 0.25 * Math.sin(t * 6); g.globalAlpha = vis * p; rr(g, x + w - 140 * s, y + 46 * s, 122 * s, 26 * s, 13 * s, chip[1]); text(g, chip[0], x + w - 79 * s, y + 59 * s, 15 * s, FONT_UI, '#10182a', 'center'); }
     g.restore();
@@ -164,7 +175,7 @@ export class Versus {
     const { s, W, H } = this;
     for (const cd of this.cards) {
       const age = t - cd.t0; if (age < 0 || age > cd.d) continue;
-      const ci = cd.e.civ, c = this.ch.civs[ci], left = ci === 0;
+      const ci = this.sideOf(cd.e.civ), c = { color: this.colors[ci] }, left = ci === 0;
       const w = 470 * s, h = 116 * s, x = left ? 22 * s : W - 22 * s - w, y = H - h - 40 * s;
       const inK = easeOutBack(clamp(age / 0.45)), outK = clamp((cd.d - age) / 0.35);
       g.save(); g.globalAlpha = outK;
@@ -216,7 +227,7 @@ export class Versus {
     g.save(); g.globalAlpha = Math.min(k, out);
     panel(g, x, y, w, h, 24 * s, s);
     text(g, `YEAR ${year} REPORT`, W / 2, y + 28 * s, 22 * s, FONT_UI, '#ffe07a', 'center');
-    const A = this.ch.civs[0], B = this.ch.civs[1];
+    const A = { color: this.colors[0] }, B = { color: this.colors[1] };
     const items: [string, Stat][] = [['POPULATION', 'pop'], ['TECHNOLOGY', 'tech'], ['MILITARY POWER', 'military'], ['WEALTH', 'gold']];
     items.forEach(([label, st], i) => {
       const ry = y + 62 * s + i * 42 * s, grow = easeOut(clamp((age - 0.2 - i * 0.15) / 0.8));
@@ -241,14 +252,14 @@ export class Versus {
 
   // ---------- war panel: live troops + territory tug of war ----------
   private war(g: Ctx, t: number) {
-    const bars = this.ch.battles.filter(b => (b as any).phase != null);
+    const bars = this.ch.battles.filter(b => (b as any).phase != null && this.sideOf(b.a) >= 0 && this.sideOf(b.b) >= 0 && this.sideOf(b.a) !== this.sideOf(b.b));
     if (!bars.length || t < bars[0].t0 - 0.5) return;
     const last = bars[bars.length - 1];
     const k = clamp((t - bars[0].t0) / 0.5) * clamp((last.tEnd + 2 - t) / 0.6) * (1 - this.vis('final', t));
     if (k <= 0) return;
-    const { s, W } = this, A = this.ch.civs[0], B = this.ch.civs[1];
+    const { s, W } = this, A = { color: this.colors[0] }, B = { color: this.colors[1] };
     const bt = bars.find(b => t >= b.t0 && t <= b.tEnd) ?? [...bars].reverse().find(b => t > b.tEnd) ?? bars[0];
-    const units = (ci: number) => { if (t >= bt.t0) { if (bt.a === ci) return strengthAt(bt, 'a', t); if (bt.b === ci) return strengthAt(bt, 'b', t); } return this.st(ci, 'soldiers', t) + this.st(ci, 'warbots', t); };
+    const units = (ci: number) => { if (t >= bt.t0) { if (this.sideOf(bt.a) === ci) return strengthAt(bt, 'a', t); if (this.sideOf(bt.b) === ci) return strengthAt(bt, 'b', t); } return this.st(ci, 'soldiers', t) + this.st(ci, 'warbots', t); };
     const w = 640 * s, h = 120 * s, x = W / 2 - w / 2, y = 26 * s + 84 * s + 14 * s;
     g.save(); g.globalAlpha = k;
     panel(g, x, y, w, h, 24 * s, s);
@@ -262,7 +273,7 @@ export class Versus {
     text(g, 'TROOPS', x + w - 26 * s, y + 24 * s, 15 * s, FONT_UI_M, 'rgba(255,255,255,0.7)', 'right');
     text(g, fmt(units(1)), x + w - 26 * s, y + 56 * s, 38 * s, FONT_TITLE, '#fff', 'right');
     // territory: share of buildings each side controls
-    let na = 0, nb = 0; for (const b of this.ch.buildings) { if (b.t0 > t || (b.destroyed != null && b.destroyed <= t) || b.type === 'farm') continue; const o = civAt(b, t); if (o === 0) na++; else if (o === 1) nb++; }
+    let na = 0, nb = 0; for (const b of this.ch.buildings) { if (b.t0 > t || (b.destroyed != null && b.destroyed <= t) || b.type === 'farm') continue; const o = this.sideOf(civAt(b, t)); if (o === 0) na++; else if (o === 1) nb++; }
     const kA = na + nb ? na / (na + nb) : 0.5, bx = x + 26 * s, bw = w - 52 * s, by = y + 88 * s, bh = 16 * s;
     g.save(); g.beginPath(); g.roundRect(bx, by, bw, bh, bh / 2); g.clip(); g.fillStyle = B.color; g.fillRect(bx, by, bw, bh); g.fillStyle = A.color; g.fillRect(bx, by, bw * kA, bh); g.restore();
     rr(g, bx + bw * kA - 2 * s, by - 4 * s, 4 * s, bh + 8 * s, 2 * s, '#fff');
@@ -297,8 +308,8 @@ export class Versus {
   // ---------- final results ----------
   private final(g: Ctx, t: number, k: number) {
     const { s, W, H } = this;
-    const win = this.ch.log.find(e => e.kind === 'winner'); if (!win) return;
-    const wi = win.civ, C = this.ch.civs[wi];
+    // winner: the side still standing (largest population at the end)
+    const wi = this.st(0, 'pop', t) >= this.st(1, 'pop', t) ? 0 : 1, C = { name: this.names[wi], color: this.colors[wi] };
     let t0 = 0; for (const u of this.ep.ui!) { if (u.t > t) break; if (u.show?.includes('final')) t0 = u.t; }
     const age = t - t0;
     g.save(); g.globalAlpha = k;
@@ -314,16 +325,16 @@ export class Versus {
     g.globalAlpha = k * k2;
     panel(g, x, y, w, h, 26 * s, s);
     const cols = [x + 300 * s, x + 520 * s, x + 740 * s, x + 930 * s];
-    const A = this.ch.civs[0], B = this.ch.civs[1], tS = 0;
+    const A = { name: this.names[0], color: this.colors[0] }, B = { name: this.names[1], color: this.colors[1] }, tS = 0;
     text(g, 'YEAR 0', (cols[0] + cols[1]) / 2, y + 36 * s, 20 * s, FONT_UI, 'rgba(255,255,255,0.6)', 'center');
     text(g, `YEAR ${Math.floor(this.ch.year(t))}`, (cols[2] + cols[3]) / 2, y + 36 * s, 20 * s, FONT_UI, 'rgba(255,255,255,0.6)', 'center');
     [A, B].forEach((c, j) => { for (const col of [cols[0], cols[2]].map((cx, q) => q === 0 ? cols[j] : cols[2 + j])) text(g, c.name.split(' ').slice(-1)[0].toUpperCase(), col, y + 70 * s, 18 * s, FONT_UI, shade(c.color, 1.5), 'center'); });
     const rowsT: [string, (ci: number, tt: number) => string][] = [
       ['Population', (ci, tt) => fmt(this.st(ci, 'pop', tt))],
-      ['Technologies', (ci, tt) => String(Math.round(this.st(ci, 'tech', tt)))],
-      ['Robots', (ci, tt) => fmt(this.st(ci, 'robots', tt))],
+      ...(this.ch.log.some(e => e.kind === 'discovery') ? [['Technologies', (ci: number, tt: number) => String(Math.round(this.st(ci, 'tech', tt)))]] as any : [['Births', (ci: number, tt: number) => fmt(this.st(ci, 'births', tt))]] as any),
+      ...(this.st(0, 'robots', t) + this.st(1, 'robots', t) > 0 ? [['Robots', (ci: number, tt: number) => fmt(this.st(ci, 'robots', tt))]] as any : []),
       ['Troops lost', (ci, tt) => fmt(this.st(ci, 'casualties', tt))],
-      ['Buildings', (ci, tt) => String(this.ch.buildings.filter(b => b.t0 <= tt && (b.destroyed == null || b.destroyed > tt) && civAt(b, tt) === ci).length)],
+      ['Buildings', (ci, tt) => String(this.ch.buildings.filter(b => b.t0 <= tt && (b.destroyed == null || b.destroyed > tt) && this.sideOf(civAt(b, tt)) === ci).length)],
     ];
     rowsT.forEach(([label, f], i) => {
       const ry = y + 118 * s + i * 62 * s, rk = easeOut(clamp((age - 0.8 - i * 0.18) / 0.4));

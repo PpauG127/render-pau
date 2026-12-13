@@ -5,6 +5,7 @@ import { normalize, type Episode, type FormatId } from '../config/schema.js';
 import { generateWorld } from '../world/generate.js';
 import { bakeTerrain } from '../world/terrain.js';
 import { terrainStages } from '../world/terraform.js';
+import { autoCamera } from '../scene/autodirector.js';
 import { simulate, type Chronicle } from '../sim/sim.js';
 import { Scene } from '../scene/frame.js';
 import { clearSpriteCache } from '../art/sprites.js';
@@ -57,6 +58,7 @@ async function load() {
 function build() {
   if (!ch || !ep || !cache) return;
   clearSpriteCache();
+  if ((ep as any).autoCamera) { const A = autoCamera(ch, ep); ep.camera = A.camera; if (!(ep as any).camera2?.length) (ep as any).camera2 = A.camera2; ep.ui = [...(ep.ui ?? []), ...A.ui].sort((a: any, b: any) => a.t - b.t); }
   scene = new Scene(ch, cache.tex, ep, format);
   scene.stages = terrainStages(ep, cache.world, cache.tex);
   canvas.width = scene.W; canvas.height = scene.H;

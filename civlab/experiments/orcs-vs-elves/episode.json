@@ -1,0 +1,202 @@
+{
+ "id": "orcs-vs-elves",
+ "title": "100 Orcs vs 100 Elves: Who Survives 300 Years?",
+ "seed": 4401,
+ "fps": 60,
+ "resolution": "hd",
+ "duration": 440,
+ "mode": "simulation",
+ "world": {
+  "width": 128,
+  "height": 80,
+  "mirror": true,
+  "islands": [
+   {
+    "x": 64,
+    "y": 40,
+    "r": 30,
+    "sx": 1.75,
+    "sy": 1.05,
+    "rough": 0.3
+   }
+  ],
+  "temperature": 0.55,
+  "moisture": 0.55,
+  "forest": 1.0,
+  "mountains": 0.7,
+  "rivers": 2
+ },
+ "sim": {
+  "diplomacy": true,
+  "randomEvents": true,
+  "randomRate": 1.0,
+  "autoEra": true,
+  "maxVisibleVillagers": 150,
+  "popScale": 4
+ },
+ "civs": [
+  {
+   "id": "orc",
+   "name": "Grozug Horde",
+   "race": "orc",
+   "color": "#d04a32",
+   "start": {
+    "x": 38,
+    "y": 40
+   },
+   "population": 100,
+   "empty": true,
+   "emptyAt": 20,
+   "announceBirths": 0
+  },
+  {
+   "id": "elf",
+   "name": "Sylwen Realm",
+   "race": "elf",
+   "color": "#3fbf7a",
+   "start": {
+    "x": 90,
+    "y": 40
+   },
+   "population": 100,
+   "empty": true,
+   "emptyAt": 20
+  }
+ ],
+ "time": [
+  {
+   "t": 0,
+   "year": 0
+  },
+  {
+   "t": 20,
+   "year": 0
+  },
+  {
+   "t": 400,
+   "year": 270
+  },
+  {
+   "t": 466,
+   "year": 300
+  },
+  {
+   "t": 482,
+   "year": 300
+  }
+ ],
+ "events": [],
+ "hud": {
+  "mode": "versus",
+  "decadeStep": 30,
+  "sides": [
+   [
+    "orc",
+    "orc~"
+   ],
+   [
+    "elf",
+    "elf~"
+   ]
+  ],
+  "sideNames": [
+   "The Orcs",
+   "The Elves"
+  ]
+ },
+ "camera": "auto",
+ "autoCamera": {
+  "hookEnd": 20
+ },
+ "ui": [
+  {
+   "t": 0,
+   "hide": [
+    "civs",
+    "year",
+    "toasts"
+   ]
+  },
+  {
+   "t": 19.6,
+   "show": [
+    "civs",
+    "year",
+    "toasts"
+   ]
+  },
+  {
+   "t": 426,
+   "show": [
+    "final"
+   ],
+   "hide": [
+    "toasts"
+   ]
+  }
+ ],
+ "texts": [
+  {
+   "t": 0.6,
+   "d": 4.8,
+   "text": "100|ORCS",
+   "style": "number",
+   "civ": "orc",
+   "x": 0.27,
+   "y": 0.2
+  },
+  {
+   "t": 1.4,
+   "d": 4.0,
+   "text": "100|ELVES",
+   "style": "number",
+   "civ": "elf",
+   "x": 0.73,
+   "y": 0.2
+  },
+  {
+   "t": 12.6,
+   "d": 5,
+   "text": "300 YEARS",
+   "style": "title"
+  }
+ ],
+ "audio": {
+  "musicVolume": 0.3,
+  "musicPlan": [
+   {
+    "t": 0,
+    "track": "synth:music_mystery"
+   },
+   {
+    "t": 20,
+    "track": "flagclash/music/a_knights_challenge.ogg",
+    "vol": 0.9
+   },
+   {
+    "t": 150,
+    "track": "flagclash/music/great_labyrinth.ogg",
+    "vol": 0.9
+   },
+   {
+    "t": 280,
+    "track": "flagclash/music/determined_pursuit_loop.ogg",
+    "vol": 0.85
+   },
+   {
+    "t": 396,
+    "track": null
+   },
+   {
+    "t": 400.3,
+    "track": "flagclash/music/the_final_battle.ogg"
+   },
+   {
+    "t": 464,
+    "track": "flagclash/music/legend_will_rise.ogg",
+    "vol": 0.9
+   }
+  ],
+  "narrationClips": []
+ }
+}

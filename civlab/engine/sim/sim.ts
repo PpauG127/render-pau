@@ -1121,7 +1121,7 @@ export function simulate(ep: Episode, world: World): Chronicle {
       }
       // founders die of old age (named characters)
       c.founders.forEach((f, j) => { if (f.diesAt <= t && !(f as any).dead) { (f as any).dead = true; log.push({ t, kind: 'founderDeath', civ: ci, text: `${f.name} has died`, value: j }); scalePop(s, Math.max(0, s.pop - 1)); } });
-      if (ep.sim!.randomEvents && dy > 0 && t >= s.nextRandom && (!bar || t < barrierT - 2)) {
+      if (ep.sim!.randomEvents && dy > 0 && t >= s.nextRandom && s.pop > 8 && (!bar || t < barrierT - 2)) {
         const rate = ((ep.sim as any).randomRate ?? 1.2) / 10; // events per civ per year
         if (hash01(ep.seed, ci, i, 'ev') < rate * dy) { randomEvent(ci, t); s.nextRandom = t + 6; }
       }

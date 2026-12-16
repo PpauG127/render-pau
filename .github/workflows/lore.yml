@@ -27,6 +27,7 @@ jobs:
       frames: ${{ steps.m.outputs.frames }}
       audio: ${{ steps.m.outputs.audio }}
       title: ${{ steps.m.outputs.title }}
+      reuse: ${{ steps.m.outputs.reuse }}
     steps:
       - uses: actions/checkout@v4
         with: {sparse-checkout: lore}
@@ -40,11 +41,12 @@ jobs:
           s = -(-N // P)
           inc = [{'part': i, 'start': i * s, 'end': min(N, (i + 1) * s) - 1} for i in range(P) if i * s < N]
           print('matrix=' + json.dumps({'include': inc}))
-          print(f'comp={comp}'); print(f'frames={N}'); print(f'audio={audio}'); print('title=' + r.get('title', comp))
+          print(f'comp={comp}'); print(f'frames={N}'); print(f'audio={audio}'); print('title=' + r.get('title', comp)); print('reuse=' + str(r.get('reuse_run', '')))
           PY
           cat "$GITHUB_OUTPUT"
   render:
     needs: plan
+    if: needs.plan.outputs.reuse == ''
     runs-on: ubuntu-latest
     timeout-minutes: 40
     strategy:
@@ -68,18 +70,19 @@ jobs:
         with: {name: "lore-part-${{ matrix.part }}", path: lore/out/, retention-days: 1}
   join:
     needs: [plan, render]
+    if: always() && needs.plan.result == 'success' && (needs.render.result == 'success' || needs.render.result == 'skipped')
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
         with: {sparse-checkout: lore}
       - uses: actions/download-artifact@v4
-        with: {pattern: "lore-part-*", path: lore/parts, merge-multiple: true}
+        with: {pattern: "lore-part-*", path: lore/parts, merge-multiple: true, run-id: "${{ needs.plan.outputs.reuse || github.run_id }}", github-token: "${{ github.token }}"}
       - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null
       - name: Join + audio
         run: |
-          ls parts | sort | sed "s/^/file '/;s/$/'/" > parts/list.txt
+          for f in $(ls parts | grep '\.mp4$' | sort); do echo "file 'parts/$f'"; done > list.txt; cat list.txt
           N=${{ needs.plan.outputs.frames }}
-          ffmpeg -y -loglevel error -f concat -safe 0 -i parts/list.txt -i audio/${{ needs.plan.outputs.audio }} \
+          ffmpeg -y -loglevel error -f concat -safe 0 -i list.txt -i audio/${{ needs.plan.outputs.audio }} \
             -map 0:v -map 1:a -c:v copy -c:a aac -b:a 320k -t $(python3 -c "print($N/30)") -movflags +faststart out.mp4
           mkdir -p ../out && mv out.mp4 "../out/${{ needs.plan.outputs.comp }}.mp4"
           ffprobe -v error -count_frames -show_entries stream=codec_name,nb_read_frames:format=duration -of compact "../out/${{ needs.plan.outputs.comp }}.mp4"

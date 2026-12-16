@@ -1,0 +1,697 @@
+{
+ "duration": 38.981,
+ "words": [
+  {
+   "text": "In",
+   "start": 0.12,
+   "end": 0.22,
+   "line": "L1a"
+  },
+  {
+   "text": "this",
+   "start": 0.27,
+   "end": 0.445,
+   "line": "L1a"
+  },
+  {
+   "text": "town!",
+   "start": 0.52,
+   "end": 1.202,
+   "line": "L1a"
+  },
+  {
+   "text": "Everyone",
+   "start": 1.422,
+   "end": 1.922,
+   "line": "L1"
+  },
+  {
+   "text": "is",
+   "start": 1.972,
+   "end": 2.072,
+   "line": "L1"
+  },
+  {
+   "text": "tied",
+   "start": 2.122,
+   "end": 2.372,
+   "line": "L1"
+  },
+  {
+   "text": "together.",
+   "start": 2.422,
+   "end": 3.01,
+   "line": "L1"
+  },
+  {
+   "text": "And",
+   "start": 3.22,
+   "end": 3.32,
+   "line": "L1b"
+  },
+  {
+   "text": "today,",
+   "start": 3.395,
+   "end": 4.007,
+   "line": "L1b"
+  },
+  {
+   "text": "someone",
+   "start": 4.287,
+   "end": 4.612,
+   "line": "L1c"
+  },
+  {
+   "text": "pulls.",
+   "start": 4.687,
+   "end": 5.327,
+   "line": "L1c"
+  },
+  {
+   "text": "You",
+   "start": 5.767,
+   "end": 5.842,
+   "line": "L2"
+  },
+  {
+   "text": "take",
+   "start": 5.892,
+   "end": 6.092,
+   "line": "L2"
+  },
+  {
+   "text": "a",
+   "start": 6.117,
+   "end": 6.142,
+   "line": "L2"
+  },
+  {
+   "text": "step.",
+   "start": 6.217,
+   "end": 6.667,
+   "line": "L2"
+  },
+  {
+   "text": "Your",
+   "start": 6.792,
+   "end": 6.942,
+   "line": "L2"
+  },
+  {
+   "text": "neighbor",
+   "start": 6.992,
+   "end": 7.292,
+   "line": "L2"
+  },
+  {
+   "text": "takes",
+   "start": 7.342,
+   "end": 7.567,
+   "line": "L2"
+  },
+  {
+   "text": "a",
+   "start": 7.592,
+   "end": 7.617,
+   "line": "L2"
+  },
+  {
+   "text": "step.",
+   "start": 7.667,
+   "end": 8.055,
+   "line": "L2"
+  },
+  {
+   "text": "You",
+   "start": 8.245,
+   "end": 8.37,
+   "line": "L3"
+  },
+  {
+   "text": "sneeze.",
+   "start": 8.445,
+   "end": 9.045,
+   "line": "L3"
+  },
+  {
+   "text": "Three",
+   "start": 9.215,
+   "end": 9.415,
+   "line": "L3"
+  },
+  {
+   "text": "people",
+   "start": 9.465,
+   "end": 9.79,
+   "line": "L3"
+  },
+  {
+   "text": "fall",
+   "start": 9.865,
+   "end": 10.115,
+   "line": "L3"
+  },
+  {
+   "text": "over.",
+   "start": 10.165,
+   "end": 10.613,
+   "line": "L3"
+  },
+  {
+   "text": "Then",
+   "start": 11.033,
+   "end": 11.133,
+   "line": "L4"
+  },
+  {
+   "text": "a",
+   "start": 11.183,
+   "end": 11.233,
+   "line": "L4"
+  },
+  {
+   "text": "kid",
+   "start": 11.308,
+   "end": 11.558,
+   "line": "L4"
+  },
+  {
+   "text": "chases",
+   "start": 11.608,
+   "end": 11.958,
+   "line": "L4"
+  },
+  {
+   "text": "a",
+   "start": 12.008,
+   "end": 12.058,
+   "line": "L4"
+  },
+  {
+   "text": "dog.",
+   "start": 12.133,
+   "end": 12.596,
+   "line": "L4"
+  },
+  {
+   "text": "Left.",
+   "start": 12.836,
+   "end": 13.086,
+   "line": "L5"
+  },
+  {
+   "text": "Right.",
+   "start": 13.251,
+   "end": 13.501,
+   "line": "L5"
+  },
+  {
+   "text": "Around",
+   "start": 13.671,
+   "end": 13.921,
+   "line": "L5"
+  },
+  {
+   "text": "the",
+   "start": 13.946,
+   "end": 13.996,
+   "line": "L5"
+  },
+  {
+   "text": "well.",
+   "start": 14.046,
+   "end": 14.296,
+   "line": "L5"
+  },
+  {
+   "text": "Through",
+   "start": 14.371,
+   "end": 14.521,
+   "line": "L5"
+  },
+  {
+   "text": "the",
+   "start": 14.546,
+   "end": 14.596,
+   "line": "L5"
+  },
+  {
+   "text": "market.",
+   "start": 14.646,
+   "end": 15.323,
+   "line": "L5"
+  },
+  {
+   "text": "And",
+   "start": 15.483,
+   "end": 15.558,
+   "line": "L6"
+  },
+  {
+   "text": "the",
+   "start": 15.583,
+   "end": 15.633,
+   "line": "L6"
+  },
+  {
+   "text": "whole",
+   "start": 15.683,
+   "end": 15.908,
+   "line": "L6"
+  },
+  {
+   "text": "town",
+   "start": 15.983,
+   "end": 16.358,
+   "line": "L6"
+  },
+  {
+   "text": "becomes",
+   "start": 16.408,
+   "end": 16.758,
+   "line": "L6"
+  },
+  {
+   "text": "one",
+   "start": 16.858,
+   "end": 17.108,
+   "line": "L6"
+  },
+  {
+   "text": "giant",
+   "start": 17.183,
+   "end": 17.558,
+   "line": "L6"
+  },
+  {
+   "text": "knot.",
+   "start": 17.608,
+   "end": 17.981,
+   "line": "L6"
+  },
+  {
+   "text": "Nobody",
+   "start": 18.451,
+   "end": 18.876,
+   "line": "L7"
+  },
+  {
+   "text": "can",
+   "start": 18.926,
+   "end": 19.076,
+   "line": "L7"
+  },
+  {
+   "text": "move.",
+   "start": 19.126,
+   "end": 19.551,
+   "line": "L7"
+  },
+  {
+   "text": "Night",
+   "start": 19.796,
+   "end": 20.021,
+   "line": "L7"
+  },
+  {
+   "text": "falls.",
+   "start": 20.096,
+   "end": 20.621,
+   "line": "L7"
+  },
+  {
+   "text": "The",
+   "start": 20.771,
+   "end": 20.846,
+   "line": "L7"
+  },
+  {
+   "text": "rope",
+   "start": 20.896,
+   "end": 21.146,
+   "line": "L7"
+  },
+  {
+   "text": "gets",
+   "start": 21.196,
+   "end": 21.421,
+   "line": "L7"
+  },
+  {
+   "text": "tighter.",
+   "start": 21.496,
+   "end": 21.986,
+   "line": "L7"
+  },
+  {
+   "text": "So",
+   "start": 22.456,
+   "end": 22.556,
+   "line": "L8"
+  },
+  {
+   "text": "you",
+   "start": 22.606,
+   "end": 22.681,
+   "line": "L8"
+  },
+  {
+   "text": "do",
+   "start": 22.731,
+   "end": 22.906,
+   "line": "L8"
+  },
+  {
+   "text": "what",
+   "start": 22.956,
+   "end": 23.106,
+   "line": "L8"
+  },
+  {
+   "text": "nobody",
+   "start": 23.181,
+   "end": 23.631,
+   "line": "L8"
+  },
+  {
+   "text": "has",
+   "start": 23.656,
+   "end": 23.781,
+   "line": "L8"
+  },
+  {
+   "text": "ever",
+   "start": 23.831,
+   "end": 24.031,
+   "line": "L8"
+  },
+  {
+   "text": "done.",
+   "start": 24.106,
+   "end": 24.606,
+   "line": "L8"
+  },
+  {
+   "text": "You",
+   "start": 24.756,
+   "end": 24.831,
+   "line": "L8"
+  },
+  {
+   "text": "stop",
+   "start": 24.881,
+   "end": 25.181,
+   "line": "L8"
+  },
+  {
+   "text": "pulling.",
+   "start": 25.256,
+   "end": 25.7,
+   "line": "L8"
+  },
+  {
+   "text": "You",
+   "start": 26.12,
+   "end": 26.195,
+   "line": "L9"
+  },
+  {
+   "text": "follow",
+   "start": 26.27,
+   "end": 26.545,
+   "line": "L9"
+  },
+  {
+   "text": "your",
+   "start": 26.57,
+   "end": 26.645,
+   "line": "L9"
+  },
+  {
+   "text": "rope",
+   "start": 26.695,
+   "end": 26.92,
+   "line": "L9"
+  },
+  {
+   "text": "back.",
+   "start": 26.97,
+   "end": 27.345,
+   "line": "L9"
+  },
+  {
+   "text": "One",
+   "start": 27.495,
+   "end": 27.695,
+   "line": "L9"
+  },
+  {
+   "text": "person.",
+   "start": 27.745,
+   "end": 28.27,
+   "line": "L9"
+  },
+  {
+   "text": "Then",
+   "start": 28.39,
+   "end": 28.54,
+   "line": "L9"
+  },
+  {
+   "text": "another.",
+   "start": 28.59,
+   "end": 29.047,
+   "line": "L9"
+  },
+  {
+   "text": "And",
+   "start": 29.307,
+   "end": 29.407,
+   "line": "L10"
+  },
+  {
+   "text": "the",
+   "start": 29.432,
+   "end": 29.482,
+   "line": "L10"
+  },
+  {
+   "text": "knot...",
+   "start": 29.532,
+   "end": 29.982,
+   "line": "L10"
+  },
+  {
+   "text": "just",
+   "start": 30.457,
+   "end": 30.707,
+   "line": "L10"
+  },
+  {
+   "text": "lets",
+   "start": 30.757,
+   "end": 30.982,
+   "line": "L10"
+  },
+  {
+   "text": "go.",
+   "start": 31.032,
+   "end": 31.603,
+   "line": "L10"
+  },
+  {
+   "text": "For",
+   "start": 32.072,
+   "end": 32.197,
+   "line": "L11"
+  },
+  {
+   "text": "once...",
+   "start": 32.247,
+   "end": 32.572,
+   "line": "L11"
+  },
+  {
+   "text": "everyone",
+   "start": 33.292,
+   "end": 33.692,
+   "line": "L11"
+  },
+  {
+   "text": "is",
+   "start": 33.742,
+   "end": 33.842,
+   "line": "L11"
+  },
+  {
+   "text": "free.",
+   "start": 33.917,
+   "end": 34.372,
+   "line": "L11"
+  },
+  {
+   "text": "And",
+   "start": 34.792,
+   "end": 34.892,
+   "line": "L12"
+  },
+  {
+   "text": "one",
+   "start": 34.942,
+   "end": 35.117,
+   "line": "L12"
+  },
+  {
+   "text": "by",
+   "start": 35.167,
+   "end": 35.367,
+   "line": "L12"
+  },
+  {
+   "text": "one...",
+   "start": 35.417,
+   "end": 35.792,
+   "line": "L12"
+  },
+  {
+   "text": "they",
+   "start": 35.942,
+   "end": 36.042,
+   "line": "L12"
+  },
+  {
+   "text": "tie",
+   "start": 36.092,
+   "end": 36.317,
+   "line": "L12"
+  },
+  {
+   "text": "themselves",
+   "start": 36.342,
+   "end": 36.792,
+   "line": "L12"
+  },
+  {
+   "text": "back.",
+   "start": 36.842,
+   "end": 37.342,
+   "line": "L12"
+  },
+  {
+   "text": "This",
+   "start": 37.517,
+   "end": 37.667,
+   "line": "L12"
+  },
+  {
+   "text": "time,",
+   "start": 37.717,
+   "end": 37.992,
+   "line": "L12"
+  },
+  {
+   "text": "by",
+   "start": 38.042,
+   "end": 38.192,
+   "line": "L12"
+  },
+  {
+   "text": "choice.",
+   "start": 38.242,
+   "end": 38.801,
+   "line": "L12"
+  }
+ ],
+ "lines": [
+  {
+   "id": "L1a",
+   "start": 0.08,
+   "end": 1.282,
+   "text": "In this town!"
+  },
+  {
+   "id": "L1",
+   "start": 1.382,
+   "end": 3.06,
+   "text": "Everyone is tied together."
+  },
+  {
+   "id": "L1b",
+   "start": 3.18,
+   "end": 4.007,
+   "text": "And today,"
+  },
+  {
+   "id": "L1c",
+   "start": 4.247,
+   "end": 5.407,
+   "text": "someone pulls."
+  },
+  {
+   "id": "L2",
+   "start": 5.727,
+   "end": 8.055,
+   "text": "You take a step. Your neighbor takes a step."
+  },
+  {
+   "id": "L3",
+   "start": 8.205,
+   "end": 10.693,
+   "text": "You sneeze. Three people fall over."
+  },
+  {
+   "id": "L4",
+   "start": 10.993,
+   "end": 12.676,
+   "text": "Then a kid chases a dog."
+  },
+  {
+   "id": "L5",
+   "start": 12.796,
+   "end": 15.323,
+   "text": "Left. Right. Around the well. Through the market."
+  },
+  {
+   "id": "L6",
+   "start": 15.443,
+   "end": 18.061,
+   "text": "And the whole town becomes one giant knot."
+  },
+  {
+   "id": "L7",
+   "start": 18.411,
+   "end": 22.066,
+   "text": "Nobody can move. Night falls. The rope gets tighter."
+  },
+  {
+   "id": "L8",
+   "start": 22.416,
+   "end": 25.78,
+   "text": "So you do what nobody has ever done. You stop pulling."
+  },
+  {
+   "id": "L9",
+   "start": 26.08,
+   "end": 29.067,
+   "text": "You follow your rope back. One person. Then another."
+  },
+  {
+   "id": "L10",
+   "start": 29.267,
+   "end": 31.682,
+   "text": "And the knot... just lets go."
+  },
+  {
+   "id": "L11",
+   "start": 32.032,
+   "end": 34.452,
+   "text": "For once... everyone is free."
+  },
+  {
+   "id": "L12",
+   "start": 34.752,
+   "end": 38.881,
+   "text": "And one by one... they tie themselves back. This time, by choice."
+  }
+ ]
+}

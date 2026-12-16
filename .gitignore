@@ -11,3 +11,5 @@ civlab/out/
 civlab/parts/
 !civlab/assets/**/*.png
 civlab/dist/
+lore/node_modules/
+lore/out/

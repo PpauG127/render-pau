@@ -1,0 +1,40 @@
+{
+  "name": "lore-studio",
+  "version": "1.0.0",
+  "description": "immersive-lore-animation production system (Remotion + R3F storybook-voxel shorts)",
+  "main": "index.js",
+  "scripts": {
+    "studio": "remotion studio src/index.ts",
+    "typecheck": "tsc -p .",
+    "stills": "node tools/stills.mjs",
+    "render:draft": "remotion render src/index.ts $npm_config_comp out/draft.mp4 --scale=0.5 --concurrency=1 --crf=26",
+    "render:final": "remotion render src/index.ts $npm_config_comp out/final.mp4 --codec=h264 --crf=18 --audio-codec=aac --audio-bitrate=192k --pixel-format=yuv420p"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "UNLICENSED",
+  "dependencies": {
+    "@fontsource/lilita-one": "5.3.1",
+    "@fontsource/permanent-marker": "5.3.1",
+    "@react-three/drei": "10.7.9",
+    "@react-three/fiber": "9.8.2",
+    "@remotion/bundler": "4.0.549",
+    "@remotion/captions": "4.0.549",
+    "@remotion/cli": "4.0.549",
+    "@remotion/fonts": "4.0.549",
+    "@remotion/media-utils": "4.0.549",
+    "@remotion/renderer": "4.0.549",
+    "@remotion/three": "4.0.549",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "remotion": "4.0.549",
+    "sharp": "0.35.6",
+    "three": "0.187.0"
+  },
+  "devDependencies": {
+    "@types/react": "^19.3.3",
+    "@types/three": "^0.187.0",
+    "typescript": "^7.0.2"
+  },
+  "private": true
+}

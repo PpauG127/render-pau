@@ -1,0 +1,715 @@
+{
+ "duration": 38.917,
+ "words": [
+  {
+   "text": "In",
+   "start": 0.12,
+   "end": 0.22,
+   "line": "L1a"
+  },
+  {
+   "text": "this",
+   "start": 0.27,
+   "end": 0.445,
+   "line": "L1a"
+  },
+  {
+   "text": "town!",
+   "start": 0.52,
+   "end": 1.202,
+   "line": "L1a"
+  },
+  {
+   "text": "Everyone",
+   "start": 1.422,
+   "end": 1.897,
+   "line": "L1"
+  },
+  {
+   "text": "has",
+   "start": 1.947,
+   "end": 2.147,
+   "line": "L1"
+  },
+  {
+   "text": "an",
+   "start": 2.197,
+   "end": 2.322,
+   "line": "L1"
+  },
+  {
+   "text": "identical",
+   "start": 2.397,
+   "end": 2.947,
+   "line": "L1"
+  },
+  {
+   "text": "twin.",
+   "start": 3.022,
+   "end": 3.604,
+   "line": "L1"
+  },
+  {
+   "text": "Except",
+   "start": 3.924,
+   "end": 4.324,
+   "line": "L2"
+  },
+  {
+   "text": "you.",
+   "start": 4.399,
+   "end": 4.874,
+   "line": "L2"
+  },
+  {
+   "text": "Two",
+   "start": 5.394,
+   "end": 5.519,
+   "line": "L3"
+  },
+  {
+   "text": "farmers.",
+   "start": 5.594,
+   "end": 6.069,
+   "line": "L3"
+  },
+  {
+   "text": "Two",
+   "start": 6.244,
+   "end": 6.369,
+   "line": "L3"
+  },
+  {
+   "text": "mayors.",
+   "start": 6.419,
+   "end": 6.844,
+   "line": "L3"
+  },
+  {
+   "text": "Two",
+   "start": 7.019,
+   "end": 7.194,
+   "line": "L3"
+  },
+  {
+   "text": "dogs.",
+   "start": 7.244,
+   "end": 7.758,
+   "line": "L3"
+  },
+  {
+   "text": "And",
+   "start": 8.158,
+   "end": 8.233,
+   "line": "L4"
+  },
+  {
+   "text": "every",
+   "start": 8.283,
+   "end": 8.508,
+   "line": "L4"
+  },
+  {
+   "text": "day",
+   "start": 8.558,
+   "end": 8.708,
+   "line": "L4"
+  },
+  {
+   "text": "at",
+   "start": 8.733,
+   "end": 8.783,
+   "line": "L4"
+  },
+  {
+   "text": "school,",
+   "start": 8.833,
+   "end": 9.158,
+   "line": "L4"
+  },
+  {
+   "text": "they",
+   "start": 9.208,
+   "end": 9.333,
+   "line": "L4"
+  },
+  {
+   "text": "ask:",
+   "start": 9.408,
+   "end": 9.913,
+   "line": "L4"
+  },
+  {
+   "text": "where's",
+   "start": 10.053,
+   "end": 10.328,
+   "line": "L4b"
+  },
+  {
+   "text": "your",
+   "start": 10.378,
+   "end": 10.503,
+   "line": "L4b"
+  },
+  {
+   "text": "other",
+   "start": 10.553,
+   "end": 10.778,
+   "line": "L4b"
+  },
+  {
+   "text": "half?",
+   "start": 10.853,
+   "end": 11.377,
+   "line": "L4b"
+  },
+  {
+   "text": "Then",
+   "start": 11.897,
+   "end": 11.997,
+   "line": "L5"
+  },
+  {
+   "text": "a",
+   "start": 12.022,
+   "end": 12.047,
+   "line": "L5"
+  },
+  {
+   "text": "new",
+   "start": 12.097,
+   "end": 12.247,
+   "line": "L5"
+  },
+  {
+   "text": "kid",
+   "start": 12.322,
+   "end": 12.572,
+   "line": "L5"
+  },
+  {
+   "text": "moves",
+   "start": 12.622,
+   "end": 12.922,
+   "line": "L5"
+  },
+  {
+   "text": "in.",
+   "start": 12.972,
+   "end": 13.289,
+   "line": "L5"
+  },
+  {
+   "text": "No",
+   "start": 13.559,
+   "end": 13.759,
+   "line": "L5b"
+  },
+  {
+   "text": "twin",
+   "start": 13.834,
+   "end": 14.109,
+   "line": "L5b"
+  },
+  {
+   "text": "either.",
+   "start": 14.159,
+   "end": 14.641,
+   "line": "L5b"
+  },
+  {
+   "text": "Now",
+   "start": 15.011,
+   "end": 15.236,
+   "line": "L6"
+  },
+  {
+   "text": "they",
+   "start": 15.261,
+   "end": 15.361,
+   "line": "L6"
+  },
+  {
+   "text": "laugh",
+   "start": 15.411,
+   "end": 15.661,
+   "line": "L6"
+  },
+  {
+   "text": "at",
+   "start": 15.686,
+   "end": 15.761,
+   "line": "L6"
+  },
+  {
+   "text": "both",
+   "start": 15.811,
+   "end": 16.086,
+   "line": "L6"
+  },
+  {
+   "text": "of",
+   "start": 16.136,
+   "end": 16.236,
+   "line": "L6"
+  },
+  {
+   "text": "you.",
+   "start": 16.286,
+   "end": 16.549,
+   "line": "L6"
+  },
+  {
+   "text": "So",
+   "start": 17.019,
+   "end": 17.119,
+   "line": "L7"
+  },
+  {
+   "text": "you",
+   "start": 17.169,
+   "end": 17.244,
+   "line": "L7"
+  },
+  {
+   "text": "sit",
+   "start": 17.319,
+   "end": 17.494,
+   "line": "L7"
+  },
+  {
+   "text": "together.",
+   "start": 17.544,
+   "end": 18.119,
+   "line": "L7"
+  },
+  {
+   "text": "And",
+   "start": 18.269,
+   "end": 18.344,
+   "line": "L7"
+  },
+  {
+   "text": "he",
+   "start": 18.369,
+   "end": 18.444,
+   "line": "L7"
+  },
+  {
+   "text": "shows",
+   "start": 18.519,
+   "end": 18.794,
+   "line": "L7"
+  },
+  {
+   "text": "you",
+   "start": 18.844,
+   "end": 18.919,
+   "line": "L7"
+  },
+  {
+   "text": "a",
+   "start": 18.969,
+   "end": 19.019,
+   "line": "L7"
+  },
+  {
+   "text": "photo.",
+   "start": 19.094,
+   "end": 19.734,
+   "line": "L7"
+  },
+  {
+   "text": "Half",
+   "start": 20.024,
+   "end": 20.249,
+   "line": "L8"
+  },
+  {
+   "text": "a",
+   "start": 20.274,
+   "end": 20.299,
+   "line": "L8"
+  },
+  {
+   "text": "photo.",
+   "start": 20.374,
+   "end": 20.949,
+   "line": "L8"
+  },
+  {
+   "text": "One",
+   "start": 21.099,
+   "end": 21.274,
+   "line": "L8"
+  },
+  {
+   "text": "baby,",
+   "start": 21.324,
+   "end": 21.674,
+   "line": "L8"
+  },
+  {
+   "text": "and",
+   "start": 21.804,
+   "end": 21.879,
+   "line": "L8"
+  },
+  {
+   "text": "a",
+   "start": 21.904,
+   "end": 21.929,
+   "line": "L8"
+  },
+  {
+   "text": "torn",
+   "start": 22.004,
+   "end": 22.354,
+   "line": "L8"
+  },
+  {
+   "text": "edge.",
+   "start": 22.429,
+   "end": 22.815,
+   "line": "L8"
+  },
+  {
+   "text": "He",
+   "start": 23.135,
+   "end": 23.235,
+   "line": "L9"
+  },
+  {
+   "text": "has",
+   "start": 23.26,
+   "end": 23.385,
+   "line": "L9"
+  },
+  {
+   "text": "never",
+   "start": 23.485,
+   "end": 23.735,
+   "line": "L9"
+  },
+  {
+   "text": "met",
+   "start": 23.81,
+   "end": 23.985,
+   "line": "L9"
+  },
+  {
+   "text": "his",
+   "start": 24.01,
+   "end": 24.16,
+   "line": "L9"
+  },
+  {
+   "text": "twin.",
+   "start": 24.235,
+   "end": 24.715,
+   "line": "L9"
+  },
+  {
+   "text": "That",
+   "start": 25.235,
+   "end": 25.41,
+   "line": "L10"
+  },
+  {
+   "text": "night,",
+   "start": 25.46,
+   "end": 25.685,
+   "line": "L10"
+  },
+  {
+   "text": "you",
+   "start": 25.735,
+   "end": 25.81,
+   "line": "L10"
+  },
+  {
+   "text": "open",
+   "start": 25.86,
+   "end": 26.135,
+   "line": "L10"
+  },
+  {
+   "text": "an",
+   "start": 26.16,
+   "end": 26.21,
+   "line": "L10"
+  },
+  {
+   "text": "old",
+   "start": 26.26,
+   "end": 26.485,
+   "line": "L10"
+  },
+  {
+   "text": "box.",
+   "start": 26.535,
+   "end": 27.139,
+   "line": "L10"
+  },
+  {
+   "text": "And",
+   "start": 27.409,
+   "end": 27.509,
+   "line": "L10b"
+  },
+  {
+   "text": "inside...",
+   "start": 27.559,
+   "end": 28.234,
+   "line": "L10b"
+  },
+  {
+   "text": "the",
+   "start": 28.809,
+   "end": 28.909,
+   "line": "L10b"
+  },
+  {
+   "text": "other",
+   "start": 28.959,
+   "end": 29.184,
+   "line": "L10b"
+  },
+  {
+   "text": "half.",
+   "start": 29.234,
+   "end": 29.773,
+   "line": "L10b"
+  },
+  {
+   "text": "The",
+   "start": 30.243,
+   "end": 30.318,
+   "line": "L11"
+  },
+  {
+   "text": "tear",
+   "start": 30.393,
+   "end": 30.643,
+   "line": "L11"
+  },
+  {
+   "text": "fits",
+   "start": 30.718,
+   "end": 30.968,
+   "line": "L11"
+  },
+  {
+   "text": "perfectly.",
+   "start": 31.018,
+   "end": 31.866,
+   "line": "L11"
+  },
+  {
+   "text": "You",
+   "start": 32.386,
+   "end": 32.486,
+   "line": "L12"
+  },
+  {
+   "text": "were",
+   "start": 32.511,
+   "end": 32.586,
+   "line": "L12"
+  },
+  {
+   "text": "never",
+   "start": 32.636,
+   "end": 32.886,
+   "line": "L12"
+  },
+  {
+   "text": "alone.",
+   "start": 32.936,
+   "end": 33.436,
+   "line": "L12"
+  },
+  {
+   "text": "Your",
+   "start": 33.761,
+   "end": 33.911,
+   "line": "L12"
+  },
+  {
+   "text": "twin",
+   "start": 33.986,
+   "end": 34.286,
+   "line": "L12"
+  },
+  {
+   "text": "just...",
+   "start": 34.336,
+   "end": 34.861,
+   "line": "L12"
+  },
+  {
+   "text": "doesn't",
+   "start": 35.036,
+   "end": 35.286,
+   "line": "L12"
+  },
+  {
+   "text": "look",
+   "start": 35.336,
+   "end": 35.486,
+   "line": "L12"
+  },
+  {
+   "text": "like",
+   "start": 35.536,
+   "end": 35.736,
+   "line": "L12"
+  },
+  {
+   "text": "you.",
+   "start": 35.811,
+   "end": 36.147,
+   "line": "L12"
+  },
+  {
+   "text": "Where's",
+   "start": 36.717,
+   "end": 36.867,
+   "line": "L13"
+  },
+  {
+   "text": "your",
+   "start": 36.892,
+   "end": 36.967,
+   "line": "L13"
+  },
+  {
+   "text": "other",
+   "start": 36.992,
+   "end": 37.192,
+   "line": "L13"
+  },
+  {
+   "text": "half?",
+   "start": 37.242,
+   "end": 37.642,
+   "line": "L13"
+  },
+  {
+   "text": "Right",
+   "start": 37.987,
+   "end": 38.212,
+   "line": "L13"
+  },
+  {
+   "text": "here.",
+   "start": 38.262,
+   "end": 38.777,
+   "line": "L13"
+  }
+ ],
+ "lines": [
+  {
+   "id": "L1a",
+   "start": 0.08,
+   "end": 1.282,
+   "text": "In this town!"
+  },
+  {
+   "id": "L1",
+   "start": 1.382,
+   "end": 3.634,
+   "text": "Everyone has an identical twin."
+  },
+  {
+   "id": "L2",
+   "start": 3.884,
+   "end": 4.954,
+   "text": "Except you."
+  },
+  {
+   "id": "L3",
+   "start": 5.354,
+   "end": 7.818,
+   "text": "Two farmers. Two mayors. Two dogs."
+  },
+  {
+   "id": "L4",
+   "start": 8.118,
+   "end": 9.913,
+   "text": "And every day at school, they ask:"
+  },
+  {
+   "id": "L4b",
+   "start": 10.013,
+   "end": 11.457,
+   "text": "where's your other half?"
+  },
+  {
+   "id": "L5",
+   "start": 11.857,
+   "end": 13.369,
+   "text": "Then a new kid moves in."
+  },
+  {
+   "id": "L5b",
+   "start": 13.519,
+   "end": 14.721,
+   "text": "No twin either."
+  },
+  {
+   "id": "L6",
+   "start": 14.971,
+   "end": 16.629,
+   "text": "Now they laugh at both of you."
+  },
+  {
+   "id": "L7",
+   "start": 16.979,
+   "end": 19.734,
+   "text": "So you sit together. And he shows you a photo."
+  },
+  {
+   "id": "L8",
+   "start": 19.984,
+   "end": 22.895,
+   "text": "Half a photo. One baby, and a torn edge."
+  },
+  {
+   "id": "L9",
+   "start": 23.095,
+   "end": 24.795,
+   "text": "He has never met his twin."
+  },
+  {
+   "id": "L10",
+   "start": 25.195,
+   "end": 27.219,
+   "text": "That night, you open an old box."
+  },
+  {
+   "id": "L10b",
+   "start": 27.369,
+   "end": 29.853,
+   "text": "And inside... the other half."
+  },
+  {
+   "id": "L11",
+   "start": 30.203,
+   "end": 31.946,
+   "text": "The tear fits perfectly."
+  },
+  {
+   "id": "L12",
+   "start": 32.346,
+   "end": 36.227,
+   "text": "You were never alone. Your twin just... doesn't look like you."
+  },
+  {
+   "id": "L13",
+   "start": 36.677,
+   "end": 38.817,
+   "text": "Where's your other half? Right here."
+  }
+ ]
+}

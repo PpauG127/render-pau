@@ -1,0 +1,89 @@
+name: lore
+# Voxel story shorts (lore/). Push a change to lore/render.json, or run manually.
+on:
+  workflow_dispatch:
+    inputs:
+      comp: {description: "Composition id (empty = render.json)", default: ""}
+      frames: {description: "Total frames (empty = render.json)", default: ""}
+      audio: {description: "Audio file in lore/audio (empty = render.json)", default: ""}
+      parts: {description: "Machines in parallel", default: "20"}
+  push:
+    branches: [main]
+    paths: ["lore/render.json"]
+permissions:
+  contents: write
+concurrency:
+  group: "lore-${{ github.run_id }}"
+  cancel-in-progress: false
+defaults:
+  run:
+    working-directory: lore
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      matrix: ${{ steps.m.outputs.matrix }}
+      comp: ${{ steps.m.outputs.comp }}
+      frames: ${{ steps.m.outputs.frames }}
+      audio: ${{ steps.m.outputs.audio }}
+      title: ${{ steps.m.outputs.title }}
+    steps:
+      - uses: actions/checkout@v4
+        with: {sparse-checkout: lore}
+      - id: m
+        run: |
+          python3 - <<'PY' >> "$GITHUB_OUTPUT"
+          import json
+          r = json.load(open('render.json'))
+          comp = "${{ inputs.comp }}" or r['comp']; N = int("${{ inputs.frames }}" or r['frames'])
+          audio = "${{ inputs.audio }}" or r['audio']; P = int("${{ inputs.parts }}" or r.get('parts', 20))
+          s = -(-N // P)
+          inc = [{'part': i, 'start': i * s, 'end': min(N, (i + 1) * s) - 1} for i in range(P) if i * s < N]
+          print('matrix=' + json.dumps({'include': inc}))
+          print(f'comp={comp}'); print(f'frames={N}'); print(f'audio={audio}'); print('title=' + r.get('title', comp))
+          PY
+          cat "$GITHUB_OUTPUT"
+  render:
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      max-parallel: 20
+      matrix: ${{ fromJson(needs.plan.outputs.matrix) }}
+    steps:
+      - uses: actions/checkout@v4
+        with: {sparse-checkout: lore}
+      - uses: actions/setup-node@v4
+        with: {node-version: 22, cache: npm, cache-dependency-path: lore/package-lock.json}
+      - run: npm ci --no-audit --no-fund
+      - run: npx remotion browser ensure
+      - name: Render frames ${{ matrix.start }}-${{ matrix.end }}
+        run: |
+          mkdir -p out
+          npx remotion render src/index.ts ${{ needs.plan.outputs.comp }} out/part_$(printf %03d ${{ matrix.part }}).mp4 \
+            --frames=${{ matrix.start }}-${{ matrix.end }} --props='{"audio":false}' --muted \
+            --gl=swangle --concurrency=1 --codec=h264 --crf=18 --pixel-format=yuv420p --log=error
+      - uses: actions/upload-artifact@v4
+        with: {name: "lore-part-${{ matrix.part }}", path: lore/out/, retention-days: 1}
+  join:
+    needs: [plan, render]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: {sparse-checkout: lore}
+      - uses: actions/download-artifact@v4
+        with: {pattern: "lore-part-*", path: lore/parts, merge-multiple: true}
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null
+      - name: Join + audio
+        run: |
+          ls parts | sort | sed "s/^/file '/;s/$/'/" > parts/list.txt
+          N=${{ needs.plan.outputs.frames }}
+          ffmpeg -y -loglevel error -f concat -safe 0 -i parts/list.txt -i audio/${{ needs.plan.outputs.audio }} \
+            -map 0:v -map 1:a -c:v copy -c:a aac -b:a 320k -t $(python3 -c "print($N/30)") -movflags +faststart out.mp4
+          mkdir -p ../out && mv out.mp4 "../out/${{ needs.plan.outputs.comp }}.mp4"
+          ffprobe -v error -count_frames -show_entries stream=codec_name,nb_read_frames:format=duration -of compact "../out/${{ needs.plan.outputs.comp }}.mp4"
+      - name: Release
+        env: {GH_TOKEN: "${{ github.token }}"}
+        run: |
+          gh release create "lore-${{ github.run_number }}" ../out/*.mp4 --title "${{ needs.plan.outputs.title }} (${{ github.run_number }})" --notes "${{ needs.plan.outputs.comp }}, ${{ needs.plan.outputs.frames }} frames"

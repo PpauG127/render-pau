@@ -1,0 +1,631 @@
+{
+ "duration": 37.314,
+ "words": [
+  {
+   "text": "In",
+   "start": 0.12,
+   "end": 0.22,
+   "line": "L1a"
+  },
+  {
+   "text": "this",
+   "start": 0.27,
+   "end": 0.445,
+   "line": "L1a"
+  },
+  {
+   "text": "town!",
+   "start": 0.52,
+   "end": 1.202,
+   "line": "L1a"
+  },
+  {
+   "text": "Everyone",
+   "start": 1.422,
+   "end": 1.897,
+   "line": "L1"
+  },
+  {
+   "text": "has",
+   "start": 1.947,
+   "end": 2.072,
+   "line": "L1"
+  },
+  {
+   "text": "a",
+   "start": 2.097,
+   "end": 2.147,
+   "line": "L1"
+  },
+  {
+   "text": "girlfriend.",
+   "start": 2.197,
+   "end": 3.006,
+   "line": "L1"
+  },
+  {
+   "text": "Except",
+   "start": 3.376,
+   "end": 3.776,
+   "line": "L2"
+  },
+  {
+   "text": "you.",
+   "start": 3.851,
+   "end": 4.327,
+   "line": "L2"
+  },
+  {
+   "text": "Couples",
+   "start": 4.847,
+   "end": 5.197,
+   "line": "L3"
+  },
+  {
+   "text": "on",
+   "start": 5.222,
+   "end": 5.347,
+   "line": "L3"
+  },
+  {
+   "text": "every",
+   "start": 5.397,
+   "end": 5.647,
+   "line": "L3"
+  },
+  {
+   "text": "bench.",
+   "start": 5.697,
+   "end": 6.197,
+   "line": "L3"
+  },
+  {
+   "text": "Couples",
+   "start": 6.372,
+   "end": 6.697,
+   "line": "L3"
+  },
+  {
+   "text": "at",
+   "start": 6.747,
+   "end": 6.797,
+   "line": "L3"
+  },
+  {
+   "text": "the",
+   "start": 6.847,
+   "end": 6.922,
+   "line": "L3"
+  },
+  {
+   "text": "well.",
+   "start": 6.972,
+   "end": 7.247,
+   "line": "L3"
+  },
+  {
+   "text": "Even",
+   "start": 7.407,
+   "end": 7.657,
+   "line": "L3"
+  },
+  {
+   "text": "the",
+   "start": 7.682,
+   "end": 7.757,
+   "line": "L3"
+  },
+  {
+   "text": "dogs.",
+   "start": 7.832,
+   "end": 8.372,
+   "line": "L3"
+  },
+  {
+   "text": "On",
+   "start": 8.792,
+   "end": 8.917,
+   "line": "L4"
+  },
+  {
+   "text": "Valentine's",
+   "start": 8.967,
+   "end": 9.667,
+   "line": "L4"
+  },
+  {
+   "text": "Day,",
+   "start": 9.717,
+   "end": 10.017,
+   "line": "L4"
+  },
+  {
+   "text": "you",
+   "start": 10.127,
+   "end": 10.202,
+   "line": "L4"
+  },
+  {
+   "text": "buy",
+   "start": 10.227,
+   "end": 10.427,
+   "line": "L4"
+  },
+  {
+   "text": "flowers...",
+   "start": 10.502,
+   "end": 11.154,
+   "line": "L4"
+  },
+  {
+   "text": "for",
+   "start": 11.394,
+   "end": 11.519,
+   "line": "L4b"
+  },
+  {
+   "text": "yourself.",
+   "start": 11.569,
+   "end": 12.498,
+   "line": "L4b"
+  },
+  {
+   "text": "Meanwhile,",
+   "start": 13.068,
+   "end": 13.831,
+   "line": "L5"
+  },
+  {
+   "text": "in",
+   "start": 13.831,
+   "end": 13.984,
+   "line": "L5"
+  },
+  {
+   "text": "the",
+   "start": 13.984,
+   "end": 14.213,
+   "line": "L5"
+  },
+  {
+   "text": "town",
+   "start": 14.213,
+   "end": 14.519,
+   "line": "L5"
+  },
+  {
+   "text": "next",
+   "start": 14.519,
+   "end": 14.824,
+   "line": "L5"
+  },
+  {
+   "text": "door...",
+   "start": 14.824,
+   "end": 15.359,
+   "line": "L5"
+  },
+  {
+   "text": "everyone",
+   "start": 15.629,
+   "end": 16.054,
+   "line": "L6"
+  },
+  {
+   "text": "has",
+   "start": 16.104,
+   "end": 16.229,
+   "line": "L6"
+  },
+  {
+   "text": "a",
+   "start": 16.254,
+   "end": 16.279,
+   "line": "L6"
+  },
+  {
+   "text": "boyfriend.",
+   "start": 16.329,
+   "end": 17.054,
+   "line": "L6"
+  },
+  {
+   "text": "Except",
+   "start": 17.224,
+   "end": 17.599,
+   "line": "L6"
+  },
+  {
+   "text": "her.",
+   "start": 17.649,
+   "end": 17.955,
+   "line": "L6"
+  },
+  {
+   "text": "One",
+   "start": 18.475,
+   "end": 18.675,
+   "line": "L7"
+  },
+  {
+   "text": "day,",
+   "start": 18.725,
+   "end": 18.9,
+   "line": "L7"
+  },
+  {
+   "text": "you",
+   "start": 19.06,
+   "end": 19.135,
+   "line": "L7"
+  },
+  {
+   "text": "take",
+   "start": 19.185,
+   "end": 19.385,
+   "line": "L7"
+  },
+  {
+   "text": "the",
+   "start": 19.435,
+   "end": 19.51,
+   "line": "L7"
+  },
+  {
+   "text": "wrong",
+   "start": 19.56,
+   "end": 19.835,
+   "line": "L7"
+  },
+  {
+   "text": "road.",
+   "start": 19.885,
+   "end": 20.311,
+   "line": "L7"
+  },
+  {
+   "text": "You",
+   "start": 20.631,
+   "end": 20.731,
+   "line": "L8"
+  },
+  {
+   "text": "walk",
+   "start": 20.781,
+   "end": 20.981,
+   "line": "L8"
+  },
+  {
+   "text": "for",
+   "start": 21.031,
+   "end": 21.156,
+   "line": "L8"
+  },
+  {
+   "text": "hours...",
+   "start": 21.231,
+   "end": 21.881,
+   "line": "L8"
+  },
+  {
+   "text": "and",
+   "start": 22.181,
+   "end": 22.256,
+   "line": "L8"
+  },
+  {
+   "text": "end",
+   "start": 22.306,
+   "end": 22.481,
+   "line": "L8"
+  },
+  {
+   "text": "up",
+   "start": 22.506,
+   "end": 22.631,
+   "line": "L8"
+  },
+  {
+   "text": "in",
+   "start": 22.656,
+   "end": 22.706,
+   "line": "L8"
+  },
+  {
+   "text": "her",
+   "start": 22.731,
+   "end": 22.806,
+   "line": "L8"
+  },
+  {
+   "text": "town.",
+   "start": 22.856,
+   "end": 23.385,
+   "line": "L8"
+  },
+  {
+   "text": "Then",
+   "start": 23.855,
+   "end": 23.955,
+   "line": "L9"
+  },
+  {
+   "text": "you",
+   "start": 24.005,
+   "end": 24.105,
+   "line": "L9"
+  },
+  {
+   "text": "see",
+   "start": 24.18,
+   "end": 24.355,
+   "line": "L9"
+  },
+  {
+   "text": "her.",
+   "start": 24.405,
+   "end": 24.73,
+   "line": "L9"
+  },
+  {
+   "text": "Alone.",
+   "start": 24.905,
+   "end": 25.305,
+   "line": "L9"
+  },
+  {
+   "text": "Holding",
+   "start": 25.38,
+   "end": 25.705,
+   "line": "L9"
+  },
+  {
+   "text": "flowers...",
+   "start": 25.78,
+   "end": 26.481,
+   "line": "L9"
+  },
+  {
+   "text": "for",
+   "start": 26.701,
+   "end": 26.826,
+   "line": "L9b"
+  },
+  {
+   "text": "herself.",
+   "start": 26.876,
+   "end": 27.762,
+   "line": "L9b"
+  },
+  {
+   "text": "You",
+   "start": 28.282,
+   "end": 28.382,
+   "line": "L10"
+  },
+  {
+   "text": "look",
+   "start": 28.432,
+   "end": 28.557,
+   "line": "L10"
+  },
+  {
+   "text": "at",
+   "start": 28.582,
+   "end": 28.632,
+   "line": "L10"
+  },
+  {
+   "text": "your",
+   "start": 28.657,
+   "end": 28.757,
+   "line": "L10"
+  },
+  {
+   "text": "flowers.",
+   "start": 28.832,
+   "end": 29.457,
+   "line": "L10"
+  },
+  {
+   "text": "She",
+   "start": 29.687,
+   "end": 29.762,
+   "line": "L10"
+  },
+  {
+   "text": "looks",
+   "start": 29.812,
+   "end": 29.987,
+   "line": "L10"
+  },
+  {
+   "text": "at",
+   "start": 30.012,
+   "end": 30.062,
+   "line": "L10"
+  },
+  {
+   "text": "hers.",
+   "start": 30.137,
+   "end": 30.774,
+   "line": "L10"
+  },
+  {
+   "text": "So",
+   "start": 31.194,
+   "end": 31.319,
+   "line": "L11"
+  },
+  {
+   "text": "you",
+   "start": 31.369,
+   "end": 31.469,
+   "line": "L11"
+  },
+  {
+   "text": "trade.",
+   "start": 31.544,
+   "end": 32.298,
+   "line": "L11"
+  },
+  {
+   "text": "Now,",
+   "start": 32.918,
+   "end": 33.218,
+   "line": "L12"
+  },
+  {
+   "text": "in",
+   "start": 33.268,
+   "end": 33.343,
+   "line": "L12"
+  },
+  {
+   "text": "this",
+   "start": 33.368,
+   "end": 33.518,
+   "line": "L12"
+  },
+  {
+   "text": "town...",
+   "start": 33.593,
+   "end": 34.168,
+   "line": "L12"
+  },
+  {
+   "text": "everyone",
+   "start": 34.343,
+   "end": 34.768,
+   "line": "L12"
+  },
+  {
+   "text": "has",
+   "start": 34.818,
+   "end": 34.943,
+   "line": "L12"
+  },
+  {
+   "text": "a",
+   "start": 34.968,
+   "end": 34.993,
+   "line": "L12"
+  },
+  {
+   "text": "girlfriend.",
+   "start": 35.043,
+   "end": 35.711,
+   "line": "L12"
+  },
+  {
+   "text": "Including",
+   "start": 36.031,
+   "end": 36.606,
+   "line": "L12b"
+  },
+  {
+   "text": "you.",
+   "start": 36.681,
+   "end": 37.134,
+   "line": "L12b"
+  }
+ ],
+ "lines": [
+  {
+   "id": "L1a",
+   "start": 0.08,
+   "end": 1.282,
+   "text": "In this town!"
+  },
+  {
+   "id": "L1",
+   "start": 1.382,
+   "end": 3.086,
+   "text": "Everyone has a girlfriend."
+  },
+  {
+   "id": "L2",
+   "start": 3.336,
+   "end": 4.407,
+   "text": "Except you."
+  },
+  {
+   "id": "L3",
+   "start": 4.807,
+   "end": 8.452,
+   "text": "Couples on every bench. Couples at the well. Even the dogs."
+  },
+  {
+   "id": "L4",
+   "start": 8.752,
+   "end": 11.234,
+   "text": "On Valentine's Day, you buy flowers..."
+  },
+  {
+   "id": "L4b",
+   "start": 11.354,
+   "end": 12.578,
+   "text": "for yourself."
+  },
+  {
+   "id": "L5",
+   "start": 13.028,
+   "end": 15.389,
+   "text": "Meanwhile, in the town next door..."
+  },
+  {
+   "id": "L6",
+   "start": 15.589,
+   "end": 18.035,
+   "text": "everyone has a boyfriend. Except her."
+  },
+  {
+   "id": "L7",
+   "start": 18.435,
+   "end": 20.391,
+   "text": "One day, you take the wrong road."
+  },
+  {
+   "id": "L8",
+   "start": 20.591,
+   "end": 23.465,
+   "text": "You walk for hours... and end up in her town."
+  },
+  {
+   "id": "L9",
+   "start": 23.815,
+   "end": 26.561,
+   "text": "Then you see her. Alone. Holding flowers..."
+  },
+  {
+   "id": "L9b",
+   "start": 26.661,
+   "end": 27.842,
+   "text": "for herself."
+  },
+  {
+   "id": "L10",
+   "start": 28.242,
+   "end": 30.804,
+   "text": "You look at your flowers. She looks at hers."
+  },
+  {
+   "id": "L11",
+   "start": 31.154,
+   "end": 32.378,
+   "text": "So you trade."
+  },
+  {
+   "id": "L12",
+   "start": 32.878,
+   "end": 35.791,
+   "text": "Now, in this town... everyone has a girlfriend."
+  },
+  {
+   "id": "L12b",
+   "start": 35.991,
+   "end": 37.214,
+   "text": "Including you."
+  }
+ ]
+}

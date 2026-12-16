@@ -318,6 +318,12 @@ def load_hands():
         fr = json.load(open(os.path.join(ASSETS, "hands", d, "frames.json")))
         return [(skia.Image.open(os.path.join(ASSETS, "hands", d, f"s{k}.png")), (fr[k]["tip"][0] + PAD, fr[k]["tip"][1] + PAD))
                 for k in sorted(fr)]
+    h2 = os.path.join(ASSETS, "hands2")
+    if os.path.isdir(h2):                     # v2: photo pools generated in Google Flow (20 poses per colour, 24 eraser)
+        def pool(d):
+            fr = json.load(open(os.path.join(h2, d, "frames.json")))
+            return [(skia.Image.open(os.path.join(h2, d, f"h{k}.png")), tuple(fr[k]["tip"])) for k in sorted(fr)]
+        return {"draw": pool("black"), "red": pool("red"), "blue": pool("blue"), "green": pool("green"), "eraser": pool("eraser")}
     e = json.load(open(os.path.join(ASSETS, "hands", "eraser", "eraser.json")))["tip"]
     hb = os.path.exists(os.path.join(ASSETS, "hands", "blue"))
     return {"draw": frames("black"), "red": frames("red"), "blue": frames("blue" if hb else "red"),
@@ -482,10 +488,21 @@ def is_red(color):
 def is_blue(color):
     return skia.ColorGetB(color) > 140 and skia.ColorGetR(color) < 110
 
+def is_green(color):
+    return skia.ColorGetG(color) > 90 and skia.ColorGetG(color) - skia.ColorGetR(color) > 40 and skia.ColorGetG(color) - skia.ColorGetB(color) > 20
+
+def kind_of(color):
+    return "red" if is_red(color) else ("blue" if is_blue(color) else ("green" if is_green(color) else "draw"))
+
 def hand_of(e):
-    kind = "draw" if e.kind == "fill" else ("red" if is_red(e.color) else ("blue" if is_blue(e.color) else "draw"))
-    seq = SEQ[kind]
-    return kind, seq[(getattr(e, "gidx", 0) // 3) % len(seq)]      # change grip only every few pen lifts
+    kind = kind_of(e.color)
+    g = getattr(e, "gidx", 0)
+    if HAND_POOL:                                     # new grip on most pen lifts, never the same twice in a row
+        r = random.Random(g * 7919 + 13).randrange(1, 997)
+        return kind, (g * 7 + r) % 997
+    seq = SEQ.get(kind, SEQ["draw"])
+    return kind, seq[(g // 3) % len(seq)]      # change grip only every few pen lifts
+HAND_POOL = os.path.isdir(os.path.join(ASSETS, "hands2"))
 
 def is_dark(color):
     return skia.ColorGetR(color) + skia.ColorGetG(color) + skia.ColorGetB(color) < 160
@@ -573,12 +590,26 @@ def draw_scene(c, sc, t):
                 if p >= 1:
                     c.drawString(e.text, e.x0, e.y, f, paint)
                 else:
+                    # write glyph by glyph: finished letters + the current one revealed with a diagonal sweep
+                    if getattr(e, "_gx", None) is None:
+                        gl = f.textToGlyphs(e.text); xs = list(f.getXPos(gl)); ws = f.getWidths(gl)
+                        e._gx = [(e.x0 + x, w) for x, w in zip(xs, ws)]
+                    n = max(1, len(e._gx)); q = p * n; gi = min(n - 1, int(q)); fr_ = q - gi
+                    gx, gw = e._gx[gi]
                     c.save()
-                    xr = e.x0 + e.tw * p
-                    c.clipRect(skia.Rect.MakeLTRB(e.x0 - 20, e.y - e.size * 1.3, xr, e.y + e.size * 0.5))
+                    c.clipRect(skia.Rect.MakeLTRB(e.x0 - 20, e.y - e.size * 1.3, gx, e.y + e.size * 0.5))
                     c.drawString(e.text, e.x0, e.y, f, paint)
                     c.restore()
-                    tip = (xr, e.y - e.size * 0.3 + 12 * math.sin(t * 40), "draw")
+                    if gw > 0:
+                        c.save()
+                        sw = skia.Path(); top = e.y - e.size * 1.1; bot = e.y + e.size * 0.35
+                        reach = (gw + (bot - top)) * fr_
+                        sw.moveTo(gx - 4, top - 4); sw.lineTo(gx - 4 + reach, top - 4); sw.lineTo(gx - 4 + reach - (bot - top), bot + 4); sw.lineTo(gx - 4, bot + 4); sw.close()
+                        c.clipPath(sw, doAntiAlias=True); c.drawString(e.text, e.x0, e.y, f, paint); c.restore()
+                    loop = 2 * math.pi * fr_
+                    tx = gx + gw * (0.2 + 0.6 * fr_) + gw * 0.12 * math.sin(loop * 2)
+                    ty = e.y - e.size * (0.65 - 0.5 * fr_) + e.size * 0.12 * math.cos(loop * 3)
+                    tip = (tx, ty, kind_of(e.color), (getattr(e, "gidx", 0) + gi // 3) * 31)
         finally:
             if mv is not None: c.restore()
     return tip
@@ -796,7 +827,7 @@ def render_frame(c, scenes, t, hand):
             if dt < 0.15: tp = _lerp(REST, p0, dt / 0.15)
             elif dt > PAN - 0.25:
                 pe = partial(ep, el)[1]; tp = _lerp(pe, REST, (dt - (PAN - 0.25)) / 0.25)
-            tip = (tp[0], tp[1], "eraser", 0)
+            tip = (tp[0], tp[1], "eraser", int(dt / 0.11))
     else:
         c.save(); z = cam(sc, t); tp = draw_scene(c, sc, t); c.restore()
         if tp:
@@ -809,6 +840,7 @@ def render_frame(c, scenes, t, hand):
         import os
         fp = os.path.join(os.environ.get("INK_STORY", ""), "frame.png")      # per-story frame wins
         if not os.path.exists(fp): fp = os.path.join(ASSETS, "frame.png")
+        if os.path.exists(os.path.join(os.environ.get("INK_STORY", ""), "noframe")): fp = ""
         _FRAME.append(skia.Image.open(fp) if os.path.exists(fp) else None)
     if _FRAME[0] is not None: c.drawImage(_FRAME[0], 0, 0)
     if tip and hand:

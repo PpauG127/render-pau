@@ -47,7 +47,7 @@ export const SHOTS_B: Shot[] = [
   // ================= TOWN MEETING (day 2 morning) =================
   {id: 'e1', a: 5506, b: 5612, lt: () => ['day', 'sunrise', 0.4], cam: C([[5506, [0, 6.5, 15], [0, 1.2, 2.5], 44], [5612, [0, 4.6, 12.4], [0, 1.3, 2.6], 42]]), actors: (f) => meet(f)},
   {id: 'e2', a: 5612, b: 5721, lt: D, cam: still([0.3, 2.6, 2.6], [0, 2.1, 0.4], 42), actors: (f) => meet(f)},
-  {id: 'e3', a: 5721, b: 5841, lt: D, cam: still([-1.1, 1.75, 1.4], [-2.2, 1.35, 3.4], 40), actors: (f) => meet(f).map((a) => a.id === 'ROSA' ? {...a, pose: {...a.pose, ...HIPS, expr: 'angry'}} : a)},
+  {id: 'e3', a: 5721, b: 5841, lt: D, cam: still([-2.2, 4.6, 9.0], [-2.2, 1.5, 3.4], 36), actors: (f) => meet(f).map((a) => a.id === 'ROSA' ? {...a, rot: faceTo(MEET_POS.ROSA, [-2.6, 10]), pose: {...a.pose, ...HIPS, expr: 'angry'}} : a)},
   {id: 'e4', a: 5841, b: 5926, lt: D, cam: still([1.6, 1.75, 1.5], [2.5, 1.35, 3.4], 40), actors: (f) => meet(f).map((a) => a.id === 'TIM' || a.id === 'TOM' ? {...a, pose: {...a.pose, expr: 'grin', ...POINT_UP}} : a)},
   {id: 'e5', a: 5926, b: 6020, lt: D, cam: still([-2.6, 1.75, 0.3], [-3.5, 1.4, 2.4], 40), actors: (f) => meet(f).map((a) => a.id === 'BRAM' ? {...a, pose: {...a.pose, ...ARMS_UP, expr: 'angry', lift: Math.abs(Math.sin(f / 4)) * 0.06}} : a)},
   {id: 'e6', a: 6020, b: 6118, lt: D, cam: C([[6020, [0, 3.8, 11.5], [0, 1.3, 3], 42], [6118, [0, 3.6, 10.6], [0, 1.4, 3], 40]]), actors: (f) => meet(f, true)},
@@ -60,7 +60,7 @@ export const SHOTS_B: Shot[] = [
   {id: 'a1', a: 6446, b: 6520, lt: D, cam: still([-16.2, 1.9, 12.8], [-20, 1.0, 10], 42),
     actors: () => [A('YOU', [-18.6, 10], -Math.PI / 2 + 0.6, {expr: 'grin', armR: [-1.0, 0, -0.1], hold: 'oar'}, {y: 0.31, noObst: true}), A('HER', [-19.8, 10], -Math.PI / 2 + 0.9, {...CROSSED, expr: 'smug'}, {y: 0.31, noObst: true})]},
   {id: 'a2', a: 6520, b: 6675, lt: D, cam: C([[6520, [-18, 9, 18], [-25, 0, 8], 46], [6675, [-22, 10, 16], [-30, 0, 7], 46]]), radius: 60, actors: (f) => inBoat(f)},
-  {id: 'a3', a: 6675, b: 6806, lt: D, radius: 60, cam: (f) => { const b = boat(f).c; return {pos: [b[0] + 2.0, 1.8, b[1] + 6.2], look: [b[0], 0.9, b[1]], fov: 42}; }, actors: (f) => inBoat(f)},
+  {id: 'a3', a: 6675, b: 6806, lt: D, radius: 60, cam: (f) => { const b = boat(f).c; return {pos: [b[0] + 2.0, 1.8, b[1] - 5.6], look: [b[0], 0.9, b[1]], fov: 42}; }, actors: (f) => inBoat(f)},
   {id: 'a4', a: 6806, b: 6842, lt: D, cam: still([-35.0, 1.8, 9.6], [-38.2, 0.9, 6.4], 44), hits: [{f0: 6806, p: [-39, 1.0, 6.4], face: 'x-', s: 4}], shake: [6806],
     actors: (f) => inBoat(f, {YOU: {expr: 'surprised'}, HER: {expr: 'surprised'}})},
   {id: 'a5', a: 6842, b: 6979, lt: D, cam: still([-36.4, 1.5, 8.4], [-39, 1.3, 6.2], 46), hits: [0, 1, 2, 3, 4, 5].map((i) => ({f0: 6846 + i * 22, p: [-39, 1.3, 6.1] as V3, face: 'x-' as const, s: 3.2})),

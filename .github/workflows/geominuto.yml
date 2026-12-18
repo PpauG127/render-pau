@@ -1,0 +1,80 @@
+name: geominuto
+on:
+  workflow_dispatch:
+    inputs:
+      video: {description: "Vídeo (carpeta de geominuto/sites)", default: "rodear-espana"}
+      chunks: {description: "Máquinas en paralelo", default: "20"}
+  push:
+    branches: [main]
+    paths: ["geominuto/jobs/**"]
+permissions:
+  contents: write
+concurrency:
+  group: "geominuto-${{ github.ref }}"
+  cancel-in-progress: false
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      video: ${{ steps.p.outputs.video }}
+      frames: ${{ steps.p.outputs.frames }}
+      matrix: ${{ steps.p.outputs.matrix }}
+    steps:
+      - uses: actions/checkout@v4
+        with: {sparse-checkout: geominuto, sparse-checkout-cone-mode: false}
+      - id: p
+        run: |
+          V="${{ github.event.inputs.video }}"; [ -z "$V" ] && V=$(head -1 geominuto/jobs/render.txt | tr -d '[:space:]')
+          C="${{ github.event.inputs.chunks || 20 }}"
+          F=$(cat geominuto/sites/$V/frames.txt)
+          echo "video=$V" >> $GITHUB_OUTPUT; echo "frames=$F" >> $GITHUB_OUTPUT
+          python3 -c "import json;c=$C;f=$F;print('matrix='+json.dumps({'include':[{'i':i,'a':f*i//c,'b':f*(i+1)//c} for i in range(c)]}))" >> $GITHUB_OUTPUT
+  render:
+    needs: plan
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      max-parallel: 20
+      matrix: ${{ fromJson(needs.plan.outputs.matrix) }}
+    steps:
+      - uses: actions/checkout@v4
+        with: {sparse-checkout: "geominuto/render.mjs\ngeominuto/fonts/\ngeominuto/flags/\ngeominuto/sites/${{ needs.plan.outputs.video }}/", sparse-checkout-cone-mode: false}
+      - name: Fuentes
+        run: |
+          mkdir -p ~/.local/share/fonts ~/.config/fontconfig/conf.d
+          cp geominuto/fonts/*.otf geominuto/fonts/*.ttf ~/.local/share/fonts/
+          cp geominuto/fonts/56-prefer-inter.conf ~/.config/fontconfig/conf.d/
+          fc-cache -f >/dev/null
+      - uses: actions/setup-node@v4
+        with: {node-version: 22}
+      - name: Playwright
+        run: |
+          cd geominuto && npm init -y >/dev/null && npm i -s playwright@1 >/dev/null
+          npx playwright install --with-deps chromium >/dev/null
+          sudo apt-get install -y -qq ffmpeg >/dev/null
+      - name: Render
+        run: node geominuto/render.mjs "${{ needs.plan.outputs.video }}" ${{ matrix.a }} ${{ matrix.b }} frames 4
+      - name: Encode
+        run: |
+          ffmpeg -loglevel error -y -framerate 30 -start_number ${{ matrix.a }} -i frames/f%05d.jpg -c:v libx264 -preset veryfast -crf 24 -pix_fmt yuv420p -r 30 part-$(printf %03d ${{ matrix.i }}).mp4
+      - uses: actions/upload-artifact@v4
+        with: {name: "part-${{ matrix.i }}", path: "part-*.mp4", retention-days: 1}
+  join:
+    needs: [plan, render]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: {sparse-checkout: "geominuto/audio/${{ needs.plan.outputs.video }}.m4a", sparse-checkout-cone-mode: false}
+      - uses: actions/download-artifact@v4
+        with: {pattern: "part-*", path: parts, merge-multiple: true}
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null
+      - name: Unir + audio
+        run: |
+          V="${{ needs.plan.outputs.video }}"
+          ls parts/*.mp4 | sort | sed "s/^/file '/;s/$/'/" > list.txt
+          A=""; [ -f geominuto/audio/$V.m4a ] && A="-i geominuto/audio/$V.m4a -map 0:v -map 1:a -c:a copy -shortest"
+          ffmpeg -loglevel error -y -f concat -safe 0 -i list.txt $A -c:v copy -movflags +faststart geominuto-$V.mp4
+          ffprobe -v error -show_entries format=duration -of csv=p=0 geominuto-$V.mp4
+      - name: Publicar
+        env: {GH_TOKEN: "${{ github.token }}"}
+        run: gh release create "geo-${{ needs.plan.outputs.video }}-${{ github.run_number }}" geominuto-*.mp4 --repo "${{ github.repository }}" --title "GEOMINUTO ${{ needs.plan.outputs.video }}" --notes "Render en la nube"

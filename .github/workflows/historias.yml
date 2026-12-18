@@ -17,9 +17,19 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: sudo apt-get update -qq && sudo apt-get install -y -qq poppler-utils >/dev/null && pip install -q $PIP
-      - uses: actions/cache@v4
+      - uses: actions/cache/restore@v4
         with: {path: historias/ep01/.cache/raw, key: "ep01-raw-${{ github.run_id }}", restore-keys: ep01-raw-}
-      - run: python3 fetch.py render
+      - id: f
+        run: python3 fetch.py render 2>&1 | tee fetch_log.txt; exit ${PIPESTATUS[0]}
+      - uses: actions/cache/save@v4
+        if: always()
+        with: {path: historias/ep01/.cache/raw, key: "ep01-raw-${{ github.run_id }}"}
+      - name: commit fetch log
+        if: always()
+        run: |
+          mkdir -p report && cp fetch_log.txt report/ && cp .cache/work/report.json report/fetch_report.json 2>/dev/null || true
+          git config user.name github-actions; git config user.email actions@github.com
+          git add report && git commit -m "historias ep01: fetch log" && git pull --rebase && git push || echo nothing
       - run: python3 build.py
       - id: p
         run: python3 plan.py $(python3 -c "import json;print(json.load(open('render.json'))['parts'])") >> "$GITHUB_OUTPUT"

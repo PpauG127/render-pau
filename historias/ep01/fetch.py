@@ -19,16 +19,12 @@ def get(url, out):
         except Exception as e:
             print('retry', url, e, flush=True); time.sleep((20 if '429' in str(e) else 5) * (k + 1))
     return False
-rep = {}
-for k, a in A.items():
-    ext = '.pdf' if a['kind'] == 'pdf' else os.path.splitext(a['url'])[1].lower() or '.jpg'
-    raw = f'{C}/raw/{k}{ext}'
-    ok = get(a['url'], raw) or (a.get('alt') and get(a['alt'], raw))
-    if a['kind'] == 'commons': time.sleep(4)
-    r = rep[k] = dict(ok=bool(ok))
-    if not ok: continue
-    if a['kind'] in ('commons', 'case_img'):
-        im = Image.open(raw); im.load(); im = im.convert('RGB')
+
+def prepare(k, a, raw, r):
+    if a['kind'] in ('commons', 'case_img', 'unsplash'):
+        im = Image.open(raw); im.load()
+        if im.mode in ('I;16', 'I;16B', 'I'): im = im.point(lambda x: x * (1 / 256)).convert('L')
+        im = im.convert('RGB')
         im.save(f'{C}/work/{k}.jpg', quality=95); r['size'] = im.size
         if mode == 'review' and a['kind'] == 'commons':
             os.makedirs(f'{R}/commons', exist_ok=True); t = im.copy(); t.thumbnail((960, 960)); t.save(f'{R}/commons/{k}.jpg', quality=80)
@@ -42,8 +38,25 @@ for k, a in A.items():
             for i, p in enumerate(pages, 1):
                 t = Image.open(p).convert('RGB'); t.thumbnail((1100, 1100)); t.save(f'{R}/pdf/{k}_p{i:02d}.jpg', quality=70)
             subprocess.run(['pdftotext', '-bbox', raw, f'{R}/pdf/{k}_words.html'])
-            r['images'] = subprocess.run(['pdfimages', '-list', raw], capture_output=True, text=True).stdout[-3000:]
+
+def thumb_url(a):
+    u = a['url']; name = u.rsplit('/', 1)[1]; w = min(a.get('w', 4000) - 1, 4224)
+    base = u.replace('/wikipedia/commons/', '/wikipedia/commons/thumb/')
+    return f"{base}/{w}px-{name}" + ('.jpg' if name.lower().endswith(('.tif', '.tiff')) else '')
+rep = {}
+for k, a in A.items():
+    ext = '.pdf' if a['kind'] == 'pdf' else os.path.splitext(a['url'])[1].lower() or '.jpg'
+    raw = f'{C}/raw/{k}{ext}'
+    ok = get(a['url'], raw) or (a.get('alt') and get(a['alt'], raw)) or (a['kind'] == 'commons' and get(thumb_url(a), raw))
+    if a['kind'] == 'commons': time.sleep(4)
+    r = rep[k] = dict(ok=bool(ok))
+    if not ok: continue
+    try:
+        prepare(k, a, raw, r)
+    except Exception as e:
+        r['ok'] = False; r['error'] = repr(e)[:300]
     print(k, r, flush=True)
+
 if mode == 'review':
     json.dump(rep, open(f'{R}/report.json', 'w'), indent=1)
 json.dump(rep, open(f'{C}/work/report.json', 'w'), indent=1)

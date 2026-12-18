@@ -1,0 +1,48 @@
+"""Downloads every asset in assets.json into .cache/ (never committed).
+mode=review: also writes review/ (Commons thumbnails, PDF page previews + word boxes, report.json) to commit.
+mode=render: prepares full-size working files only."""
+import json, os, sys, subprocess, time, urllib.request, glob
+from PIL import Image
+Image.MAX_IMAGE_PIXELS = None
+HERE = os.path.dirname(os.path.abspath(__file__)); C = f'{HERE}/.cache'; R = f'{HERE}/review'
+mode = sys.argv[1] if len(sys.argv) > 1 else 'render'
+A = json.load(open(f'{HERE}/assets.json'))
+UA = {'User-Agent': 'RealStoriesDoc/1.0 (github.com/PpauG127/render-pau)'}
+os.makedirs(f'{C}/raw', exist_ok=True); os.makedirs(f'{C}/work', exist_ok=True)
+def get(url, out):
+    if os.path.exists(out) and os.path.getsize(out) > 1000: return True
+    for k in range(5):
+        try:
+            d = urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=90).read()
+            if len(d) < 1000: raise IOError('tiny')
+            open(out, 'wb').write(d); return True
+        except Exception as e:
+            print('retry', url, e, flush=True); time.sleep(5 * (k + 1))
+    return False
+rep = {}
+for k, a in A.items():
+    ext = '.pdf' if a['kind'] == 'pdf' else os.path.splitext(a['url'])[1].lower() or '.jpg'
+    raw = f'{C}/raw/{k}{ext}'
+    ok = get(a['url'], raw) or (a.get('alt') and get(a['alt'], raw))
+    r = rep[k] = dict(ok=bool(ok))
+    if not ok: continue
+    if a['kind'] in ('commons', 'case_img'):
+        im = Image.open(raw); im.load(); im = im.convert('RGB')
+        im.save(f'{C}/work/{k}.jpg', quality=95); r['size'] = im.size
+        if mode == 'review' and a['kind'] == 'commons':
+            os.makedirs(f'{R}/commons', exist_ok=True); t = im.copy(); t.thumbnail((960, 960)); t.save(f'{R}/commons/{k}.jpg', quality=80)
+    else:
+        d = f'{C}/work/{k}'; os.makedirs(d, exist_ok=True)
+        if not glob.glob(f'{d}/p-*.png'):
+            subprocess.run(['pdftoppm', '-r', '300', '-png', raw, f'{d}/p'], check=True)
+        pages = sorted(glob.glob(f'{d}/p-*.png')); r['pages'] = len(pages); r['page_px'] = Image.open(pages[0]).size
+        if mode == 'review':
+            os.makedirs(f'{R}/pdf', exist_ok=True)
+            for i, p in enumerate(pages, 1):
+                t = Image.open(p).convert('RGB'); t.thumbnail((1100, 1100)); t.save(f'{R}/pdf/{k}_p{i:02d}.jpg', quality=70)
+            subprocess.run(['pdftotext', '-bbox', raw, f'{R}/pdf/{k}_words.html'])
+            r['images'] = subprocess.run(['pdfimages', '-list', raw], capture_output=True, text=True).stdout[-3000:]
+    print(k, r, flush=True)
+if mode == 'review':
+    json.dump(rep, open(f'{R}/report.json', 'w'), indent=1)
+json.dump(rep, open(f'{C}/report.json', 'w'), indent=1)

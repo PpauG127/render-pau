@@ -1,0 +1,20 @@
+name: historias-review
+# Downloads the episode's sources and commits review previews (Commons thumbnails, PDF pages, word boxes).
+# Case handout photos are downloaded but never committed.
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ["historias/*/fetch.json"]
+permissions: {contents: write}
+jobs:
+  review:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq poppler-utils >/dev/null && pip install -q pillow
+      - run: python3 historias/ep01/fetch.py review
+      - name: commit review
+        run: |
+          git config user.name github-actions; git config user.email actions@github.com
+          git add historias/ep01/review && git commit -m "historias ep01: review previews" && git pull --rebase && git push || echo nothing

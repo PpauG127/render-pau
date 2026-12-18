@@ -1,0 +1,113 @@
+{
+ "I95_EXIT23": {
+  "ok": true,
+  "size": [
+   3264,
+   2448
+  ]
+ },
+ "I95_EXIT22": {
+  "ok": true,
+  "size": [
+   3264,
+   2448
+  ]
+ },
+ "I95_4K": {
+  "ok": true,
+  "size": [
+   5184,
+   2916
+  ]
+ },
+ "I95_LINDEN": {
+  "ok": true,
+  "size": [
+   5712,
+   4284
+  ]
+ },
+ "I95_SOUTH": {
+  "ok": true,
+  "size": [
+   4032,
+   3024
+  ]
+ },
+ "SUGARHOUSE": {
+  "ok": true,
+  "size": [
+   3264,
+   2448
+  ]
+ },
+ "GIRARD": {
+  "ok": false
+ },
+ "COURT_BURL": {
+  "ok": false
+ },
+ "CITGO": {
+  "ok": false
+ },
+ "LV": {
+  "ok": false
+ },
+ "GMA": {
+  "ok": false
+ },
+ "FLORENCE": {
+  "ok": false
+ },
+ "BORDENTOWN": {
+  "ok": false
+ },
+ "FCI": {
+  "ok": true,
+  "size": [
+   960,
+   475
+  ]
+ },
+ "FED_PDF": {
+  "ok": true,
+  "pages": 18,
+  "page_px": [
+   2535,
+   3342
+  ],
+  "images": "page   num  type   width height color comp bpc  enc interp  object ID x-ppi y-ppi size ratio\n--------------------------------------------------------------------------------------------\n   1     0 image    1690  2228  rgb     3   8  jpx    no       179  0   200   200  110K 1.0%\n   2     1 image    3382  4454  gray    1   1  jbig2  no         5  0   400   400 27.4K 1.5%\n   3     2 image    3380  4446  gray    1   1  jbig2  no         9  0   399   399 5274B 0.3%\n   4     3 image    3380  4436  gray    1   1  jbig2  no        13  0   400   400 18.0K 1.0%\n   5     4 image    3380  4430  gray    1   1  jbig2  no        17  0   399   399 10.0K 0.5%\n   6     5 image    3380  4420  gray    1   1  jbig2  no        21  0   399   399 12.2K 0.7%\n   7     6 image    3386  4428  gray    1   1  jbig2  no        25  0   400   400 13.0K 0.7%\n   8     7 image    3384  4424  gray    1   1  jbig2  no        29  0   400   400 11.4K 0.6%\n   9     8 image    3386  4428  gray    1   1  jbig2  no        33  0   400   400 13.1K 0.7%\n  10     9 image    3384  4432  gray    1   1  jbig2  no        37  0   400   400 9934B 0.5%\n  11    10 image    3380  4422  gray    1   1  jbig2  no        41  0   400   400 11.3K 0.6%\n  12    11 image    3378  4426  gray    1   1  jbig2  no        45  0   400   400 11.6K 0.6%\n  13    12 image    3378  4424  gray    1   1  jbig2  no        49  0   400   400 11.4K 0.6%\n  14    13 image    3376  4422  gray    1   1  jbig2  no        53  0   400   400 11.9K 0.7%\n  15    14 image    3380  4426  gray    1   1  jbig2  no        57  0   400   400 10.3K 0.6%\n  16    15 image    3378  4418  gray    1   1  jbig2  no        61  0   400   400 10.8K 0.6%\n  17    16 image    3386  4430  gray    1   1  jbig2  no        65  0   400   400 10.8K 0.6%\n  18    17 image    3384  4420  gray    1   1  jbig2  no        69  0   400   400 9573B 0.5%\n"
+ },
+ "PC_PDF": {
+  "ok": true,
+  "pages": 10,
+  "page_px": [
+   2550,
+   3300
+  ],
+  "images": "page   num  type   width height color comp bpc  enc interp  object ID x-ppi y-ppi size ratio\n--------------------------------------------------------------------------------------------\n"
+ },
+ "BCPO_PR": {
+  "ok": true,
+  "pages": 3,
+  "page_px": [
+   2550,
+   3300
+  ],
+  "images": "page   num  type   width height color comp bpc  enc interp  object ID x-ppi y-ppi size ratio\n--------------------------------------------------------------------------------------------\n   1     0 image     275   275  rgb     3   8  jpeg   yes        5  0   199   199 19.5K 8.8%\n   1     1 image     248   301  rgb     3   8  jpeg   yes        7  0   200   200 18.9K 8.6%\n"
+ },
+ "MUGS": {
+  "ok": true,
+  "size": [
+   1200,
+   675
+  ]
+ },
+ "BCPO_TL": {
+  "ok": true,
+  "size": [
+   1300,
+   750
+  ]
+ }
+}

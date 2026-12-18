@@ -1,1 +1,5 @@
 .cache/
+out/
+build/
+__pycache__/
+list.txt

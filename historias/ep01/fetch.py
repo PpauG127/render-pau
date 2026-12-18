@@ -11,19 +11,20 @@ UA = {'User-Agent': 'RealStoriesDoc/1.0 (github.com/PpauG127/render-pau)'}
 os.makedirs(f'{C}/raw', exist_ok=True); os.makedirs(f'{C}/work', exist_ok=True)
 def get(url, out):
     if os.path.exists(out) and os.path.getsize(out) > 1000: return True
-    for k in range(5):
+    for k in range(7):
         try:
             d = urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=90).read()
             if len(d) < 1000: raise IOError('tiny')
             open(out, 'wb').write(d); return True
         except Exception as e:
-            print('retry', url, e, flush=True); time.sleep(5 * (k + 1))
+            print('retry', url, e, flush=True); time.sleep((40 if '429' in str(e) else 5) * (k + 1))
     return False
 rep = {}
 for k, a in A.items():
     ext = '.pdf' if a['kind'] == 'pdf' else os.path.splitext(a['url'])[1].lower() or '.jpg'
     raw = f'{C}/raw/{k}{ext}'
     ok = get(a['url'], raw) or (a.get('alt') and get(a['alt'], raw))
+    if a['kind'] == 'commons': time.sleep(4)
     r = rep[k] = dict(ok=bool(ok))
     if not ok: continue
     if a['kind'] in ('commons', 'case_img'):
@@ -34,7 +35,7 @@ for k, a in A.items():
     else:
         d = f'{C}/work/{k}'; os.makedirs(d, exist_ok=True)
         if not glob.glob(f'{d}/p-*.png'):
-            subprocess.run(['pdftoppm', '-r', '300', '-png', raw, f'{d}/p'], check=True)
+            subprocess.run(['pdftoppm', '-r', '400' if mode == 'render' else '150', '-png', raw, f'{d}/p'], check=True)
         pages = sorted(glob.glob(f'{d}/p-*.png')); r['pages'] = len(pages); r['page_px'] = Image.open(pages[0]).size
         if mode == 'review':
             os.makedirs(f'{R}/pdf', exist_ok=True)
@@ -46,3 +47,6 @@ for k, a in A.items():
 if mode == 'review':
     json.dump(rep, open(f'{R}/report.json', 'w'), indent=1)
 json.dump(rep, open(f'{C}/report.json', 'w'), indent=1)
+missing = [k for k, r in rep.items() if not r['ok']]
+print('MISSING', missing)
+if mode == 'render' and missing: sys.exit(1)

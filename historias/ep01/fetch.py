@@ -11,13 +11,13 @@ UA = {'User-Agent': 'RealStoriesDoc/1.0 (github.com/PpauG127/render-pau)'}
 os.makedirs(f'{C}/raw', exist_ok=True); os.makedirs(f'{C}/work', exist_ok=True)
 def get(url, out):
     if os.path.exists(out) and os.path.getsize(out) > 1000: return True
-    for k in range(7):
+    for k in range(4):
         try:
             d = urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=90).read()
             if len(d) < 1000: raise IOError('tiny')
             open(out, 'wb').write(d); return True
         except Exception as e:
-            print('retry', url, e, flush=True); time.sleep((40 if '429' in str(e) else 5) * (k + 1))
+            print('retry', url, e, flush=True); time.sleep((20 if '429' in str(e) else 5) * (k + 1))
     return False
 rep = {}
 for k, a in A.items():
@@ -46,7 +46,8 @@ for k, a in A.items():
     print(k, r, flush=True)
 if mode == 'review':
     json.dump(rep, open(f'{R}/report.json', 'w'), indent=1)
-json.dump(rep, open(f'{C}/report.json', 'w'), indent=1)
+json.dump(rep, open(f'{C}/work/report.json', 'w'), indent=1)
 missing = [k for k, r in rep.items() if not r['ok']]
 print('MISSING', missing)
-if mode == 'render' and missing: sys.exit(1)
+# filings and handouts are required; a missing Commons/Unsplash photo falls back to a credited Philadelphia photo
+if mode == 'render' and any(A[k]['kind'] in ('pdf', 'case_img') for k in missing): sys.exit(1)

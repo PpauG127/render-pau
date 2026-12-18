@@ -534,6 +534,15 @@ for s_ in S:
             if vo: s_['vo'] = vo
             if vis: s_['v'] = vis
             s_['_real'] = True
+# photos that could not be downloaded this run fall back to credited Philadelphia photos
+import os as _os, json as _json
+_rp = _os.path.join(_os.path.dirname(__file__), '.cache', 'work', 'report.json')
+_ok = _json.load(open(_rp)) if _os.path.exists(_rp) else {}
+_FB = ["phl_skyline_flag", "phl_skyline_traffic", "phl_night_dm", "phl_cars_kk"]
+for n_, s_ in enumerate(S):
+    v = s_['v']
+    if v['t'] == 'photo' and v['img'] in _ok and not _ok[v['img']]['ok']:
+        fb = _FB[n_ % len(_FB)]; s_['v'] = CP(fb, "Philadelphia", C(fb), .5, .5, v['mv'], v.get('over'), v.get('sub'))
 # remaining generic photos fall back to Philadelphia photos (all real places)
 for s_ in S:
     v = s_['v']

@@ -17,6 +17,8 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: sudo apt-get update -qq && sudo apt-get install -y -qq poppler-utils >/dev/null && pip install -q $PIP
+      - uses: actions/cache@v4
+        with: {path: historias/ep01/.cache/raw, key: "ep01-raw-${{ github.run_id }}", restore-keys: ep01-raw-}
       - run: python3 fetch.py render
       - run: python3 build.py
       - id: p

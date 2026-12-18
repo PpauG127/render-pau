@@ -1,0 +1,153 @@
+{
+ "I95_EXIT23": {
+  "ok": true,
+  "size": [
+   3264,
+   2448
+  ]
+ },
+ "I95_EXIT22": {
+  "ok": true,
+  "size": [
+   3264,
+   2448
+  ]
+ },
+ "I95_4K": {
+  "ok": true,
+  "size": [
+   5184,
+   2916
+  ]
+ },
+ "I95_LINDEN": {
+  "ok": true,
+  "size": [
+   5712,
+   4284
+  ]
+ },
+ "I95_SOUTH": {
+  "ok": true,
+  "size": [
+   4032,
+   3024
+  ]
+ },
+ "SUGARHOUSE": {
+  "ok": true,
+  "size": [
+   3264,
+   2448
+  ]
+ },
+ "GIRARD": {
+  "ok": true,
+  "size": [
+   5184,
+   3456
+  ]
+ },
+ "COURT_BURL": {
+  "ok": false
+ },
+ "CITGO": {
+  "ok": false
+ },
+ "LV": {
+  "ok": true,
+  "size": [
+   5840,
+   3883
+  ]
+ },
+ "GMA": {
+  "ok": false
+ },
+ "FLORENCE": {
+  "ok": false
+ },
+ "BORDENTOWN": {
+  "ok": true,
+  "size": [
+   3256,
+   2385
+  ]
+ },
+ "FCI": {
+  "ok": false
+ },
+ "FED_PDF": {
+  "ok": true,
+  "pages": 18,
+  "page_px": [
+   3380,
+   4456
+  ]
+ },
+ "PC_PDF": {
+  "ok": true,
+  "pages": 10,
+  "page_px": [
+   3400,
+   4400
+  ]
+ },
+ "BCPO_PR": {
+  "ok": true,
+  "pages": 3,
+  "page_px": [
+   3400,
+   4400
+  ]
+ },
+ "MUGS": {
+  "ok": true,
+  "size": [
+   1200,
+   675
+  ]
+ },
+ "BCPO_TL": {
+  "ok": true,
+  "size": [
+   1300,
+   750
+  ]
+ },
+ "phl_cars_kk": {
+  "ok": true,
+  "size": [
+   6000,
+   4000
+  ]
+ },
+ "phl_cityhall_night": {
+  "ok": true,
+  "size": [
+   6000,
+   4000
+  ]
+ },
+ "phl_skyline_flag": {
+  "ok": true,
+  "size": [
+   5000,
+   3661
+  ]
+ },
+ "phl_night_dm": {
+  "ok": true,
+  "size": [
+   4263,
+   6394
+  ]
+ },
+ "phl_skyline_traffic": {
+  "ok": true,
+  "size": [
+   5953,
+   3969
+  ]
+ }
+}

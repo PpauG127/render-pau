@@ -1,0 +1,91 @@
+"""Downloads every asset in assets.json into .cache/ (never committed).
+mode=review: also writes review/ (Commons thumbnails, PDF page previews + word boxes, report.json) to commit.
+mode=render: prepares full-size working files only."""
+import json, os, sys, subprocess, time, urllib.request, glob
+from PIL import Image
+Image.MAX_IMAGE_PIXELS = None
+HERE = os.path.abspath(os.environ.get('EPDIR', '.')); C = f'{HERE}/.cache'; R = f'{HERE}/review'
+mode = sys.argv[1] if len(sys.argv) > 1 else 'render'
+A = json.load(open(f'{HERE}/assets.json'))
+UA = {'User-Agent': 'RealStoriesDoc/1.0 (github.com/PpauG127/render-pau)'}
+os.makedirs(f'{C}/raw', exist_ok=True); os.makedirs(f'{C}/work', exist_ok=True)
+def get(url, out):
+    if os.path.exists(out) and os.path.getsize(out) > 1000: return True
+    for k in range(4 if 'wikimedia' in url else 2):
+        try:
+            d = urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=90).read()
+            if len(d) < 1000: raise IOError('tiny')
+            open(out, 'wb').write(d); return True
+        except Exception as e:
+            print('retry', url, e, flush=True); time.sleep((20 if '429' in str(e) else 5) * (k + 1))
+    return False
+
+def prepare(k, a, raw, r):
+    if a['kind'] in ('commons', 'case_img', 'unsplash'):
+        im = Image.open(raw); im.load()
+        if im.mode in ('I;16', 'I;16B', 'I'): im = im.point(lambda x: x * (1 / 256)).convert('L')
+        im = im.convert('RGB')
+        im.save(f'{C}/work/{k}.jpg', quality=95); r['size'] = im.size
+        if mode == 'review' and a['kind'] == 'commons':
+            os.makedirs(f'{R}/commons', exist_ok=True); t = im.copy(); t.thumbnail((960, 960)); t.save(f'{R}/commons/{k}.jpg', quality=80)
+    else:
+        d = f'{C}/work/{k}'; os.makedirs(d, exist_ok=True)
+        if not glob.glob(f'{d}/p-*.png'):
+            subprocess.run(['pdftoppm', '-r', '400' if mode == 'render' else '150', '-png', raw, f'{d}/p'], check=True)
+        pages = sorted(glob.glob(f'{d}/p-*.png')); r['pages'] = len(pages); r['page_px'] = Image.open(pages[0]).size
+        if mode == 'review':
+            os.makedirs(f'{R}/pdf', exist_ok=True)
+            for i, p in enumerate(pages, 1):
+                t = Image.open(p).convert('RGB'); t.thumbnail((1100, 1100)); t.save(f'{R}/pdf/{k}_p{i:02d}.jpg', quality=70)
+            subprocess.run(['pdftotext', '-bbox', raw, f'{R}/pdf/{k}_words.html'])
+
+def thumb_url(a):
+    u = a['url']; name = u.rsplit('/', 1)[1]; w = min(a.get('w', 4000) - 1, 4224)
+    base = u.replace('/wikipedia/commons/', '/wikipedia/commons/thumb/')
+    return f"{base}/{w}px-{name}" + ('.jpg' if name.lower().endswith(('.tif', '.tiff')) else '')
+import re as _re, html as _html
+def og_image(page_url, raw):
+    try:
+        h = urllib.request.urlopen(urllib.request.Request(page_url, headers={**UA, 'User-Agent': 'Mozilla/5.0 (compatible; RealStoriesDoc/1.0)'}), timeout=60).read().decode('utf-8', 'ignore')
+    except Exception as e:
+        print('og fail', page_url, e); return False, {}
+    meta = {}
+    for prop in ('og:image', 'twitter:image', 'og:title', 'og:site_name', 'og:image:alt'):
+        m = _re.search(r'<meta[^>]+(?:property|name)=["\']' + _re.escape(prop) + r'["\'][^>]*content=["\']([^"\']+)', h) or \
+            _re.search(r'<meta[^>]+content=["\']([^"\']+)["\'][^>]*(?:property|name)=["\']' + _re.escape(prop) + r'["\']', h)
+        if m: meta[prop] = _html.unescape(m.group(1))
+    img = meta.get('og:image') or meta.get('twitter:image')
+    if not img: return False, meta
+    if img.startswith('//'): img = 'https:' + img
+    return get(img, raw), meta
+rep = {}
+for k, a in A.items():
+    ext = '.pdf' if a['kind'] == 'pdf' else ('.tif' if a.get('url', '').lower().endswith(('.tif', '.tiff')) else '.jpg')
+    raw = f'{C}/raw/{k}{ext}'
+    if a['kind'] == 'og':
+        ok, meta = og_image(a['page'], raw); rep[k] = dict(ok=bool(ok), meta=meta)
+        a = dict(a, kind='case_img')
+        if ok:
+            try: prepare(k, a, raw, rep[k])
+            except Exception as e: rep[k]['ok'] = False; rep[k]['error'] = repr(e)[:200]
+        print(k, rep[k], flush=True); continue
+    ok = get(a['url'], raw) or (a.get('alt') and get(a['alt'], raw)) or (a['kind'] == 'commons' and get(thumb_url(a), raw))
+    for u in a.get('alt_urls', []):
+        if ok: break
+        ok = get(u, raw)
+    if a['kind'] == 'commons': time.sleep(4)
+    r = rep[k] = dict(ok=bool(ok))
+    if not ok: continue
+    try:
+        prepare(k, a, raw, r)
+    except Exception as e:
+        r['ok'] = False; r['error'] = repr(e)[:300]
+    print(k, r, flush=True)
+
+if mode == 'review':
+    json.dump(rep, open(f'{R}/report.json', 'w'), indent=1)
+json.dump(rep, open(f'{C}/work/report.json', 'w'), indent=1)
+missing = [k for k, r in rep.items() if not r['ok']]
+print('MISSING', missing)
+# filings and handouts are required; a missing Commons/Unsplash photo falls back to a credited Philadelphia photo
+if mode == 'render' and any(A[k]['kind'] in ('pdf', 'case_img') for k in missing): sys.exit(1)

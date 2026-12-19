@@ -1,0 +1,360 @@
+{
+ "FY_NPR_SENT": {
+  "kind": "og",
+  "page": "https://www.npr.org/2018/10/11/656480640/fyre-festival-co-founder-billy-mcfarland-sentenced-in-manhattan",
+  "caption": "",
+  "date": "",
+  "credit": "Press photo via NPR (not cleared)"
+ },
+ "FY_KOMO": {
+  "kind": "og",
+  "page": "https://komonews.com/news/entertainment/promoter-of-failed-fyre-festival-gets-6-years-in-prison",
+  "caption": "",
+  "date": "",
+  "credit": "Press photo via KOMO / AP (not cleared)"
+ },
+ "FY_KUTV_G": {
+  "kind": "og",
+  "page": "https://kutv.com/news/entertainment/gallery/promoter-of-failed-fyre-festival-gets-6-years-in-prison?photo=1",
+  "caption": "",
+  "date": "",
+  "credit": "Press photo via KUTV / AP (not cleared)"
+ },
+ "FY_WEAR": {
+  "kind": "og",
+  "page": "https://weartv.com/news/entertainment/promoter-of-failed-fyre-festival-gets-6-years-in-prison",
+  "caption": "",
+  "date": "",
+  "credit": "Press photo via WEAR / AP (not cleared)"
+ },
+ "FY_ST": {
+  "kind": "og",
+  "page": "https://chicago.suntimes.com/2017/5/1/18333399/fyre-fest-fiasco-bahamas-party-lives-dies-on-social-media",
+  "caption": "",
+  "date": "",
+  "credit": "Press photo via Chicago Sun-Times / AP (not cleared)"
+ },
+ "FY_CBC1": {
+  "kind": "og",
+  "page": "https://www.cbc.ca/news/entertainment/fyre-festival-refunds-1.4092137",
+  "caption": "",
+  "date": "",
+  "credit": "Press photo via CBC (not cleared)"
+ },
+ "FY_FOX": {
+  "kind": "og",
+  "page": "https://www.foxnews.com/entertainment/fyre-fest-fiasco-bahamas-party-lives-dies-on-social-media",
+  "caption": "",
+  "date": "",
+  "credit": "Press photo via Fox News / AP (not cleared)"
+ },
+ "FY_CBSPHL": {
+  "kind": "og",
+  "page": "https://www.cbsnews.com/philadelphia/news/fyre-festival-when-a-12000-luxury-festival-in-paradise-turns-into-chaos/",
+  "caption": "",
+  "date": "",
+  "credit": "Press photo via CBS News (not cleared)"
+ },
+ "FY_JAK": {
+  "kind": "og",
+  "page": "https://www.thejakartapost.com/life/2017/04/30/fyre-fest-fiasco-bahamas-party-lives-dies-on-social-media-.html",
+  "caption": "",
+  "date": "",
+  "credit": "Press photo via The Jakarta Post / AP (not cleared)"
+ },
+ "FY_N24": {
+  "kind": "og",
+  "page": "https://www.news24.com/channel/frye-music-festival-falls-apart-and-leaves-hundreds-displaced-20170429",
+  "caption": "",
+  "date": "",
+  "credit": "Press photo via News24 (not cleared)"
+ },
+ "FY_CBSMIA": {
+  "kind": "og",
+  "page": "https://www.cbsnews.com/miami/news/fyre-fest-in-bahamas-fizzles-concert-goers-stranded",
+  "caption": "",
+  "date": "",
+  "credit": "Press photo via CBS Miami (not cleared)"
+ },
+ "FY_FADER": {
+  "kind": "og",
+  "page": "https://www.thefader.com/2017/04/28/fyre-festival-bahamas-cancelled-report",
+  "caption": "",
+  "date": "",
+  "credit": "Press photo via The FADER (not cleared)"
+ },
+ "FY_R29": {
+  "kind": "og",
+  "page": "https://www.refinery29.com/2017/04/152225/fyre-festival-chaos-bella-hadid",
+  "caption": "",
+  "date": "",
+  "credit": "Press photo via Refinery29 (not cleared)"
+ },
+ "FY_RS1": {
+  "kind": "og",
+  "page": "https://www.rollingstone.com/music/music-news/ja-rules-luxury-fyre-festival-canceled-after-disastrous-start-193677/",
+  "caption": "",
+  "date": "",
+  "credit": "Press photo via Rolling Stone (not cleared)"
+ },
+ "FY_POLL": {
+  "kind": "og",
+  "page": "https://news.pollstar.com/2017/04/30/fyre-fest-bahamas-party-lives-dies-on-social-media/",
+  "caption": "",
+  "date": "",
+  "credit": "Press photo via Pollstar / AP (not cleared)"
+ },
+ "FY_SPIN": {
+  "kind": "og",
+  "page": "https://spinmagazine.com/2017/05/fyre-festival-disaster-timeline/",
+  "caption": "",
+  "date": "",
+  "credit": "Press photo via SPIN (not cleared)"
+ },
+ "FY_CBSSF": {
+  "kind": "og",
+  "page": "https://www.cbsnews.com/sanfrancisco/news/fyre-festival-canceled-after-chaotic-false-start",
+  "caption": "",
+  "date": "",
+  "credit": "Press photo via CBS News (not cleared)"
+ },
+ "FY_ROLLE_CBS": {
+  "kind": "og",
+  "page": "https://www.cbsnews.com/news/fyre-festival-bahamian-restaurant-owners-gofundme-campaign-recoups-more-than-100000-from-scam",
+  "caption": "",
+  "date": "",
+  "credit": "Press photo via CBS News (not cleared)"
+ },
+ "FY_ROLLE_CBC": {
+  "kind": "og",
+  "page": "https://www.cbc.ca/1.4989760",
+  "caption": "",
+  "date": "",
+  "credit": "Press photo via CBC (not cleared)"
+ },
+ "FY_ROLLE_CBC2": {
+  "kind": "og",
+  "page": "https://www.cbc.ca/news/1.4985887",
+  "caption": "",
+  "date": "",
+  "credit": "Press photo via CBC (not cleared)"
+ },
+ "FY_ROLLE_RS": {
+  "kind": "og",
+  "page": "https://www.rollingstone.com/movies/movie-news/fyre-fest-documentary-cook-fundraising-goal-782116/",
+  "caption": "",
+  "date": "",
+  "credit": "Press photo via Rolling Stone (not cleared)"
+ },
+ "FY_ROLLE_ABC": {
+  "kind": "og",
+  "page": "https://abcnews.go.com/culture/story/fyre-festival-fallout-bahamas-restaurant-owner-receives-60544435",
+  "caption": "",
+  "date": "",
+  "credit": "Press photo via ABC News (not cleared)"
+ },
+ "FY_ROLLE_MC": {
+  "kind": "og",
+  "page": "https://www.marieclaire.com/celebrity/a25948664/fyre-festival-maryann-rolle",
+  "caption": "",
+  "date": "",
+  "credit": "Press photo via Marie Claire (not cleared)"
+ },
+ "FY_ROLLE_GN": {
+  "kind": "og",
+  "page": "https://globalnews.ca/news/4883632/fyre-fest-maryann-rolle-gofundme/",
+  "caption": "",
+  "date": "",
+  "credit": "Press photo via Global News (not cleared)"
+ },
+ "FY_ROLLE_WRAL": {
+  "kind": "og",
+  "page": "https://www.wral.com/fyre-festival-s-organizers-didn-t-pay-a-restaurant-owner-so-gofundme-donors-stepped-in/18141446/",
+  "caption": "",
+  "date": "",
+  "credit": "Press photo via WRAL / NYT (not cleared)"
+ },
+ "FY_ROLLE_SBS": {
+  "kind": "og",
+  "page": "https://www.sbs.com.au/voices/article/the-one-good-story-to-come-out-of-the-fyre-festival-mess/t308r151d",
+  "caption": "",
+  "date": "",
+  "credit": "Press photo via SBS (not cleared)"
+ },
+ "FY_EBAY_TC": {
+  "kind": "og",
+  "page": "https://techcrunch.com/2025/07/15/the-rights-to-fyre-festival-sold-on-ebay-for-245k",
+  "caption": "",
+  "date": "",
+  "credit": "Press photo via TechCrunch / Getty (not cleared)"
+ },
+ "FY_EBAY_NBC": {
+  "kind": "og",
+  "page": "https://www.nbcnews.com/pop-culture/pop-culture-news/fyre-festival-sells-troubled-brand-245k-ebay-rcna218931",
+  "caption": "",
+  "date": "",
+  "credit": "Press photo via NBC News (not cleared)"
+ },
+ "FY_EBAY_FORT": {
+  "kind": "og",
+  "page": "https://fortune.com/2025/07/16/fyre-festival-sells-on-ebay-for-245k-ticket-package-legal-bill/",
+  "caption": "",
+  "date": "",
+  "credit": "Press photo via Fortune (not cleared)"
+ },
+ "FY_EBAY_RS": {
+  "kind": "og",
+  "page": "https://www.rollingstone.com/music/music-news/billy-mcfarland-sells-fyre-festival-ebay-1235386123/",
+  "caption": "",
+  "date": "",
+  "credit": "Press photo via Rolling Stone (not cleared)"
+ },
+ "FY_EBAY_ENT": {
+  "kind": "og",
+  "page": "https://www.entrepreneur.com/business-news/fyre-festival-ip-assets-sell-on-ebay-for-250k-so-low/494662",
+  "caption": "",
+  "date": "",
+  "credit": "Press photo via Entrepreneur (not cleared)"
+ },
+ "FY_EBAY_EN": {
+  "kind": "og",
+  "page": "https://www.euronews.com/2025/07/16/convicted-fraudster-billy-mcfarland-sells-infamous-fyre-festival-on-ebay-for-less-than-250",
+  "caption": "",
+  "date": "",
+  "credit": "Press photo via Euronews (not cleared)"
+ },
+ "FY_NBCNY": {
+  "kind": "og",
+  "page": "https://www.nbcnewyork.com/entertainment/entertainment-news/fyre-festival-sells-brand-ebay/6336576/",
+  "caption": "",
+  "date": "",
+  "credit": "Press photo via NBC New York (not cleared)"
+ },
+ "FY_YAHOO_SENT": {
+  "kind": "og",
+  "page": "https://news.yahoo.com/fyre-festival-organiser-jailed-six-132321479.html",
+  "caption": "",
+  "date": "",
+  "credit": "Press photo via Yahoo / AFP (not cleared)"
+ },
+ "C_JARULE_WS": {
+  "kind": "commons",
+  "title": "File:Web Summit 2016 - MusicNotes - Nov 10 - Day 3 DSC0839 (30810709661).jpg",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/e/ef/Web_Summit_2016_-_MusicNotes_-_Nov_10_-_Day_3_DSC0839_%2830810709661%29.jpg",
+  "w": 6016,
+  "h": 4016,
+  "license": "CC BY 2.0",
+  "author": "Web Summit",
+  "date": "2016-11-10",
+  "page": "https://commons.wikimedia.org/wiki/Web_Summit_2016_-_MusicNotes_-_Nov_10_-_Day_3_DSC0839_%2830810709661%29.jpg",
+  "caption": "Ja Rule, Web Summit, November 2016"
+ },
+ "C_JARULE_16": {
+  "kind": "commons",
+  "title": "File:Ja Rule in 2016.jpg",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/d/d8/Ja_Rule_in_2016.jpg",
+  "w": 1939,
+  "h": 2253,
+  "license": "CC BY 2.0",
+  "author": "WebSummit",
+  "date": "2016-11-10",
+  "page": "https://commons.wikimedia.org/wiki/Ja_Rule_in_2016.jpg",
+  "caption": "Ja Rule in 2016"
+ },
+ "C_JARULE_FH": {
+  "kind": "commons",
+  "title": "File:Ja Rule Fort Hood.JPEG",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/a/a3/Ja_Rule_Fort_Hood.JPEG",
+  "w": 3003,
+  "h": 2002,
+  "license": "Public domain",
+  "author": "John Byerly, CIV",
+  "date": "2005-05-13",
+  "page": "https://commons.wikimedia.org/wiki/Ja_Rule_Fort_Hood.JPEG",
+  "caption": "Ja Rule at Fort Hood"
+ },
+ "C_FYRE_PLANE": {
+  "kind": "commons",
+  "title": "File:N458UW - Swift Air - Boeing 737-400 - Fyre Festival.jpg",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/2/23/N458UW_-_Swift_Air_-_Boeing_737-400_-_Fyre_Festival.jpg",
+  "w": 3000,
+  "h": 2000,
+  "license": "CC BY-SA 2.0",
+  "author": "John Klos",
+  "date": "2017-04-28",
+  "page": "https://commons.wikimedia.org/wiki/N458UW_-_Swift_Air_-_Boeing_737-400_-_Fyre_Festival.jpg",
+  "caption": "Swift Air Boeing 737 in Fyre Festival livery"
+ },
+ "C_NORMANS": {
+  "kind": "commons",
+  "title": "File:Norman\u2019s Cay Airport (53353656219).jpg",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/9/9f/Norman%E2%80%99s_Cay_Airport_%2853353656219%29.jpg",
+  "w": 4032,
+  "h": 3024,
+  "license": "CC BY 2.0",
+  "author": "Craig Talbert",
+  "date": "2023-11-21",
+  "page": "https://commons.wikimedia.org/wiki/Norman%E2%80%99s_Cay_Airport_%2853353656219%29.jpg",
+  "caption": "Norman's Cay airstrip, Exumas"
+ },
+ "C_MOYNIHAN": {
+  "kind": "commons",
+  "title": "File:Daniel Patrick Moynihan U.S. Courthouse, Manhattan, New York (7237347688).jpg",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/8/83/Daniel_Patrick_Moynihan_U.S._Courthouse%2C_Manhattan%2C_New_York_%287237347688%29.jpg",
+  "w": 4000,
+  "h": 3000,
+  "license": "CC BY-SA 2.0",
+  "author": "Ken Lund from Reno, Nevada, USA",
+  "date": "2012-05-17",
+  "page": "https://commons.wikimedia.org/wiki/Daniel_Patrick_Moynihan_U.S._Courthouse%2C_Manhattan%2C_New_York_%287237347688%29.jpg",
+  "caption": "Moynihan U.S. Courthouse, Manhattan"
+ },
+ "C_CIVIC": {
+  "kind": "commons",
+  "title": "File:Civic Center, Manhattan from One World Observatory.JPG",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/b/b8/Civic_Center%2C_Manhattan_from_One_World_Observatory.JPG",
+  "w": 6000,
+  "h": 4000,
+  "license": "CC BY-SA 4.0",
+  "author": "MusikAnimal",
+  "date": "2015-06-19",
+  "page": "https://commons.wikimedia.org/wiki/Civic_Center%2C_Manhattan_from_One_World_Observatory.JPG",
+  "caption": "Civic Center, Manhattan"
+ },
+ "C_PLAYA_F": {
+  "kind": "commons",
+  "title": "File:Playa del Carmen ferry (41787428800).jpg",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/d/d1/Playa_del_Carmen_ferry_%2841787428800%29.jpg",
+  "w": 6240,
+  "h": 4160,
+  "license": "CC BY 2.0",
+  "author": "dronepicr",
+  "date": "2018-04-01",
+  "page": "https://commons.wikimedia.org/wiki/Playa_del_Carmen_ferry_%2841787428800%29.jpg",
+  "caption": "Playa del Carmen, Mexico"
+ },
+ "C_PLAYA_A": {
+  "kind": "commons",
+  "title": "File:Morning Twilight - Playa del Carmen, Mexico - August 15, 2014 - panoramio.jpg",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/c/ce/Morning_Twilight_-_Playa_del_Carmen%2C_Mexico_-_August_15%2C_2014_-_panoramio.jpg",
+  "w": 5000,
+  "h": 3333,
+  "license": "CC BY 3.0",
+  "author": "Giorgio Galeotti",
+  "date": "Taken on\u00a01",
+  "page": "https://commons.wikimedia.org/wiki/Morning_Twilight_-_Playa_del_Carmen%2C_Mexico_-_August_15%2C_2014_-_panoramio.jpg",
+  "caption": "Playa del Carmen, Mexico"
+ },
+ "C_EMRAT": {
+  "kind": "commons",
+  "title": "File:20180220 Emily Bags at Bloomies at 900 North Michigan Avenue.jpg",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/2/29/20180220_Emily_Bags_at_Bloomies_at_900_North_Michigan_Avenue.jpg",
+  "w": 4032,
+  "h": 3024,
+  "license": "CC BY-SA 4.0",
+  "author": "TonyTheTiger",
+  "date": "2018-02-20",
+  "page": "https://commons.wikimedia.org/wiki/20180220_Emily_Bags_at_Bloomies_at_900_North_Michigan_Avenue.jpg",
+  "caption": "Emily Ratajkowski, February 2018"
+ }
+}

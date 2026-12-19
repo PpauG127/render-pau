@@ -1,0 +1,94 @@
+name: historias-ep
+# Any episode after EP01: push a change to historias/epNN/render.json (one episode per push).
+# Output: Actions artifact "epNN" (MP4 4K no-voice + SRT + tables + stems). Nothing is published.
+on:
+  push:
+    branches: [main]
+    paths: ["historias/ep0[2-9]/render.json", "historias/ep1[0-9]/render.json"]
+  workflow_dispatch:
+    inputs: {ep: {description: "episode folder, e.g. ep02", required: true}}
+permissions: {contents: write}
+concurrency: {group: "historias-ep-${{ github.sha }}", cancel-in-progress: false}
+env: {PIP: "opencv-python-headless cairocffi numpy pillow soundfile"}
+jobs:
+  assets:
+    runs-on: ubuntu-latest
+    outputs: {matrix: "${{ steps.p.outputs.matrix }}", ep: "${{ steps.ep.outputs.ep }}"}
+    steps:
+      - uses: actions/checkout@v4
+        with: {fetch-depth: 2}
+      - id: ep
+        run: |
+          EP="${{ github.event.inputs.ep }}"
+          [ -z "$EP" ] && EP=$(git diff --name-only HEAD~1 HEAD | grep -E '^historias/ep[0-9]+/render.json$' | grep -v ep01 | head -1 | cut -d/ -f2)
+          echo "ep=$EP" >> "$GITHUB_OUTPUT"; echo "EPISODE $EP"
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq poppler-utils >/dev/null && pip install -q $PIP
+      - uses: actions/cache/restore@v4
+        with: {path: "historias/${{ steps.ep.outputs.ep }}/.cache/raw", key: "${{ steps.ep.outputs.ep }}-raw-${{ github.run_id }}", restore-keys: "${{ steps.ep.outputs.ep }}-raw-"}
+      - name: fetch
+        env: {EPDIR: "historias/${{ steps.ep.outputs.ep }}"}
+        run: python3 historias/engine/fetch.py render 2>&1 | tee fetch_log.txt; exit ${PIPESTATUS[0]}
+      - uses: actions/cache/save@v4
+        if: always()
+        with: {path: "historias/${{ steps.ep.outputs.ep }}/.cache/raw", key: "${{ steps.ep.outputs.ep }}-raw-${{ github.run_id }}"}
+      - name: commit fetch log
+        if: always()
+        run: |
+          R=historias/${{ steps.ep.outputs.ep }}/report; mkdir -p $R && cp fetch_log.txt $R/ && cp historias/${{ steps.ep.outputs.ep }}/.cache/work/report.json $R/fetch_report.json 2>/dev/null || true
+          git config user.name github-actions; git config user.email actions@github.com
+          git add $R && git commit -m "historias ${{ steps.ep.outputs.ep }}: fetch log" && git pull --rebase && git push || echo nothing
+      - id: p
+        env: {EPDIR: "historias/${{ steps.ep.outputs.ep }}"}
+        run: python3 historias/engine/build.py && python3 historias/engine/plan.py 20 >> "$GITHUB_OUTPUT"
+      - uses: actions/upload-artifact@v4
+        with: {name: "${{ steps.ep.outputs.ep }}-assets", path: "historias/${{ steps.ep.outputs.ep }}/.cache/work", retention-days: 1, compression-level: 0}
+  render:
+    needs: assets
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    strategy: {fail-fast: false, max-parallel: 20, matrix: "${{ fromJson(needs.assets.outputs.matrix) }}"}
+    env: {EPDIR: "historias/${{ needs.assets.outputs.ep }}"}
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null && pip install -q $PIP && mkdir -p ~/.fonts && cp historias/engine/fonts/* ~/.fonts/ && fc-cache -f >/dev/null
+      - uses: actions/download-artifact@v4
+        with: {name: "${{ needs.assets.outputs.ep }}-assets", path: "historias/${{ needs.assets.outputs.ep }}/.cache/work"}
+      - run: python3 historias/engine/build.py
+      - name: Render scenes
+        run: |
+          S="${{ matrix.scenes }}"; A=""; B=""; n=0
+          for i in $S; do if [ $((n%2)) -eq 0 ]; then A="$A $i"; else B="$B $i"; fi; n=$((n+1)); done
+          python3 historias/engine/render.py $A & P1=$!; [ -n "$B" ] && python3 historias/engine/render.py $B & P2=$!; wait $P1; wait $P2
+          for i in $S; do test -s $EPDIR/out/scenes/$(printf %03d $i).mp4 || { echo "missing $i"; exit 1; }; done
+      - uses: actions/upload-artifact@v4
+        with: {name: "${{ needs.assets.outputs.ep }}-part-${{ matrix.part }}", path: "historias/${{ needs.assets.outputs.ep }}/out/scenes", retention-days: 1, compression-level: 0}
+  join:
+    needs: [assets, render]
+    runs-on: ubuntu-latest
+    env: {EPDIR: "historias/${{ needs.assets.outputs.ep }}", EP: "${{ needs.assets.outputs.ep }}"}
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null && pip install -q $PIP && mkdir -p ~/.fonts && cp historias/engine/fonts/* ~/.fonts/ && fc-cache -f >/dev/null
+      - uses: actions/download-artifact@v4
+        with: {pattern: "${{ needs.assets.outputs.ep }}-part-*", path: "historias/${{ needs.assets.outputs.ep }}/out/scenes", merge-multiple: true}
+      - uses: actions/download-artifact@v4
+        with: {name: "${{ needs.assets.outputs.ep }}-assets", path: "historias/${{ needs.assets.outputs.ep }}/.cache/work"}
+      - name: Audio, subtitles, thumbnails, join, verify
+        run: |
+          python3 historias/engine/build.py && python3 historias/engine/audio.py && python3 historias/engine/deliverables.py && python3 historias/engine/thumbs.py
+          cd $EPDIR
+          N=$(python3 -c "import json;print(len(json.load(open('build/scenes.json'))))")
+          : > list.txt; for i in $(seq 0 $((N-1))); do echo "file 'out/scenes/$(printf %03d $i).mp4'" >> list.txt; done
+          ffmpeg -y -loglevel error -f concat -safe 0 -i list.txt -c copy out/video.mp4
+          mkdir -p out/pkg
+          ffmpeg -y -loglevel error -i out/video.mp4 -i out/audio/mix_final.wav -map 0:v -map 1:a -c:v copy -aspect 16:9 -c:a aac -b:a 320k -ar 48000 -ac 2 -t 1500 -movflags +faststart out/pkg/${EP}_4K_novoice.mp4
+          ffmpeg -y -loglevel error -i out/pkg/${EP}_4K_novoice.mp4 -vf scale=1920:1080:flags=lanczos -c:v libx264 -preset veryfast -crf 23 -c:a copy -movflags +faststart out/pkg/${EP}_1080p_novoice.mp4
+          cp out/deliver/* out/pkg/ && cp build/scenes.json out/pkg/
+          mkdir -p report
+          { echo "built: $(date -u)"; ffprobe -v error -count_packets -show_entries stream=codec_name,width,height,r_frame_rate,nb_read_packets,sample_rate,channels:format=duration -of compact=p=0 out/pkg/${EP}_4K_novoice.mp4; ffmpeg -hide_banner -i out/pkg/${EP}_4K_novoice.mp4 -vn -af ebur128=peak=true -f null - 2>&1 | grep -E "^\s+(I|Peak):"; } | tee report/render_report.txt
+      - uses: actions/upload-artifact@v4
+        with: {name: "${{ needs.assets.outputs.ep }}", path: "historias/${{ needs.assets.outputs.ep }}/out/pkg", retention-days: 14, compression-level: 0}
+      - name: commit report
+        run: |
+          git config user.name github-actions; git config user.email actions@github.com
+          git add $EPDIR/report && git commit -m "historias $EP: render report" && git pull --rebase && git push || echo nothing

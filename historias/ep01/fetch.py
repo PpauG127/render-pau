@@ -11,7 +11,7 @@ UA = {'User-Agent': 'RealStoriesDoc/1.0 (github.com/PpauG127/render-pau)'}
 os.makedirs(f'{C}/raw', exist_ok=True); os.makedirs(f'{C}/work', exist_ok=True)
 def get(url, out):
     if os.path.exists(out) and os.path.getsize(out) > 1000: return True
-    for k in range(4):
+    for k in range(4 if 'wikimedia' in url else 2):
         try:
             d = urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=90).read()
             if len(d) < 1000: raise IOError('tiny')
@@ -45,9 +45,12 @@ def thumb_url(a):
     return f"{base}/{w}px-{name}" + ('.jpg' if name.lower().endswith(('.tif', '.tiff')) else '')
 rep = {}
 for k, a in A.items():
-    ext = '.pdf' if a['kind'] == 'pdf' else os.path.splitext(a['url'])[1].lower() or '.jpg'
+    ext = '.pdf' if a['kind'] == 'pdf' else ('.tif' if a['url'].lower().endswith(('.tif', '.tiff')) else '.jpg')
     raw = f'{C}/raw/{k}{ext}'
     ok = get(a['url'], raw) or (a.get('alt') and get(a['alt'], raw)) or (a['kind'] == 'commons' and get(thumb_url(a), raw))
+    for u in a.get('alt_urls', []):
+        if ok: break
+        ok = get(u, raw)
     if a['kind'] == 'commons': time.sleep(4)
     r = rep[k] = dict(ok=bool(ok))
     if not ok: continue

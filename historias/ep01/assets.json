@@ -223,5 +223,215 @@
   "author": "Mick Kirchman",
   "license": "Unsplash License",
   "page": "https://unsplash.com"
+ },
+ "GFM_PHOTO": {
+  "kind": "case_img",
+  "url": "https://d1fw4rghwibahr.cloudfront.net/wp-content/uploads/2017/11/homeless-man-.jpg",
+  "credit": "Campaign photo, McClure's GoFundMe page (taken by D'Amico)",
+  "caption": "Kate McClure and Johnny Bobbitt Jr. \u2014 the photo used on the fundraiser",
+  "date": "Nov 10, 2017",
+  "license": "Campaign photo \u2014 rights not cleared",
+  "commit_preview": false
+ },
+ "CITGO_POSE": {
+  "kind": "case_img",
+  "url": "https://www.inquirer.com/resizer/v2/L5ZEPNU3QFGPNK7L2FPO33JGDE.jpg?auth=b935027e3ec436731f98303811f4055be17847f7debc441b76bf2d6dabf0dab2",
+  "alt_urls": [
+   "https://www.inquirer.com/resizer/v2/L5ZEPNU3QFGPNK7L2FPO33JGDE.jpg?auth=b935027e3ec436731f98303811f4055be17847f7debc441b76bf2d6dabf0dab2&width=3840",
+   "https://www.inquirer.com/resizer/v2/L5ZEPNU3QFGPNK7L2FPO33JGDE.jpg?auth=b935027e3ec436731f98303811f4055be17847f7debc441b76bf2d6dabf0dab2&width=1920",
+   "https://www.inquirer.com/resizer/v2/L5ZEPNU3QFGPNK7L2FPO33JGDE.jpg?auth=b935027e3ec436731f98303811f4055be17847f7debc441b76bf2d6dabf0dab2&width=760&height=507&smart=true"
+  ],
+  "credit": "Elizabeth Robertson / The Philadelphia Inquirer",
+  "caption": "Bobbitt, McClure and D'Amico pose at a Citgo station",
+  "date": "Nov 17, 2017",
+  "license": "Press photo \u2014 rights not cleared",
+  "commit_preview": false
+ },
+ "CITGO_POSE2": {
+  "kind": "case_img",
+  "url": "https://www.inquirer.com/resizer/v2/44FKIH7LKFFPJFPVZSBCA6OI5I.jpg?auth=969be5d04ae6d2507831b0adde7df7c89da699022e4b37d9877a7ea2edefd851",
+  "alt_urls": [
+   "https://www.inquirer.com/resizer/v2/44FKIH7LKFFPJFPVZSBCA6OI5I.jpg?auth=969be5d04ae6d2507831b0adde7df7c89da699022e4b37d9877a7ea2edefd851&width=3840",
+   "https://www.inquirer.com/resizer/v2/44FKIH7LKFFPJFPVZSBCA6OI5I.jpg?auth=969be5d04ae6d2507831b0adde7df7c89da699022e4b37d9877a7ea2edefd851&width=1920",
+   "https://www.inquirer.com/resizer/v2/44FKIH7LKFFPJFPVZSBCA6OI5I.jpg?auth=969be5d04ae6d2507831b0adde7df7c89da699022e4b37d9877a7ea2edefd851&width=760&height=507&smart=true"
+  ],
+  "credit": "Elizabeth Robertson / The Philadelphia Inquirer",
+  "caption": "At the Citgo station",
+  "date": "Nov 17, 2017",
+  "license": "Press photo \u2014 rights not cleared",
+  "commit_preview": false
+ },
+ "TRIO_DEC5": {
+  "kind": "case_img",
+  "url": "https://www.inquirer.com/resizer/v2/UQ4FXXZLHVBGVJQ4LPVNDF7VJI.jpg?auth=2a6d4e8c68e011323839ab1b6db1431b0eb4dd04eb052810f9efc9e11c57244c",
+  "alt_urls": [
+   "https://www.inquirer.com/resizer/v2/UQ4FXXZLHVBGVJQ4LPVNDF7VJI.jpg?auth=2a6d4e8c68e011323839ab1b6db1431b0eb4dd04eb052810f9efc9e11c57244c&width=3840",
+   "https://www.inquirer.com/resizer/v2/UQ4FXXZLHVBGVJQ4LPVNDF7VJI.jpg?auth=2a6d4e8c68e011323839ab1b6db1431b0eb4dd04eb052810f9efc9e11c57244c&width=1920",
+   "https://www.inquirer.com/resizer/v2/UQ4FXXZLHVBGVJQ4LPVNDF7VJI.jpg?auth=2a6d4e8c68e011323839ab1b6db1431b0eb4dd04eb052810f9efc9e11c57244c&width=760&height=507&smart=true"
+  ],
+  "credit": "David Swanson / The Philadelphia Inquirer",
+  "caption": "Bobbitt, McClure and D'Amico",
+  "date": "Dec 5, 2017",
+  "license": "Press photo \u2014 rights not cleared",
+  "commit_preview": false
+ },
+ "JOHNNY_KATE": {
+  "kind": "case_img",
+  "url": "https://www.inquirer.com/resizer/v2/QNHP5JYI4JDKPLKTRTHXZXZ42I.jpg?auth=229c078aefab46b88fba6e4f400b76b978dcec8c0480458c9d920ea7ce751985",
+  "alt_urls": [
+   "https://www.inquirer.com/resizer/v2/QNHP5JYI4JDKPLKTRTHXZXZ42I.jpg?auth=229c078aefab46b88fba6e4f400b76b978dcec8c0480458c9d920ea7ce751985&width=3840",
+   "https://www.inquirer.com/resizer/v2/QNHP5JYI4JDKPLKTRTHXZXZ42I.jpg?auth=229c078aefab46b88fba6e4f400b76b978dcec8c0480458c9d920ea7ce751985&width=1920",
+   "https://www.inquirer.com/resizer/v2/QNHP5JYI4JDKPLKTRTHXZXZ42I.jpg?auth=229c078aefab46b88fba6e4f400b76b978dcec8c0480458c9d920ea7ce751985&width=760&height=507&smart=true"
+  ],
+  "credit": "David Swanson / The Philadelphia Inquirer",
+  "caption": "Johnny Bobbitt with Kate McClure",
+  "date": "Dec 2017",
+  "license": "Press photo \u2014 rights not cleared",
+  "commit_preview": false
+ },
+ "JOHNNY_CAMPER": {
+  "kind": "case_img",
+  "url": "https://www.inquirer.com/resizer/v2/N7VFQFOBOJHINKK7MPP4NWGYBM.jpg?auth=6e5409fdb0c8991faa30423be8415f8d8700b77a29a43c18d94647983a5a2fed",
+  "alt_urls": [
+   "https://www.inquirer.com/resizer/v2/N7VFQFOBOJHINKK7MPP4NWGYBM.jpg?auth=6e5409fdb0c8991faa30423be8415f8d8700b77a29a43c18d94647983a5a2fed&width=3840",
+   "https://www.inquirer.com/resizer/v2/N7VFQFOBOJHINKK7MPP4NWGYBM.jpg?auth=6e5409fdb0c8991faa30423be8415f8d8700b77a29a43c18d94647983a5a2fed&width=1920",
+   "https://www.inquirer.com/resizer/v2/N7VFQFOBOJHINKK7MPP4NWGYBM.jpg?auth=6e5409fdb0c8991faa30423be8415f8d8700b77a29a43c18d94647983a5a2fed&width=760&height=507&smart=true"
+  ],
+  "credit": "David Swanson / The Philadelphia Inquirer",
+  "caption": "Johnny Bobbitt at his camper, Burlington County",
+  "date": "April 2018",
+  "license": "Press photo \u2014 rights not cleared",
+  "commit_preview": false
+ },
+ "JOHNNY_STREET": {
+  "kind": "case_img",
+  "url": "https://www.inquirer.com/resizer/v2/62PV7BO66NFRJPIR2TF25WJ4ZA.jpg?auth=398e963c18e77ffb3d2055408cb0a4c2ed130506024e409a1d4a171322062e09",
+  "alt_urls": [
+   "https://www.inquirer.com/resizer/v2/62PV7BO66NFRJPIR2TF25WJ4ZA.jpg?auth=398e963c18e77ffb3d2055408cb0a4c2ed130506024e409a1d4a171322062e09&width=3840",
+   "https://www.inquirer.com/resizer/v2/62PV7BO66NFRJPIR2TF25WJ4ZA.jpg?auth=398e963c18e77ffb3d2055408cb0a4c2ed130506024e409a1d4a171322062e09&width=1920",
+   "https://www.inquirer.com/resizer/v2/62PV7BO66NFRJPIR2TF25WJ4ZA.jpg?auth=398e963c18e77ffb3d2055408cb0a4c2ed130506024e409a1d4a171322062e09&width=760&height=507&smart=true"
+  ],
+  "credit": "David Swanson / The Philadelphia Inquirer",
+  "caption": "Johnny Bobbitt, back on the streets of Philadelphia",
+  "date": "Aug 15, 2018",
+  "license": "Press photo \u2014 rights not cleared",
+  "commit_preview": false
+ },
+ "MEGYN": {
+  "kind": "case_img",
+  "url": "https://d1fw4rghwibahr.cloudfront.net/wp-content/uploads/2018/09/AP_18247688613560.jpg",
+  "alt_urls": [
+   "https://d1fw4rghwibahr.cloudfront.net/wp-content/uploads/2018/09/AP_18247688613560-1024x683.jpg"
+  ],
+  "credit": "Nathan Congleton / NBC via AP",
+  "caption": "D'Amico and McClure on Megyn Kelly Today",
+  "date": "Aug 27, 2018",
+  "license": "Press photo \u2014 rights not cleared",
+  "commit_preview": false
+ },
+ "DOW_HEARING": {
+  "kind": "case_img",
+  "url": "https://d1fw4rghwibahr.cloudfront.net/wp-content/uploads/2018/09/JBOBBITT06-F.jpg",
+  "alt_urls": [
+   "https://d1fw4rghwibahr.cloudfront.net/wp-content/uploads/2018/09/JBOBBITT06-F-1024x682.jpg"
+  ],
+  "credit": "David Maialetti / The Philadelphia Inquirer via AP, Pool",
+  "caption": "Judge Paula Dow at the hearing on the missing funds, Mount Holly",
+  "date": "Sept 5, 2018",
+  "license": "Press photo \u2014 rights not cleared",
+  "commit_preview": false
+ },
+ "BCPO_PRESSER": {
+  "kind": "case_img",
+  "url": "https://d1fw4rghwibahr.cloudfront.net/wp-content/uploads/2022/07/AP18319711846106.jpg",
+  "credit": "Seth Wenig / AP Photo",
+  "caption": "The trio's photo displayed at the prosecutor's news conference, Mount Holly",
+  "date": "Nov 15, 2018",
+  "license": "Press photo \u2014 rights not cleared",
+  "commit_preview": false
+ },
+ "KATE_CAMDEN": {
+  "kind": "case_img",
+  "url": "https://www.inquirer.com/resizer/v2/H6BOZ4NLSZADLGI7TM6UBWEGCY.jpg?auth=5c578f5631de5dd932c0b91f7f9250074a2053ee70dfbe38b66159f62a93c03c",
+  "alt_urls": [
+   "https://www.inquirer.com/resizer/v2/H6BOZ4NLSZADLGI7TM6UBWEGCY.jpg?auth=5c578f5631de5dd932c0b91f7f9250074a2053ee70dfbe38b66159f62a93c03c&width=3840",
+   "https://www.inquirer.com/resizer/v2/H6BOZ4NLSZADLGI7TM6UBWEGCY.jpg?auth=5c578f5631de5dd932c0b91f7f9250074a2053ee70dfbe38b66159f62a93c03c&width=1920",
+   "https://www.inquirer.com/resizer/v2/H6BOZ4NLSZADLGI7TM6UBWEGCY.jpg?auth=5c578f5631de5dd932c0b91f7f9250074a2053ee70dfbe38b66159f62a93c03c&width=760&height=507&smart=true"
+  ],
+  "credit": "Margo Reed / The Philadelphia Inquirer",
+  "caption": "Kate McClure leaves federal court in Camden after pleading guilty",
+  "date": "Mar 6, 2019",
+  "license": "Press photo \u2014 rights not cleared",
+  "commit_preview": false
+ },
+ "KATE_MTHOLLY": {
+  "kind": "case_img",
+  "url": "https://www.inquirer.com/resizer/v2/RGTI4T4ME5BVLIPYTFR7PM7JXA.jpg?auth=e91e19229edbb08f509d99aacb5dd710594b0ea8e6b5832799434dfca08bfaa3",
+  "alt_urls": [
+   "https://www.inquirer.com/resizer/v2/RGTI4T4ME5BVLIPYTFR7PM7JXA.jpg?auth=e91e19229edbb08f509d99aacb5dd710594b0ea8e6b5832799434dfca08bfaa3&width=3840",
+   "https://www.inquirer.com/resizer/v2/RGTI4T4ME5BVLIPYTFR7PM7JXA.jpg?auth=e91e19229edbb08f509d99aacb5dd710594b0ea8e6b5832799434dfca08bfaa3&width=1920",
+   "https://www.inquirer.com/resizer/v2/RGTI4T4ME5BVLIPYTFR7PM7JXA.jpg?auth=e91e19229edbb08f509d99aacb5dd710594b0ea8e6b5832799434dfca08bfaa3&width=760&height=507&smart=true"
+  ],
+  "credit": "David Swanson / The Philadelphia Inquirer",
+  "caption": "Kate McClure pleads guilty in state court, Mount Holly",
+  "date": "Apr 15, 2019",
+  "license": "Press photo \u2014 rights not cleared",
+  "commit_preview": false
+ },
+ "DAMICO_ARRAIGN": {
+  "kind": "case_img",
+  "url": "https://www.inquirer.com/resizer/v2/VQZ4EDPZEVEGHNRK6VMY3IQVSQ.jpg?auth=aa949badcdd55a6d01856c4b73c98780f2a44d97c2878ae977ee7635c41f7c74",
+  "alt_urls": [
+   "https://www.inquirer.com/resizer/v2/VQZ4EDPZEVEGHNRK6VMY3IQVSQ.jpg?auth=aa949badcdd55a6d01856c4b73c98780f2a44d97c2878ae977ee7635c41f7c74&width=3840",
+   "https://www.inquirer.com/resizer/v2/VQZ4EDPZEVEGHNRK6VMY3IQVSQ.jpg?auth=aa949badcdd55a6d01856c4b73c98780f2a44d97c2878ae977ee7635c41f7c74&width=1920",
+   "https://www.inquirer.com/resizer/v2/VQZ4EDPZEVEGHNRK6VMY3IQVSQ.jpg?auth=aa949badcdd55a6d01856c4b73c98780f2a44d97c2878ae977ee7635c41f7c74&width=760&height=507&smart=true"
+  ],
+  "credit": "Tim Tai / The Philadelphia Inquirer",
+  "caption": "Mark D'Amico (left) at his arraignment, Mount Holly",
+  "date": "May 28, 2019",
+  "license": "Press photo \u2014 rights not cleared",
+  "commit_preview": false
+ },
+ "DAMICO_AP": {
+  "kind": "case_img",
+  "url": "https://www.inquirer.com/resizer/v2/HQVRXQOOF5AFLOZXZYXHAGRDYE.jpg?auth=3e1dc429580fcbf5d79a93a686f6ba8addd81fdef01199d9b73293d9d4869109",
+  "alt_urls": [
+   "https://www.inquirer.com/resizer/v2/HQVRXQOOF5AFLOZXZYXHAGRDYE.jpg?auth=3e1dc429580fcbf5d79a93a686f6ba8addd81fdef01199d9b73293d9d4869109&width=3840",
+   "https://www.inquirer.com/resizer/v2/HQVRXQOOF5AFLOZXZYXHAGRDYE.jpg?auth=3e1dc429580fcbf5d79a93a686f6ba8addd81fdef01199d9b73293d9d4869109&width=1920",
+   "https://www.inquirer.com/resizer/v2/HQVRXQOOF5AFLOZXZYXHAGRDYE.jpg?auth=3e1dc429580fcbf5d79a93a686f6ba8addd81fdef01199d9b73293d9d4869109&width=760&height=507&smart=true"
+  ],
+  "credit": "Tim Tai / AP",
+  "caption": "Mark D'Amico",
+  "date": "2019",
+  "license": "Press photo \u2014 rights not cleared",
+  "commit_preview": false
+ },
+ "DAMICO_SENT": {
+  "kind": "case_img",
+  "url": "https://www.inquirer.com/resizer/v2/VYXO6HFP2ZHYFJYJUSO4EORQ74.jpg?auth=3cf8ae6c5ba62e14060201f73c3c24f398a1e453d76743c6667af6ba949f8aea",
+  "alt_urls": [
+   "https://www.inquirer.com/resizer/v2/VYXO6HFP2ZHYFJYJUSO4EORQ74.jpg?auth=3cf8ae6c5ba62e14060201f73c3c24f398a1e453d76743c6667af6ba949f8aea&width=3840",
+   "https://www.inquirer.com/resizer/v2/VYXO6HFP2ZHYFJYJUSO4EORQ74.jpg?auth=3cf8ae6c5ba62e14060201f73c3c24f398a1e453d76743c6667af6ba949f8aea&width=1920",
+   "https://www.inquirer.com/resizer/v2/VYXO6HFP2ZHYFJYJUSO4EORQ74.jpg?auth=3cf8ae6c5ba62e14060201f73c3c24f398a1e453d76743c6667af6ba949f8aea&width=760&height=507&smart=true"
+  ],
+  "credit": "Jessica Griffin / The Philadelphia Inquirer",
+  "caption": "Mark D'Amico outside federal court after his sentencing",
+  "date": "Apr 2022",
+  "license": "Press photo \u2014 rights not cleared",
+  "commit_preview": false
+ },
+ "COURT_VULTURE": {
+  "kind": "case_img",
+  "url": "https://www.inquirer.com/resizer/v2/CX2G6H7JAVHA3MQFGLVXMTC7SA.jpg?auth=b6c1f92d062cfea9344f31127a8352c408d12db2142e8f1cc5c9ac8e3910d1cb",
+  "alt_urls": [
+   "https://www.inquirer.com/resizer/v2/CX2G6H7JAVHA3MQFGLVXMTC7SA.jpg?auth=b6c1f92d062cfea9344f31127a8352c408d12db2142e8f1cc5c9ac8e3910d1cb&width=3840",
+   "https://www.inquirer.com/resizer/v2/CX2G6H7JAVHA3MQFGLVXMTC7SA.jpg?auth=b6c1f92d062cfea9344f31127a8352c408d12db2142e8f1cc5c9ac8e3910d1cb&width=1920",
+   "https://www.inquirer.com/resizer/v2/CX2G6H7JAVHA3MQFGLVXMTC7SA.jpg?auth=b6c1f92d062cfea9344f31127a8352c408d12db2142e8f1cc5c9ac8e3910d1cb&width=760&height=507&smart=true"
+  ],
+  "credit": "Jessica Griffin / The Philadelphia Inquirer",
+  "caption": "Burlington County Courthouse, Mount Holly",
+  "date": "Dec 2018",
+  "license": "Press photo \u2014 rights not cleared",
+  "commit_preview": false
  }
 }

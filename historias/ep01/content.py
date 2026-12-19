@@ -548,3 +548,55 @@ for s_ in S:
     v = s_['v']
     if v['t'] == 'photo' and v['img'] not in A:
         s_['v'] = CP("phl_cityhall_night", "Philadelphia", C("phl_cityhall_night"))
+
+
+# ============================================================================
+# PHOTO PASS — ~90 % of the screen time carries a real photo. Every graphic scene gets a matching photo:
+# document pages sit on top of it, other graphics share the frame with it (graphic left, photo right).
+# Rules are checked in order against the narration; the first match wins. Pools rotate so photos don't repeat back-to-back.
+RULES = [
+    (("Megyn Kelly", "on TV", "TV interview", "national TV audience"), ["MEGYN"]),
+    (("Paula Dow", "judge stepped", "escrow", "deadline passed", "Nothing moved", "the lawyers' word", "court order"), ["DOW_HEARING", "COURT_VULTURE"]),
+    (("lawsuit", "sued", "filed suit", "plaintiff"), ["DOW_HEARING", "JOHNNY_STREET", "COURT_VULTURE"]),
+    (("arrested and charged", "were charged", "county prosecutor", "Prosecutors, it says"), ["BCPO_PRESSER", "MUGS"]),
+    (("Camden", "pleaded guilty", "guilty plea", "her lawyer"), ["KATE_CAMDEN", "KATE_MTHOLLY"]),
+    (("twenty-seven months", "five years in state prison", "Mark had pleaded"), ["DAMICO_SENT", "DAMICO_ARRAIGN", "DAMICO_AP"]),
+    (("a year and a day", "theft by deception", "Kate, who had worked"), ["KATE_MTHOLLY", "KATE_CAMDEN"]),
+    (("three years of probation", "One person. Three roles", "man the money is for", "plaintiff, saying", "defendant, admitting"), ["JOHNNY_STREET", "TRIO_DEC5", "MUGS"]),
+    (("camper", "trailer"), ["JOHNNY_CAMPER"]),
+    (("homeless again", "back on the street", "Johnny's side", "five hundred", "hates asking", "addiction", "treatment"), ["JOHNNY_STREET", "JOHNNY_CAMPER"]),
+    (("Good Morning America", "Inquirer", "photographer", "Citgo", "posed"), ["CITGO_POSE", "CITGO_POSE2"]),
+    (("casino", "SugarHouse", "card games", "poker", "gambling", "cash"), ["SUGARHOUSE", "LV"]),
+    (("BMW", "bags", "crypto", "trips", "Las Vegas"), ["LV", "TRIO_DEC5"]),
+    (("mom", "lie", "made up", "make something up", "texted her boyfriend", "best friend"), ["GFM_PHOTO", "JOHNNY_KATE"]),
+    (("photo", "picture", "5:42", "five forty-two", "shutter"), ["GFM_PHOTO", "I95_EXIT23"]),
+    (("I ninety-five", "gas", "ramp", "highway"), ["I95_EXIT23", "I95_4K", "I95_EXIT22"]),
+    (("donor", "fourteen thousand", "refund", "GoFundMe said"), ["phl_skyline_flag", "phl_cityhall_night", "phl_cars_kk"]),
+]
+BLOCK_POOL = {
+    0: ["GFM_PHOTO", "CITGO_POSE", "I95_EXIT23"], 1: ["GFM_PHOTO", "I95_EXIT23", "JOHNNY_KATE"], 2: ["CITGO_POSE", "TRIO_DEC5", "CITGO_POSE2"],
+    3: ["TRIO_DEC5", "JOHNNY_KATE", "JOHNNY_CAMPER"], 4: ["JOHNNY_KATE", "JOHNNY_CAMPER", "TRIO_DEC5"], 5: ["JOHNNY_STREET", "MEGYN", "DOW_HEARING"],
+    6: ["SUGARHOUSE", "LV", "TRIO_DEC5"], 7: ["GFM_PHOTO", "CITGO_POSE2", "JOHNNY_KATE"], 8: ["MUGS", "BCPO_PRESSER", "JOHNNY_STREET", "KATE_CAMDEN"],
+    9: ["DAMICO_SENT", "KATE_MTHOLLY", "COURT_VULTURE", "phl_skyline_flag"], 10: ["phl_skyline_flag"],
+}
+def _pick(s_, last):
+    for keys, pool in RULES:
+        if any(k.lower() in s_['vo'].lower() for k in keys):
+            c = [p for p in pool if p != last] or pool; return c[0]
+    pool = BLOCK_POOL[s_['block']]; c = [p for p in pool if p != last] or pool
+    return c[_pick.n % len(c)]
+_pick.n = 0
+_last = None
+for s_ in S:
+    v = s_['v']
+    if v['t'] == 'photo':
+        _last = v['img']; continue
+    if v['t'] == 'dots' or (not s_['vo'] and v['t'] == 'msg' and False):
+        continue
+    _pick.n += 1
+    k = _pick(s_, _last)
+    if _ok and k in _ok and not _ok[k]['ok']:
+        k = "phl_skyline_flag"
+    v['side'] = k; v['side_credit'] = C(k) if A[k]['kind'] != 'case_img' else A[k]['credit']
+    v['side_caption'] = A[k].get('caption') and f"{A[k]['caption']} · {A[k]['date']}"
+    _last = k

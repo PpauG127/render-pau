@@ -7,6 +7,7 @@ import json, os, sys, math, subprocess
 import numpy as np, cv2, cairocffi as cairo
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
+CASE = {k for k, a in json.load(open(f'{ROOT}/assets.json')).items() if a['kind'] == 'case_img'}
 W, H, FPS = 3840, 2160, 24
 MX, MY = int(W * .06), int(H * .06)          # 6 % safe margin
 BG = (0x10/255, 0x14/255, 0x16/255); WHITE = (0xF8/255, 0xF7/255, 0xF1/255)
@@ -59,8 +60,10 @@ def rrect(c, x, y, w, h, r):
     c.new_sub_path(); c.arc(x + w - r, y + r, r, -math.pi/2, 0); c.arc(x + w - r, y + h - r, r, 0, math.pi/2)
     c.arc(x + r, y + h - r, r, math.pi/2, math.pi); c.arc(x + r, y + r, r, math.pi, 1.5*math.pi); c.close_path()
 
+PLAIN = [False]
 def fill_bg(c):
     c.set_source_rgb(*BG); c.paint()
+    if PLAIN[0]: return
     g = cairo.RadialGradient(W*.5, H*.42, 200, W*.5, H*.5, W*.75)
     g.add_color_stop_rgba(0, 1, 1, 1, .035); g.add_color_stop_rgba(1, 0, 0, 0, .25)
     c.set_source(g); c.paint()
@@ -124,9 +127,10 @@ def framed_layers(v, im):
     key = v['img']
     if key in _fr: return _fr[key]
     h, w = im.shape[:2]
-    s = min(1.0, (W - 2 * MX) / w, (FR_BOT - FR_TOP) / h)
+    s = min(ENL_MAX if v['img'] in CASE else 1.0, (W - 2 * MX) / w, (FR_BOT - FR_TOP) / h)
+    if s > 1: ENLARGED[v['img']] = round(s, 2)
     fw, fh = int(w * s), int(h * s)
-    fg = cv2.resize(im, (fw, fh), interpolation=cv2.INTER_AREA) if s < 1 else im.copy()
+    fg = cv2.resize(im, (fw, fh), interpolation=cv2.INTER_AREA if s < 1 else cv2.INTER_LANCZOS4) if s != 1 else im.copy()
     small = cv2.resize(im, (W // 8, H // 8), interpolation=cv2.INTER_AREA)
     small = cv2.GaussianBlur(small, (0, 0), 9)
     wash = cv2.resize(small, (W, H), interpolation=cv2.INTER_LINEAR)
@@ -508,11 +512,16 @@ def page_frame(v, f, n, cont):
             reg = crop[b0:b1, a0:a1]
             tint = np.empty_like(reg); tint[:] = (0x55, 0xFF, 0xC4)
             crop[b0:b1, a0:a1] = cv2.multiply(reg, tint, scale=1 / 255)
-    s2, c = new_surface(); fill_bg(c)
+    s2, c = new_surface()
+    if not v.get('side'): fill_bg(c)
     text(c, v['label'].upper(), MX, MY + 110, MONO, 60, LIME, track=2)
     if v.get('note'): text(c, v['note'], MX, MY + 220, INTER, 74, WHITE)
     source_tag(c, v['src'])
-    out = bgr(to_np(s2))
+    if v.get('side'):
+        out = backdrop(v['side'], f, n).copy(); blend(out, to_np(s2))
+        side_caption(out, v, full=True)
+    else:
+        out = bgr(to_np(s2))
     px = (W - cw) // 2; py = MY + 290 + (H - 2 * MY - 380 - ch) // 2
     e = 1 if cont else ease_in(f, 8); dy = int(24 * (1 - e))
     cv2.rectangle(out, (px - 10, py - 10 + dy), (px + cw + 10, py + ch + 10 + dy), (0x2a, 0x26, 0x22), -1)
@@ -522,6 +531,95 @@ def page_frame(v, f, n, cont):
 
 DRAW = dict(card=draw_card, num=draw_num, times=draw_times, camp=draw_camp, tl=draw_tl, para=draw_para,
             doc=draw_doc, ledger=draw_ledger, head=draw_head, vs=draw_vs, roles=draw_roles)
+
+# ----------------------------------------------------------------------------- photo panels (split screen / backdrops)
+ENL_MAX = 2.0          # case photos that only exist small may be enlarged up to 2x (logged in out/enlarged.json)
+ENLARGED = {}
+_ph = {}
+def load_photo(key):
+    if key not in _ph:
+        im = cv2.imread(f'{ROOT}/.cache/work/{key}.jpg', cv2.IMREAD_COLOR)
+        if im is None: im = cv2.imread(f'{ROOT}/.cache/work/phl_skyline_flag.jpg', cv2.IMREAD_COLOR)
+        _ph[key] = im
+    return _ph[key]
+
+_wash = {}
+def wash_of(key, pw, ph):
+    k = (key, pw, ph)
+    if k not in _wash:
+        im = load_photo(key); h, w = im.shape[:2]; sc = max(pw / w, ph / h)
+        small = cv2.resize(im, (max(8, int(w * sc / 8)), max(8, int(h * sc / 8))), interpolation=cv2.INTER_AREA)
+        small = cv2.GaussianBlur(small, (0, 0), 6)
+        big = cv2.resize(small, (int(w * sc) + 2, int(h * sc) + 2), interpolation=cv2.INTER_LINEAR)
+        y0 = (big.shape[0] - ph) // 2; x0 = (big.shape[1] - pw) // 2
+        bg = np.full((ph, pw, 3), (0x16, 0x14, 0x10), np.uint8)
+        _wash[k] = cv2.addWeighted(bg, 0.62, big[y0:y0 + ph, x0:x0 + pw], 0.38, 0)
+    return _wash[k]
+
+def panel(key, pw, ph, f, n):
+    """Photo filling a pw×ph panel. Large originals: cover crop with a slow 4 % push-in.
+    Small originals: fitted (≤2x) on a blurred wash of themselves, still."""
+    im = load_photo(key); h, w = im.shape[:2]
+    sc = max(pw / w, ph / h)
+    if sc * 1.04 <= 1.0:
+        p = smooth(f / max(1, n - 1)); z = sc * (1 + 0.04 * p)
+        ww, hh = pw / z, ph / z
+        x0 = clamp(w / 2 - ww / 2, 0, w - ww); y0 = clamp(h * .45 - hh / 2, 0, h - hh)
+        M = np.float32([[z, 0, -x0 * z], [0, z, -y0 * z]])
+        return cv2.warpAffine(im, M, (pw, ph), flags=cv2.INTER_AREA if z < .5 else cv2.INTER_LINEAR)
+    fs = min(pw * .92 / w, ph * .86 / h, ENL_MAX)
+    if fs > 1.0: ENLARGED[key] = round(fs, 2)
+    out = wash_of(key, pw, ph).copy()
+    fw, fh = int(w * fs), int(h * fs)
+    fg = cv2.resize(im, (fw, fh), interpolation=cv2.INTER_AREA if fs < 1 else cv2.INTER_LANCZOS4)
+    x0 = (pw - fw) // 2; y0 = (ph - fh) // 2 - int(ph * .03)
+    out[y0:y0 + fh, x0:x0 + fw] = fg
+    return out
+
+_bd = {}
+def backdrop(key, f, n):
+    if key not in _bd:
+        im = load_photo(key); h, w = im.shape[:2]; sc = max(W / w, H / h)
+        big = cv2.resize(im, (int(w * sc) + 2, int(h * sc) + 2), interpolation=cv2.INTER_AREA if sc < 1 else cv2.INTER_LINEAR)
+        y0 = (big.shape[0] - H) // 2; x0 = (big.shape[1] - W) // 2; big = big[y0:y0 + H, x0:x0 + W]
+        small = cv2.GaussianBlur(cv2.resize(big, (W // 4, H // 4), interpolation=cv2.INTER_AREA), (0, 0), 3)
+        big = cv2.resize(small, (W, H), interpolation=cv2.INTER_LINEAR)
+        bg = np.full((H, W, 3), (0x16, 0x14, 0x10), np.uint8)
+        _bd[key] = cv2.addWeighted(bg, 0.55, big, 0.45, 0)
+    return _bd[key]
+
+_cap = {}
+def side_caption(out, v, full=False, x0=0, pw=W):
+    key = (v.get('side'), full, x0, pw)
+    if key not in _cap:
+        s, c = new_surface()
+        y = H - MY + 10 if not full else MY + 200
+        xr = (x0 + pw - 70) if not full else W - MX
+        cap = v.get('side_caption') or ''
+        if cap:
+            g = cairo.LinearGradient(0, H - 420, 0, H); g.add_color_stop_rgba(0, *BG, 0); g.add_color_stop_rgba(1, *BG, .85)
+            if not full: c.set_source(g); c.rectangle(x0, H - 420, pw, 420); c.fill()
+            text(c, cap, xr, y - 70, INTER, 50 if not full else 44, WHITE, align='r')
+        text(c, (v.get('side_credit') or '').upper(), xr, y, MONO, 34, GREY if full else WHITE, a=.85, align='r', track=1)
+        _cap[key] = to_np(s)
+    blend(out, _cap[key], rows=(0, 420) if full else (H - 520, H))
+
+SPLIT_X = 2035
+_left = {}
+def split_frame(v, G, f, n, static):
+    """Graphic on the left (scaled), real photo on the right."""
+    sc = SPLIT_X / W; gh = int(H * sc)
+    key = id(v)
+    if static and key in _left: left = _left[key]
+    else:
+        left = cv2.resize(G, (SPLIT_X, gh), interpolation=cv2.INTER_AREA)
+        if static: _left[key] = left
+    out = np.full((H, W, 3), (0x16, 0x14, 0x10), np.uint8)
+    y0 = (H - gh) // 2; out[y0:y0 + gh, :SPLIT_X] = left
+    pw = W - SPLIT_X
+    out[:, SPLIT_X:] = panel(v['side'], pw, H, f, n)
+    side_caption(out, v, x0=SPLIT_X, pw=pw)
+    return out
 
 # ----------------------------------------------------------------------------- scene rendering
 def ffmpeg_writer(path):
@@ -543,12 +641,16 @@ def frame_at(sc, f, prev_v):
     cont = bool(prev_v and prev_v.get('t') == v['t'] and same_key(prev_v, v))
     if v['t'] == 'page': return page_frame(v, f, n, cont and prev_v.get('fbox') == v.get('fbox') and prev_v.get('fhl') == v.get('fhl'))
     s, c = new_surface()
-    if v['t'] == 'msg': draw_msg(c, v, f, cont, n)
-    elif v['t'] == 'dots': draw_dots(c, v, f, cont, n)
-    else: DRAW[v['t']](c, v, f, cont)
-    # global end-of-film fade (last 12 frames of the final scene)
-    out = bgr(to_np(s))
-    return out
+    PLAIN[0] = bool(v.get('side'))
+    static = v['t'] not in ('msg', 'dots') and f >= ANIM_FRAMES and id(v) in _left
+    if not static:
+        if v['t'] == 'msg': draw_msg(c, v, f, cont, n)
+        elif v['t'] == 'dots': draw_dots(c, v, f, cont, n)
+        else: DRAW[v['t']](c, v, f, cont)
+    if v.get('side'):
+        G = None if static else bgr(to_np(s))
+        return split_frame(v, G, f, n, static=(v['t'] not in ('msg', 'dots') and f >= ANIM_FRAMES - 1))
+    return bgr(to_np(s))
 
 def same_key(a, b):
     if a['t'] == 'page': return a.get('asset') == b.get('asset') and a.get('page') == b.get('page') and a.get('fbox') == b.get('fbox')
@@ -558,7 +660,7 @@ def same_key(a, b):
     return False
 
 def static_after(v):
-    if v['t'] == 'photo': return None
+    if v['t'] == 'photo' or v.get('side'): return None
     if v['t'] in ('msg', 'dots'): return None
     return ANIM_FRAMES
 
@@ -575,6 +677,8 @@ def render_scene(i, scenes):
             k = (n - 1 - f) / sc['final_fade']; fr = cv2.convertScaleAbs(fr, alpha=k)
         last = fr.tobytes(); p.stdin.write(last)
     p.stdin.close(); rc = p.wait()
+    if ENLARGED:
+        os.makedirs(f'{ROOT}/out/enlarged', exist_ok=True); json.dump(ENLARGED, open(f'{ROOT}/out/enlarged/{i:03d}.json', 'w'))
     if rc == 0: os.replace(tmp, out)
     return rc
 

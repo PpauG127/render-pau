@@ -542,7 +542,9 @@ _ph = {}
 def load_photo(key):
     if key not in _ph:
         im = cv2.imread(f'{ROOT}/.cache/work/{key}.jpg', cv2.IMREAD_COLOR)
-        if im is None: im = cv2.imread(f'{ROOT}/.cache/work/phl_skyline_flag.jpg', cv2.IMREAD_COLOR)
+        if im is None:
+            import glob as _g
+            im = cv2.imread(sorted(_g.glob(f'{ROOT}/.cache/work/*.jpg'))[0], cv2.IMREAD_COLOR)
         _ph[key] = im
     return _ph[key]
 

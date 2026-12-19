@@ -18,6 +18,9 @@ def _dedupe():
         if not os.path.exists(p): continue
         im = cv2.imread(p, cv2.IMREAD_GRAYSCALE)
         if im is None: continue
+        hh, ww = im.shape[:2]
+        # logos, icons and placeholder graphics: too small, too flat or extreme shapes
+        if min(hh, ww) < 330 or ww / hh > 3.2 or hh / ww > 2.2 or float(im.std()) < 28: DUP[k] = None; continue
         h = cv2.resize(im, (9, 8), interpolation=cv2.INTER_AREA); bits = (h[:, 1:] > h[:, :-1]).flatten()
         for k2, b2 in seen.items():
             if (bits != b2).sum() <= 6: DUP[k] = k2; break

@@ -38,4 +38,14 @@ DAMICO_ARRAIGN {'ok': True, 'size': (2400, 1600)}
 DAMICO_AP {'ok': True, 'size': (2400, 1600)}
 DAMICO_SENT {'ok': True, 'size': (2400, 1600)}
 COURT_VULTURE {'ok': True, 'size': (3600, 2400)}
+AC_BALLYS {'ok': True, 'size': (5472, 3648)}
+AC_BOARDWALK {'ok': True, 'size': (6000, 4000)}
+AC_RESORTS {'ok': True, 'size': (3296, 2480)}
+retry https://upload.wikimedia.org/wikipedia/commons/e/e5/Times_Square_at_night1.jpg HTTP Error 429: Too many requests (f061ab2)
+TSQ {'ok': True, 'size': (6000, 4000)}
+TSQ2 {'ok': True, 'size': (5000, 3333)}
+DAMICO_SEARCH {'ok': True, 'size': (2048, 1364)}
+JOHNNY_CAMPER2 {'ok': True, 'size': (3000, 2000)}
+JOHNNY_KATE2 {'ok': True, 'size': (2494, 1660)}
+CITGO_POSE3 {'ok': True, 'size': (1200, 800)}
 MISSING []

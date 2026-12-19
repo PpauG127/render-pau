@@ -281,5 +281,68 @@
    3600,
    2400
   ]
+ },
+ "AC_BALLYS": {
+  "ok": true,
+  "size": [
+   5472,
+   3648
+  ]
+ },
+ "AC_BOARDWALK": {
+  "ok": true,
+  "size": [
+   6000,
+   4000
+  ]
+ },
+ "AC_RESORTS": {
+  "ok": true,
+  "size": [
+   3296,
+   2480
+  ]
+ },
+ "TSQ": {
+  "ok": true,
+  "size": [
+   6000,
+   4000
+  ]
+ },
+ "TSQ2": {
+  "ok": true,
+  "size": [
+   5000,
+   3333
+  ]
+ },
+ "DAMICO_SEARCH": {
+  "ok": true,
+  "size": [
+   2048,
+   1364
+  ]
+ },
+ "JOHNNY_CAMPER2": {
+  "ok": true,
+  "size": [
+   3000,
+   2000
+  ]
+ },
+ "JOHNNY_KATE2": {
+  "ok": true,
+  "size": [
+   2494,
+   1660
+  ]
+ },
+ "CITGO_POSE3": {
+  "ok": true,
+  "size": [
+   1200,
+   800
+  ]
  }
 }

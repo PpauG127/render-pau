@@ -287,19 +287,6 @@
    500
   ]
  },
- "TW_MPR": {
-  "ok": true,
-  "meta": {
-   "og:image": "https://www.mprnews.org/mpr-news-940x788.png",
-   "twitter:image": "https://www.mprnews.org/mpr-news-940x788.png",
-   "og:title": "A good fairy tale gone bad",
-   "og:site_name": "MPR News"
-  },
-  "size": [
-   940,
-   788
-  ]
- },
  "TW_DD": {
   "ok": false,
   "meta": {}
@@ -416,13 +403,6 @@
   "size": [
    1920,
    1580
-  ]
- },
- "C_PHIL25": {
-  "ok": true,
-  "size": [
-   1920,
-   1280
   ]
  }
 }

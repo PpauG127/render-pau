@@ -111,7 +111,7 @@ seg(B, "He was right. And it took about a week to prove it.",
 
 B = 4
 seg(B, "Williams flew to Los Angeles to tape appearances on Dr. Phil and Entertainment Tonight.",
-    CP("C_PHIL25", mv="in"), p=0.4, m="tension")
+    CP("TW_CBS1", mv="in"), p=0.4, m="tension")
 seg(B, "The trip got off to a rough start. There were reports of a disturbance at his Los Angeles hotel, involving him and one of his adult daughters. TIME reported he was briefly detained by police.",
     CP("TW_NPR3", mv="pl"), p=0.4)
 seg(B, "Here's the thing. In the first wave of interviews, Williams had said he'd been sober for more than two years. His family said that wasn't true.",
@@ -231,7 +231,7 @@ seg(B, "What it can't do is the slow work. Treatment. Housing. Rebuilding trust 
 seg(B, "In January twenty eleven, Ted Williams was given more opportunities in a week than most people get in a decade. And almost immediately, he was also given more pressure than most people ever face.",
     CP("TW_SALON", mv="pl"), p=0.4)
 seg(B, "Salon, the week he went to rehab, captured that bind. Everyone wanted the humbled, hopeful survivor. Nobody wanted the parts of the story that didn't fit.",
-    CP("TW_MPR", mv="in"), p=0.4)
+    CP("TW_SALON", mv="in"), p=0.4)
 seg(B, "And yet, it's not a story of failure either. The video got him off the street. It got him back to his mother. It got him into treatment that, the second time, worked for years.",
     VS(("WHAT THE VIDEO GAVE", ["A second chance", "Mother · treatment · work"]), ("WHAT IT COULDN'T", ["A cure", "Addiction stayed"]), "Coverage, 2011–2025"), p=0.4)
 seg(B, "And notice who shows up again and again in this story. Not the TV hosts, who moved on in weeks. The people who stayed were a reporter in Columbus, a couple of voice actors in Los Angeles, a sober living coach, a partner, and eventually a wife. Ordinary people, over years.",
@@ -252,7 +252,7 @@ THUMBS = [dict(name="thumb_a", photo="TW_SA", words="THE GOLDEN\nVOICE.\n15 YEAR
           dict(name="thumb_c", photo="TW_AOL2", words="WHAT\nHAPPENED\nNEXT", accent="red")]
 EARLY = ["TW_NPR1", "TW_POY", "TW_TIME", "TW_YH", "TW_CBSG", "TW_GN", "TW_DD", "TW_BR", "TW_NBCPHL"]
 WEEK1 = ["TW_SA", "TW_FOX2", "TW_TIMEC", "TW_AFRO", "TW_NBCPHL", "TW_CBSG", "TW_YH"]
-REHAB = ["TW_CBS1", "TW_CBS2", "TW_CBSNY", "TW_NPR3", "TW_FOX1", "TW_FOXR", "TW_TIMEN", "TW_WEEK", "TW_SALON", "TW_MPR", "C_PHIL25"]
+REHAB = ["TW_CBS1", "TW_CBS2", "TW_CBSNY", "TW_NPR3", "TW_FOX1", "TW_FOXR", "TW_TIMEN", "TW_WEEK", "TW_SALON"]
 RECOV = ["TW_NPR2", "TW_ET", "TW_ADW", "TW_N2", "TW_CBS3", "TW_6ABC", "TW_AOL3", "TW_EUR"]
 RADIO = ["TW_NPR4", "TW_TPR", "TW_HN", "TW_YH2", "TW_N1", "TW_BD", "TW_WOSU", "TW_EUR"]
 NOW = ["TW_AOL1", "TW_AOL2", "TW_GRUNGE", "C_COL_VIEW", "C_COL_HIGH"]
@@ -266,7 +266,7 @@ RULES = [
     (("Marty Supreme", "Hilltop", "fentanyl", "Golden tragedy"), NOW),
     (("Columbus", "Hudson", "Interstate"), COL),
 ]
-BLOCK_POOL = {0: EARLY[:6] + WEEK1[:2] + COL[:1], 1: ["TW_GRUNGE", "TW_BR", "TW_FOX1", "TW_SA"] + COL, 2: EARLY, 3: WEEK1 + ["TW_MPR"],
-              4: REHAB, 5: RECOV, 6: RADIO + COL[:2], 7: NOW, 8: ["TW_DD", "TW_SALON", "TW_MPR", "TW_NPR4", "TW_CBSG", "TW_SA", "TW_AOL2"]}
+BLOCK_POOL = {0: EARLY[:6] + WEEK1[:2] + COL[:1], 1: ["TW_GRUNGE", "TW_BR", "TW_FOX1", "TW_SA"] + COL, 2: EARLY, 3: WEEK1,
+              4: REHAB, 5: RECOV, 6: RADIO + COL[:2], 7: NOW, 8: ["TW_DD", "TW_SALON", "TW_NPR4", "TW_CBSG", "TW_SA", "TW_AOL2"]}
 PLACE = {}
 finalize(RULES, BLOCK_POOL, PLACE)

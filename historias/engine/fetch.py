@@ -9,15 +9,16 @@ mode = sys.argv[1] if len(sys.argv) > 1 else 'render'
 A = json.load(open(f'{HERE}/assets.json'))
 UA = {'User-Agent': 'RealStoriesDoc/1.0 (github.com/PpauG127/render-pau)'}
 os.makedirs(f'{C}/raw', exist_ok=True); os.makedirs(f'{C}/work', exist_ok=True)
-def get(url, out):
+BROWSER = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124 Safari/537.36'
+def curl(url, out, ua=None, maxt=60):
+    r = subprocess.run(['curl', '-sSL', '--compressed', '--max-time', str(maxt), '-A', ua or UA['User-Agent'], '-o', out, url], capture_output=True, text=True)
+    return r.returncode == 0 and os.path.exists(out) and os.path.getsize(out) > 1000, r.stderr[:200]
+def get(url, out, ua=None):
     if os.path.exists(out) and os.path.getsize(out) > 1000: return True
     for k in range(4 if 'wikimedia' in url else 2):
-        try:
-            d = urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=90).read()
-            if len(d) < 1000: raise IOError('tiny')
-            open(out, 'wb').write(d); return True
-        except Exception as e:
-            print('retry', url, e, flush=True); time.sleep((20 if '429' in str(e) else 5) * (k + 1))
+        ok, err = curl(url, out + '.part', ua, 120 if 'wikimedia' in url else 60)
+        if ok: os.replace(out + '.part', out); return True
+        print('retry', url, err, flush=True); time.sleep((20 if '429' in err else 3) * (k + 1))
     return False
 
 def prepare(k, a, raw, r):
@@ -45,10 +46,10 @@ def thumb_url(a):
     return f"{base}/{w}px-{name}" + ('.jpg' if name.lower().endswith(('.tif', '.tiff')) else '')
 import re as _re, html as _html
 def og_image(page_url, raw):
-    try:
-        h = urllib.request.urlopen(urllib.request.Request(page_url, headers={**UA, 'User-Agent': 'Mozilla/5.0 (compatible; RealStoriesDoc/1.0)'}), timeout=60).read().decode('utf-8', 'ignore')
-    except Exception as e:
-        print('og fail', page_url, e); return False, {}
+    tmp = raw + '.html'
+    ok, err = curl(page_url, tmp, BROWSER, 45)
+    if not ok: print('og fail', page_url, err); return False, {}
+    h = open(tmp, encoding='utf-8', errors='ignore').read()
     meta = {}
     for prop in ('og:image', 'twitter:image', 'og:title', 'og:site_name', 'og:image:alt'):
         m = _re.search(r'<meta[^>]+(?:property|name)=["\']' + _re.escape(prop) + r'["\'][^>]*content=["\']([^"\']+)', h) or \
@@ -57,9 +58,20 @@ def og_image(page_url, raw):
     img = meta.get('og:image') or meta.get('twitter:image')
     if not img: return False, meta
     if img.startswith('//'): img = 'https:' + img
-    return get(img, raw), meta
+    return get(_html.unescape(img), raw, BROWSER), meta
 rep = {}
+from concurrent.futures import ThreadPoolExecutor
+def _og(k):
+    a = A[k]; raw = f'{C}/raw/{k}.jpg'
+    ok, meta = og_image(a['page'], raw); r = dict(ok=bool(ok), meta=meta)
+    if ok:
+        try: prepare(k, dict(a, kind='case_img'), raw, r)
+        except Exception as e: r['ok'] = False; r['error'] = repr(e)[:200]
+    print(k, r, flush=True); return k, r
+with ThreadPoolExecutor(8) as ex:
+    for k, r in ex.map(_og, [k for k in A if A[k]['kind'] == 'og']): rep[k] = r
 for k, a in A.items():
+    if a['kind'] == 'og': continue
     ext = '.pdf' if a['kind'] == 'pdf' else ('.tif' if a.get('url', '').lower().endswith(('.tif', '.tiff')) else '.jpg')
     raw = f'{C}/raw/{k}{ext}'
     if a['kind'] == 'og':

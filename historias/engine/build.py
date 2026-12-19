@@ -20,7 +20,11 @@ slack = TOTAL_F / FPS - total()
 # where we may add/remove air: last line of each block, silent message holds, lines followed by >=1s pauses
 adj = [i for i, s in enumerate(S) if (i + 1 == len(S) or S[i + 1]['block'] != s['block']) or not s['vo'] or s['p'] >= 1.0]
 print(f'narration {sum(durs):.1f}s  pauses {sum(pauses):.1f}s  total {total():.1f}s  slack {slack:+.1f}s over {len(adj)} slots')
-if slack > 0:
+if slack > 0 and slack / len(adj) > 4.0:
+    # a long gap would sit only at block ends: give every line a little air instead, block ends a bit more
+    w = [2.0 if i in adj else 1.0 for i in range(len(S))]
+    for i in range(len(S)): pauses[i] += slack * w[i] / sum(w)
+elif slack > 0:
     per = slack / len(adj)
     for i in adj: pauses[i] += per
 else:

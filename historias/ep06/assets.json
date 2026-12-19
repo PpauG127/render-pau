@@ -348,5 +348,110 @@
   "date": "2009-03-26",
   "page": "https://commons.wikimedia.org/wiki/Nyc-sports-museum.jpg",
   "caption": "Heisman Trophy display, Sports Museum of America"
+ },
+ "MT_CBSPHIL": {
+  "kind": "og",
+  "page": "https://www.cbsnews.com/newyork/news/dr-phil-tuiasosopo-fell-deeply-romantically-in-love-with-teo/",
+  "caption": "",
+  "date": "",
+  "credit": "Press photo via CBS New York / AP (not cleared)"
+ },
+ "MT_WT2": {
+  "kind": "og",
+  "page": "https://www.washingtontimes.com/news/2013/jan/31/ronaiah-tuiasosopo-i-was-love-manti-teo/",
+  "caption": "",
+  "date": "",
+  "credit": "Press photo via Washington Times / AP (not cleared)"
+ },
+ "MT_FS2": {
+  "kind": "og",
+  "page": "https://www.foxsports.com/stories/college-football/tuiasosopo-i-fell-in-love-with-teo",
+  "caption": "",
+  "date": "",
+  "credit": "Press photo via Fox Sports / AP (not cleared)"
+ },
+ "MT_ESPN2": {
+  "kind": "og",
+  "page": "https://www.espn.com/college-football/story/_/id/8900688/ronaiah-tuiasosopo-says-was-love-manti-teo",
+  "caption": "",
+  "date": "",
+  "credit": "Press photo via ESPN (not cleared)"
+ },
+ "MT_FOXN": {
+  "kind": "og",
+  "page": "https://www.foxnews.com/sports/teo-hoaxster-tells-dr-phil-he-was-in-love-with-the-football-star-teo-not-part-of-prank",
+  "caption": "",
+  "date": "",
+  "credit": "Press photo via Fox News / AP (not cleared)"
+ },
+ "MT_ST2": {
+  "kind": "og",
+  "page": "https://www.startribune.com/te-o-hoaxster-tells-dr-phil-he-was-in-love-with-the-football-star-te-o-not-part-of-prank/189047401",
+  "caption": "",
+  "date": "",
+  "credit": "Press photo via Star Tribune / AP (not cleared)"
+ },
+ "MT_CBS3": {
+  "kind": "og",
+  "page": "https://www.cbsnews.com/news/manti-teo-hoax-mastermind-all-of-my-energy-went-into-this",
+  "caption": "",
+  "date": "",
+  "credit": "Press photo via CBS News (not cleared)"
+ },
+ "MT_HTH": {
+  "kind": "og",
+  "page": "https://www.hawaiitribune-herald.com/2013/02/01/online-extra-man-at-center-of-teo-hoax-says-he-was-molested/",
+  "caption": "",
+  "date": "",
+  "credit": "Press photo via Hawaii Tribune-Herald / AP (not cleared)"
+ },
+ "MT_NBCSD": {
+  "kind": "og",
+  "page": "https://www.nbcsandiego.com/news/local/manti-teo-san-diego-chargers/2057888/",
+  "caption": "",
+  "date": "",
+  "credit": "Press photo via NBC San Diego (not cleared)"
+ },
+ "MT_DES": {
+  "kind": "og",
+  "page": "https://www.deseret.com/sports/2024/08/29/manti-teo-nfl-network/",
+  "caption": "",
+  "date": "",
+  "credit": "Press photo via Deseret News (not cleared)"
+ },
+ "MT_ON3": {
+  "kind": "og",
+  "page": "https://www.on3.com/pro/news/manti-teo-confirms-hes-done-playing-football",
+  "caption": "",
+  "date": "",
+  "credit": "Press photo via On3 (not cleared)"
+ },
+ "MT_SI": {
+  "kind": "og",
+  "page": "https://www.si.com/nfl/saints/news/saints-former-lb-retires",
+  "caption": "",
+  "date": "",
+  "credit": "Press photo via Sports Illustrated (not cleared)"
+ },
+ "MT_BRR": {
+  "kind": "og",
+  "page": "https://bleacherreport.com/articles/10078076-manti-teo-reveals-nfl-retirement-im-playing-a-different-game-after-netflix-show",
+  "caption": "",
+  "date": "",
+  "credit": "Press photo via Bleacher Report (not cleared)"
+ },
+ "MT_IBT": {
+  "kind": "og",
+  "page": "https://ibtimes.com/manti-teo-net-worth-catfished-athlete-still-millionaire-earned-10m-nfl-3602415",
+  "caption": "",
+  "date": "",
+  "credit": "Press photo via IBTimes / Reuters (not cleared)"
+ },
+ "MT_SAINTS": {
+  "kind": "og",
+  "page": "https://www.neworleanssaints.com/news/five-things-to-know-about-new-saints-linebacker-manti-te-o-18674211",
+  "caption": "",
+  "date": "",
+  "credit": "Press photo via New Orleans Saints (not cleared)"
  }
 }

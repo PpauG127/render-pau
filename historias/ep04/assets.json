@@ -199,5 +199,131 @@
   "date": "Taken on\u00a01",
   "page": "https://commons.wikimedia.org/wiki/East_Mesa%2C_March_2014_-_panoramio.jpg",
   "caption": "Mesa, Arizona"
+ },
+ "WD_CP24": {
+  "kind": "og",
+  "page": "https://www.cp24.com/news/world/2026/11/26/a-decade-after-their-unlikely-friendship-delighted-the-nation-americas-favorite-thanksgiving-duo-enters-their-next-chapter/",
+  "caption": "",
+  "date": "",
+  "credit": "Press photo via CP24 / CNN (not cleared)"
+ },
+ "WD_CXL": {
+  "kind": "og",
+  "page": "https://www.complex.com/pop-culture/a/alex-gonzalez/jamal-hinton-wanda-dench-thanksgiving-lifetime-adaptation",
+  "caption": "",
+  "date": "",
+  "credit": "Press photo via Complex (not cleared)"
+ },
+ "WD_GMA24": {
+  "kind": "og",
+  "page": "https://www.goodmorningamerica.com/living/story/grandma-man-wanda-dench-jamal-hinton-reunite-thanksgiving-116214017",
+  "caption": "",
+  "date": "",
+  "credit": "Press photo via ABC News / GMA (not cleared)"
+ },
+ "WD_GMA23": {
+  "kind": "og",
+  "page": "https://www.goodmorningamerica.com/family/story/friends-wanda-dench-jamal-hinton-reunite-8th-thanksgiving-105033883",
+  "caption": "",
+  "date": "",
+  "credit": "Press photo via ABC News / GMA (not cleared)"
+ },
+ "WD_GMA20": {
+  "kind": "og",
+  "page": "https://www.goodmorningamerica.com/family/story/teen-met-grandma-accidental-text-shares-thanksgiving-plans-74315180",
+  "caption": "",
+  "date": "",
+  "credit": "Press photo via ABC News / GMA (not cleared)"
+ },
+ "WD_NPR21": {
+  "kind": "og",
+  "page": "https://www.npr.org/2021/11/20/1055863260/text-thanksgiving-tradition-hinton-dench",
+  "caption": "",
+  "date": "",
+  "credit": "Press photo via NPR (not cleared)"
+ },
+ "WD_CBS6": {
+  "kind": "og",
+  "page": "https://www.cbsnews.com/news/wanda-dench-jamal-hinton-thanksgiving-sixth-year/",
+  "caption": "",
+  "date": "",
+  "credit": "Press photo via CBS News (not cleared)"
+ },
+ "WD_CBS7": {
+  "kind": "og",
+  "page": "https://www.cbsnews.com/news/jamal-hinton-wanda-dench-thanksgiving-7th-year-in-a-row-wrong-text-tradition-first-tattoo-netflix-movie-the-thanksgivng-text/",
+  "caption": "",
+  "date": "",
+  "credit": "Press photo via CBS News (not cleared)"
+ },
+ "WD_BI20": {
+  "kind": "og",
+  "page": "https://www.businessinsider.in/thelife/news/teen-who-accidentally-met-thanksgiving-grandma-4-years-ago-continues-holiday-tradition-after-her-husbands-death/articleshow/79397309.cms",
+  "caption": "",
+  "date": "",
+  "credit": "Press photo via Business Insider (not cleared)"
+ },
+ "WD_IH22": {
+  "kind": "og",
+  "page": "https://www.iheart.com/content/2022-11-22-viral-thanksgiving-tradition-set-to-continue-for-seventh-year/",
+  "caption": "",
+  "date": "",
+  "credit": "Press photo via iHeart (not cleared)"
+ },
+ "WD_BE21": {
+  "kind": "og",
+  "page": "https://www.blackenterprise.com/grandmother-young-man-gather-for-sixth-straight-thanksgiving-after-she-accidentally-texted-him-an-invitation/",
+  "caption": "",
+  "date": "",
+  "credit": "Press photo via Black Enterprise (not cleared)"
+ },
+ "WD_HNHH": {
+  "kind": "og",
+  "page": "https://www.hotnewhiphop.com/410219-jamal-hinton-and-woman-who-accidentally-invited-him-to-thanksgiving-spent-their-sixth-holiday-togeth-news",
+  "caption": "",
+  "date": "",
+  "credit": "Press photo via HotNewHipHop (not cleared)"
+ },
+ "WD_YH19": {
+  "kind": "og",
+  "page": "https://www.yahoo.com/now/strangers-met-accidental-text-spend-171610093.html",
+  "caption": "",
+  "date": "",
+  "credit": "Press photo via Yahoo / TODAY (not cleared)"
+ },
+ "WD_CX6": {
+  "kind": "og",
+  "page": "https://www.complex.com/life/a/jose-martinez/jamal-hinton-wanda-dench-sixth-thanksgiving-together",
+  "caption": "",
+  "date": "",
+  "credit": "Press photo via Complex (not cleared)"
+ },
+ "WD_ESS7": {
+  "kind": "og",
+  "page": "https://www.essence.com/news/jamal-hinton-wanda-dench-thanksgiving-year-seven/",
+  "caption": "",
+  "date": "",
+  "credit": "Press photo via Essence (not cleared)"
+ },
+ "WD_BE_BIZ": {
+  "kind": "og",
+  "page": "https://www.blackenterprise.com/from-strangers-to-business-partners-jamal-hinton-launches-company-with-woman-who-mistakingly-invited-him-to-thanksgiving-7-years-ago/",
+  "caption": "",
+  "date": "",
+  "credit": "Press photo via Black Enterprise (not cleared)"
+ },
+ "WD_BE_WRAP": {
+  "kind": "og",
+  "page": "https://blackenterprise.com/reintroducing-jamal-hinton-from-accidental-thanksgiving-invitee-to-ceo/",
+  "caption": "",
+  "date": "",
+  "credit": "Press photo via Black Enterprise (not cleared)"
+ },
+ "WD_BLAV_WRAP": {
+  "kind": "og",
+  "page": "https://blavity.com/teen-accidentally-invited-to-strangers-thanksgiving-is-starting-his-own-business",
+  "caption": "",
+  "date": "",
+  "credit": "Press photo via Blavity (not cleared)"
  }
 }

@@ -13,3 +13,5 @@ civlab/parts/
 civlab/dist/
 lore/node_modules/
 lore/out/
+historias/*/.cache/
+historias/*/build/

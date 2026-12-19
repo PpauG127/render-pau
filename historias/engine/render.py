@@ -417,7 +417,7 @@ def draw_head(c, v, f, cont):
                 text(c, l, bx + 160, ny + 95 + j * 82 + dy, INTER, 66, WHITE, True, a=e * hp)
         else:
             text(c, v['note'], bx + 120, by + bh - 120 + dy, INTER, 62, (0.35, 0.36, 0.37), a=e)
-    source_tag(c, 'Headline as published · The Philadelphia Inquirer · re-set in type, not a screenshot')
+    source_tag(c, v.get('src') or f"Headline as published · {v['outlet']} · re-set in type, not a screenshot")
 
 def draw_vs(c, v, f, cont):
     fill_bg(c)
@@ -458,25 +458,26 @@ def draw_roles(c, v, f, cont):
     source_tag(c, 'U.S. v. D\'Amico · Burlington County affidavit · DOJ, Mar 6, 2019')
 
 DOTS_N, DOTS_COLS = 14347, 160
-def dots_layout():
-    pitch = 18.0; gw = DOTS_COLS * pitch; rows = math.ceil(DOTS_N / DOTS_COLS)
+def dots_layout(N=DOTS_N):
+    pitch = 18.0 * min(1.0, math.sqrt(DOTS_N / max(N, 1))); cols = int(DOTS_COLS * 18.0 / pitch)
+    rows = math.ceil(N / cols); gw = cols * pitch
     x0 = (W - gw) / 2 + pitch / 2; y0 = H * .5 - rows * pitch / 2 + 30
-    return pitch, x0, y0
+    return pitch, x0, y0, cols, 4.8 * pitch / 18.0
 
 def draw_dots(c, v, f, cont, dur_f):
     fill_bg(c)
-    pitch, x0, y0 = dots_layout()
     stage = v['stage']
     # reveal in groups of rows during stage 1 only (not the order of real donations)
     N_ = v.get('n', DOTS_N)
+    pitch, x0, y0, cols, rad = dots_layout(N_)
     if stage == 1:
         shown = int(N_ * smooth(f / max(1, dur_f * .85 - 1)))
-        shown = (shown // (DOTS_COLS * 3)) * DOTS_COLS * 3 if shown < N_ else N_
+        shown = (shown // (cols * 3)) * cols * 3 if shown < N_ else N_
     else: shown = N_
     c.set_source_rgba(*WHITE, .92)
     for i in range(shown):
-        r, k = divmod(i, DOTS_COLS)
-        c.arc(x0 + k * pitch, y0 + r * pitch, 4.8, 0, 2 * math.pi); c.new_sub_path()
+        r, k = divmod(i, cols)
+        c.arc(x0 + k * pitch, y0 + r * pitch, rad, 0, 2 * math.pi); c.new_sub_path()
     c.fill()
     unit, note = (v.get('label') or 'DONORS|One dot per donor · Burlington County affidavit, p. 2 · arranged in rows, not in order of giving').split('|')
     text(c, f'{shown:,} {unit}', W / 2, y0 - 70, MONO, 72, LIME, align='c', track=3)

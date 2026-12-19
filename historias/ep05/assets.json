@@ -242,5 +242,103 @@
   "date": "2025-02-13",
   "page": "https://commons.wikimedia.org/wiki/P20250213JB-0609.jpg",
   "caption": "Phil McGraw (2025, White House photo)"
+ },
+ "TW_GRUNGE": {
+  "kind": "og",
+  "page": "https://www.grunge.com/1584589/tragedy-man-with-golden-voice-explained",
+  "caption": "",
+  "date": "",
+  "credit": "Press photo via Grunge (not cleared)"
+ },
+ "TW_SALON": {
+  "kind": "og",
+  "page": "https://www.salon.com/2011/01/14/ted_williams_homeless_dj_stumbles",
+  "caption": "",
+  "date": "",
+  "credit": "Press photo via Salon (not cleared)"
+ },
+ "TW_MPR": {
+  "kind": "og",
+  "page": "https://www.mprnews.org/story/2011/01/12/a-good-fairy-tale-gone-bad",
+  "caption": "",
+  "date": "",
+  "credit": "Press photo via MPR News (not cleared)"
+ },
+ "TW_DD": {
+  "kind": "og",
+  "page": "https://www.dailydot.com/unclick/ted-williams-golden-voice-reddit/",
+  "caption": "",
+  "date": "",
+  "credit": "Press photo via Daily Dot (not cleared)"
+ },
+ "TW_EUR": {
+  "kind": "og",
+  "page": "https://eurweb.com/ted-golden-voice-williams-gets-hooked-radio-station-gig/",
+  "caption": "",
+  "date": "",
+  "credit": "Press photo via EURweb (not cleared)"
+ },
+ "TW_TIMEN": {
+  "kind": "og",
+  "page": "https://newsfeed.time.com/2011/01/13/ted-williams-the-golden-voice-is-headed-to-rehab/",
+  "caption": "",
+  "date": "",
+  "credit": "Press photo via TIME / ABC via Getty (not cleared)"
+ },
+ "TW_CBSNY": {
+  "kind": "og",
+  "page": "https://www.cbsnews.com/newyork/news/homeless-man-with-golden-voice-headed-to-rehab",
+  "caption": "",
+  "date": "",
+  "credit": "Press photo via CBS New York (not cleared)"
+ },
+ "TW_WOSU": {
+  "kind": "og",
+  "page": "https://www.wosu.org/news/2014-10-07/the-golden-voice-returns-to-his-radio-roots-in-central-ohio",
+  "caption": "",
+  "date": "",
+  "credit": "Press photo via WOSU (not cleared)"
+ },
+ "TW_WEEK": {
+  "kind": "og",
+  "page": "https://theweek.com/articles/487654/gossip-ted-williams",
+  "caption": "",
+  "date": "",
+  "credit": "Press photo via The Week (not cleared)"
+ },
+ "TW_BR": {
+  "kind": "og",
+  "page": "https://bleacherreport.com/articles/564468-ted-williams-everything-you-need-to-know-about-homeless-man-with-golden-voice",
+  "caption": "",
+  "date": "",
+  "credit": "Press photo via Bleacher Report (not cleared)"
+ },
+ "TW_NBCPHL": {
+  "kind": "og",
+  "page": "https://www.nbcphiladelphia.com/news/national-international/lxtvn-ted-williams-from-homeless-to-famous/2182296/",
+  "caption": "",
+  "date": "",
+  "credit": "Press photo via NBC Philadelphia (not cleared)"
+ },
+ "TW_TIME2": {
+  "kind": "og",
+  "page": "https://content.time.com/time/specials/packages/article/0,28804,2101344_2100523_2100525,00.html",
+  "caption": "",
+  "date": "",
+  "credit": "Press photo via TIME (not cleared)"
+ },
+ "TW_AFRO": {
+  "kind": "og",
+  "page": "https://afro.com/?p=61735",
+  "caption": "",
+  "date": "",
+  "credit": "Press photo via AFRO (not cleared)"
+ },
+ "TW_FOXR": {
+  "kind": "og",
+  "page": "https://www.foxnews.com/entertainment/ted-williams-enters-rehab-for-drug-and-alcohol-treatment-report-claims",
+  "caption": "",
+  "date": "",
+  "credit": "Press photo via Fox News (not cleared)"
  }
 }

@@ -39,6 +39,9 @@ for i, s in enumerate(S):
                        vo_file=(man.get(str(i)) or {}).get('file'), vo_dur=durs[i],
                        vo_start=(f0 / FPS + (LEAD if i == 0 else 0.0)), pause=pauses[i]))
 scenes[-1]['final_fade'] = 0
+import content as _ct
+_used = _ct.rotate(scenes)
+print('distinct photos', len(_used), 'photo slots', sum(_used.values()))
 os.makedirs(f'{ROOT}/build', exist_ok=True)
 json.dump(scenes, open(f'{ROOT}/build/scenes.json', 'w'), indent=1)
 print('scenes', len(scenes), 'frames', sum(s['frames'] for s in scenes), 'min/max scene s',

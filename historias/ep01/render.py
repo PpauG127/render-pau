@@ -157,8 +157,8 @@ def photo_overlay(v):
     if photo_base(v['img'], v['fx'], v['fy'])[0] is None:
         y = H - MY - 30
         if v.get('credit'): text(c, v['credit'].upper(), W - MX, y, MONO, 42, GREY, align='r', track=1)
-        if v.get('tag'): text(c, v['tag'].upper(), MX, y, MONO, 46, WHITE, track=1)
-        y -= 100
+        if v.get('tag'): text(c, v['tag'], MX, y - 70, INTER, 56, WHITE)
+        y -= 170
         if v.get('over'):
             tw = text(c, v['over'], MX - 4, y, BARLOW, 170, LIME if v['over'].startswith('$') else WHITE, bold=True)
             if v.get('sub'): text(c, v['sub'], MX + tw + 60, y - 10, INTER, 76, WHITE)
@@ -518,8 +518,9 @@ def page_frame(v, f, n, cont):
     if v.get('note'): text(c, v['note'], MX, MY + 220, INTER, 74, WHITE)
     source_tag(c, v['src'])
     if v.get('side'):
-        out = backdrop(v['side'], f, n).copy(); blend(out, to_np(s2))
-        side_caption(out, v, full=True)
+        bd, m = rot_panel(v, W, H, f, n, lambda k, pw, ph, fl, ln: backdrop(k, fl, ln))
+        out = bd.copy(); blend(out, to_np(s2))
+        side_caption(out, v, full=True, m=m)
     else:
         out = bgr(to_np(s2))
     px = (W - cw) // 2; py = MY + 290 + (H - 2 * MY - 380 - ch) // 2
@@ -589,22 +590,36 @@ def backdrop(key, f, n):
     return _bd[key]
 
 _cap = {}
-def side_caption(out, v, full=False, x0=0, pw=W):
-    key = (v.get('side'), full, x0, pw)
+def side_caption(out, v, full=False, x0=0, pw=W, m=None):
+    m = m or dict(key=v.get('side'), caption=v.get('side_caption'), credit=v.get('side_credit'))
+    key = (m['key'], full, x0, pw)
     if key not in _cap:
         s, c = new_surface()
         y = H - MY + 10 if not full else MY + 200
         xr = (x0 + pw - 70) if not full else W - MX
-        cap = v.get('side_caption') or ''
+        cap = m.get('caption') or ''
         if cap:
             g = cairo.LinearGradient(0, H - 420, 0, H); g.add_color_stop_rgba(0, *BG, 0); g.add_color_stop_rgba(1, *BG, .85)
             if not full: c.set_source(g); c.rectangle(x0, H - 420, pw, 420); c.fill()
             text(c, cap, xr, y - 70, INTER, 50 if not full else 44, WHITE, align='r')
-        text(c, (v.get('side_credit') or '').upper(), xr, y, MONO, 34, GREY if full else WHITE, a=.85, align='r', track=1)
+        text(c, (m.get('credit') or '').upper(), xr, y, MONO, 34, GREY if full else WHITE, a=.85, align='r', track=1)
         _cap[key] = to_np(s)
     blend(out, _cap[key], rows=(0, 420) if full else (H - 520, H))
 
 SPLIT_X = 2035
+XF = 6   # crossfade frames between rotated photos
+def rot_at(v, f):
+    R = v.get('rot') or [dict(key=v.get('side'), caption=v.get('side_caption'), credit=v.get('side_credit'))]
+    L = v.get('rot_len') or 10 ** 9
+    j = min(f // L, len(R) - 1); return R, L, j, f - j * L
+def rot_panel(v, pw, ph, f, n, fn):
+    R, L, j, fl = rot_at(v, f)
+    ln = L if j < len(R) - 1 else n - j * L
+    img = fn(R[j]['key'], pw, ph, fl, ln)
+    if j > 0 and fl < XF:
+        prev = fn(R[j - 1]['key'], pw, ph, L - 1, L)
+        img = cv2.addWeighted(img, (fl + 1) / (XF + 1), prev, 1 - (fl + 1) / (XF + 1), 0)
+    return img, R[j]
 _left = {}
 def split_frame(v, G, f, n, static):
     """Graphic on the left (scaled), real photo on the right."""
@@ -617,8 +632,9 @@ def split_frame(v, G, f, n, static):
     out = np.full((H, W, 3), (0x16, 0x14, 0x10), np.uint8)
     y0 = (H - gh) // 2; out[y0:y0 + gh, :SPLIT_X] = left
     pw = W - SPLIT_X
-    out[:, SPLIT_X:] = panel(v['side'], pw, H, f, n)
-    side_caption(out, v, x0=SPLIT_X, pw=pw)
+    img, m = rot_panel(v, pw, H, f, n, panel)
+    out[:, SPLIT_X:] = img
+    side_caption(out, v, x0=SPLIT_X, pw=pw, m=m)
     return out
 
 # ----------------------------------------------------------------------------- scene rendering
@@ -632,8 +648,23 @@ ANIM_FRAMES = 40       # graphic scenes are fully static after this many frames 
 
 def frame_at(sc, f, prev_v):
     v = sc['v']; n = sc['frames']
+    if v['t'] == 'photo' and v.get('rot') and f >= v['rot_len']:
+        R, L, j, fl = rot_at(v, f)
+        m = R[j]; ln = L if j < len(R) - 1 else n - j * L
+        vj = dict(v, img=m['key'], tag=m.get('tag') or 'Philadelphia', credit=m.get('credit'), over=None, sub=None, small=None, mv=('in', 'pl', 'out', 'pr')[j % 4], fx=.5, fy=.45)
+        img = photo_frame(vj, fl, ln)
+        if fl < XF:
+            pk = R[j - 1]['key']
+            vp = dict(vj, img=pk) if j > 1 else v
+            prev = photo_frame(vp, (L - 1) if j > 1 else L - 1, L)
+            a_ = (fl + 1) / (XF + 1); img = cv2.addWeighted(img, a_, prev, 1 - a_, 0)
+        ovk = '_ov%d' % j
+        if ovk not in sc: sc[ovk] = photo_overlay(vj)
+        blend(img, sc[ovk])
+        return img
     if v['t'] == 'photo':
-        img = photo_frame(v, f, n)
+        L = v.get('rot_len') or n
+        img = photo_frame(v, f, min(n, L))
         ov = sc.setdefault('_ov', photo_overlay(v))
         e = 1 if f >= 8 else ease_in(f, 8)
         blend(img, ov, o=e)

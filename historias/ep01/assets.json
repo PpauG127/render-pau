@@ -180,14 +180,18 @@
   "url": "https://media.nbclosangeles.com/2019/09/DAmico-Bobbitt-McClure-mugshots-tri.jpg",
   "credit": "Burlington County Prosecutor's Office (handout)",
   "license": "Government handout photo",
-  "commit_preview": false
+  "commit_preview": false,
+  "caption": "Mark D'Amico, Johnny Bobbitt Jr. and Kate McClure, as charged",
+  "date": "Nov 2018"
  },
  "BCPO_TL": {
   "kind": "case_img",
   "url": "https://assets1.cbsnewsstatic.com/i/cbslocal/wp-content/uploads/sites/14578484/2018/11/payitforwardtimeline.jpg",
   "credit": "Burlington County Prosecutor's Office (timeline released Nov 15, 2018)",
   "license": "Government handout graphic",
-  "commit_preview": false
+  "commit_preview": false,
+  "caption": "Timeline released by the Burlington County Prosecutor's Office",
+  "date": "Nov 15, 2018"
  },
  "phl_cars_kk": {
   "kind": "unsplash",
@@ -431,6 +435,113 @@
   "credit": "Jessica Griffin / The Philadelphia Inquirer",
   "caption": "Burlington County Courthouse, Mount Holly",
   "date": "Dec 2018",
+  "license": "Press photo \u2014 rights not cleared",
+  "commit_preview": false
+ },
+ "AC_BALLYS": {
+  "kind": "commons",
+  "title": "File:Atlantic City Boardwalk td (2019-04-07) 004 - Ballys Complex.jpg",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/9/99/Atlantic_City_Boardwalk_td_%282019-04-07%29_004_-_Ballys_Complex.jpg",
+  "w": 5472,
+  "h": 3648,
+  "license": "CC BY-SA 4.0",
+  "author": "Tdorante10",
+  "date": "2019-04-07",
+  "page": "https://commons.wikimedia.org/wiki/File:Atlantic_City_Boardwalk_td_(2019-04-07)_004_-_Ballys_Complex.jpg"
+ },
+ "AC_BOARDWALK": {
+  "kind": "commons",
+  "title": "File:A view of the boardwalk in Atlantic City.jpg",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/2/27/A_view_of_the_boardwalk_in_Atlantic_City.jpg",
+  "w": 6000,
+  "h": 4000,
+  "license": "CC BY-SA 4.0",
+  "author": "Bruce Emmerling",
+  "date": "2018-08-15",
+  "page": "https://commons.wikimedia.org/wiki/File:A_view_of_the_boardwalk_in_Atlantic_City.jpg"
+ },
+ "AC_RESORTS": {
+  "kind": "commons",
+  "title": "File:Resorts Atlantic City - Boardwalk Entrance.jpg",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/e/e8/Resorts_Atlantic_City_-_Boardwalk_Entrance.jpg",
+  "w": 3296,
+  "h": 2480,
+  "license": "CC BY-SA 3.0",
+  "author": "B64 (talk)",
+  "date": "<a href=\"h",
+  "page": "https://commons.wikimedia.org/wiki/File:Resorts_Atlantic_City_-_Boardwalk_Entrance.jpg"
+ },
+ "TSQ": {
+  "kind": "commons",
+  "title": "File:Times Square at night1.jpg",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/e/e5/Times_Square_at_night1.jpg",
+  "w": 6000,
+  "h": 4000,
+  "license": "CC BY 2.0",
+  "author": "Miguel Mendez",
+  "date": "2014-10-09",
+  "page": "https://commons.wikimedia.org/wiki/File:Times_Square_at_night1.jpg"
+ },
+ "TSQ2": {
+  "kind": "commons",
+  "title": "File:Times Square (New York City).jpg",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/5/54/Times_Square_%28New_York_City%29.jpg",
+  "w": 5000,
+  "h": 3333,
+  "license": "CC0",
+  "author": "ISO Legacy",
+  "date": "Unknown da",
+  "page": "https://commons.wikimedia.org/wiki/File:Times_Square_(New_York_City).jpg"
+ },
+ "DAMICO_SEARCH": {
+  "kind": "case_img",
+  "url": "https://www.inquirer.com/resizer/v2/GEL5RY2OBJAWLPZ3LXJO5HJXFY.jpg?auth=3a138ca324646231c5fa2b31b663fe25cdb7131ebf3e843bd9ec57547f0bbfbd",
+  "alt_urls": [
+   "https://www.inquirer.com/resizer/v2/GEL5RY2OBJAWLPZ3LXJO5HJXFY.jpg?auth=3a138ca324646231c5fa2b31b663fe25cdb7131ebf3e843bd9ec57547f0bbfbd&width=1920",
+   "https://www.inquirer.com/resizer/v2/GEL5RY2OBJAWLPZ3LXJO5HJXFY.jpg?auth=3a138ca324646231c5fa2b31b663fe25cdb7131ebf3e843bd9ec57547f0bbfbd&width=760&height=507&smart=true"
+  ],
+  "credit": "Clem Murray / The Philadelphia Inquirer",
+  "caption": "Mark D'Amico outside the couple's home during the police search, Florence Township",
+  "date": "Sept 6, 2018",
+  "license": "Press photo \u2014 rights not cleared",
+  "commit_preview": false
+ },
+ "JOHNNY_CAMPER2": {
+  "kind": "case_img",
+  "url": "https://www.inquirer.com/resizer/v2/VHI6U75OTBEZ5JDTG5ENWDWINI.jpg?auth=acc7dc056834d8a908d8bd302339f747456f9c9fffe1985701bdc9a5b416bbaa",
+  "alt_urls": [
+   "https://www.inquirer.com/resizer/v2/VHI6U75OTBEZ5JDTG5ENWDWINI.jpg?auth=acc7dc056834d8a908d8bd302339f747456f9c9fffe1985701bdc9a5b416bbaa&width=1920",
+   "https://www.inquirer.com/resizer/v2/VHI6U75OTBEZ5JDTG5ENWDWINI.jpg?auth=acc7dc056834d8a908d8bd302339f747456f9c9fffe1985701bdc9a5b416bbaa&width=760&height=507&smart=true"
+  ],
+  "credit": "David Swanson / The Philadelphia Inquirer",
+  "caption": "Johnny Bobbitt at the camper in rural Burlington County",
+  "date": "2018",
+  "license": "Press photo \u2014 rights not cleared",
+  "commit_preview": false
+ },
+ "JOHNNY_KATE2": {
+  "kind": "case_img",
+  "url": "https://www.inquirer.com/resizer/v2/RTN32AAAXRGCDNXLPSXOXDUFV4.jpg?auth=cc15ff51e9c8e4ccac28a572d39b3bc3754dc2bb8dea008728a575ee5e1cd809",
+  "alt_urls": [
+   "https://www.inquirer.com/resizer/v2/RTN32AAAXRGCDNXLPSXOXDUFV4.jpg?auth=cc15ff51e9c8e4ccac28a572d39b3bc3754dc2bb8dea008728a575ee5e1cd809&width=1920",
+   "https://www.inquirer.com/resizer/v2/RTN32AAAXRGCDNXLPSXOXDUFV4.jpg?auth=cc15ff51e9c8e4ccac28a572d39b3bc3754dc2bb8dea008728a575ee5e1cd809&width=760&height=507&smart=true"
+  ],
+  "credit": "David Swanson / The Philadelphia Inquirer",
+  "caption": "Johnny Bobbitt with Kate McClure",
+  "date": "Dec 2017",
+  "license": "Press photo \u2014 rights not cleared",
+  "commit_preview": false
+ },
+ "CITGO_POSE3": {
+  "kind": "case_img",
+  "url": "https://www.inquirer.com/resizer/v2/EPFPINRVRZCXLGS42KWNAJKISA.jpg?auth=79c23a0c1fb8063cd841570c91553dff9d92766c1b801a6dc7445702348f6ff0",
+  "alt_urls": [
+   "https://www.inquirer.com/resizer/v2/EPFPINRVRZCXLGS42KWNAJKISA.jpg?auth=79c23a0c1fb8063cd841570c91553dff9d92766c1b801a6dc7445702348f6ff0&width=1920",
+   "https://www.inquirer.com/resizer/v2/EPFPINRVRZCXLGS42KWNAJKISA.jpg?auth=79c23a0c1fb8063cd841570c91553dff9d92766c1b801a6dc7445702348f6ff0&width=760&height=507&smart=true"
+  ],
+  "credit": "Elizabeth Robertson / The Philadelphia Inquirer",
+  "caption": "Bobbitt, D'Amico and McClure at the Citgo station",
+  "date": "Nov 17, 2017",
   "license": "Press photo \u2014 rights not cleared",
   "commit_preview": false
  }

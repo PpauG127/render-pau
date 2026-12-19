@@ -558,26 +558,34 @@ RULES = [
     (("Megyn Kelly", "on TV", "TV interview", "national TV audience"), ["MEGYN"]),
     (("Paula Dow", "judge stepped", "escrow", "deadline passed", "Nothing moved", "the lawyers' word", "court order"), ["DOW_HEARING", "COURT_VULTURE"]),
     (("lawsuit", "sued", "filed suit", "plaintiff"), ["DOW_HEARING", "JOHNNY_STREET", "COURT_VULTURE"]),
+    (("search warrant", "took Kate's phone", "sixty thousand messages"), ["DAMICO_SEARCH", "FLORENCE"]),
     (("arrested and charged", "were charged", "county prosecutor", "Prosecutors, it says"), ["BCPO_PRESSER", "MUGS"]),
     (("Camden", "pleaded guilty", "guilty plea", "her lawyer"), ["KATE_CAMDEN", "KATE_MTHOLLY"]),
     (("twenty-seven months", "five years in state prison", "Mark had pleaded"), ["DAMICO_SENT", "DAMICO_ARRAIGN", "DAMICO_AP"]),
     (("a year and a day", "theft by deception", "Kate, who had worked"), ["KATE_MTHOLLY", "KATE_CAMDEN"]),
     (("three years of probation", "One person. Three roles", "man the money is for", "plaintiff, saying", "defendant, admitting"), ["JOHNNY_STREET", "TRIO_DEC5", "MUGS"]),
-    (("camper", "trailer"), ["JOHNNY_CAMPER"]),
-    (("homeless again", "back on the street", "Johnny's side", "five hundred", "hates asking", "addiction", "treatment"), ["JOHNNY_STREET", "JOHNNY_CAMPER"]),
-    (("Good Morning America", "Inquirer", "photographer", "Citgo", "posed"), ["CITGO_POSE", "CITGO_POSE2"]),
-    (("casino", "SugarHouse", "card games", "poker", "gambling", "cash"), ["SUGARHOUSE", "LV"]),
-    (("BMW", "bags", "crypto", "trips", "Las Vegas"), ["LV", "TRIO_DEC5"]),
-    (("mom", "lie", "made up", "make something up", "texted her boyfriend", "best friend"), ["GFM_PHOTO", "JOHNNY_KATE"]),
+    (("camper", "trailer"), ["JOHNNY_CAMPER", "JOHNNY_CAMPER2"]),
+    (("homeless again", "back on the street", "Johnny's side", "five hundred", "hates asking", "addiction", "treatment"), ["JOHNNY_STREET", "JOHNNY_CAMPER2", "JOHNNY_CAMPER"]),
+    (("Good Morning America", "Inquirer", "photographer", "Citgo", "posed"), ["CITGO_POSE", "CITGO_POSE3", "CITGO_POSE2", "CITGO"]),
+    (("casino", "SugarHouse", "card games", "poker", "gambling", "cash"), ["SUGARHOUSE", "AC_BALLYS", "LV", "AC_RESORTS", "AC_BOARDWALK"]),
+    (("BMW", "bags", "crypto", "trips", "Las Vegas"), ["LV", "TSQ", "AC_BOARDWALK", "TRIO_DEC5", "TSQ2"]),
+    (("mom", "lie", "made up", "make something up", "texted her boyfriend", "best friend"), ["GFM_PHOTO", "JOHNNY_KATE2", "JOHNNY_KATE"]),
     (("photo", "picture", "5:42", "five forty-two", "shutter"), ["GFM_PHOTO", "I95_EXIT23"]),
     (("I ninety-five", "gas", "ramp", "highway"), ["I95_EXIT23", "I95_4K", "I95_EXIT22"]),
     (("donor", "fourteen thousand", "refund", "GoFundMe said"), ["phl_skyline_flag", "phl_cityhall_night", "phl_cars_kk"]),
 ]
 BLOCK_POOL = {
-    0: ["GFM_PHOTO", "CITGO_POSE", "I95_EXIT23"], 1: ["GFM_PHOTO", "I95_EXIT23", "JOHNNY_KATE"], 2: ["CITGO_POSE", "TRIO_DEC5", "CITGO_POSE2"],
-    3: ["TRIO_DEC5", "JOHNNY_KATE", "JOHNNY_CAMPER"], 4: ["JOHNNY_KATE", "JOHNNY_CAMPER", "TRIO_DEC5"], 5: ["JOHNNY_STREET", "MEGYN", "DOW_HEARING"],
-    6: ["SUGARHOUSE", "LV", "TRIO_DEC5"], 7: ["GFM_PHOTO", "CITGO_POSE2", "JOHNNY_KATE"], 8: ["MUGS", "BCPO_PRESSER", "JOHNNY_STREET", "KATE_CAMDEN"],
-    9: ["DAMICO_SENT", "KATE_MTHOLLY", "COURT_VULTURE", "phl_skyline_flag"], 10: ["phl_skyline_flag"],
+    0: ["GFM_PHOTO", "CITGO_POSE", "I95_EXIT23", "JOHNNY_KATE2", "TRIO_DEC5"],
+    1: ["GFM_PHOTO", "I95_EXIT23", "JOHNNY_KATE", "SUGARHOUSE", "I95_EXIT22", "GIRARD", "JOHNNY_KATE2", "I95_4K"],
+    2: ["CITGO_POSE", "TRIO_DEC5", "CITGO_POSE2", "JOHNNY_KATE2", "CITGO_POSE3", "GMA", "phl_cars_kk"],
+    3: ["TRIO_DEC5", "JOHNNY_KATE", "JOHNNY_CAMPER", "JOHNNY_KATE2", "CITGO_POSE3", "JOHNNY_CAMPER2"],
+    4: ["JOHNNY_KATE", "JOHNNY_CAMPER", "TRIO_DEC5", "JOHNNY_CAMPER2", "JOHNNY_KATE2", "SUGARHOUSE"],
+    5: ["JOHNNY_STREET", "MEGYN", "DOW_HEARING", "COURT_BURL", "COURT_VULTURE", "JOHNNY_CAMPER2"],
+    6: ["SUGARHOUSE", "LV", "AC_BALLYS", "TRIO_DEC5", "TSQ", "AC_RESORTS", "DAMICO_SEARCH"],
+    7: ["GFM_PHOTO", "CITGO_POSE2", "JOHNNY_KATE", "JOHNNY_KATE2", "I95_EXIT23", "CITGO_POSE3"],
+    8: ["MUGS", "BCPO_PRESSER", "JOHNNY_STREET", "KATE_CAMDEN", "CITGO_POSE", "COURT_VULTURE", "DAMICO_AP"],
+    9: ["DAMICO_SENT", "KATE_MTHOLLY", "COURT_VULTURE", "KATE_CAMDEN", "DAMICO_ARRAIGN", "COURT_BURL", "phl_skyline_flag"],
+    10: ["phl_skyline_flag", "phl_cityhall_night", "phl_cars_kk"],
 }
 def _pick(s_, last):
     for keys, pool in RULES:
@@ -600,3 +608,46 @@ for s_ in S:
     v['side'] = k; v['side_credit'] = C(k) if A[k]['kind'] != 'case_img' else A[k]['credit']
     v['side_caption'] = A[k].get('caption') and f"{A[k]['caption']} · {A[k]['date']}"
     _last = k
+
+
+# ============================================================================
+# ROTATION — no photo stays on screen longer than 5 s. build.py calls rotate(scenes) once frame counts are known.
+MAX_HOLD_F = 120   # 5 s at 24 fps
+def meta(k):
+    a = A[k]
+    if a['kind'] == 'case_img':
+        cap = a.get('caption', "Burlington County Prosecutor's Office handout") + (f" · {a['date']}" if a.get('date') else '')
+        return dict(key=k, credit=a['credit'], caption=cap, tag=cap)
+    return dict(key=k, credit=C(k), caption=PLACE.get(k), tag=PLACE.get(k, "Philadelphia"))
+PLACE = dict(I95_EXIT23="I-95 near the Girard Ave exit, Philadelphia", I95_EXIT22="I-95 southbound, Philadelphia", I95_4K="I-95, Philadelphia",
+             I95_LINDEN="I-95, Philadelphia", I95_SOUTH="I-95, South Philadelphia", SUGARHOUSE="SugarHouse Casino (now Rivers), Philadelphia",
+             GIRARD="Girard Avenue, Fishtown, Philadelphia", COURT_BURL="Burlington County Courthouse, Mount Holly (1936)", CITGO="A Citgo station in Pennsylvania",
+             LV="Las Vegas Strip", GMA="Times Square Studios, home of Good Morning America", FLORENCE="Florence Township municipal building, N.J.",
+             BORDENTOWN="Bordentown City Hall, N.J.", FCI="FCI Danbury, Connecticut", AC_BALLYS="Bally's, Atlantic City boardwalk",
+             AC_BOARDWALK="Atlantic City boardwalk", AC_RESORTS="Resorts casino, Atlantic City", TSQ="Times Square, New York", TSQ2="Times Square, New York",
+             phl_cars_kk="Philadelphia", phl_cityhall_night="Philadelphia City Hall", phl_skyline_flag="Philadelphia", phl_night_dm="Philadelphia",
+             phl_skyline_traffic="Philadelphia")
+def _pool_for(s_):
+    out = []
+    for keys, pool in RULES:
+        if any(k.lower() in s_['vo'].lower() for k in keys): out += pool
+    out += BLOCK_POOL[s_['block']]
+    seen = set(); res = []
+    for k in out:
+        if k not in seen and (not _ok or k not in _ok or _ok[k]['ok']): seen.add(k); res.append(k)
+    return res
+def rotate(scenes):
+    from collections import Counter
+    used = Counter()
+    for sc in scenes:
+        v = sc['v']
+        first = v.get('side') or (v.get('img') if v['t'] == 'photo' else None)
+        if not first: continue
+        n = -(-sc['frames'] // MAX_HOLD_F)
+        keys = [first]; used[first] += 1
+        pool = _pool_for(sc)
+        for j in range(1, n):
+            cand = [k for k in pool if k != keys[-1] and k not in keys[-2:]] or [k for k in pool if k != keys[-1]] or pool
+            k = min(cand, key=lambda k: (used[k], cand.index(k))); keys.append(k); used[k] += 1
+        v['rot'] = [meta(k) for k in keys]; v['rot_len'] = -(-sc['frames'] // n)
+    return used

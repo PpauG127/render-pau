@@ -15,7 +15,7 @@ def curl(url, out, ua=None, maxt=60):
     return r.returncode == 0 and os.path.exists(out) and os.path.getsize(out) > 1000, r.stderr[:200]
 def get(url, out, ua=None):
     if os.path.exists(out) and os.path.getsize(out) > 1000: return True
-    for k in range(4 if 'wikimedia' in url else 2):
+    for k in range(2):
         if 'wikimedia' in url:
             try:
                 d = urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=90).read()
@@ -25,7 +25,7 @@ def get(url, out, ua=None):
         else:
             ok, err = curl(url, out + '.part', ua, 60)
         if ok: os.replace(out + '.part', out); return True
-        print('retry', url, err, flush=True); time.sleep((20 if '429' in err else 3) * (k + 1))
+        print('retry', url, err, flush=True); time.sleep((10 if '429' in err else 3) * (k + 1))
     return False
 
 def prepare(k, a, raw, r):
@@ -48,9 +48,10 @@ def prepare(k, a, raw, r):
             subprocess.run(['pdftotext', '-bbox', raw, f'{R}/pdf/{k}_words.html'])
 
 def thumb_url(a):
-    u = a['url']; name = u.rsplit('/', 1)[1]; w = min(a.get('w', 4000) - 1, 4224)
+    """Wikimedia only serves thumbnails at its standard widths (originals get rate-limited): 1920 px is the largest allowed."""
+    u = a['url']; name = u.rsplit('/', 1)[1]
     base = u.replace('/wikipedia/commons/', '/wikipedia/commons/thumb/')
-    return f"{base}/{w}px-{name}" + ('.jpg' if name.lower().endswith(('.tif', '.tiff')) else '')
+    return f"{base}/1920px-{name}" + ('.jpg' if name.lower().endswith(('.tif', '.tiff')) else '')
 import re as _re, html as _html
 def og_image(page_url, raw):
     tmp = raw + '.html'
@@ -93,11 +94,11 @@ for k, a in A.items():
             try: prepare(k, a, raw, rep[k])
             except Exception as e: rep[k]['ok'] = False; rep[k]['error'] = repr(e)[:200]
         print(k, rep[k], flush=True); continue
-    ok = get(a['url'], raw) or (a.get('alt') and get(a['alt'], raw)) or (a['kind'] == 'commons' and get(thumb_url(a), raw))
+    ok = (a['kind'] == 'commons' and a.get('w', 0) > 1920 and get(thumb_url(a), raw)) or get(a['url'], raw) or (a.get('alt') and get(a['alt'], raw))
     for u in a.get('alt_urls', []):
         if ok: break
         ok = get(u, raw)
-    if a['kind'] == 'commons': time.sleep(4)
+    if a['kind'] == 'commons': time.sleep(1.5)
     r = rep[k] = dict(ok=bool(ok))
     if not ok: continue
     try:

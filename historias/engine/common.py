@@ -4,6 +4,25 @@ import json, os, math
 EPDIR = os.path.abspath(os.environ.get('EPDIR', '.'))
 A = json.load(open(os.path.join(EPDIR, 'assets.json')))
 S = []
+_rp = os.path.join(EPDIR, '.cache', 'work', 'report.json')
+OK = json.load(open(_rp)) if os.path.exists(_rp) else {}
+# identical pictures published by several outlets count once
+DUP = {}
+def _dedupe():
+    try:
+        import cv2
+    except Exception: return
+    seen = {}
+    for k in A:
+        p = os.path.join(EPDIR, '.cache', 'work', k + '.jpg')
+        if not os.path.exists(p): continue
+        im = cv2.imread(p, cv2.IMREAD_GRAYSCALE)
+        if im is None: continue
+        h = cv2.resize(im, (9, 8), interpolation=cv2.INTER_AREA); bits = (h[:, 1:] > h[:, :-1]).flatten()
+        for k2, b2 in seen.items():
+            if (bits != b2).sum() <= 6: DUP[k] = k2; break
+        else: seen[k] = bits
+_dedupe()
 def seg(block, vo, v, p=0.5, m=None, src=""):
     S.append(dict(block=block, vo=vo, v=v, p=p, m=m, src=src))
 
@@ -40,9 +59,16 @@ PLACE = {}
 def CP(key, tag=None, fx=.5, fy=.45, mv="in", over=None, sub=None):
     """Full-screen real photo with its own credit."""
     v = P(key, fx, fy, mv, tag or label(key), over, sub); v['credit'] = cred(key); return v
+def _ogtitle(k):
+    t = ((OK.get(k) or {}).get('meta') or {}).get('og:title', '')
+    for sep in (' | ', ' - ', ' – ', ' — '):
+        if sep in t and len(t.split(sep)[0]) > 25: t = t.split(sep)[0]
+    return ('Coverage: ' + (t if len(t) <= 80 else t[:77].rsplit(' ', 1)[0] + '…')) if t else ''
 def label(k):
     a = A[k]
-    if a['kind'] in ('case_img', 'og'): return f"{a.get('caption','')} · {a.get('date','')}".strip(' ·')
+    if a['kind'] in ('case_img', 'og'):
+        cap = a.get('caption') or _ogtitle(k)
+        return f"{cap} · {a.get('date','')}".strip(' ·')
     return PLACE.get(k, a.get('caption', ''))
 
 # ---- real-document crops (only for episodes with court PDFs)
@@ -65,9 +91,7 @@ def DP(key, page, hl, lab, above=0.03, below=0.03, note=None, src=None, xr=(0.07
                 label=lab, note=note, src=src or A[key].get('credit', ''))
 
 # ---- photo pass + rotation
-_rp = os.path.join(EPDIR, '.cache', 'work', 'report.json')
-OK = json.load(open(_rp)) if os.path.exists(_rp) else {}
-def usable(k): return k in A and (not OK or k not in OK or OK[k]['ok'])
+def usable(k): return k in A and k not in DUP and (not OK or k not in OK or OK[k]['ok'])
 RULES, BLOCK_POOL = [], {}
 MAX_HOLD_F = 120
 def meta(k):

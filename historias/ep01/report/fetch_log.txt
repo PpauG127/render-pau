@@ -1,61 +1,17 @@
 I95_EXIT23 {'ok': True, 'size': (3264, 2448)}
 I95_EXIT22 {'ok': True, 'size': (3264, 2448)}
-retry https://upload.wikimedia.org/wikipedia/commons/c/cb/I-95_at_Philadelphia_%2853572501196%29.jpg HTTP Error 429: Too many requests (f061ab2)
 I95_4K {'ok': True, 'size': (5184, 2916)}
 I95_LINDEN {'ok': True, 'size': (5712, 4284)}
-retry https://upload.wikimedia.org/wikipedia/commons/7/7b/I-95_elevated_South_Philadelphia.jpg HTTP Error 429: Too many requests (f061ab2)
 I95_SOUTH {'ok': True, 'size': (4032, 3024)}
 SUGARHOUSE {'ok': True, 'size': (3264, 2448)}
-retry https://upload.wikimedia.org/wikipedia/commons/e/e1/Sundown_on_Girard_Ave.jpg HTTP Error 429: Too many requests (f061ab2)
 GIRARD {'ok': True, 'size': (5184, 3456)}
-retry https://upload.wikimedia.org/wikipedia/commons/d/d9/Historic_American_Buildings_Survey_Nathaniel_R._Ewan%2C_Photographer_March_15%2C_1936_SOUTHEAST_ELEVATION_-_Burlington_County_Courthouse%2C_High_Street%2C_Mount_Holly%2C_Burlington_County%2C_HABS_NJ%2C3-MOUHO%2C1-1.tif HTTP Error 429: Too many requests - please contact noc@wikimedia.org to discuss a less disruptive approach or instead use thumbnail images in sizes listed on https://w.wiki/GHai. (0c640b1)
-retry https://upload.wikimedia.org/wikipedia/commons/d/d9/Historic_American_Buildings_Survey_Nathaniel_R._Ewan%2C_Photographer_March_15%2C_1936_SOUTHEAST_ELEVATION_-_Burlington_County_Courthouse%2C_High_Street%2C_Mount_Holly%2C_Burlington_County%2C_HABS_NJ%2C3-MOUHO%2C1-1.tif HTTP Error 429: Too many requests - please contact noc@wikimedia.org to discuss a less disruptive approach or instead use thumbnail images in sizes listed on https://w.wiki/GHai. (0c640b1)
-retry https://upload.wikimedia.org/wikipedia/commons/d/d9/Historic_American_Buildings_Survey_Nathaniel_R._Ewan%2C_Photographer_March_15%2C_1936_SOUTHEAST_ELEVATION_-_Burlington_County_Courthouse%2C_High_Street%2C_Mount_Holly%2C_Burlington_County%2C_HABS_NJ%2C3-MOUHO%2C1-1.tif HTTP Error 429: Too many requests - please contact noc@wikimedia.org to discuss a less disruptive approach or instead use thumbnail images in sizes listed on https://w.wiki/GHai. (0c640b1)
-retry https://upload.wikimedia.org/wikipedia/commons/d/d9/Historic_American_Buildings_Survey_Nathaniel_R._Ewan%2C_Photographer_March_15%2C_1936_SOUTHEAST_ELEVATION_-_Burlington_County_Courthouse%2C_High_Street%2C_Mount_Holly%2C_Burlington_County%2C_HABS_NJ%2C3-MOUHO%2C1-1.tif HTTP Error 429: Too many requests - please contact noc@wikimedia.org to discuss a less disruptive approach or instead use thumbnail images in sizes listed on https://w.wiki/GHai. (0c640b1)
-retry https://upload.wikimedia.org/wikipedia/commons/thumb/d/d9/Historic_American_Buildings_Survey_Nathaniel_R._Ewan%2C_Photographer_March_15%2C_1936_SOUTHEAST_ELEVATION_-_Burlington_County_Courthouse%2C_High_Street%2C_Mount_Holly%2C_Burlington_County%2C_HABS_NJ%2C3-MOUHO%2C1-1.tif/4224px-Historic_American_Buildings_Survey_Nathaniel_R._Ewan%2C_Photographer_March_15%2C_1936_SOUTHEAST_ELEVATION_-_Burlington_County_Courthouse%2C_High_Street%2C_Mount_Holly%2C_Burlington_County%2C_HABS_NJ%2C3-MOUHO%2C1-1.tif.jpg HTTP Error 400: Use thumbnail sizes listed on https://w.wiki/GHai
-retry https://upload.wikimedia.org/wikipedia/commons/thumb/d/d9/Historic_American_Buildings_Survey_Nathaniel_R._Ewan%2C_Photographer_March_15%2C_1936_SOUTHEAST_ELEVATION_-_Burlington_County_Courthouse%2C_High_Street%2C_Mount_Holly%2C_Burlington_County%2C_HABS_NJ%2C3-MOUHO%2C1-1.tif/4224px-Historic_American_Buildings_Survey_Nathaniel_R._Ewan%2C_Photographer_March_15%2C_1936_SOUTHEAST_ELEVATION_-_Burlington_County_Courthouse%2C_High_Street%2C_Mount_Holly%2C_Burlington_County%2C_HABS_NJ%2C3-MOUHO%2C1-1.tif.jpg HTTP Error 400: Use thumbnail sizes listed on https://w.wiki/GHai
-retry https://upload.wikimedia.org/wikipedia/commons/thumb/d/d9/Historic_American_Buildings_Survey_Nathaniel_R._Ewan%2C_Photographer_March_15%2C_1936_SOUTHEAST_ELEVATION_-_Burlington_County_Courthouse%2C_High_Street%2C_Mount_Holly%2C_Burlington_County%2C_HABS_NJ%2C3-MOUHO%2C1-1.tif/4224px-Historic_American_Buildings_Survey_Nathaniel_R._Ewan%2C_Photographer_March_15%2C_1936_SOUTHEAST_ELEVATION_-_Burlington_County_Courthouse%2C_High_Street%2C_Mount_Holly%2C_Burlington_County%2C_HABS_NJ%2C3-MOUHO%2C1-1.tif.jpg HTTP Error 400: Use thumbnail sizes listed on https://w.wiki/GHai
-retry https://upload.wikimedia.org/wikipedia/commons/thumb/d/d9/Historic_American_Buildings_Survey_Nathaniel_R._Ewan%2C_Photographer_March_15%2C_1936_SOUTHEAST_ELEVATION_-_Burlington_County_Courthouse%2C_High_Street%2C_Mount_Holly%2C_Burlington_County%2C_HABS_NJ%2C3-MOUHO%2C1-1.tif/4224px-Historic_American_Buildings_Survey_Nathaniel_R._Ewan%2C_Photographer_March_15%2C_1936_SOUTHEAST_ELEVATION_-_Burlington_County_Courthouse%2C_High_Street%2C_Mount_Holly%2C_Burlington_County%2C_HABS_NJ%2C3-MOUHO%2C1-1.tif.jpg HTTP Error 400: Use thumbnail sizes listed on https://w.wiki/GHai
-retry https://upload.wikimedia.org/wikipedia/commons/6/66/Country_Fair_gas_station.jpg HTTP Error 429: Too many requests - please contact noc@wikimedia.org to discuss a less disruptive approach or instead use thumbnail images in sizes listed on https://w.wiki/GHai. (0c640b1)
-retry https://upload.wikimedia.org/wikipedia/commons/6/66/Country_Fair_gas_station.jpg HTTP Error 429: Too many requests - please contact noc@wikimedia.org to discuss a less disruptive approach or instead use thumbnail images in sizes listed on https://w.wiki/GHai. (0c640b1)
-retry https://upload.wikimedia.org/wikipedia/commons/6/66/Country_Fair_gas_station.jpg HTTP Error 429: Too many requests - please contact noc@wikimedia.org to discuss a less disruptive approach or instead use thumbnail images in sizes listed on https://w.wiki/GHai. (0c640b1)
-retry https://upload.wikimedia.org/wikipedia/commons/6/66/Country_Fair_gas_station.jpg HTTP Error 429: Too many requests - please contact noc@wikimedia.org to discuss a less disruptive approach or instead use thumbnail images in sizes listed on https://w.wiki/GHai. (0c640b1)
-retry https://upload.wikimedia.org/wikipedia/commons/thumb/6/66/Country_Fair_gas_station.jpg/3263px-Country_Fair_gas_station.jpg HTTP Error 400: Use thumbnail sizes listed on https://w.wiki/GHai
-retry https://upload.wikimedia.org/wikipedia/commons/thumb/6/66/Country_Fair_gas_station.jpg/3263px-Country_Fair_gas_station.jpg HTTP Error 400: Use thumbnail sizes listed on https://w.wiki/GHai
-retry https://upload.wikimedia.org/wikipedia/commons/thumb/6/66/Country_Fair_gas_station.jpg/3263px-Country_Fair_gas_station.jpg HTTP Error 400: Use thumbnail sizes listed on https://w.wiki/GHai
-retry https://upload.wikimedia.org/wikipedia/commons/thumb/6/66/Country_Fair_gas_station.jpg/3263px-Country_Fair_gas_station.jpg HTTP Error 400: Use thumbnail sizes listed on https://w.wiki/GHai
-retry https://upload.wikimedia.org/wikipedia/commons/3/33/Las_Vegas_Strip_by_night.jpg HTTP Error 429: Too many requests - please contact noc@wikimedia.org to discuss a less disruptive approach or instead use thumbnail images in sizes listed on https://w.wiki/GHai. (0c640b1)
-retry https://upload.wikimedia.org/wikipedia/commons/3/33/Las_Vegas_Strip_by_night.jpg HTTP Error 429: Too many requests - please contact noc@wikimedia.org to discuss a less disruptive approach or instead use thumbnail images in sizes listed on https://w.wiki/GHai. (0c640b1)
-retry https://upload.wikimedia.org/wikipedia/commons/3/33/Las_Vegas_Strip_by_night.jpg HTTP Error 429: Too many requests - please contact noc@wikimedia.org to discuss a less disruptive approach or instead use thumbnail images in sizes listed on https://w.wiki/GHai. (0c640b1)
+COURT_BURL {'ok': True, 'size': (4609, 3214)}
+CITGO {'ok': True, 'size': (3264, 2448)}
 LV {'ok': True, 'size': (5840, 3883)}
-retry https://upload.wikimedia.org/wikipedia/commons/e/e7/Times_Square_Studios.jpg HTTP Error 429: Too many requests - please contact noc@wikimedia.org to discuss a less disruptive approach or instead use thumbnail images in sizes listed on https://w.wiki/GHai. (0c640b1)
-retry https://upload.wikimedia.org/wikipedia/commons/e/e7/Times_Square_Studios.jpg HTTP Error 429: Too many requests - please contact noc@wikimedia.org to discuss a less disruptive approach or instead use thumbnail images in sizes listed on https://w.wiki/GHai. (0c640b1)
-retry https://upload.wikimedia.org/wikipedia/commons/e/e7/Times_Square_Studios.jpg HTTP Error 429: Too many requests - please contact noc@wikimedia.org to discuss a less disruptive approach or instead use thumbnail images in sizes listed on https://w.wiki/GHai. (0c640b1)
-retry https://upload.wikimedia.org/wikipedia/commons/e/e7/Times_Square_Studios.jpg HTTP Error 429: Too many requests - please contact noc@wikimedia.org to discuss a less disruptive approach or instead use thumbnail images in sizes listed on https://w.wiki/GHai. (0c640b1)
-retry https://upload.wikimedia.org/wikipedia/commons/thumb/e/e7/Times_Square_Studios.jpg/3071px-Times_Square_Studios.jpg HTTP Error 400: Use thumbnail sizes listed on https://w.wiki/GHai
-retry https://upload.wikimedia.org/wikipedia/commons/thumb/e/e7/Times_Square_Studios.jpg/3071px-Times_Square_Studios.jpg HTTP Error 400: Use thumbnail sizes listed on https://w.wiki/GHai
-retry https://upload.wikimedia.org/wikipedia/commons/thumb/e/e7/Times_Square_Studios.jpg/3071px-Times_Square_Studios.jpg HTTP Error 400: Use thumbnail sizes listed on https://w.wiki/GHai
-retry https://upload.wikimedia.org/wikipedia/commons/thumb/e/e7/Times_Square_Studios.jpg/3071px-Times_Square_Studios.jpg HTTP Error 400: Use thumbnail sizes listed on https://w.wiki/GHai
-retry https://upload.wikimedia.org/wikipedia/commons/0/0c/Florence_Township%2C_NJ_municipal_building%2C_Nov._2024.jpg HTTP Error 429: Too many requests - please contact noc@wikimedia.org to discuss a less disruptive approach or instead use thumbnail images in sizes listed on https://w.wiki/GHai. (0c640b1)
-retry https://upload.wikimedia.org/wikipedia/commons/0/0c/Florence_Township%2C_NJ_municipal_building%2C_Nov._2024.jpg HTTP Error 429: Too many requests - please contact noc@wikimedia.org to discuss a less disruptive approach or instead use thumbnail images in sizes listed on https://w.wiki/GHai. (0c640b1)
-retry https://upload.wikimedia.org/wikipedia/commons/0/0c/Florence_Township%2C_NJ_municipal_building%2C_Nov._2024.jpg HTTP Error 429: Too many requests - please contact noc@wikimedia.org to discuss a less disruptive approach or instead use thumbnail images in sizes listed on https://w.wiki/GHai. (0c640b1)
-retry https://upload.wikimedia.org/wikipedia/commons/0/0c/Florence_Township%2C_NJ_municipal_building%2C_Nov._2024.jpg HTTP Error 429: Too many requests - please contact noc@wikimedia.org to discuss a less disruptive approach or instead use thumbnail images in sizes listed on https://w.wiki/GHai. (0c640b1)
-retry https://upload.wikimedia.org/wikipedia/commons/thumb/0/0c/Florence_Township%2C_NJ_municipal_building%2C_Nov._2024.jpg/4031px-Florence_Township%2C_NJ_municipal_building%2C_Nov._2024.jpg HTTP Error 400: Use thumbnail sizes listed on https://w.wiki/GHai
-retry https://upload.wikimedia.org/wikipedia/commons/thumb/0/0c/Florence_Township%2C_NJ_municipal_building%2C_Nov._2024.jpg/4031px-Florence_Township%2C_NJ_municipal_building%2C_Nov._2024.jpg HTTP Error 400: Use thumbnail sizes listed on https://w.wiki/GHai
-retry https://upload.wikimedia.org/wikipedia/commons/thumb/0/0c/Florence_Township%2C_NJ_municipal_building%2C_Nov._2024.jpg/4031px-Florence_Township%2C_NJ_municipal_building%2C_Nov._2024.jpg HTTP Error 400: Use thumbnail sizes listed on https://w.wiki/GHai
-retry https://upload.wikimedia.org/wikipedia/commons/thumb/0/0c/Florence_Township%2C_NJ_municipal_building%2C_Nov._2024.jpg/4031px-Florence_Township%2C_NJ_municipal_building%2C_Nov._2024.jpg HTTP Error 400: Use thumbnail sizes listed on https://w.wiki/GHai
-retry https://upload.wikimedia.org/wikipedia/commons/0/00/Bordentown_City_Hall.jpg HTTP Error 429: Too many requests - please contact noc@wikimedia.org to discuss a less disruptive approach or instead use thumbnail images in sizes listed on https://w.wiki/GHai. (0c640b1)
-retry https://upload.wikimedia.org/wikipedia/commons/0/00/Bordentown_City_Hall.jpg HTTP Error 429: Too many requests - please contact noc@wikimedia.org to discuss a less disruptive approach or instead use thumbnail images in sizes listed on https://w.wiki/GHai. (0c640b1)
-retry https://upload.wikimedia.org/wikipedia/commons/0/00/Bordentown_City_Hall.jpg HTTP Error 429: Too many requests - please contact noc@wikimedia.org to discuss a less disruptive approach or instead use thumbnail images in sizes listed on https://w.wiki/GHai. (0c640b1)
+GMA {'ok': True, 'size': (3072, 2304)}
+FLORENCE {'ok': True, 'size': (4032, 3024)}
 BORDENTOWN {'ok': True, 'size': (3256, 2385)}
-retry https://upload.wikimedia.org/wikipedia/commons/d/da/FCIDanburylarge.jpg HTTP Error 429: Too many requests - please contact noc@wikimedia.org to discuss a less disruptive approach or instead use thumbnail images in sizes listed on https://w.wiki/GHai. (0c640b1)
-retry https://upload.wikimedia.org/wikipedia/commons/d/da/FCIDanburylarge.jpg HTTP Error 429: Too many requests - please contact noc@wikimedia.org to discuss a less disruptive approach or instead use thumbnail images in sizes listed on https://w.wiki/GHai. (0c640b1)
-retry https://upload.wikimedia.org/wikipedia/commons/d/da/FCIDanburylarge.jpg HTTP Error 429: Too many requests - please contact noc@wikimedia.org to discuss a less disruptive approach or instead use thumbnail images in sizes listed on https://w.wiki/GHai. (0c640b1)
-retry https://upload.wikimedia.org/wikipedia/commons/d/da/FCIDanburylarge.jpg HTTP Error 429: Too many requests - please contact noc@wikimedia.org to discuss a less disruptive approach or instead use thumbnail images in sizes listed on https://w.wiki/GHai. (0c640b1)
-retry https://upload.wikimedia.org/wikipedia/commons/thumb/d/da/FCIDanburylarge.jpg/959px-FCIDanburylarge.jpg HTTP Error 400: Use thumbnail sizes listed on https://w.wiki/GHai
-retry https://upload.wikimedia.org/wikipedia/commons/thumb/d/da/FCIDanburylarge.jpg/959px-FCIDanburylarge.jpg HTTP Error 400: Use thumbnail sizes listed on https://w.wiki/GHai
-retry https://upload.wikimedia.org/wikipedia/commons/thumb/d/da/FCIDanburylarge.jpg/959px-FCIDanburylarge.jpg HTTP Error 400: Use thumbnail sizes listed on https://w.wiki/GHai
-retry https://upload.wikimedia.org/wikipedia/commons/thumb/d/da/FCIDanburylarge.jpg/959px-FCIDanburylarge.jpg HTTP Error 400: Use thumbnail sizes listed on https://w.wiki/GHai
+FCI {'ok': True, 'size': (960, 475)}
 FED_PDF {'ok': True, 'pages': 18, 'page_px': (3380, 4456)}
 PC_PDF {'ok': True, 'pages': 10, 'page_px': (3400, 4400)}
 BCPO_PR {'ok': True, 'pages': 3, 'page_px': (3400, 4400)}
@@ -66,4 +22,20 @@ phl_cityhall_night {'ok': True, 'size': (6000, 4000)}
 phl_skyline_flag {'ok': True, 'size': (5000, 3661)}
 phl_night_dm {'ok': True, 'size': (4263, 6394)}
 phl_skyline_traffic {'ok': True, 'size': (5953, 3969)}
-MISSING ['COURT_BURL', 'CITGO', 'GMA', 'FLORENCE', 'FCI']
+GFM_PHOTO {'ok': True, 'size': (600, 400)}
+CITGO_POSE {'ok': True, 'size': (2004, 1338)}
+CITGO_POSE2 {'ok': True, 'size': (2358, 1573)}
+TRIO_DEC5 {'ok': True, 'size': (3000, 2000)}
+JOHNNY_KATE {'ok': True, 'size': (1200, 799)}
+JOHNNY_CAMPER {'ok': True, 'size': (1200, 800)}
+JOHNNY_STREET {'ok': True, 'size': (5000, 3333)}
+MEGYN {'ok': True, 'size': (3000, 2000)}
+DOW_HEARING {'ok': True, 'size': (1600, 1066)}
+BCPO_PRESSER {'ok': True, 'size': (1200, 788)}
+KATE_CAMDEN {'ok': True, 'size': (2400, 1600)}
+KATE_MTHOLLY {'ok': True, 'size': (5000, 3333)}
+DAMICO_ARRAIGN {'ok': True, 'size': (2400, 1600)}
+DAMICO_AP {'ok': True, 'size': (2400, 1600)}
+DAMICO_SENT {'ok': True, 'size': (2400, 1600)}
+COURT_VULTURE {'ok': True, 'size': (3600, 2400)}
+MISSING []

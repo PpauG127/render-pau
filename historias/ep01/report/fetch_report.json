@@ -49,10 +49,18 @@
   ]
  },
  "COURT_BURL": {
-  "ok": false
+  "ok": true,
+  "size": [
+   4609,
+   3214
+  ]
  },
  "CITGO": {
-  "ok": false
+  "ok": true,
+  "size": [
+   3264,
+   2448
+  ]
  },
  "LV": {
   "ok": true,
@@ -62,10 +70,18 @@
   ]
  },
  "GMA": {
-  "ok": false
+  "ok": true,
+  "size": [
+   3072,
+   2304
+  ]
  },
  "FLORENCE": {
-  "ok": false
+  "ok": true,
+  "size": [
+   4032,
+   3024
+  ]
  },
  "BORDENTOWN": {
   "ok": true,
@@ -75,7 +91,11 @@
   ]
  },
  "FCI": {
-  "ok": false
+  "ok": true,
+  "size": [
+   960,
+   475
+  ]
  },
  "FED_PDF": {
   "ok": true,
@@ -148,6 +168,118 @@
   "size": [
    5953,
    3969
+  ]
+ },
+ "GFM_PHOTO": {
+  "ok": true,
+  "size": [
+   600,
+   400
+  ]
+ },
+ "CITGO_POSE": {
+  "ok": true,
+  "size": [
+   2004,
+   1338
+  ]
+ },
+ "CITGO_POSE2": {
+  "ok": true,
+  "size": [
+   2358,
+   1573
+  ]
+ },
+ "TRIO_DEC5": {
+  "ok": true,
+  "size": [
+   3000,
+   2000
+  ]
+ },
+ "JOHNNY_KATE": {
+  "ok": true,
+  "size": [
+   1200,
+   799
+  ]
+ },
+ "JOHNNY_CAMPER": {
+  "ok": true,
+  "size": [
+   1200,
+   800
+  ]
+ },
+ "JOHNNY_STREET": {
+  "ok": true,
+  "size": [
+   5000,
+   3333
+  ]
+ },
+ "MEGYN": {
+  "ok": true,
+  "size": [
+   3000,
+   2000
+  ]
+ },
+ "DOW_HEARING": {
+  "ok": true,
+  "size": [
+   1600,
+   1066
+  ]
+ },
+ "BCPO_PRESSER": {
+  "ok": true,
+  "size": [
+   1200,
+   788
+  ]
+ },
+ "KATE_CAMDEN": {
+  "ok": true,
+  "size": [
+   2400,
+   1600
+  ]
+ },
+ "KATE_MTHOLLY": {
+  "ok": true,
+  "size": [
+   5000,
+   3333
+  ]
+ },
+ "DAMICO_ARRAIGN": {
+  "ok": true,
+  "size": [
+   2400,
+   1600
+  ]
+ },
+ "DAMICO_AP": {
+  "ok": true,
+  "size": [
+   2400,
+   1600
+  ]
+ },
+ "DAMICO_SENT": {
+  "ok": true,
+  "size": [
+   2400,
+   1600
+  ]
+ },
+ "COURT_VULTURE": {
+  "ok": true,
+  "size": [
+   3600,
+   2400
   ]
  }
 }

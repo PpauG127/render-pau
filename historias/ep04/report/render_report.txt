@@ -1,0 +1,6 @@
+built: Sat Dec 19 23:05:19 UTC 2026
+codec_name=h264|width=3840|height=2160|r_frame_rate=24/1|nb_read_packets=36000
+codec_name=aac|sample_rate=48000|channels=2|r_frame_rate=0/0|nb_read_packets=70314
+duration=1500.000000
+    I:         -24.0 LUFS
+    Peak:       -1.5 dBFS

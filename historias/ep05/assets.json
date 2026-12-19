@@ -231,18 +231,6 @@
   "page": "https://commons.wikimedia.org/wiki/Aerial_view_of_Columbus_02.jpg",
   "caption": "Columbus, Ohio, aerial view"
  },
- "C_PHIL25": {
-  "kind": "commons",
-  "title": "File:P20250213JB-0609.jpg",
-  "url": "https://upload.wikimedia.org/wikipedia/commons/1/19/P20250213JB-0609.jpg",
-  "w": 3000,
-  "h": 2000,
-  "license": "Public domain",
-  "author": "The White House",
-  "date": "2025-02-13",
-  "page": "https://commons.wikimedia.org/wiki/P20250213JB-0609.jpg",
-  "caption": "Phil McGraw (2025, White House photo)"
- },
  "TW_GRUNGE": {
   "kind": "og",
   "page": "https://www.grunge.com/1584589/tragedy-man-with-golden-voice-explained",
@@ -256,13 +244,6 @@
   "caption": "",
   "date": "",
   "credit": "Press photo via Salon (not cleared)"
- },
- "TW_MPR": {
-  "kind": "og",
-  "page": "https://www.mprnews.org/story/2011/01/12/a-good-fairy-tale-gone-bad",
-  "caption": "",
-  "date": "",
-  "credit": "Press photo via MPR News (not cleared)"
  },
  "TW_DD": {
   "kind": "og",

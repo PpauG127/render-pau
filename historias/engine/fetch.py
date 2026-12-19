@@ -16,7 +16,14 @@ def curl(url, out, ua=None, maxt=60):
 def get(url, out, ua=None):
     if os.path.exists(out) and os.path.getsize(out) > 1000: return True
     for k in range(4 if 'wikimedia' in url else 2):
-        ok, err = curl(url, out + '.part', ua, 120 if 'wikimedia' in url else 60)
+        if 'wikimedia' in url:
+            try:
+                d = urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=90).read()
+                ok, err = len(d) > 1000, 'tiny'
+                if ok: open(out + '.part', 'wb').write(d)
+            except Exception as e: ok, err = False, repr(e)
+        else:
+            ok, err = curl(url, out + '.part', ua, 60)
         if ok: os.replace(out + '.part', out); return True
         print('retry', url, err, flush=True); time.sleep((20 if '429' in err else 3) * (k + 1))
     return False
@@ -48,6 +55,11 @@ import re as _re, html as _html
 def og_image(page_url, raw):
     tmp = raw + '.html'
     ok, err = curl(page_url, tmp, BROWSER, 45)
+    if not ok:
+        try:
+            d = urllib.request.urlopen(urllib.request.Request(page_url, headers={'User-Agent': BROWSER, 'Accept': 'text/html'}), timeout=45).read()
+            open(tmp, 'wb').write(d); ok = len(d) > 1000
+        except Exception as e: err = repr(e)[:150]
     if not ok: print('og fail', page_url, err); return False, {}
     h = open(tmp, encoding='utf-8', errors='ignore').read()
     meta = {}
@@ -95,7 +107,7 @@ for k, a in A.items():
     print(k, r, flush=True)
 
 if mode == 'review':
-    json.dump(rep, open(f'{R}/report.json', 'w'), indent=1)
+    os.makedirs(R, exist_ok=True); json.dump(rep, open(f'{R}/report.json', 'w'), indent=1)
 json.dump(rep, open(f'{C}/work/report.json', 'w'), indent=1)
 missing = [k for k, r in rep.items() if not r['ok']]
 print('MISSING', missing)

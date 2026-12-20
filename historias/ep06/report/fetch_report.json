@@ -143,8 +143,16 @@
   ]
  },
  "MT_CS": {
-  "ok": false,
-  "meta": {}
+  "ok": true,
+  "meta": {
+   "og:image": "https://www.cheatsheet.com/wp-content/uploads/2022/08/Manti-Teo.png?w=1200",
+   "og:title": "'Untold: The Girlfriend Who Didn't Exist': Whose Photos Were Used to Catfish Manti Te'o?",
+   "og:site_name": "Showbiz Cheat Sheet"
+  },
+  "size": [
+   1500,
+   625
+  ]
  },
  "MT_NW": {
   "ok": true,
@@ -415,23 +423,23 @@
  },
  "MT_V_LIED": {
   "ok": false,
-  "error": "ERROR: [dailymotion] xwzjxm: The extractor is attempting impersonation, but none of these impersonate targets are available: firefox. See  https://github.com/yt-dlp/yt-dlp#impersonation  for information on installing the required dependencies\n"
+  "error": "ERROR: [dailymotion] xwzjxm: No video formats found!; please report this issue on  https://github.com/yt-dlp/yt-dlp/issues?q= , filling out the appropriate issue template. Confirm you are on the latest version using  yt-dlp -U\n"
  },
  "MT_V_PHIL": {
-  "ok": false,
-  "error": "ERROR: [dailymotion] xx6jzd: The extractor is attempting impersonation, but none of these impersonate targets are available: firefox. See  https://github.com/yt-dlp/yt-dlp#impersonation  for information on installing the required dependencies\n"
+  "ok": true,
+  "src_height": "168"
  },
  "MT_V_VOICE": {
-  "ok": false,
-  "error": "ERROR: [dailymotion] xx7wwm: The extractor is attempting impersonation, but none of these impersonate targets are available: firefox. See  https://github.com/yt-dlp/yt-dlp#impersonation  for information on installing the required dependencies\n"
+  "ok": true,
+  "src_height": "168"
  },
  "MT_V_DRAFT": {
-  "ok": false,
-  "error": "ERROR: [dailymotion] xzd7fz: The extractor is attempting impersonation, but none of these impersonate targets are available: firefox. See  https://github.com/yt-dlp/yt-dlp#impersonation  for information on installing the required dependencies\n"
- },
- "MT_V_SD": {
   "ok": true,
   "src_height": "360"
+ },
+ "MT_V_SD": {
+  "ok": false,
+  "error": "ERROR: [dailymotion] xzelay: No video formats found!; please report this issue on  https://github.com/yt-dlp/yt-dlp/issues?q= , filling out the appropriate issue template. Confirm you are on the latest version using  yt-dlp -U\n"
  },
  "MT_V_UNT": {
   "ok": true,
@@ -439,11 +447,11 @@
  },
  "MT_V_UNT2": {
   "ok": false,
-  "error": "ERROR: [dailymotion] x8efqhj: The extractor is attempting impersonation, but none of these impersonate targets are available: firefox. See  https://github.com/yt-dlp/yt-dlp#impersonation  for information on installing the required dependencies\n"
+  "error": "ERROR: [dailymotion] x8efqhj: No video formats found!; please report this issue on  https://github.com/yt-dlp/yt-dlp/issues?q= , filling out the appropriate issue template. Confirm you are on the latest version using  yt-dlp -U\n"
  },
  "MT_V_TITLE": {
-  "ok": false,
-  "error": "ERROR: [dailymotion] xwga4x: The extractor is attempting impersonation, but none of these impersonate targets are available: firefox. See  https://github.com/yt-dlp/yt-dlp#impersonation  for information on installing the required dependencies\n"
+  "ok": true,
+  "src_height": "272"
  },
  "C_MT_2010": {
   "ok": true,

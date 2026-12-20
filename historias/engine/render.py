@@ -60,8 +60,9 @@ def rrect(c, x, y, w, h, r):
     c.new_sub_path(); c.arc(x + w - r, y + r, r, -math.pi/2, 0); c.arc(x + w - r, y + h - r, r, 0, math.pi/2)
     c.arc(x + r, y + h - r, r, math.pi/2, math.pi); c.arc(x + r, y + r, r, math.pi, 1.5*math.pi); c.close_path()
 
-PLAIN = [False]
+PLAIN = [False]; TRANSP = [False]
 def fill_bg(c):
+    if TRANSP[0]: return
     c.set_source_rgb(*BG); c.paint()
     if PLAIN[0]: return
     g = cairo.RadialGradient(W*.5, H*.42, 200, W*.5, H*.5, W*.75)
@@ -223,12 +224,27 @@ def draw_num(c, v, f, cont):
     fill_bg(c)
     acc = ACC.get(v.get('accent', 'lime'))
     e, dy = (1, 0) if cont else anim(f, 0, 10)
-    text(c, v['value'], W / 2, H * .56 + dy, BARLOW, 520, acc, True, a=e, align='c')
+    val = v['value'] if cont else count_up(v['value'], f)
+    sz = 520 * (1 + .08 * (1 - ease_in(f - 18, 6))) if (not cont and 18 <= f < 24) else 520
+    text(c, val, W / 2, H * .56 + dy, BARLOW, sz, acc, True, a=e, align='c')
+    if not cont:   # a lime rule that draws under the figure
+        c.set_source_rgba(*acc, .9 * e); c.rectangle(W / 2 - 700 * ease_in(f - 4, 16), H * .56 + 70, 1400 * ease_in(f - 4, 16), 10); c.fill()
     if v.get('label'): text(c, v['label'], W / 2, H * .56 + 180 + dy, INTER, 88, WHITE, a=e, align='c')
     if v.get('note'):
         e2, dy2 = anim(f, 0 if cont else 8)
         text(c, v['note'].upper(), W / 2, H * .56 + 330 + dy2, MONO, 64, RED if acc != RED else WHITE, a=e2, align='c', track=2)
     source_tag(c, v.get('src'))
+
+import re as _re
+def count_up(value, f, n=20):
+    """Animate the first number in a label from 0 to its value, keeping prefix/suffix and formatting."""
+    m = _re.search(r'(\d[\d,]*\.?\d*)', value)
+    if not m or f >= n: return value
+    raw = m.group(1); num = float(raw.replace(',', '')); p = smooth(f / n)
+    dec = len(raw.split('.')[1]) if '.' in raw else 0
+    cur = num * p
+    txt = f'{cur:,.{dec}f}' if ',' in raw or num >= 10000 else f'{cur:.{dec}f}'
+    return value[:m.start()] + txt + value[m.end():]
 
 def doc_box(c, x, y, w, h, a=1.):
     c.set_source_rgba(*PANEL, a); rrect(c, x, y, w, h, 28); c.fill()
@@ -389,12 +405,23 @@ def draw_ledger(c, v, f, cont):
         text(c, k, MX + 30, y + 110, INTER, 84, WHITE, bold=hi, a=a)
         if src: text(c, src.upper(), MX + 30, y + 200, MONO, 48, GREY, a=a, track=1)
         col = RED if val.startswith('$0') or 'gone' in val or 'not made' in val else (LIME if hi else WHITE)
+        nums = [_num(r[1]) for r in rows]; mx = max([x for x in nums if x] or [0])
+        if mx and nums[i]:   # proportional bar under the row, grows in
+            bw = (W - 2 * MX - 60) * (nums[i] / mx) * (1 if cont else ease_in(f - i * 4 - 2, 16))
+            c.set_source_rgba(*(LIME if hi else WHITE), (.55 if hi else .22) * a); c.rectangle(MX + 30, y + rh - 78, max(6, bw), 12); c.fill()
         vs = 120 if width(c, val, MONO, 120) < 1900 else 92
         text(c, val, W - MX - 30, y + 140, MONO, vs, col, a=a, align='r')
     if v.get('note'):
         e, _ = anim(f, 0 if cont else 10)
         text(c, v['note'].upper(), MX, H - MY - 70, MONO, 50, RED if 'not' in v['note'].lower() or 'do not' in v['note'].lower() else GREY, a=e, track=1)
     source_tag(c, 'Figures as stated in the cited records')
+
+def _num(s):
+    m = _re.search(r'(\d[\d,]*\.?\d*)', s or '')
+    if not m: return None
+    x = float(m.group(1).replace(',', ''))
+    if _re.search(r'\d\s*M\b|million', s): x *= 1e6
+    return x
 
 def draw_head(c, v, f, cont):
     fill_bg(c)
@@ -641,6 +668,138 @@ def split_frame(v, G, f, n, static):
     side_caption(out, v, x0=SPLIT_X, pw=pw, m=m)
     return out
 
+
+# ----------------------------------------------------------------------------- full-screen photo under graphics
+_ub = {}
+def under(key, pw, ph, f, n):
+    """Full-bleed photo with a slow push-in, darkened so the graphic on top stays legible."""
+    if key not in _ub:
+        im = load_photo(key); h, w = im.shape[:2]; sc = max(W * 1.06 / w, H * 1.06 / h)
+        big = cv2.resize(im, (int(w * sc) + 2, int(h * sc) + 2), interpolation=cv2.INTER_AREA if sc < 1 else cv2.INTER_CUBIC)
+        if sc > 1.6: big = cv2.GaussianBlur(big, (0, 0), min(6.0, sc))   # soften enlarged pixels
+        y0 = (big.shape[0] - int(H * 1.06)) // 2; x0 = (big.shape[1] - int(W * 1.06)) // 2
+        big = big[y0:y0 + int(H * 1.06), x0:x0 + int(W * 1.06)]
+        _ub[key] = cv2.convertScaleAbs(big, alpha=0.40)
+    base = _ub[key]; bh, bw = base.shape[:2]
+    p = smooth(f / max(1, n - 1)); z = 1 + 0.05 * p
+    k = W / (bw / z) * (1 / 1.0); ww, hh = bw / z, bh / z
+    x0 = (bw - ww) / 2; y0 = (bh - hh) / 2
+    M = np.float32([[W / ww, 0, -x0 * W / ww], [0, H / hh, -y0 * H / hh]])
+    return cv2.warpAffine(base, M, (W, H), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_REFLECT)
+
+_vig = None
+def vignette():
+    global _vig
+    if _vig is None:
+        s, c = new_surface()
+        g = cairo.LinearGradient(0, 0, W, 0); g.add_color_stop_rgba(0, *BG, .70); g.add_color_stop_rgba(.55, *BG, .25); g.add_color_stop_rgba(1, *BG, .10)
+        c.set_source(g); c.paint()
+        _vig = to_np(s)
+    return _vig
+
+_ovc = {}
+def over_frame(v, f, n, draw):
+    """Graphic drawn straight onto a moving, darkened full-screen photo (the default look)."""
+    img, m = rot_panel(v, W, H, f, n, under)
+    blend(img, vignette())
+    key = id(v)
+    if key in _ovc and f >= ANIM_FRAMES and v['t'] not in ('msg', 'dots'): ov = _ovc[key]
+    else:
+        TRANSP[0] = True; s, c = new_surface(); draw(c); TRANSP[0] = False; ov = to_np(s)
+        if f >= ANIM_FRAMES - 1: _ovc[key] = ov
+    blend(img, ov)
+    side_caption(img, v, full=True, m=m)
+    return img
+
+# ----------------------------------------------------------------------------- video clips
+_clips = {}
+def clip_frame_raw(key, f):
+    """Clips are pre-converted to 24 fps 1920x1080 by fetch.py; play forward, then back (ping-pong) if the scene is longer."""
+    if key not in _clips:
+        cap = cv2.VideoCapture(f'{ROOT}/.cache/work/{key}.mp4'); fr = []
+        while True:
+            ok, im = cap.read()
+            if not ok: break
+            fr.append(im)
+        _clips[key] = fr or [load_photo(key)]
+    fr = _clips[key]; L = len(fr)
+    if L == 1: return fr[0]
+    k = f % (2 * L - 2); return fr[k if k < L else 2 * L - 2 - k]
+
+def clip_frame(v, f, n):
+    im = clip_frame_raw(v['key'], f)
+    h, w = im.shape[:2]; sc = max(W / w, H / h)
+    out = cv2.resize(im, (int(w * sc) + 1, int(h * sc) + 1), interpolation=cv2.INTER_CUBIC)
+    y0 = (out.shape[0] - H) // 2; x0 = (out.shape[1] - W) // 2; out = np.ascontiguousarray(out[y0:y0 + H, x0:x0 + W])
+    ovk = ('clip', id(v))
+    if ovk not in _ovc:
+        s, c = new_surface()
+        g = cairo.LinearGradient(0, H * .62, 0, H); g.add_color_stop_rgba(0, *BG, 0); g.add_color_stop_rgba(1, *BG, .85)
+        c.set_source(g); c.rectangle(0, H * .62, W, H * .38); c.fill()
+        g = cairo.LinearGradient(0, 0, 0, 260); g.add_color_stop_rgba(0, *BG, .6); g.add_color_stop_rgba(1, *BG, 0)
+        c.set_source(g); c.rectangle(0, 0, W, 260); c.fill()
+        # red "archive footage" bug, caption and credit
+        c.set_source_rgba(*RED, 1); c.arc(MX + 20, MY + 22, 16, 0, 2 * math.pi); c.fill()
+        text(c, 'ARCHIVE FOOTAGE', MX + 60, MY + 40, MONO, 48, WHITE, track=2)
+        if v.get('credit'): text(c, v['credit'].upper(), W - MX, MY + 40, MONO, 40, WHITE, a=.85, align='r', track=1)
+        y = H - MY - 40
+        if v.get('tag'): text(c, v['tag'], MX, y, INTER, 84, WHITE); y -= 140
+        if v.get('over'): text(c, v['over'], MX - 8, y, BARLOW, 260, LIME if v['over'][:1] in '$0123456789' else WHITE, bold=True)
+        _ovc[ovk] = to_np(s)
+    blend(out, _ovc[ovk], o=1 if f >= 8 else ease_in(f, 8))
+    return out
+
+# ----------------------------------------------------------------------------- transitions
+TF = dict(xfade=6, whip=9, zoom=8, flash=7, glitch=6, wipe=10, slide=9)
+def _scale(img, z, cx=.5, cy=.5):
+    M = np.float32([[z, 0, (1 - z) * W * cx], [0, z, (1 - z) * H * cy]])
+    return cv2.warpAffine(img, M, (W, H), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_REFLECT)
+
+def _hblur(img, k):
+    if k < 3: return img
+    sm = cv2.resize(img, (W // 4, H // 4), interpolation=cv2.INTER_AREA)
+    sm = cv2.blur(sm, (max(3, k // 4) | 1, 1))
+    return cv2.resize(sm, (W, H), interpolation=cv2.INTER_LINEAR)
+
+def transition(kind, prev, cur, f):
+    n = TF[kind]; t = (f + 1) / (n + 1); e = smooth(t)
+    if kind == 'xfade': return cv2.addWeighted(cur, e, prev, 1 - e, 0)
+    if kind == 'zoom':      # punch through: old frame rushes at the camera, new frame settles back
+        a = _scale(prev, 1 + .35 * e); b = _scale(cur, 1.15 - .15 * e)
+        return cv2.addWeighted(b, e, a, 1 - e, 0)
+    if kind in ('whip', 'slide'):   # fast horizontal pan with motion blur
+        off = int(W * e); out = np.empty_like(cur)
+        out[:, :W - off] = prev[:, off:]; out[:, W - off:] = cur[:, :off]
+        if kind == 'whip': out = _hblur(out, int(260 * math.sin(math.pi * t)))
+        return out
+    if kind == 'flash':
+        k = math.sin(math.pi * t); base = prev if t < .5 else cur
+        flash = np.full_like(cur, (200, 255, 225))
+        return cv2.addWeighted(base, 1 - .85 * k, flash, .85 * k, 0)
+    if kind == 'glitch':
+        base = cur.copy() if t > .35 else prev.copy(); rng = np.random.default_rng(f * 7 + 3)
+        for _ in range(9):
+            y0 = int(rng.integers(0, H - 120)); hh = int(rng.integers(40, 220)); dx = int(rng.integers(-260, 260))
+            src = prev if rng.random() < .4 else cur
+            base[y0:y0 + hh] = np.roll(src[y0:y0 + hh], dx, axis=1)
+        b, g, r = cv2.split(base); sh = int(40 * math.sin(math.pi * t))
+        return cv2.merge([np.roll(b, -sh, axis=1), g, np.roll(r, sh, axis=1)])
+    if kind == 'wipe':      # a lime bar sweeps across and reveals the new scene
+        x = int((W + 300) * e) - 150; out = prev.copy()
+        if x > 0: out[:, :min(W, x)] = cur[:, :min(W, x)]
+        x0, x1 = max(0, x - 40), min(W, x + 40)
+        if x1 > x0: out[:, x0:x1] = (0x55, 0xFF, 0xC4)
+        return out
+    return cur
+
+def pick_transition(i, sc, prev):
+    v, pv = sc['v'], prev['v']
+    if v['t'] == 'card' and (v.get('kicker') or '').startswith('PART'): return ('glitch', 'flash')[i % 2]
+    if v['t'] == 'clip' or pv['t'] == 'clip': return ('flash', 'zoom')[i % 2]
+    if v['t'] == 'photo' and pv['t'] == 'photo': return ('zoom', 'whip', 'xfade', 'slide')[i % 4]
+    if v['t'] == 'photo': return ('zoom', 'whip')[i % 2]
+    return ('wipe', 'whip', 'zoom', 'xfade')[i % 4]
+
 # ----------------------------------------------------------------------------- scene rendering
 def ffmpeg_writer(path):
     return subprocess.Popen(['ffmpeg', '-y', '-loglevel', 'error', '-f', 'rawvideo', '-pix_fmt', 'bgr24', '-s', f'{W}x{H}',
@@ -657,11 +816,12 @@ def frame_at(sc, f, prev_v):
         m = R[j]; ln = L if j < len(R) - 1 else n - j * L
         vj = dict(v, img=m['key'], tag=m.get('tag') or 'Philadelphia', credit=m.get('credit'), over=None, sub=None, small=None, mv=('in', 'pl', 'out', 'pr')[j % 4], fx=.5, fy=.45)
         img = photo_frame(vj, fl, ln)
-        if fl < XF:
+        kind = ('zoom', 'xfade', 'whip', 'xfade')[j % 4]
+        if fl < TF[kind]:
             pk = R[j - 1]['key']
             vp = dict(vj, img=pk) if j > 1 else v
             prev = photo_frame(vp, (L - 1) if j > 1 else L - 1, L)
-            a_ = (fl + 1) / (XF + 1); img = cv2.addWeighted(img, a_, prev, 1 - a_, 0)
+            img = transition(kind, prev, img, fl)
         ovk = '_ov%d' % j
         if ovk not in sc: sc[ovk] = photo_overlay(vj)
         blend(img, sc[ovk])
@@ -673,7 +833,14 @@ def frame_at(sc, f, prev_v):
         e = 1 if f >= 8 else ease_in(f, 8)
         blend(img, ov, o=e)
         return img
+    if v['t'] == 'clip': return clip_frame(v, f, n)
     cont = bool(prev_v and prev_v.get('t') == v['t'] and same_key(prev_v, v))
+    if v.get('side') and v.get('lay', 'over') == 'over' and v['t'] != 'page':
+        def _draw(c):
+            if v['t'] == 'msg': draw_msg(c, v, f, cont, n)
+            elif v['t'] == 'dots': draw_dots(c, v, f, cont, n)
+            else: DRAW[v['t']](c, v, f, cont)
+        return over_frame(v, f, n, _draw)
     if v['t'] == 'page': return page_frame(v, f, n, cont and prev_v.get('fbox') == v.get('fbox') and prev_v.get('fhl') == v.get('fhl'))
     s, c = new_surface()
     PLAIN[0] = bool(v.get('side'))
@@ -695,7 +862,7 @@ def same_key(a, b):
     return False
 
 def static_after(v):
-    if v['t'] == 'photo' or v.get('side'): return None
+    if v['t'] in ('photo', 'clip') or v.get('side'): return None
     if v['t'] in ('msg', 'dots'): return None
     return ANIM_FRAMES
 
@@ -704,10 +871,13 @@ def render_scene(i, scenes):
     out = f'{ROOT}/out/scenes/{i:03d}.mp4'; tmp = out[:-4] + '.part.mp4'
     os.makedirs(os.path.dirname(out), exist_ok=True)
     p = ffmpeg_writer(tmp); n = sc['frames']; sa = static_after(sc['v']); last = None
+    kind = pick_transition(i, sc, scenes[i - 1]) if i > 0 else None
+    prevF = frame_at(scenes[i - 1], scenes[i - 1]['frames'] - 1, scenes[i - 2]['v'] if i > 1 else None) if kind else None
     for f in range(n):
         if sa is not None and f >= sa and last is not None:
             p.stdin.write(last); continue
         fr = frame_at(sc, f, prev_v)
+        if kind and f < TF[kind]: fr = transition(kind, prevF, fr, f)
         if sc.get('final_fade') and f >= n - sc['final_fade']:
             k = (n - 1 - f) / sc['final_fade']; fr = cv2.convertScaleAbs(fr, alpha=k)
         last = fr.tobytes(); p.stdin.write(last)
@@ -724,7 +894,9 @@ if __name__ == '__main__':
     scenes = load_scenes()
     if sys.argv[1] == '--still':
         i, f = int(sys.argv[2]), int(sys.argv[3]); prev = scenes[i - 1]['v'] if i else None
-        fr = frame_at(scenes[i], f, prev); os.makedirs(f'{ROOT}/out/stills', exist_ok=True)
+        fr = frame_at(scenes[i], f, prev)
+        kind = pick_transition(i, scenes[i], scenes[i - 1]) if i > 0 else None
+        if kind and f < TF[kind]: fr = transition(kind, frame_at(scenes[i - 1], scenes[i - 1]['frames'] - 1, scenes[i - 2]['v'] if i > 1 else None), fr, f); os.makedirs(f'{ROOT}/out/stills', exist_ok=True)
         cv2.imwrite(f'{ROOT}/out/stills/s{i:03d}_f{f}.png', fr); print('ok')
     else:
         for a in sys.argv[1:]:

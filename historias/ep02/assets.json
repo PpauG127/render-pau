@@ -356,5 +356,93 @@
   "date": "2018-02-20",
   "page": "https://commons.wikimedia.org/wiki/20180220_Emily_Bags_at_Bloomies_at_900_North_Michigan_Avenue.jpg",
   "caption": "Emily Ratajkowski, February 2018"
+ },
+ "FY_V_PROMO": {
+  "kind": "video",
+  "dm": "x629ggk",
+  "ss": 18,
+  "dur": 24,
+  "caption": "Fyre Festival promotional video, 2017",
+  "credit": "Archive clip \u00b7 Fyre Festival promo (2017) via Dailymotion (not cleared)"
+ },
+ "FY_V_PROMO2": {
+  "kind": "video",
+  "dm": "x629ggk",
+  "ss": 70,
+  "dur": 24,
+  "caption": "Fyre Festival promotional video, 2017",
+  "credit": "Archive clip \u00b7 Fyre Festival promo (2017) via Dailymotion (not cleared)"
+ },
+ "FY_V_NFX": {
+  "kind": "video",
+  "dm": "x70h8hv",
+  "ss": 25,
+  "dur": 24,
+  "caption": "Netflix, FYRE (2019) \u00b7 trailer",
+  "credit": "Archive clip \u00b7 Netflix trailer, FYRE (2019) via Dailymotion (not cleared)"
+ },
+ "FY_V_NFX2": {
+  "kind": "video",
+  "dm": "x70h8hv",
+  "ss": 85,
+  "dur": 24,
+  "caption": "Netflix, FYRE (2019) \u00b7 trailer",
+  "credit": "Archive clip \u00b7 Netflix trailer, FYRE (2019) via Dailymotion (not cleared)"
+ },
+ "FY_V_HULU": {
+  "kind": "video",
+  "dm": "x70n7lz",
+  "ss": 40,
+  "dur": 24,
+  "caption": "Hulu, Fyre Fraud (2019) \u00b7 trailer",
+  "credit": "Archive clip \u00b7 Hulu trailer, Fyre Fraud (2019) via Dailymotion (not cleared)"
+ },
+ "FY_V_BILL": {
+  "kind": "video",
+  "dm": "x5kf0oj",
+  "ss": 8,
+  "dur": 24,
+  "caption": "Billboard News, April 2017",
+  "credit": "Archive clip \u00b7 Billboard News via Dailymotion (not cleared)"
+ },
+ "FY_V_MIA": {
+  "kind": "video",
+  "dm": "x5k3emb",
+  "ss": 4,
+  "dur": 24,
+  "caption": "Miami International Airport, April 2017",
+  "credit": "Archive clip \u00b7 Newsflare via Dailymotion (not cleared)"
+ },
+ "FY_V_ESQ": {
+  "kind": "video",
+  "dm": "x5nz8x9",
+  "ss": 30,
+  "dur": 24,
+  "caption": "Esquire, 2017",
+  "credit": "Archive clip \u00b7 Esquire via Dailymotion (not cleared)"
+ },
+ "FY_V_FORT": {
+  "kind": "video",
+  "dm": "x95gdr4",
+  "ss": 4,
+  "dur": 24,
+  "caption": "Fortune, 2024",
+  "credit": "Archive clip \u00b7 Fortune via Dailymotion (not cleared)"
+ },
+ "FY_V_IND": {
+  "kind": "video",
+  "dm": "x9vc10k",
+  "ss": 3,
+  "dur": 24,
+  "caption": "The Independent, 2025",
+  "credit": "Archive clip \u00b7 The Independent via Dailymotion (not cleared)"
+ },
+ "FY_V_LAW": {
+  "kind": "video",
+  "dm": "x5kiy6g",
+  "ss": 6,
+  "dur": 24,
+  "caption": "NY Daily News, 2017",
+  "credit": "Archive clip \u00b7 NY Daily News via Dailymotion (not cleared)"
  }
 }

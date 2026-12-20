@@ -52,10 +52,15 @@ def VS(left, right, src=None, hi=None):
 def DOTS(stage, n, label):
     return dict(t="dots", stage=stage, n=n, label=label)
 
+def CLIP(key, tag=None, over=None):
+    """Archive news footage, full screen, muted under the narration."""
+    return dict(t="clip", key=key, tag=tag, over=over)
+
 def cred(k):
     a = A[k]
     if a['kind'] == 'commons': return f"Photo: {a.get('author','')[:40]} / Wikimedia Commons · {a.get('license','')}"
     if a['kind'] == 'unsplash': return f"Photo: {a['author']} / Unsplash"
+    if a['kind'] == 'video': return a.get('credit', '')
     return a.get('credit', '')
 C = cred
 PLACE = {}
@@ -95,6 +100,7 @@ def DP(key, page, hl, lab, above=0.03, below=0.03, note=None, src=None, xr=(0.07
 
 # ---- photo pass + rotation
 def usable(k): return k in A and k not in DUP and (not OK or k not in OK or OK[k]['ok'])
+def photo_ok(k): return usable(k) and A[k]['kind'] not in ('video', 'pdf')
 RULES, BLOCK_POOL = [], {}
 MAX_HOLD_F = 120
 def meta(k):
@@ -109,16 +115,19 @@ def _pool_for(s_):
     out += BLOCK_POOL.get(s_['block'], [])
     res = []
     for k in out:
-        if k not in res and usable(k): res.append(k)
-    return res or [k for k in A if A[k]['kind'] != 'pdf' and usable(k)][:3]
+        if k not in res and photo_ok(k): res.append(k)
+    return res or [k for k in A if photo_ok(k)][:3]
 def finalize(rules, block_pool, place):
     RULES[:] = rules; BLOCK_POOL.update(block_pool); PLACE.update(place)
     last = None
     for s_ in S:
         v = s_['v']
+        if v['t'] == 'clip':
+            if usable(v['key']): v['credit'] = cred(v['key']); last = None; continue
+            alt = _pool_for(s_)[0]; s_['v'] = v = CP(alt, over=v.get('over'), sub=v.get('tag'))
         if v['t'] == 'photo':
-            if not usable(v['img']):
-                alt = [k for k in _pool_for(s_) if k != last][0]; nv = CP(alt, mv=v['mv'], over=v.get('over'), sub=v.get('sub')); s_['v'] = nv; v = nv
+            if not photo_ok(v['img']):
+                _pl = _pool_for(s_); alt = ([k for k in _pl if k != last] or _pl)[0]; nv = CP(alt, mv=v['mv'], over=v.get('over'), sub=v.get('sub')); s_['v'] = nv; v = nv
             v['tag'] = v.get('tag') or label(v['img']); v['credit'] = v.get('credit') or cred(v['img'])
             last = v['img']; continue
         if v['t'] == 'dots': continue
@@ -126,13 +135,16 @@ def finalize(rules, block_pool, place):
         k = c[(len(S) + S.index(s_)) % len(c)] if v['t'] not in ('page',) else c[0]
         k = c[0]
         m = meta(k); v['side'] = k; v['side_credit'] = m['credit']; v['side_caption'] = m['caption']; last = k
+        # split screen is the exception: side-by-side comparisons and a few others; everything else sits on a full-screen photo
+        nG = sum(1 for x in S[:S.index(s_)] if x['v'].get('side'))
+        v['lay'] = 'split' if (v['t'] == 'vs' or nG % 11 == 5) else 'over'
 def rotate(scenes):
     from collections import Counter
     used = Counter()
     for sc in scenes:
         v = sc['v']
         first = v.get('side') or (v.get('img') if v['t'] == 'photo' else None)
-        if not first: continue
+        if not first or v['t'] == 'clip': continue
         n = -(-sc['frames'] // MAX_HOLD_F)
         keys = [first]; used[first] += 1
         pool = _pool_for(sc)

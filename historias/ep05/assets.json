@@ -321,5 +321,61 @@
   "caption": "",
   "date": "",
   "credit": "Press photo via Fox News (not cleared)"
+ },
+ "TW_V_ORIG": {
+  "kind": "video",
+  "dm": "xgfg4o",
+  "ss": 2,
+  "dur": 24,
+  "caption": "Columbus Dispatch video, January 2011",
+  "credit": "Archive clip \u00b7 Columbus Dispatch video (2011), reupload via Dailymotion (not cleared)"
+ },
+ "TW_V_ORIG2": {
+  "kind": "video",
+  "dm": "xgfg4o",
+  "ss": 22,
+  "dur": 24,
+  "caption": "Columbus Dispatch video, January 2011",
+  "credit": "Archive clip \u00b7 Columbus Dispatch video (2011), reupload via Dailymotion (not cleared)"
+ },
+ "TW_V_ORIG3": {
+  "kind": "video",
+  "dm": "xgfg4o",
+  "ss": 50,
+  "dur": 24,
+  "caption": "Columbus Dispatch video, January 2011",
+  "credit": "Archive clip \u00b7 Columbus Dispatch video (2011), reupload via Dailymotion (not cleared)"
+ },
+ "TW_V_JOBS": {
+  "kind": "video",
+  "dm": "xgg0aw",
+  "ss": 8,
+  "dur": 24,
+  "caption": "News coverage, January 2011",
+  "credit": "Archive clip \u00b7 ODN via Dailymotion (not cleared)"
+ },
+ "TW_V_GOD": {
+  "kind": "video",
+  "dm": "xgfkv8",
+  "ss": 8,
+  "dur": 24,
+  "caption": "News coverage, January 2011",
+  "credit": "Archive clip \u00b7 ODN via Dailymotion (not cleared)"
+ },
+ "TW_V_RT": {
+  "kind": "video",
+  "dm": "xv89wz",
+  "ss": 8,
+  "dur": 24,
+  "caption": "News coverage, January 2011",
+  "credit": "Archive clip \u00b7 RT via Dailymotion (not cleared)"
+ },
+ "TW_V_2Y": {
+  "kind": "video",
+  "dm": "x144ngf",
+  "ss": 30,
+  "dur": 24,
+  "caption": "Interview, 2013",
+  "credit": "Archive clip \u00b7 Mister Buzz via Dailymotion (not cleared)"
  }
 }

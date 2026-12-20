@@ -22,7 +22,7 @@ jobs:
           EP="${{ github.event.inputs.ep }}"
           [ -z "$EP" ] && EP=$(git diff --name-only HEAD~1 HEAD | grep -E '^historias/ep[0-9]+/render.json$' | grep -v ep01 | head -1 | cut -d/ -f2)
           echo "ep=$EP" >> "$GITHUB_OUTPUT"; echo "EPISODE $EP"
-      - run: sudo apt-get update -qq && sudo apt-get install -y -qq poppler-utils >/dev/null && pip install -q $PIP
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq poppler-utils ffmpeg >/dev/null && pip install -q $PIP yt-dlp
       - uses: actions/cache/restore@v4
         with: {path: "historias/${{ steps.ep.outputs.ep }}/.cache/raw", key: "${{ steps.ep.outputs.ep }}-raw-${{ github.run_id }}", restore-keys: "${{ steps.ep.outputs.ep }}-raw-"}
       - name: fetch
@@ -82,7 +82,6 @@ jobs:
           ffmpeg -y -loglevel error -f concat -safe 0 -i list.txt -c copy out/video.mp4
           mkdir -p out/pkg
           ffmpeg -y -loglevel error -i out/video.mp4 -i out/audio/mix_final.wav -map 0:v -map 1:a -c:v copy -aspect 16:9 -c:a aac -b:a 320k -ar 48000 -ac 2 -t 1500 -movflags +faststart out/pkg/${EP}_4K_novoice.mp4
-          ffmpeg -y -loglevel error -i out/pkg/${EP}_4K_novoice.mp4 -vf scale=1920:1080:flags=lanczos -c:v libx264 -preset veryfast -crf 23 -c:a copy -movflags +faststart out/pkg/${EP}_1080p_novoice.mp4
           cp out/deliver/* out/pkg/ && cp build/scenes.json out/pkg/
           mkdir -p report
           { echo "built: $(date -u)"; ffprobe -v error -count_packets -show_entries stream=codec_name,width,height,r_frame_rate,nb_read_packets,sample_rate,channels:format=duration -of compact=p=0 out/pkg/${EP}_4K_novoice.mp4; ffmpeg -hide_banner -i out/pkg/${EP}_4K_novoice.mp4 -vn -af ebur128=peak=true -f null - 2>&1 | grep -E "^\s+(I|Peak):"; } | tee report/render_report.txt

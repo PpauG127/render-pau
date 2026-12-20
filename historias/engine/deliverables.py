@@ -3,6 +3,7 @@ import json, os, re, csv, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); sys.path.insert(0, os.path.abspath(os.environ.get('EPDIR', '.')))
 from render import FPS, ROOT
 OUT = f'{ROOT}/out/deliver'; os.makedirs(OUT, exist_ok=True)
+_EPN = os.path.basename(ROOT).upper()
 sc = json.load(open(f'{ROOT}/build/scenes.json'))
 
 def ts(t):
@@ -39,7 +40,7 @@ for s in sc:
         st = s['start_f'] / FPS; en = (s['start_f'] + s['frames']) / FPS
         lines = '\n'.join(f'{w}: {b}' for w, b, _ in s['v']['bubbles'])
         srt.append(f'{k}\n{ts(st + .25)} --> {ts(en - .1)}\n[Text message]\n{lines}\n'); k += 1
-open(f'{OUT}/EP01_subtitles_en-US.srt', 'w').write('\n'.join(srt))
+open(f'{OUT}/{_EPN}_subtitles_en-US.srt', 'w').write('\n'.join(srt))
 
 # scene table
 def onscreen(v):
@@ -54,7 +55,7 @@ def onscreen(v):
 MOVE = dict(photo=lambda v: {'in': 'push-in 100→106 % (smoothstep)', 'out': 'pull-out 106→100 %', 'pl': 'pan left at 106 %', 'pr': 'pan right at 106 %'}.get(v['mv'], 'still'),
             msg=lambda v: 'bubbles: opacity 0→100 %, +24 px rise, 7 frames; reading gap ≤2.2 s', doc=lambda v: 'highlight sweep L→R 12 frames, then hold',
             dots=lambda v: 'dots revealed in 3-row groups, single layer')
-with open(f'{OUT}/EP01_scene_table.csv', 'w', newline='') as fh:
+with open(f'{OUT}/{_EPN}_scene_table.csv', 'w', newline='') as fh:
     w = csv.writer(fh); w.writerow(['#', 'block', 'start', 'end', 'frames', 'narration', 'visual type', 'asset', 'on-screen text', 'source tag', 'motion', 'music cue', 'transition'])
     for s in sc:
         v = s['v']; st = s['start_f'] / FPS; en = (s['start_f'] + s['frames']) / FPS
@@ -75,5 +76,5 @@ for s in sc:
     if s['vo']: md.append(display(s['vo']))
     elif s['v']['t'] == 'msg': md.append('*[Silence — on screen: ' + ' / '.join(f'{a}: "{b}"' for a, b, _ in s['v']['bubbles']) + ']*')
 md += ['', f'Words: {sum(len(s["vo"].split()) for s in sc)}']
-open(f'{OUT}/EP01_script.md', 'w').write('\n'.join(md))
+open(f'{OUT}/{_EPN}_script.md', 'w').write('\n'.join(md))
 print('srt cues', k - 1)

@@ -6,24 +6,26 @@ from common import *
 
 TITLE = "Fyre Festival: The Orange Square That Sold a Lie"
 B = 0
-seg(B, "On December twelfth, twenty sixteen, at five in the afternoon, a few hundred of the most followed people on Instagram posted the exact same picture.",
-    CARD("DEC 12, 2016 · 5:00 PM", "One picture.\nHundreds of accounts.", "As described in the festival's own pitch materials, quoted in later coverage", "Spin, May 2017 · Fyre pitch deck as reported"), p=0.4, m="pulse")
-seg(B, "No words in it. No faces. Just a flat orange square.",
-    CARD("THE POST", "An orange square.", None, "Spin, May 2017"), p=0.6)
-seg(B, "Four months later, the people who bought tickets because of that square were standing in the dark on an island in the Bahamas, holding a foam box with two slices of bread and some cheese inside.",
-    CP("FY_CBSPHL", mv="in"), p=0.4)
-seg(B, "They had paid hundreds, thousands, and in some cases more than a hundred thousand dollars for luxury villas, private jets and gourmet food.",
-    NUM("$100,000+", "paid by some guests", "AP, Oct 11, 2018", note="Tickets started in the hundreds"), p=0.4)
-seg(B, "What they got was a gravel lot, rows of white tents left over from disaster relief, and no music at all.",
-    CP("FY_ST", mv="pl"), p=0.4)
-seg(B, "This is the story of the Fyre Festival. It's usually told as a joke about rich kids and a sad sandwich. But the sandwich is the least interesting part.",
-    CP("FY_FADER", mv="in"), p=0.5)
-seg(B, "The interesting part is how a twenty five year old with a credit card company and a famous rapper sold a festival that did not exist, to thousands of people, using nothing but a square of color.",
-    VS(("THE FOUNDER", ["Billy McFarland", "Age 25 in 2017"]), ("THE PARTNER", ["Ja Rule", "Rapper, co-founder of Fyre Media"]), "AP · News24, Apr 29, 2017"), p=0.5)
-seg(B, "And how, after the whole thing collapsed in public, the people who paid the steepest price weren't the ones holding the sandwiches.",
-    CP("FY_ROLLE_CBC", mv="pl"), p=0.6)
+seg(B, "The ad promised private jets, supermodels, and a private island in the Bahamas.",
+    CLIP("FY_V_PROMO", "Fyre Festival's own promo video, 2017", "FYRE"), p=0.2, m="pulse")
+seg(B, "Some guests paid up to twelve thousand dollars for it.",
+    CP("FY_R29", mv="in", over="$12,780", sub="Top listed package"), p=0.2)
+seg(B, "This is what they got.",
+    CP("FY_ST", mv="in", over="THIS.", sub="Great Exuma, April 27, 2017"), p=0.4)
+seg(B, "Within twenty-four hours, the headliners were gone, the festival was cancelled, and hundreds of people were stuck on an island.",
+    CLIP("FY_V_BILL", "News coverage, April 2017"), p=0.2)
+seg(B, "The man behind it would be ordered to forfeit twenty six million dollars.",
+    NUM("$26,000,000", "ordered forfeited", "U.S. Attorney's Office, S.D.N.Y., Oct 2018", accent="red"), p=0.2)
+seg(B, "His name is Billy McFarland. And prison didn't stop him.",
+    CP("FY_KOMO", mv="in", over="Billy McFarland", sub="Federal court, Manhattan"), p=0.3)
+seg(B, "Because a few years later, he tried to sell the festival again. For up to one point one million dollars a ticket.",
+    CLIP("FY_V_FORT", "Fortune, 2024", "$1.1M"), p=0.4)
+seg(B, "This is how a single orange square on Instagram sold a festival that didn't exist. And who really paid for it.",
+    CP("FY_FADER", mv="pl"), p=0.6)
+seg(B, "It started on December twelfth, twenty sixteen. At five in the afternoon, a few hundred of the most followed people on Instagram posted the exact same picture. No words. No faces. Just a flat orange square.",
+    CARD("DEC 12, 2016 · 5:00 PM", "One orange square.\nHundreds of accounts.", "As described in the festival's own pitch materials, quoted in later coverage", "Spin, May 2017 · Fyre pitch deck as reported"), p=0.5)
 seg(B, "Let's go back to the square.",
-    CARD("PART ONE", "The square", None, None, "lime"), p=1.2, m="silence")
+    CARD("PART ONE", "The square", None, None, "lime"), p=1.0, m="silence")
 
 B = 1
 seg(B, "The orange tile went up at five p.m. sharp, Eastern time. According to the festival's own pitch deck, around four hundred influencers took part.",
@@ -33,7 +35,7 @@ seg(B, "The same deck claimed the posts reached three hundred million impression
 seg(B, "The names behind those posts were some of the biggest in fashion. Models like Kendall Jenner, Bella Hadid and Emily Ratajkowski.",
     CP("C_EMRAT", mv="in"), p=0.4)
 seg(B, "Each post linked to a promotional video. Supermodels on a white sand beach. Jet skis. Yachts. Pigs swimming in clear water. A voice promising an experience you couldn't get anywhere else.",
-    CP("FY_SPIN", mv="pl"), p=0.4)
+    CLIP("FY_V_PROMO2", "Fyre Festival promo video, 2017"), p=0.4)
 seg(B, "The marketing called the place Fyre Cay, and linked the island to the drug lord Pablo Escobar.",
     CP("C_NORMANS", mv="in", over="\"Fyre Cay\"", sub="Name used in the 2017 promotion"), p=0.4)
 seg(B, "There's one detail most people scrolling past never noticed. The vast majority of those posts didn't say they were ads.",
@@ -49,7 +51,7 @@ seg(B, "The festival was set for two weekends. April twenty-eighth to thirtieth,
 seg(B, "Ticket packages ran from a few hundred dollars into the tens of thousands. CBS reported packages listed as high as twelve thousand, seven hundred and eighty dollars. Some VIP offers were reported at two hundred and fifty thousand.",
     LEDGER("WHAT IT COST", [("Basic passes", "$450+", "Business Insider, Apr 2017"), ("Luxury package", "$12,780", "CBS, Apr 28, 2017"), ("Top VIP offers", "$250,000", "News24, Apr 29, 2017")], hi=1), p=0.4)
 seg(B, "The pitch was simple. Exclusivity. You weren't buying a concert. You were buying a place in the photo.",
-    CP("FY_RS1", mv="in"), p=0.6)
+    CLIP("FY_V_PROMO", "Fyre Festival promo video, 2017", "EXCLUSIVE"), p=0.6)
 seg(B, "Think about what that pitch asks you to believe. A brand-new festival, with no track record, on an island most buyers had never heard of, promising a level of luxury that established festivals with decades of experience don't attempt.",
     CP("FY_SPIN", mv="pl"), p=0.4)
 seg(B, "Normally, that would make people skeptical. But the pitch didn't come from the festival. It came from people their audiences already trusted, or at least envied, posting in the same voice they used for everything else.",
@@ -115,7 +117,7 @@ seg(B, "On Thursday, April twenty-seventh, the guests began to land.",
 
 B = 4
 seg(B, "The plan was charter flights from Miami straight to Exuma. Some guests made it. Others were held back in Miami, told they wouldn't be continuing to the islands that day.",
-    CP("C_FYRE_PLANE", mv="in"), p=0.4, m="pulse")
+    CLIP("FY_V_MIA", "Miami International Airport, April 2017"), p=0.4, m="pulse")
 seg(B, "Those stuck in Florida would turn out to be the lucky ones.",
     CARD("APRIL 27, 2017", "The lucky ones\nnever left Miami.", "Rolling Stone, Apr 28, 2017", "Rolling Stone"), p=0.4)
 seg(B, "The ones who landed were taken first to a beach restaurant, where they were given drinks and asked to wait.",
@@ -143,7 +145,7 @@ seg(B, "On April twenty-eighth, a guest posting as trev four president put up a 
 seg(B, "He noted that the festival had promised food catered by Stephen Starr, the well-known restaurateur. According to later reporting, Starr's company had already backed out.",
     PARA("APR 28, 2017", "Guest notes the meal was promised from a celebrity caterer; it was bread, cheese and salad.", "Tweet by @trev4president, as reported by CBS"), p=0.4)
 seg(B, "That picture became the symbol of the whole event. Within hours it was everywhere.",
-    CP("FY_FADER", mv="pl"), p=0.4)
+    CLIP("FY_V_ESQ", "Esquire, 2017"), p=0.4)
 seg(B, "But the sandwich was only the visible part. What guests couldn't see yet was that nearly every promise behind that orange square had already failed.",
     CP("FY_ST", mv="in"), p=0.6)
 seg(B, "By the next morning, so had the festival.",
@@ -177,7 +179,7 @@ seg(B, "The organizers promised refunds, and free VIP passes to next year's fest
 seg(B, "There would be no next year. Not like that, anyway.",
     CP("FY_POLL", mv="pl"), p=0.4)
 seg(B, "Within days, the first lawsuits were filed. Ticket holders sued for fraud and breach of contract, and lawyers sought millions on their behalf.",
-    CP("FY_FOX", mv="in"), p=0.4)
+    CLIP("FY_V_LAW", "NY Daily News, 2017", "$100M lawsuit"), p=0.4)
 seg(B, "And people started asking a question that should have been asked months earlier. If tickets brought in millions, and investors put in millions more, where did all of it go?",
     CP("C_CIVIC", mv="pl"), p=0.6)
 seg(B, "Before we get there, let's go back to the beach restaurant.",
@@ -261,13 +263,13 @@ seg(B, "That might have been the end. Then, three months later, two documentarie
 
 B = 9
 seg(B, "In January twenty nineteen, Hulu released Fyre Fraud. A few days later, Netflix released FYRE: The Greatest Party That Never Happened.",
-    VS(("HULU · JAN 2019", ["Fyre Fraud", "Documentary"]), ("NETFLIX · JAN 2019", ["FYRE", "Netflix documentary"]), "Release coverage, Jan 2019"), p=0.4, m="human")
+    CLIP("FY_V_HULU", "Hulu, Fyre Fraud (2019) · trailer"), p=0.4, m="human")
 seg(B, "Millions of people watched the same footage the guests had lived through. The tents. The airport. The sandwich.",
-    CP("FY_EBAY_NBC", mv="in"), p=0.4)
+    CLIP("FY_V_NFX", "Netflix, FYRE (2019) · trailer"), p=0.4)
 seg(B, "The Netflix film had a complication of its own. It was co-produced by Jerry Media, the agency that had run Fyre's social media marketing. Critics pointed out that the people who helped sell the festival were now helping tell its story.",
     VS(("2016–2017", ["Jerry Media", "Ran Fyre's social promotion"]), ("2019", ["Jerry Media", "Co-produced the Netflix film"]), "Coverage of the Netflix release, Jan 2019"), p=0.4)
 seg(B, "The Hulu film, for its part, included a paid interview with McFarland himself. Each documentary criticized the other's choices. Viewers watched both.",
-    CP("FY_EBAY_NBC", mv="pl"), p=0.4)
+    CLIP("FY_V_NFX2", "Netflix, FYRE (2019) · trailer"), p=0.4)
 seg(B, "But the scene people talked about most was Maryann Rolle, at her restaurant, describing how she'd emptied her savings to pay her staff.",
     CP("FY_ROLLE_SBS", mv="pl"), p=0.4)
 seg(B, "Four days before the Netflix film premiered, the Rolles had opened a GoFundMe. The goal was one hundred and twenty three thousand dollars.",
@@ -295,11 +297,11 @@ seg(B, "He was released early, in twenty twenty-two, after serving about four ye
 seg(B, "In twenty twenty-three, he announced Fyre Festival two.",
     TL("AFTER PRISON", [("2022", "Released early"), ("2023", "Fyre II announced"), ("JUL 15, 2025", "Brand sold on eBay")], 1, "NBC News, 2025"), p=0.4)
 seg(B, "He went on national TV and said that this time things would be different. He said he'd be crazy not to try again.",
-    CP("FY_NBCNY", mv="in"), p=0.4)
+    CLIP("FY_V_IND", "The Independent, 2025"), p=0.4)
 seg(B, "The new festival was supposed to happen near Playa del Carmen, in Mexico, in the spring of twenty twenty-five. Tickets went on sale with prices from fourteen hundred dollars to one point one million.",
     LEDGER("FYRE II · 2025", [("Cheapest ticket", "$1,400", "Fortune, Jul 2025"), ("Top package", "$1,100,000", "Fortune, Jul 2025"), ("Festival held", "not made", "Postponed, then sold")], hi=1), p=0.4)
 seg(B, "The million dollar package included a private jet from Miami, a four bedroom villa and what were described as Fyre experiences.",
-    CP("C_PLAYA_F", mv="pl"), p=0.4)
+    CLIP("FY_V_FORT", "Fortune, 2024", "$1,100,000"), p=0.4)
 seg(B, "Then came disputes over the Mexican location. The event was postponed. And in April twenty twenty-five, McFarland announced the brand itself was for sale.",
     CP("C_PLAYA_A", mv="in"), p=0.4)
 seg(B, "On July fifteenth, twenty twenty-five, the Fyre Festival name, its trademarks and its social media accounts were auctioned on eBay.",

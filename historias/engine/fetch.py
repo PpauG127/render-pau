@@ -73,6 +73,26 @@ def og_image(page_url, raw):
     if img.startswith('//'): img = 'https:' + img
     return get(_html.unescape(img), raw, BROWSER), meta
 rep = {}
+def video(k, a):
+    """Archive clip: download only the needed section, then 1920x1080, 24 fps, no audio (narration goes on top)."""
+    out = f'{C}/work/{k}.mp4'; raw = f'{C}/raw/{k}.mp4'
+    if not os.path.exists(raw):
+        if a.get('dm'): src = f"https://www.dailymotion.com/video/{a['dm']}"
+        elif a.get('ia'):
+            import urllib.parse
+            md = json.load(urllib.request.urlopen(f"https://archive.org/metadata/{a['ia']}", timeout=60))
+            fs = sorted([f for f in md['files'] if f['name'].endswith(('.mp4', '.webm', '.mkv'))], key=lambda f: -int(f.get('size', 0) or 0))
+            src = f"https://archive.org/download/{a['ia']}/{urllib.parse.quote(fs[0]['name'])}"
+        else: src = a['url']
+        ss, du = a.get('ss', 0), a.get('dur', 12)
+        r = subprocess.run(['yt-dlp', '-q', '--no-warnings', '-f', 'bv*[height<=1080]+ba/b[height<=1080]/best', '--download-sections', f'*{ss}-{ss + du}',
+                            '--force-keyframes-at-cuts', '-o', raw, '--merge-output-format', 'mp4', src], capture_output=True, text=True, timeout=600)
+        if not os.path.exists(raw): return dict(ok=False, error=(r.stderr or r.stdout)[-300:])
+    subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-i', raw, '-an', '-vf',
+                    'scale=1920:1080:force_original_aspect_ratio=increase,crop=1920:1080,fps=24,eq=saturation=1.05', '-c:v', 'libx264', '-crf', '16', '-preset', 'veryfast', out], check=True)
+    subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-ss', '1', '-i', out, '-frames:v', '1', f'{C}/work/{k}.jpg'])
+    h = subprocess.run(['ffprobe', '-v', 'error', '-select_streams', 'v:0', '-show_entries', 'stream=height', '-of', 'csv=p=0', raw], capture_output=True, text=True).stdout.strip()
+    return dict(ok=os.path.exists(out), src_height=h)
 from concurrent.futures import ThreadPoolExecutor
 def _og(k):
     a = A[k]; raw = f'{C}/raw/{k}.jpg'
@@ -84,7 +104,12 @@ def _og(k):
 with ThreadPoolExecutor(8) as ex:
     for k, r in ex.map(_og, [k for k in A if A[k]['kind'] == 'og']): rep[k] = r
 for k, a in A.items():
-    if a['kind'] == 'og': continue
+    if a['kind'] != 'video': continue
+    try: rep[k] = video(k, a)
+    except Exception as e: rep[k] = dict(ok=False, error=repr(e)[:300])
+    print(k, rep[k], flush=True)
+for k, a in A.items():
+    if a['kind'] in ('og', 'video'): continue
     ext = '.pdf' if a['kind'] == 'pdf' else ('.tif' if a.get('url', '').lower().endswith(('.tif', '.tiff')) else '.jpg')
     raw = f'{C}/raw/{k}{ext}'
     if a['kind'] == 'og':

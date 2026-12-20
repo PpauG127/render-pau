@@ -6,6 +6,12 @@ from common import *
 
 TITLE = "The Bus Monitor Who Got $700,000 From Strangers"
 B = 0
+seg(B, "Ten minutes of cruelty on a school bus.",
+    CP("KK_CBS1", mv="in", over="10 MINUTES", sub="Greece, New York · June 2012"), p=0.2, m="pulse")
+seg(B, "Thirty-two thousand strangers who answered it.",
+    DOTS(2, 32251, "BACKERS|One dot per backer · Indiegogo campaign page"), p=0.2)
+seg(B, "And one woman who refused to take revenge.",
+    CP("KK_CSM1", mv="in", over="Karen Klein", sub="Boston, June 28, 2012"), p=0.5)
 seg(B, "The video is about ten minutes long. For almost all of it, a sixty-eight-year-old woman sits near the back of a school bus and tries not to react.",
     CP("KK_CBS1", mv="in"), p=0.4, m="pulse")
 seg(B, "The kids around her are seventh graders. Twelve and thirteen years old. They make fun of her weight. Her hearing aid. Her hair. They poke at her. They ask where she lives.",
@@ -17,7 +23,7 @@ seg(B, "It doesn't work. And near the end, she cries.",
 seg(B, "Her name was Karen Klein. Her job paid about fifteen thousand five hundred dollars a year.",
     NUM("$15,506", "her yearly pay as a bus monitor", "Indiegogo campaign page, via NBC News"), p=0.4)
 seg(B, "One month after that video went online, a stranger in another country handed her a check for more than seven hundred thousand dollars.",
-    NUM("$703,833", "the check she received in Toronto", "CTV News, Jul 2012"), p=0.4)
+    CLIP("KK_V_B1", "News coverage, 2012", "$703,833"), p=0.4)
 seg(B, "This is a story about the worst ten minutes of someone's working life, and about what happened when the internet saw it.",
     CP("KK_CTV1", mv="pl"), p=0.4)
 seg(B, "But it's also about what Karen Klein did next. Because when people tell this story, they usually skip the part where she asked everyone to leave the kids alone.",
@@ -203,9 +209,9 @@ seg(B, "Retirement was something she said she couldn't have afforded before. Now
 seg(B, "She took the vacation. She and her family went to Boston, and to Disney World in Orlando.",
     CP("KK_STN", mv="pl"), p=0.4)
 seg(B, "Then she set aside one hundred thousand dollars to start something. The Karen Klein Anti-Bullying Foundation.",
-    NUM("$100,000", "to start the Karen Klein Anti-Bullying Foundation", "AP, 2012–2013"), p=0.4)
+    CLIP("KK_V_B2", "News coverage, 2012", "$100,000"), p=0.4)
 seg(B, "The foundation promoted kindness through events, concerts and books. She traveled to Boston and Toronto and other cities for it. She took part in an anti-bullying event with the WNBA's New York Liberty.",
-    CP("KK_FOX2", mv="in"), p=0.4)
+    CLIP("KK_V_B3", "News coverage, 2012"), p=0.4)
 seg(B, "In twenty fourteen, the foundation was formally set up through an online charity platform called the GiveBack Foundation, with that hundred thousand dollars earmarked for anti-bullying work around the world.",
     PARA("NOV 2014", "Foundation established via the GiveBack Foundation with $100,000 for anti-bullying initiatives.", "AP, via Fox News, Nov 20, 2014"), p=0.4)
 seg(B, "She was even invited to appear on a cable series hosted by Meghan McCain, the daughter of Senator John McCain. For a woman who described herself as unassuming, it was a strange year.",

@@ -10,7 +10,7 @@ B = 0
 seg(B, "November twenty sixteen. A grandmother in Mesa, Arizona, sends a text to her family about Thanksgiving dinner.",
     CP("C_MESA_E", mv="in", over="Nov 2016", sub="Mesa, Arizona"), p=0.4, m="human")
 seg(B, "One of her grandsons has changed his phone number. She doesn't know that. So one of the texts goes to a stranger. A seventeen year old high school senior across town.",
-    CP("WD_NPR", mv="pl"), p=0.4)
+    CLIP("WD_V_ABC1", "ABC15 Arizona, November 2016"), p=0.4)
 seg(B, "He has no idea who she is. She has no idea who he is. He could have ignored it. She could have apologized and moved on.",
     CP("WD_ESS", mv="in"), p=0.4)
 seg(B, "Instead, he asked if he could still come. And she said yes.",
@@ -48,7 +48,7 @@ seg(B, "Then Jamal sent the line that made the whole thing famous. He asked if h
 seg(B, "It was a joke. Mostly. And Wanda answered it like a grandmother.",
     MSG([("Jamal", "Can I still get a plate tho?", "R"), ("Wanda", "Of course you can. That's what grandmas do… feed everyone.", "L")], SRCTXT, head="Nov 2016"), p=1.2)
 seg(B, "Jamal took screenshots of the conversation and posted them on Twitter.",
-    CP("WD_NBC", mv="in"), p=0.4)
+    CLIP("WD_V_ABC3", "ABC15 Arizona, November 2016"), p=0.4)
 seg(B, "The internet did what the internet does. The screenshots spread everywhere. People started asking the only question that mattered. Is he actually going?",
     CP("WD_WNYC", mv="pl"), p=0.6)
 seg(B, "He was.",
@@ -70,11 +70,11 @@ seg(B, "The FCC even set up a national database of reassigned numbers, mostly to
 seg(B, "In other words, Jamal's phone receiving a text meant for someone else was ordinary. Thirty five million times a year ordinary. What happened next was not.",
     CP("WD_ESS", mv="in"), p=0.6)
 seg(B, "On Thanksgiving Day, twenty sixteen, Jamal Hinton showed up at Wanda Dench's house.",
-    CP("WD_GRIO", mv="in", over="Thanksgiving 2016", sub="Mesa, Arizona"), p=0.4, m="human")
+    CLIP("WD_V_ABC2", "ABC15 Arizona, Thanksgiving 2016", "Thanksgiving 2016"), p=0.4, m="human")
 seg(B, "He posted a selfie with her. The caption was simple. So this just happened.",
     PARA("THANKSGIVING 2016", "Jamal posts a selfie with Wanda: \"So this just happened.\"", "Twitter, as captioned in CNN's report"), p=0.4)
 seg(B, "Lonnie was there too. Wanda's husband. By every account, he was as welcoming as she was.",
-    CP("WD_CP24", mv="pl"), p=0.4)
+    CLIP("WD_V_ABC4", "ABC15 Arizona, Thanksgiving 2016"), p=0.4)
 seg(B, "Later, people would ask how that first dinner went. Wanda said it best years afterward. She told NBC she felt there was no generation gap at all. Like they'd just been pals forever.",
     CARD("WANDA DENCH", "\"No generation gap\nat all.\"", "To NBC News, Nov 2025", "NBC News", "lime"), p=0.4)
 seg(B, "And that could have been the end. A cute holiday story. A few days of headlines. Then everyone forgets.",
@@ -114,7 +114,7 @@ seg(B, "Then came twenty twenty.",
 
 B = 4
 seg(B, "In the spring of twenty twenty, as the pandemic spread across the United States, Wanda and Lonnie both got sick. Both were hospitalized with COVID nineteen.",
-    CP("WD_NPR", mv="in"), p=0.4, m="tension")
+    CLIP("WD_V_COVID", "ABC15 Arizona, April 2020"), p=0.4, m="tension")
 seg(B, "Wanda recovered. Lonnie didn't. He died on April fifth, twenty twenty, of complications from the virus.",
     CARD("APRIL 5, 2020", "Lonnie Dench", "Died of complications from COVID-19", "GMA, 2020 · NPR, Dec 2021", "red"), p=1.2)
 seg(B, "They had been married for more than four decades.",
@@ -126,7 +126,7 @@ seg(B, "Lonnie had believed in what the two of them had started. He'd once descr
 seg(B, "That summer, Jamal and Mikaela cooked dinner for Wanda and filmed it. On camera, they asked her how she was coping.",
     CP("WD_BI20", mv="in"), p=0.4)
 seg(B, "And when November came, there was the obvious question. Would Thanksgiving still happen, in the middle of a pandemic, without Lonnie?",
-    CP("WD_GMA20", mv="pl"), p=0.4)
+    CLIP("WD_V_WT", "What's Trending, 2020"), p=0.4)
 seg(B, "Jamal's answer, in a statement to CNN, was that Lonnie would have been very angry if they didn't have Thanksgiving together.",
     PARA("NOV 2020", "Jamal: Lonnie \"would have been very angry\" if they skipped Thanksgiving.", "Statement to CNN, as quoted by Complex"), p=0.4)
 seg(B, "So they did it carefully. Everyone got tested first. A small group. Wanda, her daughter, her grandson, Jamal and Mikaela. On the Friday after Thanksgiving.",
@@ -146,7 +146,7 @@ B = 5
 seg(B, "In November twenty twenty-one, Wanda texted Jamal again. On purpose, this time. She wrote that it would bring her great joy if he, Mikaela and his family would come share good food and great conversation. She signed it, your friend always, Wanda.",
     PARA("NOV 2021", "Wanda's invitation: \"It would bring me great joy…\" signed \"Your friend always, Wanda.\"", "Black Enterprise, Nov 17, 2021"), p=0.4, m="human")
 seg(B, "Jamal posted it with four words. We are all set for year six.",
-    CP("WD_NPR21", mv="in"), p=0.4)
+    CLIP("WD_V_6", "A Plus, 2021", "Year six"), p=0.4)
 seg(B, "A few weeks later, Netflix made an announcement. It was developing a feature film about their story. The working title was The Thanksgiving Text.",
     HEAD("Netflix", "December 2021", "The Thanksgiving Text", "Feature film announced, based on the true story · NPR, CBS, Variety", hi_note=False), p=0.4)
 seg(B, "Netflix's description called it a deep friendship formed despite their very different backgrounds.",
@@ -158,7 +158,7 @@ seg(B, "Jamal said they were excited to share their story with the world.",
 seg(B, "It was a big moment. A wrong number turned into a movie deal. And it's also where this story teaches you something about how the entertainment business works. Because years went by, and the Netflix film didn't come out.",
     CARD("THE CATCH", "Announced.\nNot released.", "As of 2026, no Netflix release", None), p=0.5)
 seg(B, "Meanwhile, the real thing kept going. In twenty twenty-two, year seven. Jamal was twenty-two now. Wanda was sixty-five. They hung out outside of Thanksgiving too, like the day Wanda got a tattoo.",
-    CP("WD_CBS7", mv="pl"), p=0.4)
+    CLIP("WD_V_7", "People, 2022", "Year seven"), p=0.4)
 seg(B, "In twenty twenty-three, the two of them went on the TBS game show The Cube together, competing for up to two hundred and fifty thousand dollars.",
     CP("WD_GMA23", mv="in", over="2023", sub="TBS's The Cube"), p=0.4)
 seg(B, "That year's Thanksgiving, number eight, was hosted with help from Airbnb.",
@@ -208,7 +208,7 @@ seg(B, "Thanksgiving number ten. Jamal hosted. The meal was catered as part of a
 seg(B, "Jamal said that sharing their tenth year alongside Green Giant's hundredth made the holiday feel especially meaningful. They even shared recipes, including a green bean casserole.",
     CP("WD_AOL", mv="pl"), p=0.4)
 seg(B, "On November twenty-seventh, twenty twenty-five, they sat down together. Ten Thanksgivings after the wrong number.",
-    CP("WD_AZF", mv="in", over="Nov 27, 2025", sub="The tenth Thanksgiving"), p=0.4)
+    CLIP("WD_V_10", "What's Trending, 2025", "Year ten"), p=0.4)
 seg(B, "Jamal summed it up in one line. Ten Thanksgivings ago, a simple text brought us together.",
     CARD("JAMAL HINTON", "\"Ten Thanksgivings ago,\na simple text brought\nus together.\"", "Nov 2025", "iHeart", "lime"), p=0.6)
 seg(B, "NBC reported on everything those years had held. Jamal growing up. The pandemic. Losing Lonnie. Wanda's cancer treatment. And still, every year, a table.",

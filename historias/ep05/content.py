@@ -11,13 +11,13 @@ seg(B, "January twenty eleven. A freeway exit in Columbus, Ohio. A man in a camo
 seg(B, "The sign says he has a God-given gift of voice. That he used to be a radio announcer.",
     CARD("THE SIGN", "\"God-given\ngift of voice.\"", "As quoted from his sign, Jan 2011", "Yahoo · Columbus Dispatch"), p=0.4)
 seg(B, "A driver stops, rolls down his window, and holds out a camera. He tells the man, more or less, go ahead. Prove it.",
-    CP("TW_POY", mv="pl"), p=0.4)
+    CLIP("TW_V_ORIG", "Columbus Dispatch video, January 2011"), p=0.4)
 seg(B, "And the man opens his mouth, and out comes a voice that sounds like it belongs on late-night radio. Deep. Smooth. Perfectly timed.",
-    CP("TW_NPR1", mv="in"), p=0.6)
+    CLIP("TW_V_ORIG2", "Columbus Dispatch video, January 2011", "THE VOICE"), p=0.6)
 seg(B, "The video is a minute and a half long. Within days, millions of people have watched it.",
     NUM("8.5M+", "views in a few days, per the Dispatch", "Columbus Dispatch, Dec 2025"), p=0.4)
 seg(B, "Within a week, he's had a haircut, been on national morning shows, recorded promos for a cable news network, and been reunited with his mother in New York.",
-    CP("TW_SA", mv="pl"), p=0.4)
+    CLIP("TW_V_JOBS", "News coverage, January 2011"), p=0.4)
 seg(B, "Within two weeks, he's in rehab.",
     CARD("TWO WEEKS", "From the roadside\nto rehab.", None, None, "red"), p=0.8)
 seg(B, "This is the story of Ted Williams. The man with the golden voice. Everyone remembers the first ninety seconds. Almost nobody remembers the fifteen years after.",
@@ -65,9 +65,9 @@ seg(B, "Doral Chenoweth the third was a photojournalist and web producer at the 
 seg(B, "He told Poynter that the light was red, he stopped, and he read the sign. Then he started filming.",
     PARA("2011", "Chenoweth: \"The light was red, I stopped and read his sign.\"", "Poynter interview with Doral Chenoweth III"), p=0.4)
 seg(B, "He told Williams he was going to make him work for his dollar.",
-    CARD("DORAL CHENOWETH III", "\"I'm going to make you\nwork for your dollar.\"", "From the video, Jan 2011", "TIME, Jan 2011"), p=0.4)
+    CLIP("TW_V_ORIG3", "Columbus Dispatch video, January 2011"), p=0.4)
 seg(B, "Williams didn't hesitate. He launched into the kind of radio intro he used to do for a living. Station identification. A smooth sign-off. The whole thing.",
-    CP("TW_NPR1", mv="pl"), p=0.4)
+    CLIP("TW_V_ORIG2", "Columbus Dispatch video, January 2011"), p=0.4)
 seg(B, "Chenoweth put the clip on the Dispatch website on January third, twenty eleven. He later admitted it wasn't polished. He said it wasn't going to be a prize winner.",
     TL("JANUARY 2011", [("JAN 3", "Video posted"), ("JAN 5", "Haircut · radio"), ("JAN 6", "Mother · NYC"), ("JAN 12–13", "Rehab")], 0, "Columbus Dispatch timeline · AP · NPR"), p=0.4)
 seg(B, "But he also said that if he'd made it longer and prettier, Ted would probably still be homeless.",
@@ -85,13 +85,13 @@ seg(B, "And the job offers started.",
 
 B = 3
 seg(B, "On January fifth, two days after the video, Ted Williams had a new haircut and clean clothes. A local station, WNCI, had him on its morning show.",
-    CP("TW_FOX2", mv="in", over="Jan 5, 2011", sub="WNCI morning show, Columbus"), p=0.4, m="pulse")
+    CLIP("TW_V_RT", "News coverage, January 2011", "Jan 5, 2011"), p=0.4, m="pulse")
 seg(B, "The AP photographed him showing reporters the spot on the north side of Columbus where he'd been living.",
     CP("TW_SA", mv="pl"), p=0.4)
 seg(B, "The same day, he was on CBS's Early Show. Then the Today show. Then everywhere.",
     CP("TW_AFRO", mv="in"), p=0.4)
 seg(B, "The offers poured in. Voice-over work. Radio jobs. The Cleveland Cavaliers offered him a job, and reportedly a house.",
-    CP("TW_NBCPHL", mv="pl"), p=0.4)
+    CLIP("TW_V_GOD", "News coverage, January 2011"), p=0.4)
 seg(B, "On January sixth, he was in New York, recording promos for MSNBC's Lean Forward campaign.",
     CP("TW_TIMEC", mv="in", over="Jan 6, 2011", sub="Recording MSNBC promos, New York"), p=0.4)
 seg(B, "And that same day, in New York, he saw his mother. Julia Williams was ninety years old. It was an emotional reunion, caught on camera.",
@@ -177,7 +177,7 @@ seg(B, "That October, he got his own weekly radio show in Marion, Ohio. On the a
 seg(B, "It's a reminder of what viral fame actually is. Not a salary. A spike. A rush of attention that pays for a few months, and then moves on to the next person.",
     CARD("VIRAL FAME", "A spike,\nnot a salary.", None, None), p=0.5)
 seg(B, "HLN checked in around the same time. He lived with his long-time partner, in their own place. Still sober, still working.",
-    CP("TW_AOL3", mv="in"), p=0.4)
+    CLIP("TW_V_2Y", "Interview, 2013"), p=0.4)
 seg(B, "Then, in January twenty sixteen, something that felt like the real ending. Ted Williams went back to W V K O, the Columbus station where he'd started as a DJ in the eighties.",
     CP("TW_NPR4", mv="pl", over="Jan 2016", sub="Back at WVKO, Columbus"), p=0.4)
 seg(B, "He co-hosted a daily show called The Golden Voice Show. The Dispatch reported it was his first full-time job since nineteen ninety-three.",

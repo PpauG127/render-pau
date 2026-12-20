@@ -16,7 +16,7 @@ seg(B, "TV networks told it. Newspapers told it. He finished second in the votin
 seg(B, "There was only one problem. The girlfriend never existed.",
     CARD("JANUARY 16, 2013", "She never existed.", None, "Deadspin, as reported by NPR and ESPN", "red"), p=1.0, m="silence")
 seg(B, "No birth record. No death record. No funeral. The pictures belonged to a different woman who had never met him. And the voice on the phone belonged to someone he already knew.",
-    CP("MT_NPR", mv="pl"), p=0.4, m="tension")
+    CLIP("MT_V_HOAX", "News coverage, January 2013"), p=0.4, m="tension")
 seg(B, "This is one of the strangest stories the internet ever produced. It made catfish a household word. It turned a college hero into a punchline overnight.",
     CP("MT_ESPN", mv="in"), p=0.4)
 seg(B, "And for almost a decade, most people got it wrong.",
@@ -68,7 +68,7 @@ seg(B, "On December sixth, twenty twelve, months after her supposed death, Te'o 
 seg(B, "Te'o was stunned. Confused. He didn't know what was real anymore.",
     CP("MT_CBS3", mv="in"), p=0.4)
 seg(B, "He was also weeks away from the biggest game of his life. And he made a decision that would haunt him. He kept quiet.",
-    CP("C_ND_NIGHT", mv="pl"), p=0.4)
+    CLIP("MT_V_TITLE", "BCS title game media day, January 2013"), p=0.4)
 seg(B, "In interviews after the Heisman ceremony, he still talked about her. He later admitted he'd briefly lied, saying he'd been embarrassed and didn't know how to explain.",
     PARA("DEC 2012", "Te'o later admits he briefly lied about the girlfriend after the December call.", "CBS News, Jan 2013"), p=0.4)
 seg(B, "Put yourself in his position for a second. You're twenty-one. You've told the whole country your girlfriend died. Now a voice you've talked to every night for two years says she didn't. Do you call a press conference? Before the national championship?",
@@ -102,7 +102,7 @@ seg(B, "Hold on to that number. It was wrong. But for a long time, a lot of peop
 seg(B, "That same evening, Notre Dame put out a statement. It said Te'o had been the victim of what appeared to be a hoax, by someone using the fictitious name Lennay Kekua.",
     PARA("JAN 16, 2013", "Notre Dame: Te'o was the victim of what appears to be a hoax by someone using the name Lennay Kekua.", "Notre Dame statement, Jan 16, 2013"), p=0.4)
 seg(B, "Te'o released his own statement. He called it incredibly embarrassing to talk about, and said he'd developed an emotional relationship with a woman he met online, and that he'd been the victim of what was apparently someone's sick joke.",
-    PARA("JAN 16, 2013", "Te'o: incredibly embarrassing; an emotional relationship with a woman he met online; a cruel hoax.", "Te'o statement, as widely reported (paraphrased)"), p=0.4)
+    CLIP("MT_V_DENY", "News coverage, January 2013"), p=0.4)
 seg(B, "The athletic director, Jack Swarbrick, held a press conference. He got emotional defending Te'o.",
     CP("MT_ABC7", mv="in"), p=0.4)
 seg(B, "But the internet had already made up its mind.",
@@ -122,19 +122,19 @@ seg(B, "There were real questions. Te'o and his family had spoken about her as i
 seg(B, "Te'o explained that he'd let people assume they'd met, because he was embarrassed to admit the relationship was only online.",
     CP("MT_WT", mv="pl"), p=0.4)
 seg(B, "He sat down with Katie Couric for a TV interview. She asked him directly about everything. Including whether he was gay. He laughed and said no.",
-    CP("MT_FOXN", mv="in"), p=0.4)
+    CLIP("MT_V_KC", "Katie Couric interview coverage, January 2013"), p=0.4)
 seg(B, "He told Couric that Tuiasosopo had sent him a direct message on January sixteenth, the day Deadspin's story came out, confessing to being behind the hoax.",
-    PARA("JAN 16, 2013", "Te'o says Tuiasosopo sent him a direct message confessing to the hoax.", "Te'o to Katie Couric, as reported by Fox News / AP"), p=0.6)
+    CLIP("MT_V_LIED", "Katie Couric interview coverage, January 2013"), p=0.6)
 seg(B, "And then, two weeks after the story broke, the person behind Lennay spoke for the first time.",
     CARD("PART FIVE", "The confession", None, None, "lime"), p=1.2, m="silence")
 
 B = 5
 seg(B, "Ronaiah Tuiasosopo sat down with Dr. Phil McGraw. The interview was taped on January twenty-fourth and aired over two days, January thirty-first and February first, twenty thirteen.",
-    TL("THE CONFESSION", [("JAN 24", "Interview taped"), ("JAN 30", "Previewed on Today"), ("JAN 31–FEB 1", "Airs in two parts")], 2, "AP, Jan 30–31, 2013"), p=0.4, m="human")
+    CLIP("MT_V_PHIL", "Dr. Phil interview coverage, January 2013"), p=0.4, m="human")
 seg(B, "Tuiasosopo said Te'o had no involvement. He did not know anything.",
     CARD("TUIASOSOPO, 2013", "\"He had no\ninvolvement.\"", "Dr. Phil Show, Jan–Feb 2013", "CBS News", "lime"), p=0.4)
 seg(B, "Tuiasosopo said he had created the Lennay character himself, years earlier. And he said he had been the voice on the phone. To prove it, he gave voice samples to McGraw and a producer.",
-    CP("MT_HTH", mv="pl"), p=0.4)
+    CLIP("MT_V_VOICE", "Dr. Phil interview coverage, 2013"), p=0.4)
 seg(B, "Why do it? The answer surprised a lot of people. Tuiasosopo said he had fallen deeply, romantically in love with Te'o.",
     CP("MT_CBSPHIL", mv="in"), p=0.4)
 seg(B, "He said all of his energy had gone into being Lennay.",
@@ -158,9 +158,9 @@ seg(B, "Then came the hoax. And then a slow forty-yard dash at the scouting comb
 seg(B, "On draft night in April twenty thirteen, the first round came and went. No Te'o.",
     CP("MT_NBCSD", mv="pl"), p=0.4)
 seg(B, "In the second round, the San Diego Chargers took him. Thirty-eighth overall. The crowd at Radio City Music Hall roared.",
-    NUM("#38", "overall · 2nd round · San Diego Chargers", "NFL.com · NBC San Diego, Apr 2013"), p=0.4)
+    CLIP("MT_V_DRAFT", "NFL Draft coverage, April 2013", "#38"), p=0.4)
 seg(B, "NBC San Diego put it neatly. He'd gone from being interviewed by NFL general managers to being interviewed by Katie Couric. And now he was coming to San Diego.",
-    CP("C_MT_NAVY", mv="in", over="Aug 2013", sub="With the Chargers · U.S. Navy photo"), p=0.4)
+    CLIP("MT_V_SD", "San Diego Chargers, April 2013"), p=0.4)
 seg(B, "He played four seasons for the Chargers. Then three with the New Orleans Saints. Then a final stint with the Chicago Bears.",
     TL("NFL CAREER", [("2013–16", "Chargers"), ("2017–19", "Saints"), ("2020–21", "Bears")], None, "NFL.com · SI · On3"), p=0.4)
 seg(B, "Eight seasons in all. Three hundred and seven tackles. A solid, respectable career. Not the superstar career people had imagined in twenty twelve.",
@@ -194,9 +194,9 @@ seg(B, "For nine years, that's more or less where the story stayed. Then, in twe
 
 B = 8
 seg(B, "In August twenty twenty-two, Netflix released a two-part documentary called Untold: The Girlfriend Who Didn't Exist, directed by Ryan Duffy and Tony Vainuku.",
-    HEAD("Netflix", "August 2022", "Untold: The Girlfriend Who Didn't Exist", "Two-part documentary · dir. Ryan Duffy & Tony Vainuku", hi_note=False), p=0.4, m="human")
+    CLIP("MT_V_UNT", "Netflix, Untold (2022) · trailer"), p=0.4, m="human")
 seg(B, "Te'o told his side at length, for the first time in years. So did the person behind Lennay, who now goes by Naya Tuiasosopo and lives as a transgender woman.",
-    CP("MT_BUS2", mv="in"), p=0.4)
+    CLIP("MT_V_UNT2", "Netflix, Untold (2022) · trailer"), p=0.4)
 seg(B, "Naya explained that, at the time, she hadn't understood her own identity. Lennay, she said, was a way of being the person she felt she really was.",
     CP("MT_SAL", mv="pl"), p=0.4)
 seg(B, "That doesn't excuse what happened to Te'o, or to the woman whose photos were taken. The documentary doesn't pretend it does. But it changed how many viewers saw the story.",

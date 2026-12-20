@@ -325,5 +325,77 @@
   "caption": "",
   "date": "",
   "credit": "Press photo via Blavity (not cleared)"
+ },
+ "WD_V_ABC1": {
+  "kind": "video",
+  "dm": "x52b8ty",
+  "ss": 3,
+  "dur": 24,
+  "caption": "ABC15 Arizona, Nov 2016",
+  "credit": "Archive clip \u00b7 ABC15 Arizona via Dailymotion (not cleared)"
+ },
+ "WD_V_ABC2": {
+  "kind": "video",
+  "dm": "x53epab",
+  "ss": 10,
+  "dur": 24,
+  "caption": "ABC15 Arizona, Nov 2016",
+  "credit": "Archive clip \u00b7 ABC15 Arizona via Dailymotion (not cleared)"
+ },
+ "WD_V_ABC3": {
+  "kind": "video",
+  "dm": "x52eohs",
+  "ss": 45,
+  "dur": 24,
+  "caption": "ABC15 Arizona, Nov 2016",
+  "credit": "Archive clip \u00b7 ABC15 Arizona via Dailymotion (not cleared)"
+ },
+ "WD_V_ABC4": {
+  "kind": "video",
+  "dm": "x53epab",
+  "ss": 55,
+  "dur": 24,
+  "caption": "ABC15 Arizona, Nov 2016",
+  "credit": "Archive clip \u00b7 ABC15 Arizona via Dailymotion (not cleared)"
+ },
+ "WD_V_COVID": {
+  "kind": "video",
+  "dm": "x7t6vq9",
+  "ss": 2,
+  "dur": 24,
+  "caption": "ABC15 Arizona, April 2020",
+  "credit": "Archive clip \u00b7 ABC15 Arizona via Dailymotion (not cleared)"
+ },
+ "WD_V_6": {
+  "kind": "video",
+  "dm": "x85mmw1",
+  "ss": 8,
+  "dur": 24,
+  "caption": "A Plus, 2021",
+  "credit": "Archive clip \u00b7 A Plus via Dailymotion (not cleared)"
+ },
+ "WD_V_7": {
+  "kind": "video",
+  "dm": "x8fs08u",
+  "ss": 8,
+  "dur": 24,
+  "caption": "People, 2022",
+  "credit": "Archive clip \u00b7 People via Dailymotion (not cleared)"
+ },
+ "WD_V_10": {
+  "kind": "video",
+  "dm": "x9uj9mk",
+  "ss": 4,
+  "dur": 24,
+  "caption": "What's Trending, 2025",
+  "credit": "Archive clip \u00b7 What's Trending via Dailymotion (not cleared)"
+ },
+ "WD_V_WT": {
+  "kind": "video",
+  "dm": "x7xo5te",
+  "ss": 20,
+  "dur": 24,
+  "caption": "What's Trending, 2020",
+  "credit": "Archive clip \u00b7 What's Trending via Dailymotion (not cleared)"
  }
 }

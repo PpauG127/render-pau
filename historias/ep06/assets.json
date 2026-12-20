@@ -453,5 +453,93 @@
   "caption": "",
   "date": "",
   "credit": "Press photo via New Orleans Saints (not cleared)"
+ },
+ "MT_V_HOAX": {
+  "kind": "video",
+  "dm": "xwvec4",
+  "ss": 6,
+  "dur": 24,
+  "caption": "News coverage, January 2013",
+  "credit": "Archive clip \u00b7 OneMinuteNews via Dailymotion (not cleared)"
+ },
+ "MT_V_DENY": {
+  "kind": "video",
+  "dm": "xwvtm9",
+  "ss": 4,
+  "dur": 24,
+  "caption": "News coverage, January 2013",
+  "credit": "Archive clip \u00b7 CineSport via Dailymotion (not cleared)"
+ },
+ "MT_V_KC": {
+  "kind": "video",
+  "dm": "xx0frg",
+  "ss": 20,
+  "dur": 24,
+  "caption": "Katie Couric interview coverage, January 2013",
+  "credit": "Archive clip \u00b7 CineSport via Dailymotion (not cleared)"
+ },
+ "MT_V_LIED": {
+  "kind": "video",
+  "dm": "xwzjxm",
+  "ss": 12,
+  "dur": 24,
+  "caption": "Katie Couric interview coverage, January 2013",
+  "credit": "Archive clip \u00b7 CineSport via Dailymotion (not cleared)"
+ },
+ "MT_V_PHIL": {
+  "kind": "video",
+  "dm": "xx6jzd",
+  "ss": 30,
+  "dur": 24,
+  "caption": "Dr. Phil interview coverage, January 2013",
+  "credit": "Archive clip \u00b7 CineSport via Dailymotion (not cleared)"
+ },
+ "MT_V_VOICE": {
+  "kind": "video",
+  "dm": "xx7wwm",
+  "ss": 8,
+  "dur": 24,
+  "caption": "Dr. Phil interview coverage, February 2013",
+  "credit": "Archive clip \u00b7 CineSport via Dailymotion (not cleared)"
+ },
+ "MT_V_DRAFT": {
+  "kind": "video",
+  "dm": "xzd7fz",
+  "ss": 8,
+  "dur": 24,
+  "caption": "NFL Draft coverage, April 2013",
+  "credit": "Archive clip \u00b7 CineSport via Dailymotion (not cleared)"
+ },
+ "MT_V_SD": {
+  "kind": "video",
+  "dm": "xzelay",
+  "ss": 15,
+  "dur": 24,
+  "caption": "San Diego Chargers, April 2013",
+  "credit": "Archive clip \u00b7 CineSport via Dailymotion (not cleared)"
+ },
+ "MT_V_UNT": {
+  "kind": "video",
+  "dm": "x8efqhj",
+  "ss": 20,
+  "dur": 24,
+  "caption": "Netflix, Untold: The Girlfriend Who Didn't Exist (2022) \u00b7 trailer",
+  "credit": "Archive clip \u00b7 Netflix trailer, Untold (2022) via Dailymotion (not cleared)"
+ },
+ "MT_V_UNT2": {
+  "kind": "video",
+  "dm": "x8efqhj",
+  "ss": 60,
+  "dur": 24,
+  "caption": "Netflix, Untold: The Girlfriend Who Didn't Exist (2022) \u00b7 trailer",
+  "credit": "Archive clip \u00b7 Netflix trailer, Untold (2022) via Dailymotion (not cleared)"
+ },
+ "MT_V_TITLE": {
+  "kind": "video",
+  "dm": "xwga4x",
+  "ss": 20,
+  "dur": 24,
+  "caption": "BCS title game media day, January 2013",
+  "credit": "Archive clip \u00b7 CineSport via Dailymotion (not cleared)"
  }
 }

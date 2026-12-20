@@ -286,5 +286,29 @@
   "date": "Taken on\u00a02",
   "page": "https://commons.wikimedia.org/wiki/ReilichRobachBrooksGreetingParadeCrowd.JPG",
   "caption": "Parade crowd, Greece, New York"
+ },
+ "KK_V_B1": {
+  "kind": "video",
+  "dm": "xt1drv",
+  "ss": 2,
+  "dur": 24,
+  "caption": "Buzz60, 2012",
+  "credit": "Archive clip \u00b7 Buzz60 via Dailymotion (not cleared)"
+ },
+ "KK_V_B2": {
+  "kind": "video",
+  "dm": "xt1drv",
+  "ss": 22,
+  "dur": 24,
+  "caption": "Buzz60, 2012",
+  "credit": "Archive clip \u00b7 Buzz60 via Dailymotion (not cleared)"
+ },
+ "KK_V_B3": {
+  "kind": "video",
+  "dm": "xt1drv",
+  "ss": 42,
+  "dur": 24,
+  "caption": "Buzz60, 2012",
+  "credit": "Archive clip \u00b7 Buzz60 via Dailymotion (not cleared)"
  }
 }

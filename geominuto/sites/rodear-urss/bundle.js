@@ -24777,7 +24777,7 @@
   var TARGET = "URS";
   var T_ES = "la antigua URSS";
   var MEMBERS = ["RUS", "UKR", "BLR", "MDA", "EST", "LVA", "LTU", "GEO", "ARM", "AZE", "KAZ", "UZB", "TKM", "KGZ", "TJK"];
-  var REGION_BOX = [18, 34, 190, 82];
+  var REGION_BOX = [-180, 34, 180, 82];
   var T_FACE = [88, 60];
   var T_KM = 75780;
   var N_SLOTS = Math.round(T_KM / HEX_KM);
@@ -25283,12 +25283,12 @@
   var STAGE_AT = {};
   var FACE_SHIFT = { IND: [-1.9, -0.3], MEX: [0.3, 1.9], URY: [0, 0.4], ARG: [0, -1.7], BRA: [0, -1.6], CAN: [1.2, 0.6], USA: [0, 0.3] };
   var useGeo = (width, height) => (0, import_react3.useMemo)(() => {
-    const projection2 = projection(millerRaw).fitExtent(
+    const projection2 = projection(millerRaw).rotate([-12, 0]).fitExtent(
       [
         [60, 40],
         [width - 60, height - 40]
       ],
-      { type: "MultiPoint", coordinates: [[18, 78], [18, 34], [182, 78], [182, 34]] }
+      { type: "MultiPoint", coordinates: [[18, 78], [18, 34], [-170, 78], [-170, 34]] }
     );
     const path = path_default(projection2);
     const [bx0, by0, bx1, by1] = REGION_BOX;

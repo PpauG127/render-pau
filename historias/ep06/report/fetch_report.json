@@ -410,8 +410,8 @@
   ]
  },
  "MT_V_HOAX": {
-  "ok": true,
-  "src_height": "288"
+  "ok": false,
+  "error": "ERROR: [dailymotion] xwvec4: No video formats found!; please report this issue on  https://github.com/yt-dlp/yt-dlp/issues?q= , filling out the appropriate issue template. Confirm you are on the latest version using  yt-dlp -U\n"
  },
  "MT_V_DENY": {
   "ok": true,
@@ -422,8 +422,8 @@
   "src_height": "168"
  },
  "MT_V_LIED": {
-  "ok": false,
-  "error": "ERROR: [dailymotion] xwzjxm: No video formats found!; please report this issue on  https://github.com/yt-dlp/yt-dlp/issues?q= , filling out the appropriate issue template. Confirm you are on the latest version using  yt-dlp -U\n"
+  "ok": true,
+  "src_height": "168"
  },
  "MT_V_PHIL": {
   "ok": true,
@@ -434,20 +434,20 @@
   "src_height": "168"
  },
  "MT_V_DRAFT": {
+  "ok": false,
+  "error": "ERROR: [dailymotion] xzd7fz: No video formats found!; please report this issue on  https://github.com/yt-dlp/yt-dlp/issues?q= , filling out the appropriate issue template. Confirm you are on the latest version using  yt-dlp -U\n"
+ },
+ "MT_V_SD": {
   "ok": true,
   "src_height": "360"
  },
- "MT_V_SD": {
-  "ok": false,
-  "error": "ERROR: [dailymotion] xzelay: No video formats found!; please report this issue on  https://github.com/yt-dlp/yt-dlp/issues?q= , filling out the appropriate issue template. Confirm you are on the latest version using  yt-dlp -U\n"
- },
  "MT_V_UNT": {
-  "ok": true,
-  "src_height": "288"
- },
- "MT_V_UNT2": {
   "ok": false,
   "error": "ERROR: [dailymotion] x8efqhj: No video formats found!; please report this issue on  https://github.com/yt-dlp/yt-dlp/issues?q= , filling out the appropriate issue template. Confirm you are on the latest version using  yt-dlp -U\n"
+ },
+ "MT_V_UNT2": {
+  "ok": true,
+  "src_height": "288"
  },
  "MT_V_TITLE": {
   "ok": true,

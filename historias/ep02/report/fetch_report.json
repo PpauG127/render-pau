@@ -431,15 +431,15 @@
  },
  "FY_V_PROMO2": {
   "ok": true,
-  "src_height": "288"
+  "src_height": "720"
  },
  "FY_V_NFX": {
   "ok": true,
-  "src_height": "288"
+  "src_height": "1080"
  },
  "FY_V_NFX2": {
   "ok": true,
-  "src_height": "288"
+  "src_height": "1080"
  },
  "FY_V_HULU": {
   "ok": true,
@@ -450,8 +450,8 @@
   "src_height": "272"
  },
  "FY_V_MIA": {
-  "ok": true,
-  "src_height": "288"
+  "ok": false,
+  "error": "ERROR: [dailymotion] x5k3emb: No video formats found!; please report this issue on  https://github.com/yt-dlp/yt-dlp/issues?q= , filling out the appropriate issue template. Confirm you are on the latest version using  yt-dlp -U\n"
  },
  "FY_V_ESQ": {
   "ok": true,
@@ -459,11 +459,11 @@
  },
  "FY_V_FORT": {
   "ok": true,
-  "src_height": "288"
+  "src_height": "1080"
  },
  "FY_V_IND": {
   "ok": true,
-  "src_height": "288"
+  "src_height": "360"
  },
  "FY_V_LAW": {
   "ok": true,

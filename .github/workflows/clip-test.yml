@@ -4,12 +4,11 @@ jobs:
   t:
     runs-on: ubuntu-latest
     steps:
-      - run: pip install -q -U yt-dlp
+      - run: pip install -q -U yt-dlp && (which ffmpeg || sudo apt-get install -y -qq ffmpeg >/dev/null)
       - run: |
-          for q in "ted williams golden voice" "fyre festival" "manti te'o" "karen klein bus monitor" "wanda dench jamal hinton"; do
-            echo "== DM $q"; curl -s "https://api.dailymotion.com/videos?search=$(python3 -c "import urllib.parse,sys;print(urllib.parse.quote(sys.argv[1]))" "$q")&fields=id,title,duration,owner.screenname&limit=8" | python3 -c "import json,sys;[print(v['id'],v['duration'],v['owner.screenname'],'|',v['title']) for v in json.load(sys.stdin).get('list',[])]"
-            echo "== IA $q"; curl -s "https://archive.org/advancedsearch.php?q=$(python3 -c "import urllib.parse,sys;print(urllib.parse.quote(sys.argv[1]))" "$q")+AND+mediatype:movies&fl[]=identifier&fl[]=title&rows=8&output=json" | python3 -c "import json,sys;[print(d['identifier'],'|',d.get('title')) for d in json.load(sys.stdin)['response']['docs']]"
+          for q in "fyre festival" "billy mcfarland" "fyre fraud" "ja rule fyre" "karen klein" "bullied bus monitor" "max sidorov" "jamal hinton" "thanksgiving grandma" "golden voice" "ted williams homeless" "dr phil ted williams" "manti teo" "lennay kekua" "tuiasosopo" "notre dame te'o"; do
+            echo "== DM $q"; curl -s "https://api.dailymotion.com/videos?search=$(python3 -c "import urllib.parse,sys;print(urllib.parse.quote(sys.argv[1]))" "$q")&fields=id,title,duration,owner.screenname,created_time&limit=20&sort=relevance" | python3 -c "import json,sys,time;[print(v['id'],v['duration'],time.strftime('%Y',time.gmtime(v['created_time'])),v['owner.screenname'],'|',v['title'][:90]) for v in json.load(sys.stdin).get('list',[]) if 20<v['duration']<900]"
           done
-          id=$(curl -s "https://api.dailymotion.com/videos?search=ted%20williams%20golden%20voice&fields=id&limit=1" | python3 -c "import json,sys;print(json.load(sys.stdin)['list'][0]['id'])")
-          yt-dlp -f "best[height<=1080]" --download-sections "*5-11" -o dm.mp4 "https://www.dailymotion.com/video/$id" 2>&1 | tail -3; ls -la dm.mp4 && ffprobe -v error -show_entries stream=width,height,r_frame_rate -of csv=p=0 dm.mp4
-          yt-dlp --print "%(title)s | %(duration)s" "https://www.nbcnews.com/video/homeless-man-with-golden-voice-gets-job-offers-44617283" 2>&1 | tail -2
+          yt-dlp -F "https://www.dailymotion.com/video/x629ggk" 2>&1 | tail -8
+          yt-dlp -f "best[height<=1080]" --download-sections "*20-26" -o dm.mp4 "https://www.dailymotion.com/video/x629ggk" 2>&1 | tail -2; ffprobe -v error -show_entries stream=width,height,r_frame_rate -of csv=p=0 dm.mp4
+          curl -s "https://archive.org/metadata/youtube-V7LMWeaqqPk" | python3 -c "import json,sys;d=json.load(sys.stdin);[print(f['name'],f.get('size'),f.get('height')) for f in d['files'] if f['name'].endswith(('.mp4','.webm','.mkv'))]"

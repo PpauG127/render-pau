@@ -24499,8 +24499,8 @@
     const score = (win, note) => {
       if (win) sc[win]++;
       overlays.push({ type: "score", from: f(t), to: f(t + 2.8), mex: sc.JPN, esp: sc.MEX, win, note });
-      C(t - 0.1, "duo");
-      C(t + 2.8, "duo");
+      C(t - 0.1, win ? `spk:${win}` : "duo");
+      C(t + 2.8, win ? `spk:${win}` : "duo");
       if (win) {
         E(win, t + 0.4, "laugh");
         E(win === "JPN" ? "MEX" : "JPN", t + 0.4, "sad");
@@ -24689,11 +24689,11 @@
     score(null, "EMPATE: los dos hacen amigos nuevos");
     scene = "duda";
     chapter("", "\xBFFUE BUENA IDEA?", "#7F8C8D", "\u{1F914}", "duo");
-    say("MEX", "Jap\xF3n\u2026 extra\xF1o mis tacos, mi ruido y llegar tarde sin que nadie me mire feo.", "sad", { cam: "duo" });
-    say("JPN", "Y yo extra\xF1o mis trenes, mi silencio\u2026 y que la salsa no me queme.", "sad", { cam: "duo" });
-    say("JPN", "Vamos seis a seis. Esto no lo gana nadie.", "worried", { cam: "duo" });
-    say("MEX", "\xBFNos regresamos, compa?", "worried", { cam: "duo" });
-    say("JPN", "Hai. \xA1Vamos!", "excited", { cam: "duo", gap: 0.1, shout: true });
+    say("MEX", "Jap\xF3n\u2026 extra\xF1o mis tacos, mi ruido y llegar tarde sin que nadie me mire feo.", "sad", { cam: "spk:MEX" });
+    say("JPN", "Y yo extra\xF1o mis trenes, mi silencio\u2026 y que la salsa no me queme.", "sad", { cam: "spk:JPN" });
+    say("JPN", "Vamos seis a seis. Esto no lo gana nadie.", "worried", { cam: "spk:JPN" });
+    say("MEX", "\xBFNos regresamos, compa?", "worried", { cam: "spk:MEX" });
+    say("JPN", "Hai. \xA1Vamos!", "excited", { cam: "spk:JPN", gap: 0.1, shout: true });
     swap();
     say("MEX", "\xA1Ahhh! \xA1Mis tacos! \xA1Mi casa grandota!", "love", { cam: "spk:MEX" });
     say("JPN", "Ahhh\u2026 el tren de las ocho. A las ocho.", "love", { cam: "spk:JPN" });

@@ -1,0 +1,13 @@
+name: clip-test
+on: {workflow_dispatch: {}}
+jobs:
+  t:
+    runs-on: ubuntu-latest
+    steps:
+      - run: pip install -q -U yt-dlp && sudo apt-get install -y -qq ffmpeg >/dev/null
+      - run: |
+          yt-dlp --print "%(id)s | %(duration)s | %(channel)s | %(title)s" "ytsearch5:Ted Williams golden voice Columbus Dispatch" || true
+          yt-dlp -f "bv*[height<=1080][ext=mp4]/bv*[height<=1080]" --download-sections "*10-16" -o t.mp4 "ytsearch1:Ted Williams golden voice Columbus Dispatch" || true
+          ls -la; ffprobe -v error -show_entries stream=width,height,r_frame_rate -of csv=p=0 t.mp4 || true
+          yt-dlp --print "%(id)s | %(duration)s | %(title)s" "https://www.dailymotion.com/search/fyre%20festival" 2>&1 | tail -3 || true
+          yt-dlp --print "%(id)s | %(duration)s | %(title)s" "https://archive.org/details/fyre-festival" 2>&1 | tail -2 || true

@@ -24302,22 +24302,6 @@
       ctx.setTransform(scale, 0, 0, scale, -tx * TILE, -ty * TILE);
       ctx.lineJoin = "round";
       ctx.lineCap = "round";
-      const rings = [[64, JUEGO.ocean2, 1], [40, JUEGO.ocean2, 1], [24, JUEGO.shallow, 0.55], [12, JUEGO.shallow, 0.9], [5, JUEGO.glow, 0.85]];
-      for (const [w, c2, a] of rings) {
-        ctx.globalAlpha = a;
-        ctx.strokeStyle = c2;
-        ctx.lineWidth = w * u;
-        ctx.stroke(paths.land);
-      }
-      ctx.globalAlpha = 0.28;
-      ctx.strokeStyle = "#BFF3EC";
-      ctx.setLineDash([2 * u, 9 * u]);
-      ctx.lineWidth = 2 * u;
-      ctx.save();
-      ctx.lineWidth = 2 * u;
-      ctx.stroke(paths.land);
-      ctx.restore();
-      ctx.setLineDash([]);
       ctx.globalAlpha = 0.6;
       ctx.save();
       ctx.translate(0, 6 * u);
@@ -24945,7 +24929,7 @@
     let t = 3.4;
     t = solo(0, "ARG", t, [["Mir\xE1, Brasil\u2026 a vos te rodeo con una mano, che."]], [
       ["H", "Nossa\u2026 ni a la mitad has llegado, hermano.", "laugh"],
-      ["X", "\xA1Es que Messi no estaba!", "angry"]
+      ["X", "\xA1Es que el viento soplaba en contra!", "angry"]
     ], { tag: "", beadsSec: 2.6 });
     t = solo(1, "CHL", t + 0.1, [["Aparta, Argentina. Larguito y flaquito\u2026 yo s\xED llego, po."]], [
       ["H", "Uy, uy, uy\u2026 \xA1que no llega! \xA1Le faltan casi tres mil kil\xF3metros!", "surprised"]
@@ -25517,16 +25501,7 @@
         const k = 1 / z;
         return /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)(import_jsx_runtime7.Fragment, { children: [
           /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(MapTiles, { projection: G.projection, camera: cam, width, height, theme: "juego", minLevel: -8 }),
-          ringVisible && (() => {
-            const pts = G.laps[0];
-            const shown = frame < W(RULES0) ? pts.filter((_, i) => frame >= hookSlotsIn(i)) : pts;
-            if (shown.length < 2) return null;
-            const dd = "M" + shown.map((p) => `${p.x.toFixed(1)},${p.y.toFixed(1)}`).join("L") + (shown.length === pts.length ? "Z" : "");
-            return /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("g", { children: [
-              /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("path", { d: dd, fill: "none", stroke: "rgba(255,255,255,0.28)", strokeWidth: G.s * BEAD * 1.9, strokeLinejoin: "round", strokeLinecap: "round" }),
-              /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("path", { d: dd, fill: "none", stroke: COLORS.outline, strokeOpacity: 0.5, strokeWidth: 1.4 * k, strokeDasharray: `${4 * k} ${4 * k}` })
-            ] });
-          })(),
+          false,
           /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(MexicoBody, { G, frame, k }),
           /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("g", { children: [
             /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(CountryEyes, { maxSize: 1e6, x: G.mexC[0], y: G.mexC[1] - mexEye * 0.1, size: mexEye, emotion: mexEmotion, look, frame, seed: TARGET, talking: mexTalking }),

@@ -23976,22 +23976,6 @@
       ctx.setTransform(scale, 0, 0, scale, -tx * TILE, -ty * TILE);
       ctx.lineJoin = "round";
       ctx.lineCap = "round";
-      const rings = [[64, JUEGO.ocean2, 1], [40, JUEGO.ocean2, 1], [24, JUEGO.shallow, 0.55], [12, JUEGO.shallow, 0.9], [5, JUEGO.glow, 0.85]];
-      for (const [w, c2, a] of rings) {
-        ctx.globalAlpha = a;
-        ctx.strokeStyle = c2;
-        ctx.lineWidth = w * u;
-        ctx.stroke(paths.land);
-      }
-      ctx.globalAlpha = 0.28;
-      ctx.strokeStyle = "#BFF3EC";
-      ctx.setLineDash([2 * u, 9 * u]);
-      ctx.lineWidth = 2 * u;
-      ctx.save();
-      ctx.lineWidth = 2 * u;
-      ctx.stroke(paths.land);
-      ctx.restore();
-      ctx.setLineDash([]);
       ctx.globalAlpha = 0.6;
       ctx.save();
       ctx.translate(0, 6 * u);

@@ -22,7 +22,7 @@ jobs:
           EP="${{ github.event.inputs.ep }}"
           [ -z "$EP" ] && EP=$(git diff --name-only HEAD~1 HEAD | grep -E '^historias/ep[0-9]+/render.json$' | grep -v ep01 | head -1 | cut -d/ -f2)
           echo "ep=$EP" >> "$GITHUB_OUTPUT"; echo "EPISODE $EP"
-      - run: sudo apt-get update -qq && sudo apt-get install -y -qq poppler-utils ffmpeg >/dev/null && pip install -q $PIP yt-dlp
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq poppler-utils ffmpeg >/dev/null && pip install -q $PIP "yt-dlp[default,curl-cffi]"
       - uses: actions/cache/restore@v4
         with: {path: "historias/${{ steps.ep.outputs.ep }}/.cache/raw", key: "${{ steps.ep.outputs.ep }}-raw-${{ github.run_id }}", restore-keys: "${{ steps.ep.outputs.ep }}-raw-"}
       - name: fetch

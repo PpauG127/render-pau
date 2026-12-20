@@ -728,9 +728,19 @@ def clip_frame_raw(key, f):
 
 def clip_frame(v, f, n):
     im = clip_frame_raw(v['key'], f)
-    h, w = im.shape[:2]; sc = max(W / w, H / h)
-    out = cv2.resize(im, (int(w * sc) + 1, int(h * sc) + 1), interpolation=cv2.INTER_CUBIC)
-    y0 = (out.shape[0] - H) // 2; x0 = (out.shape[1] - W) // 2; out = np.ascontiguousarray(out[y0:y0 + H, x0:x0 + W])
+    h, w = im.shape[:2]
+    if h >= 700:   # good source: full screen
+        sc = max(W / w, H / h)
+        out = cv2.resize(im, (int(w * sc) + 1, int(h * sc) + 1), interpolation=cv2.INTER_CUBIC)
+        y0 = (out.shape[0] - H) // 2; x0 = (out.shape[1] - W) // 2; out = np.ascontiguousarray(out[y0:y0 + H, x0:x0 + W])
+    else:          # low-res archive source: framed like a TV inset over a blurred fill of itself, never stretched past 3x
+        small = cv2.GaussianBlur(cv2.resize(im, (W // 8, H // 8), interpolation=cv2.INTER_AREA), (0, 0), 4)
+        out = cv2.convertScaleAbs(cv2.resize(small, (W, H), interpolation=cv2.INTER_LINEAR), alpha=.45)
+        sc = min(3.0, (H * .72) / h, (W * .8) / w); fw, fh = int(w * sc), int(h * sc)
+        fg = cv2.resize(im, (fw, fh), interpolation=cv2.INTER_CUBIC)
+        x0 = (W - fw) // 2; y0 = int(H * .44 - fh / 2)
+        cv2.rectangle(out, (x0 - 10, y0 - 10), (x0 + fw + 10, y0 + fh + 10), (0x55, 0xFF, 0xC4), -1)
+        out[y0:y0 + fh, x0:x0 + fw] = fg
     ovk = ('clip', id(v))
     if ovk not in _ovc:
         s, c = new_surface()

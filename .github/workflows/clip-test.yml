@@ -4,10 +4,12 @@ jobs:
   t:
     runs-on: ubuntu-latest
     steps:
-      - run: pip install -q -U yt-dlp && sudo apt-get install -y -qq ffmpeg >/dev/null
+      - run: pip install -q -U yt-dlp
       - run: |
-          yt-dlp --print "%(id)s | %(duration)s | %(channel)s | %(title)s" "ytsearch5:Ted Williams golden voice Columbus Dispatch" || true
-          yt-dlp -f "bv*[height<=1080][ext=mp4]/bv*[height<=1080]" --download-sections "*10-16" -o t.mp4 "ytsearch1:Ted Williams golden voice Columbus Dispatch" || true
-          ls -la; ffprobe -v error -show_entries stream=width,height,r_frame_rate -of csv=p=0 t.mp4 || true
-          yt-dlp --print "%(id)s | %(duration)s | %(title)s" "https://www.dailymotion.com/search/fyre%20festival" 2>&1 | tail -3 || true
-          yt-dlp --print "%(id)s | %(duration)s | %(title)s" "https://archive.org/details/fyre-festival" 2>&1 | tail -2 || true
+          for q in "ted williams golden voice" "fyre festival" "manti te'o" "karen klein bus monitor" "wanda dench jamal hinton"; do
+            echo "== DM $q"; curl -s "https://api.dailymotion.com/videos?search=$(python3 -c "import urllib.parse,sys;print(urllib.parse.quote(sys.argv[1]))" "$q")&fields=id,title,duration,owner.screenname&limit=8" | python3 -c "import json,sys;[print(v['id'],v['duration'],v['owner.screenname'],'|',v['title']) for v in json.load(sys.stdin).get('list',[])]"
+            echo "== IA $q"; curl -s "https://archive.org/advancedsearch.php?q=$(python3 -c "import urllib.parse,sys;print(urllib.parse.quote(sys.argv[1]))" "$q")+AND+mediatype:movies&fl[]=identifier&fl[]=title&rows=8&output=json" | python3 -c "import json,sys;[print(d['identifier'],'|',d.get('title')) for d in json.load(sys.stdin)['response']['docs']]"
+          done
+          id=$(curl -s "https://api.dailymotion.com/videos?search=ted%20williams%20golden%20voice&fields=id&limit=1" | python3 -c "import json,sys;print(json.load(sys.stdin)['list'][0]['id'])")
+          yt-dlp -f "best[height<=1080]" --download-sections "*5-11" -o dm.mp4 "https://www.dailymotion.com/video/$id" 2>&1 | tail -3; ls -la dm.mp4 && ffprobe -v error -show_entries stream=width,height,r_frame_rate -of csv=p=0 dm.mp4
+          yt-dlp --print "%(title)s | %(duration)s" "https://www.nbcnews.com/video/homeless-man-with-golden-voice-gets-job-offers-44617283" 2>&1 | tail -2

@@ -75,7 +75,7 @@ def og_image(page_url, raw):
 rep = {}
 def video(k, a):
     """Archive clip: download only the needed section, then 1920x1080, 24 fps, no audio (narration goes on top)."""
-    out = f'{C}/work/{k}.mp4'; raw = f'{C}/raw/{k}_v2.mp4'
+    out = f'{C}/work/{k}.mp4'; raw = f'{C}/raw/{k}_v3.mp4'
     if not os.path.exists(raw):
         if a.get('dm'): src = f"https://www.dailymotion.com/video/{a['dm']}"
         elif a.get('ia'):
@@ -85,7 +85,7 @@ def video(k, a):
             src = f"https://archive.org/download/{a['ia']}/{urllib.parse.quote(fs[0]['name'])}"
         else: src = a['url']
         ss, du = a.get('ss', 0), a.get('dur', 12)
-        r = subprocess.run(['yt-dlp', '-q', '--no-warnings', '-f', 'bv*[height<=1080]/b[height<=1080]/best', '-S', 'res,br', '--download-sections', f'*{ss}-{ss + du}',
+        r = subprocess.run(['yt-dlp', '-q', '--no-warnings', '-f', 'best[height<=1080]/b/bv*', '-S', 'res,br', '--download-sections', f'*{ss}-{ss + du}',
                             '--force-keyframes-at-cuts', '-o', raw, '--merge-output-format', 'mp4', src], capture_output=True, text=True, timeout=600)
         if not os.path.exists(raw): return dict(ok=False, error=(r.stderr or r.stdout)[-300:])
     subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-i', raw, '-an', '-vf',

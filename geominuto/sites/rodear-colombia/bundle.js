@@ -25437,6 +25437,10 @@
     });
     const cam = cameraAt(keys, frame, width, height);
     const toScreen = ([x, y]) => [(x - cam.x) * cam.zoom + width / 2, (y - cam.y) * cam.zoom + height / 2];
+    const toScreenL = (l, p) => {
+      const c = cameraAt(keys, Math.min(l.to, l.from + 4), width, height);
+      return [(p[0] - c.x) * c.zoom + width / 2, (p[1] - c.y) * c.zoom + height / 2];
+    };
     const round = PLAN.rounds.find((r) => frame >= r.start && frame < r.reset + 14);
     const fullScreen = PLAN.overlays.some((o) => o.type === "subscribe" && frame >= o.from && frame < o.to);
     const beadInfo = (0, import_react3.useMemo)(() => {
@@ -25503,15 +25507,16 @@
       } }) }),
       layoutBubbles(
         [
-          ...PLAN.mex.lines.map((l, i) => ({ key: `m${i}`, l, who: "COLOMBIA", anchor: toScreen([G.mexC[0] + mexEye * 0.6, G.mexC[1] - mexEye * 1.4]), flag: void 0 })),
-          ...round?.entries.flatMap(
+          ...PLAN.mex.lines.map((l, i) => ({ key: `m${i}`, l, who: "COLOMBIA", anchor: toScreenL(l, [G.mexC[0] + mexEye * 0.6, G.mexC[1] - mexEye * 1.4]), flag: void 0 })),
+          ...PLAN.rounds.flatMap((r0) => r0.entries).flatMap(
             (e) => e.lines.map((l, i) => {
               const p = G.prep.get(e.id);
-              return { key: `${e.id}${i}`, l, who: e.es.toUpperCase(), anchor: toScreen([p.face[0], p.face[1] - p.eye * 1.6]), flag: e.a2 };
+              return { key: `${e.id}${i}`, l, who: e.es.toUpperCase(), anchor: toScreenL(l, [p.face[0], p.face[1] - p.eye * 1.6]), flag: e.a2 };
             })
-          ) ?? []
-        ].filter((b) => frame >= b.l.from && frame <= b.l.to + 6),
-        hudRects(frame, round)
+          )
+        ],
+        frame,
+        (fr) => hudRects(fr, PLAN.rounds.find((r) => fr >= r.start && fr < r.reset + 14))
       ).map((b) => /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(Bubble, { frame, fps, l: b.l, who: b.who, anchor: b.anchor, flag: b.flag, pos: b.pos }, b.key)),
       round?.hud && !fullScreen && /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(Hud, { frame, fps, round, landed }),
       PLAN.overlays.map((o, i) => frame >= o.from && frame < o.to ? /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(OverlayView, { o, frame, fps }, i) : null)
@@ -25715,36 +25720,43 @@
     const lines = Math.ceil(text.length * cw / 590);
     return [w, 38 + lines * (shout ? 50 : 44) + 22];
   };
-  var layoutBubbles = (list, busy) => {
-    const placed = [];
-    return list.sort((a, b) => a.l.from - b.l.from).map((b) => {
-      const [w, h] = bubbleSize(b.l.text, b.l.shout);
-      const [ax, ay] = b.anchor;
-      const cands = [
-        [ax, ay - h - 10],
-        [ax - w, ay - h - 10],
-        [ax, ay + 30],
-        [ax - w, ay + 30],
-        [ax - w / 2, ay - h - 60],
-        [ax + 60, ay - h / 2],
-        [ax - w - 60, ay - h / 2],
-        [ax, ay - h - 140],
-        [ax - w, ay + 150]
-      ];
-      let best = null;
-      for (const [cx, cy] of cands) {
-        const x = Math.min(1910 - w, Math.max(20, cx));
-        const y = Math.min(940 - h, Math.max(90, cy));
-        const R = [x, y, x + w, y + h];
-        if (![...busy, ...placed].some((o) => overlaps(R, o))) {
-          best = [x, y];
-          break;
+  var BUBBLE_LAYOUT = null;
+  var layoutBubbles = (all, frame, busyAt) => {
+    if (!BUBBLE_LAYOUT) {
+      const M = /* @__PURE__ */ new Map();
+      const placed = [];
+      for (const b of [...all].sort((a, c) => a.l.from - c.l.from)) {
+        const [w, h] = bubbleSize(b.l.text, b.l.shout);
+        const [ax, ay] = b.anchor;
+        const cands = [
+          [ax, ay - h - 10],
+          [ax - w, ay - h - 10],
+          [ax, ay + 30],
+          [ax - w, ay + 30],
+          [ax - w / 2, ay - h - 60],
+          [ax + 60, ay - h / 2],
+          [ax - w - 60, ay - h / 2],
+          [ax, ay - h - 140],
+          [ax - w, ay + 150]
+        ];
+        const busy = [...busyAt(b.l.from + 4), ...placed.filter((p) => p.to >= b.l.from).map((p) => p.r)];
+        let best = null;
+        for (const [cx, cy] of cands) {
+          const x = Math.min(1910 - w, Math.max(20, cx));
+          const y = Math.min(940 - h, Math.max(90, cy));
+          const R = [x, y, x + w, y + h];
+          if (!busy.some((o) => overlaps(R, o))) {
+            best = [x, y];
+            break;
+          }
         }
+        if (!best) best = [Math.min(1910 - w, Math.max(20, ax)), Math.min(940 - h, Math.max(90, ay - h - 10))];
+        placed.push({ r: [best[0], best[1], best[0] + w, best[1] + h], to: b.l.to + 6 });
+        M.set(b.key, best);
       }
-      if (!best) best = [Math.min(1910 - w, Math.max(20, ax)), Math.min(940 - h, Math.max(90, ay - h - 10))];
-      placed.push([best[0], best[1], best[0] + w, best[1] + h]);
-      return { ...b, pos: best };
-    });
+      BUBBLE_LAYOUT = M;
+    }
+    return all.filter((b) => frame >= b.l.from && frame <= b.l.to + 6).map((b) => ({ ...b, pos: BUBBLE_LAYOUT.get(b.key) }));
   };
   var Bubble = ({ frame, fps, l, who, anchor, flag, pos }) => {
     if (frame < l.from || frame > l.to + 6) return null;
@@ -25759,6 +25771,7 @@
       ] }),
       /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("div", { style: { ...card, padding: "10px 22px", fontWeight: 800, fontSize: l.shout ? 40 : 33, color: COLORS.outline, borderRadius: l.shout ? 8 : 22, background: l.shout ? "#FFF4D6" : "#fff" }, children: [
         l.text.slice(0, chars),
+        /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("span", { style: { color: "transparent" }, children: l.text.slice(chars) }),
         /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("span", { style: { opacity: 0 }, children: l.text.slice(chars) })
       ] })
     ] });

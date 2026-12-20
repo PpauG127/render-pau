@@ -24899,6 +24899,10 @@
     );
     const cam = cameraAt(keys, frame, width, height);
     const toScreen = ([x, y]) => [(x - cam.x) * cam.zoom + width / 2, (y - cam.y) * cam.zoom + height / 2];
+    const toScreenL = (l, p) => {
+      const c = cameraAt(keys, Math.min(l.to, l.from + 4), width, height);
+      return [(p[0] - c.x) * c.zoom + width / 2, (p[1] - c.y) * c.zoom + height / 2];
+    };
     const llScreen = (ll) => toScreen(G.P(ll));
     const speaking = PLAN.lines.filter((l) => frame >= l.from && frame < l.to);
     const speaker = speaking[speaking.length - 1];
@@ -24933,13 +24937,14 @@
         PLAN.props.map((p, i) => frame >= p.from && frame < p.to && p.type !== "crowd" && p.type !== "ghost" ? /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(PropView, { p, frame, fps, llScreen, G, toScreen }, `p${i}`) : null)
       ] }),
       layoutBubbles(
-        PLAN.lines.filter((l) => frame >= l.from && frame <= l.to + 6).map((l) => {
+        PLAN.lines.map((l) => {
           const L = G.lands[landOf(l.who, l.from + 1)];
-          const ok = swp && (l.who === "ARG" || l.who === "CHL");
-          const a = ok ? [width / 2, height / 2] : toScreen([L.face[0] + L.eye * 0.5, L.face[1] - L.eye * 1.5]);
+          const ok = swapPhase(l.from + 4) && (l.who === "ARG" || l.who === "CHL");
+          const a = ok ? [width / 2, height / 2] : toScreenL(l, [L.face[0] + L.eye * 0.5, L.face[1] - L.eye * 1.5]);
           return { key: l.id, l, who: WHO[l.who].es, anchor: a, flag: WHO[l.who].a2 };
         }),
-        hudRects(frame, subs)
+        frame,
+        (fr) => hudRects(fr, subs)
       ).map((b) => /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(Bubble, { frame, fps, l: b.l, who: b.who, flag: b.flag, pos: b.pos }, b.key)),
       /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(SeriesTag, { frame, fps }),
       PLAN.overlays.map((o, i) => frame >= o.from && frame < o.to ? /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(OverlayView, { o, frame, fps }, i) : null),
@@ -25169,26 +25174,33 @@
     const lines = Math.ceil(text.length * cw / 590);
     return [w, 38 + lines * (shout ? 50 : 44) + 22];
   };
-  var layoutBubbles = (list, busy) => {
-    const placed = [];
-    return list.sort((a, b) => a.l.from - b.l.from).map((b) => {
-      const [w, h] = bubbleSize(b.l.text, b.l.shout);
-      const [ax, ay] = b.anchor;
-      const cands = [[ax, ay - h - 10], [ax - w, ay - h - 10], [ax, ay + 30], [ax - w, ay + 30], [ax - w / 2, ay - h - 60], [ax + 60, ay - h / 2], [ax - w - 60, ay - h / 2], [ax, ay - h - 140], [ax - w, ay + 150]];
-      let best = null;
-      for (const [cx, cy] of cands) {
-        const x = Math.min(1910 - w, Math.max(20, cx));
-        const y = Math.min(940 - h, Math.max(100, cy));
-        const R = [x, y, x + w, y + h];
-        if (![...busy, ...placed].some((o) => overlaps(R, o))) {
-          best = [x, y];
-          break;
+  var BUBBLE_LAYOUT = null;
+  var layoutBubbles = (all, frame, busyAt) => {
+    if (!BUBBLE_LAYOUT) {
+      const M = /* @__PURE__ */ new Map();
+      const placed = [];
+      for (const b of [...all].sort((a, c) => a.l.from - c.l.from)) {
+        const [w, h] = bubbleSize(b.l.text, b.l.shout);
+        const [ax, ay] = b.anchor;
+        const cands = [[ax, ay - h - 10], [ax - w, ay - h - 10], [ax, ay + 30], [ax - w, ay + 30], [ax - w / 2, ay - h - 60], [ax + 60, ay - h / 2], [ax - w - 60, ay - h / 2], [ax, ay - h - 140], [ax - w, ay + 150]];
+        const busy = [...busyAt(b.l.from + 4), ...placed.filter((p) => p.to >= b.l.from).map((p) => p.r)];
+        let best = null;
+        for (const [cx, cy] of cands) {
+          const x = Math.min(1910 - w, Math.max(20, cx));
+          const y = Math.min(940 - h, Math.max(100, cy));
+          const R = [x, y, x + w, y + h];
+          if (!busy.some((o) => overlaps(R, o))) {
+            best = [x, y];
+            break;
+          }
         }
+        if (!best) best = [Math.min(1910 - w, Math.max(20, ax)), Math.min(940 - h, Math.max(100, ay - h - 10))];
+        placed.push({ r: [best[0], best[1], best[0] + w, best[1] + h], to: b.l.to + 6 });
+        M.set(b.key, best);
       }
-      if (!best) best = [Math.min(1910 - w, Math.max(20, ax)), Math.min(940 - h, Math.max(100, ay - h - 10))];
-      placed.push([best[0], best[1], best[0] + w, best[1] + h]);
-      return { ...b, pos: best };
-    });
+      BUBBLE_LAYOUT = M;
+    }
+    return all.filter((b) => frame >= b.l.from && frame <= b.l.to + 6).map((b) => ({ ...b, pos: BUBBLE_LAYOUT.get(b.key) }));
   };
   var Bubble = ({ frame, fps, l, who, flag, pos }) => {
     const s = pop(frame, fps, l.from) * interpolate(frame, [l.to, l.to + 6], [1, 0], clamp);

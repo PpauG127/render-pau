@@ -24473,8 +24473,12 @@
       E(who, from, e);
       for (const [w, re] of opt.react ?? []) E(w, from + d * 0.6, re);
       if (opt.cam !== null) {
-        C(from - 0.15, opt.cam ?? `spk:${who}`);
-        C(from + d - 0.1, opt.cam ?? `spk:${who}`);
+        const v = opt.cam ?? `spk:${who}`;
+        const odd = n % 2 === 1;
+        const z02 = opt.shout ? 1.2 : odd ? 1 : 1.12, z1 = opt.shout ? 1.08 : odd ? 1.12 : 1;
+        C(from - 0.15, v, z02);
+        if (opt.shout) C(from + 0.25, v, 1.24);
+        C(from + d - 0.1, v, z1);
       }
       t = from + d + (opt.gap ?? 0.3);
       return [from, from + d];
@@ -24893,12 +24897,27 @@
         shx += Math.sin(l * 3.1) * 18 * (1 - l / 16);
         shy += Math.cos(l * 2.6) * 12 * (1 - l / 16);
       }
+    let punch = 0;
+    for (const l of PLAN.lines)
+      if (l.shout && frame >= l.from && frame < l.from + 14) {
+        const k = frame - l.from;
+        shx += Math.sin(k * 3.3) * 14 * (1 - k / 14);
+        shy += Math.cos(k * 2.8) * 10 * (1 - k / 14);
+        punch = Math.max(punch, 0.05 * (1 - k / 14));
+      }
+    for (const o of PLAN.overlays)
+      if ((o.type === "score" || o.type === "card") && frame >= o.from && frame < o.from + 12) {
+        const k = frame - o.from;
+        shx += Math.sin(k * 3.1) * 8 * (1 - k / 12);
+        shy += Math.cos(k * 2.4) * 6 * (1 - k / 12);
+        punch = Math.max(punch, 0.035 * (1 - k / 12));
+      }
     if (swp && swp.p < 0.22) {
       shx += Math.sin(frame * 2.3) * 6;
       shy += Math.cos(frame * 1.7) * 4;
     }
     return /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)(AbsoluteFill, { style: { background: JUEGO.ocean, fontFamily: FONT, overflow: "hidden" }, children: [
-      /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("div", { style: { position: "absolute", inset: 0, transform: `translate(${shx}px,${shy}px)` }, children: [
+      /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("div", { style: { position: "absolute", inset: 0, transform: `translate(${shx}px,${shy}px) scale(${1 + punch})`, transformOrigin: "50% 50%" }, children: [
         /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(MapCamera, { keys, width, height, children: (z) => {
           const k = 1 / z;
           return /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)(import_jsx_runtime7.Fragment, { children: [

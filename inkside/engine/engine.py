@@ -844,7 +844,7 @@ def render_frame(c, scenes, t, hand):
         _FRAME.append(skia.Image.open(fp) if os.path.exists(fp) else None)
     if _FRAME[0] is not None: c.drawImage(_FRAME[0], 0, 0)
     if tip and hand:
-        h = hand[tip[2]]
+        h = hand.get(tip[2]) or hand["draw"]
         pose = tip[3] if len(tip) > 3 else 0
         img, (hx, hy) = h[pose % len(h)]
         c.save(); c.translate(tip[0], tip[1]); c.rotate(hand_angle(tip, t))

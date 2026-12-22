@@ -24520,7 +24520,7 @@
     say("AUS", "\xA1Trato hecho! \xA1A la de tres!", "excited", { cam: "duo", gap: 0.1, shout: true });
     swap();
     say("USA", "Wait\u2026 \xBFd\xF3nde est\xE1 Canad\xE1? \xBFPor qu\xE9 mi vecino de arriba ahora salta?", "surprised", { cam: "na" });
-    say("NZL", "\xBFY por qu\xE9 Australia lleva gorro, bufanda y me pide perd\xF3n cada cinco minutos?", "surprised", { cam: "sa" });
+    say("NZL", "\xBFY por qu\xE9 Australia lleva gorro, bufanda y me pide perd\xF3n cada cinco minutos?", "surprised", { cam: "spk:NZL" });
     overlays.push({ type: "title", from: f(t), to: f(t + 3.4) });
     C(t, "atl");
     wait(3.6);
@@ -24549,7 +24549,7 @@
     say("CAN", "Cuarenta y cinco grados a la sombra\u2026 y no hay sombra.", "dizzy", { cam: "land:AUS" });
     overlays.push({ type: "lower", from: f(t - 0.3), to: f(t + 3.8), big: "EL OUTBACK", small: "el interior de Australia: desierto, polvo y casi nadie", color: "#FF7043" });
     say("CAN", "\xA1Mi sirope de arce se ha caramelizado solo, en la botella!", "scared", { cam: "land:AUS", shout: true });
-    say("IDN", "Canad\xE1, qu\xEDtate el abrigo, hombre. Que me das calor solo de mirarte.", "laugh", { cam: "sa" });
+    say("IDN", "Canad\xE1, qu\xEDtate el abrigo, hombre. Que me das calor solo de mirarte.", "laugh", { cam: "spk:IDN" });
     say("CAN", "Es que es mi abrigo de la suerte\u2026 Bueno, me quito uno de los tres.", "sad", { cam: "land:AUS" });
     score("AUS", "+1 AUSTRALIA: se libra del calor");
     scene = "navidad";
@@ -24591,7 +24591,7 @@
     say("CAN", "Pues yo he encontrado un lago enorme\u2026 pero est\xE1 seco. Y es de sal.", "sad", { cam: "land:AUS" });
     overlays.push({ type: "lower", from: f(t - 0.3), to: f(t + 3.8), big: "AUSTRALIA", small: "el continente habitado m\xE1s seco del planeta", color: "#FFB300" });
     say("CAN", "\xBFD\xF3nde est\xE1n mis dos millones de lagos? \xA1Pago por uno con agua!", "angry", { cam: "land:AUS", shout: true });
-    say("PNG", "Canad\xE1, aqu\xED arriba llueve much\xEDsimo. Te mando nubes, si quieres.", "happy", { cam: "sa" });
+    say("PNG", "Canad\xE1, aqu\xED arriba llueve much\xEDsimo. Te mando nubes, si quieres.", "happy", { cam: "spk:PNG" });
     score("AUS", "+1 AUSTRALIA: dos millones de lagos para ba\xF1arse");
     scene = "arrecife";
     chapter("", "BAJO EL AGUA", "#00ACC1", "\u{1F420}", "land:AUS");
@@ -24609,7 +24609,7 @@
     say("AUS", "\xA1Me he ca\xEDdo catorce veces y me han quitado un diente!", "dizzy", { cam: "land:CAN", shout: true });
     props.push({ type: "icon", from: f(t), to: f(t + 9), ll: [151.3, -33.9], emoji: "\u{1F3C4}", size: 70, anim: "bob" });
     say("CAN", "Y yo, con la tabla de surf\u2026 \xA1De pie a la primera! El hockey me ha dado equilibrio.", "excited", { cam: "land:AUS" });
-    say("NZL", "Canad\xE1 surfea mejor que Australia. No se lo dig\xE1is.", "laugh", { cam: "sa" });
+    say("NZL", "Canad\xE1 surfea mejor que Australia. No se lo dig\xE1is.", "laugh", { cam: "spk:NZL" });
     say("AUS", "\xA1Te he o\xEDdo, Nueva Zelanda!", "angry", { cam: "land:CAN", shout: true });
     score("CAN", "+1 CANAD\xC1: surfista a la primera");
     scene = "comida";
@@ -24636,7 +24636,7 @@
     chapter("", "\xBFPOR QU\xC9 ESTOY BOCA ABAJO?", "#5C6BC0", "\u{1F643}", "duo");
     say("CAN", "Aqu\xED abajo el sol va por el norte y en diciembre es verano. \xA1Estoy mareado!", "dizzy", { cam: "land:AUS" });
     say("AUS", "Y yo por fin estoy arriba del mapa. \xA1Qu\xE9 vistas tan bonitas!", "love", { cam: "land:CAN" });
-    say("IDN", "Australia, que no se te suba a la cabeza, \xBFeh?", "smug", { cam: "sa" });
+    say("IDN", "Australia, que no se te suba a la cabeza, \xBFeh?", "smug", { cam: "spk:IDN" });
     say("CAN", "Creo que se me est\xE1 subiendo la sangre a la cabeza. Perd\xF3n si me caigo.", "dizzy", { cam: "land:AUS" });
     score(null, "EMPATE: uno arriba, otro abajo");
     scene = "educacion";
@@ -24644,7 +24644,7 @@
     say("AUS", "\xA1Buenas, colega! \xBFQu\xE9 pasa, t\xEDo? \xA1P\xE1same una cerveza, mate!", "laugh", { cam: "land:CAN", shout: true });
     say("USA", "Desde que se fue Canad\xE1, ya nadie me pide perd\xF3n. Lo echo de menos.", "sad", { cam: "na" });
     say("CAN", "Perd\xF3n, se\xF1or canguro. Perd\xF3n, se\xF1ora ara\xF1a. Perd\xF3n, ola\u2026", "happy", { cam: "land:AUS" });
-    say("NZL", "Canad\xE1 ha pedido perd\xF3n a un cocodrilo. Y el cocodrilo se ha ido avergonzado.", "surprised", { cam: "sa" });
+    say("NZL", "Canad\xE1 ha pedido perd\xF3n a un cocodrilo. Y el cocodrilo se ha ido avergonzado.", "surprised", { cam: "spk:NZL" });
     score("CAN", "+1 CANAD\xC1: hasta el cocodrilo se ha vuelto educado");
     scene = "auroras";
     chapter("", "EL CIELO BAILA", "#26C6DA", "\u{1F30C}", "land:CAN");
@@ -24675,7 +24675,7 @@
     score("AUS", "+1 AUSTRALIA: la costa m\xE1s larga del mundo");
     scene = "vecinos";
     chapter("", "LOS NUEVOS VECINOS", "#16A085", "\u{1F3D8}\uFE0F", "atl");
-    say("NZL", "Canad\xE1, te invito a un partido de rugby. Te va a encantar.", "happy", { cam: "sa" });
+    say("NZL", "Canad\xE1, te invito a un partido de rugby. Te va a encantar.", "happy", { cam: "spk:NZL" });
     say("CAN", "\xBFRugby? \xBFEs como el hockey pero sin patines? Voy.", "excited", { cam: "land:AUS" });
     say("USA", "Australia, \xBFme prestas un canguro para mi granja?", "happy", { cam: "na" });
     say("AUS", "Te presto tres. Pero no les pidas perd\xF3n, que se crecen.", "smug", { cam: "land:CAN" });

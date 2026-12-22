@@ -69,14 +69,16 @@ jobs:
         with: {sparse-checkout: "geominuto/audio/${{ needs.plan.outputs.video }}.m4a", sparse-checkout-cone-mode: false}
       - uses: actions/download-artifact@v4
         with: {pattern: "part-*", path: parts, merge-multiple: true}
-      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null
+      - run: |
+          npm i -s --prefix /tmp/ff ffmpeg-static@5 >/dev/null
+          mkdir -p ~/bin && ln -sf "$(node -p "require('/tmp/ff/node_modules/ffmpeg-static')")" ~/bin/ffmpeg && echo "$HOME/bin" >> $GITHUB_PATH
       - name: Unir + audio
         run: |
           V="${{ needs.plan.outputs.video }}"
           ls parts/*.mp4 | sort | sed "s/^/file '/;s/$/'/" > list.txt
           A=""; [ -f geominuto/audio/$V.m4a ] && A="-i geominuto/audio/$V.m4a -map 0:v -map 1:a -c:a copy -shortest"
           ffmpeg -loglevel error -y -f concat -safe 0 -i list.txt $A -c:v copy -movflags +faststart geominuto-$V.mp4
-          ffprobe -v error -show_entries format=duration -of csv=p=0 geominuto-$V.mp4
+          ls -la geominuto-$V.mp4
       - name: Publicar
         env: {GH_TOKEN: "${{ github.token }}"}
         run: gh release create "geo-${{ needs.plan.outputs.video }}-${{ github.run_number }}" geominuto-*.mp4 --repo "${{ github.repository }}" --title "GEOMINUTO ${{ needs.plan.outputs.video }}" --notes "Render en la nube"

@@ -5,7 +5,7 @@ const [video, a, b, outDir, w = "3"] = process.argv.slice(2);
 const start = +a, end = +b, workers = +w;
 const S = path.resolve(path.dirname(new URL(import.meta.url).pathname), "sites", video);
 fs.mkdirSync(outDir, { recursive: true });
-const browser = await chromium.launch();
+const browser = await chromium.launch(process.env.PW_CHANNEL ? { channel: process.env.PW_CHANNEL } : {});
 const all = []; for (let f = start; f < end; f++) all.push(f);
 const t0 = Date.now(); let done = 0;
 const work = async (k) => {

@@ -4,7 +4,7 @@ on:
   workflow_dispatch:
   push:
     branches: [liberty-film]
-    paths: ["liberty/voice/**", ".github/workflows/liberty-voice.yml"]
+    paths: ["liberty/voice/lines.json", "liberty/voice/gen.py"]
 permissions:
   contents: write
 concurrency: {group: liberty-voice, cancel-in-progress: true}

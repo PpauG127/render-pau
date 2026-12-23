@@ -1,0 +1,410 @@
+[
+{
+"t": "Look at that, buddy. Perfect proportions.",
+"who": "tour"
+},
+{
+"t": "Dad... her arm is crooked.",
+"who": "kid"
+},
+{
+"t": "That's called art, champ. Don't be rude.",
+"who": "tour"
+},
+{
+"t": "Sir? Which box has the instructions?",
+"who": "w1"
+},
+{
+"t": "There were instructions?",
+"who": "cap"
+},
+{
+"t": "Gentlemen! To America!",
+"who": "labo"
+},
+{
+"t": "Édouard, have you ever actually been to America?",
+"who": "sena"
+},
+{
+"t": "I have read about it. Extensively.",
+"who": "labo"
+},
+{
+"t": "Did somebody in here say... freedom?",
+"who": "cap"
+},
+{
+"t": "American freedom, officer. American.",
+"who": "labo"
+},
+{
+"t": "Ah. Then carry on.",
+"who": "cap"
+},
+{
+"t": "You're fine. Really. You're just... small.",
+"who": "bart"
+},
+{
+"t": "So it is a very large woman. And what does she do?",
+"who": "khed"
+},
+{
+"t": "She holds up a light!",
+"who": "bart"
+},
+{
+"t": "I have people for that.",
+"who": "khed"
+},
+{
+"t": "They look exactly the same.",
+"who": "rich2"
+},
+{
+"t": "Completely different! This one is facing left.",
+"who": "bart"
+},
+{
+"t": "Madame. This house is now in Germany.",
+"who": "prus"
+},
+{
+"t": "Then Germany can wipe its feet.",
+"who": "moth"
+},
+{
+"t": "Captain! What is that little island?",
+"who": "bart"
+},
+{
+"t": "That? That's nothing, sir. Nobody wants that.",
+"who": "cap"
+},
+{
+"t": "It's perfect.",
+"who": "bart"
+},
+{
+"t": "Wonderful idea!",
+"who": "grant"
+},
+{
+"t": "Truly wonderful. And who's paying?",
+"who": "rich"
+},
+{
+"t": "Well, I was hoping that...",
+"who": "bart"
+},
+{
+"t": "Goodness, is that the time?",
+"who": "rich"
+},
+{
+"t": "Did you order a statue?",
+"who": "rich"
+},
+{
+"t": "I thought you ordered a statue.",
+"who": "rich2"
+},
+{
+"t": "Fifty cents? For a hand?",
+"who": "rich2"
+},
+{
+"t": "You can stand on it. And wave.",
+"who": "bart"
+},
+{
+"t": "I'll take two.",
+"who": "rich2"
+},
+{
+"t": "Eight thousand nine hundred ninety-nine... nine thousand.",
+"who": "w3"
+},
+{
+"t": "Did you carry the one?",
+"who": "w1"
+},
+{
+"t": "One...",
+"who": "w3"
+},
+{
+"t": "Is it... a waiter?",
+"who": "lady"
+},
+{
+"t": "It's clearly a giant, asking a question.",
+"who": "rich"
+},
+{
+"t": "Maybe he needs the bathroom.",
+"who": "boyO"
+},
+{
+"t": "She nodded at me!",
+"who": "w4"
+},
+{
+"t": "Me, pal. She nodded at me.",
+"who": "w1"
+},
+{
+"t": "But that's... that's her! That's the statue!",
+"who": "sena"
+},
+{
+"t": "That is my mother.",
+"who": "bart"
+},
+{
+"t": "Sit up straight, Auguste.",
+"who": "moth"
+},
+{
+"t": "Picture it! She talks! All day long!",
+"who": "edis"
+},
+{
+"t": "And where's the off switch?",
+"who": "clev"
+},
+{
+"t": "Why would you need an off switch?",
+"who": "edis"
+},
+{
+"t": "Sand.",
+"who": "viol"
+},
+{
+"t": "Just... sand?",
+"who": "bart"
+},
+{
+"t": "A lot of sand.",
+"who": "viol"
+},
+{
+"t": "So what does the outside actually do?",
+"who": "bart"
+},
+{
+"t": "It looks pretty.",
+"who": "eiff"
+},
+{
+"t": "And the inside?",
+"who": "bart"
+},
+{
+"t": "Math.",
+"who": "eiff"
+},
+{
+"t": "Henri! There is a knee in the window!",
+"who": "lady"
+},
+{
+"t": "Tell it we're closed.",
+"who": "parisi"
+},
+{
+"t": "Well? What do you think?",
+"who": "hunt"
+},
+{
+"t": "It's a hole.",
+"who": "bart"
+},
+{
+"t": "It's a foundation!",
+"who": "hunt"
+},
+{
+"t": "It is a hole, Richard.",
+"who": "bart"
+},
+{
+"t": "The pedestal bill, Governor. Fifty thousand dollars.",
+"who": "mort"
+},
+{
+"t": "No.",
+"who": "clev"
+},
+{
+"t": "You haven't even read it.",
+"who": "mort"
+},
+{
+"t": "I read the number.",
+"who": "clev"
+},
+{
+"t": "Captain, the box won't fit in the ship.",
+"who": "w2"
+},
+{
+"t": "Then make the ship fit the box.",
+"who": "cap"
+},
+{
+"t": "You want me to cut a hole. In the ship.",
+"who": "w2"
+},
+{
+"t": "A small one.",
+"who": "cap"
+},
+{
+"t": "Is that box looking at me?",
+"who": "w2"
+},
+{
+"t": "That's her eye. Be polite.",
+"who": "cap"
+},
+{
+"t": "Morning, boss. Who are we angry at today?",
+"who": "w1"
+},
+{
+"t": "Everyone who owns a yacht!",
+"who": "pulz"
+},
+{
+"t": "But we were going to see the elephant.",
+"who": "kid3"
+},
+{
+"t": "She's bigger than an elephant.",
+"who": "kid2"
+},
+{
+"t": "Does this piece look bent to you?",
+"who": "w1"
+},
+{
+"t": "Everything looks bent from up here.",
+"who": "w4"
+},
+{
+"t": "...Hit it again.",
+"who": "w1"
+},
+{
+"t": "A woman finally gets a statue. And we're not invited.",
+"who": "suff"
+},
+{
+"t": "So... we brought a boat.",
+"who": "suff2"
+},
+{
+"t": "Is he nearly finished?",
+"who": "boyO"
+},
+{
+"t": "Sweetheart, he hasn't started.",
+"who": "lady"
+},
+{
+"t": "So where's the light?",
+"who": "kid"
+},
+{
+"t": "Squint.",
+"who": "w3"
+},
+{
+"t": "She's green!",
+"who": "sena"
+},
+{
+"t": "Was she always green?",
+"who": "rich"
+},
+{
+"t": "Somebody write a law!",
+"who": "sena"
+},
+{
+"t": "Your guys messed up the arm!",
+"who": "eng2"
+},
+{
+"t": "Impossible. We are French.",
+"who": "eng1"
+},
+{
+"t": "It won't open.",
+"who": "deal"
+},
+{
+"t": "Have you tried asking nicely?",
+"who": "hist"
+},
+{
+"t": "You moved my arm!",
+"who": "eiff"
+},
+{
+"t": "I improved your arm.",
+"who": "bart"
+},
+{
+"t": "It's going to fall off!",
+"who": "eiff"
+},
+{
+"t": "But it will look fantastic falling off.",
+"who": "bart"
+},
+{
+"t": "What's with the chain?",
+"who": "rich"
+},
+{
+"t": "It's symbolic.",
+"who": "bart"
+},
+{
+"t": "Could it be symbolic of... something else?",
+"who": "rich"
+},
+{
+"t": "Just a few lines, Miss Lazarus. For the pedestal.",
+"who": "sena"
+},
+{
+"t": "I don't write poems for furniture.",
+"who": "emma"
+},
+{
+"t": "Papa, who is she?",
+"who": "im3"
+},
+{
+"t": "I don't know. But she's waving.",
+"who": "im1"
+},
+{
+"t": "Dad. I told you her arm was crooked.",
+"who": "kid"
+},
+{
+"t": "...Huh.",
+"who": "tour"
+},
+{
+"t": "GOOD MORNING, NEW YORK!",
+"who": "statue"
+}
+]

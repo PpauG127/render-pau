@@ -1,0 +1,37 @@
+name: liberty-dialog
+# Voces de los personajes del vídeo largo (carpeta liberty/)
+on:
+  workflow_dispatch:
+  push:
+    branches: [liberty-film]
+    paths: ["liberty/voice/dialog.json", "liberty/voice/dialog.py"]
+permissions:
+  contents: write
+concurrency: {group: liberty-dialog, cancel-in-progress: true}
+jobs:
+  tts:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      max-parallel: 20
+      matrix: {part: [0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19]}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.11"}
+      - run: pip install -q torch==2.6.0 torchaudio==2.6.0 --index-url https://download.pytorch.org/whl/cpu && pip install -q chatterbox-tts faster-whisper soundfile piper-tts "setuptools<80"
+      - working-directory: liberty/voice
+        run: python dialog.py ${{ matrix.part }} 20
+      - uses: actions/upload-artifact@v4
+        with: {name: "ld-${{ matrix.part }}", path: liberty/voice/out, retention-days: 2}
+  join:
+    needs: tts
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with: {pattern: "ld-*", path: v, merge-multiple: true}
+      - run: tar cf voice.tar -C v . && ls v | wc -l
+      - env: {GH_TOKEN: "${{ github.token }}"}
+        run: gh release create "liberty-dialog-${{ github.run_number }}" voice.tar --repo ${{ github.repository }} --target ${{ github.sha }} --prerelease --title "Liberty dialog ${{ github.run_number }}" --notes "Voz provisional (piezas sueltas)"

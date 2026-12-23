@@ -14,6 +14,8 @@ const work = async (k) => {
   await page.goto(`file://${S}/index.html`);
   const mine = all.slice(Math.floor((all.length * k) / workers), Math.floor((all.length * (k + 1)) / workers));
   let first = true;
+  const m2 = await page.evaluate(() => typeof shot === "function"); // motor 2: el lienzo entrega el JPEG directo
+  if (m2) { for (const f of mine) { fs.writeFileSync(`${outDir}/f${String(f).padStart(5, "0")}.jpg`, Buffer.from(await page.evaluate((f) => shot(f, 0.92), f), "base64")); if (++done % 200 === 0) console.log(`${done}/${all.length} ${((Date.now() - t0) / done).toFixed(0)} ms/f`); } return; }
   for (const f of mine) {
     await page.evaluate((f) => renderAt(f), f);
     if (first) { await page.waitForTimeout(1500); first = false; } else await page.evaluate(() => new Promise((r) => requestAnimationFrame(() => r())));

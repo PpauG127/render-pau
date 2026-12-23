@@ -58,7 +58,8 @@ jobs:
         run: node geominuto/render.mjs "${{ needs.plan.outputs.video }}" ${{ matrix.a }} ${{ matrix.b }} frames 4
       - name: Encode
         run: |
-          ffmpeg -loglevel error -y -framerate 30 -start_number ${{ matrix.a }} -i frames/f%05d.jpg -c:v libx264 -preset veryfast -crf 24 -pix_fmt yuv420p -r 30 part-$(printf %03d ${{ matrix.i }}).mp4
+          FPS=$(cat "geominuto/sites/${{ needs.plan.outputs.video }}/fps.txt" 2>/dev/null || echo 30)
+          ffmpeg -loglevel error -y -framerate $FPS -start_number ${{ matrix.a }} -i frames/f%05d.jpg -c:v libx264 -preset veryfast -crf $([ $FPS = 60 ] && echo 22 || echo 24) -pix_fmt yuv420p -r $FPS part-$(printf %03d ${{ matrix.i }}).mp4
       - uses: actions/upload-artifact@v4
         with: {name: "part-${{ matrix.i }}", path: "part-*.mp4", retention-days: 1}
   join:

@@ -1,0 +1,54 @@
+name: liberty-film
+# Render en paralelo del vídeo largo (carpeta liberty/film). Se lanza al cambiar liberty/film/job.json
+on:
+  workflow_dispatch:
+  push:
+    branches: [liberty-film]
+    paths: ["liberty/film/job.json"]
+permissions:
+  contents: write
+concurrency: {group: liberty-film, cancel-in-progress: true}
+defaults:
+  run:
+    working-directory: liberty/film
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs: {matrix: "${{ steps.m.outputs.matrix }}", name: "${{ steps.m.outputs.name }}", from: "${{ steps.m.outputs.from }}", dur: "${{ steps.m.outputs.dur }}"}
+    steps:
+      - uses: actions/checkout@v4
+      - id: m
+        run: node plan.mjs >> "$GITHUB_OUTPUT"
+  render:
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      max-parallel: 20
+      matrix: ${{ fromJson(needs.plan.outputs.matrix) }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: 22}
+      - run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg fonts-noto-color-emoji >/dev/null
+          mkdir -p ~/.fonts && cp fonts/* ~/.fonts/ && mkdir -p ~/.config/fontconfig && echo '<fontconfig><alias binding="same"><family>Georgia</family><prefer><family>Gelasio</family></prefer></alias></fontconfig>' > ~/.config/fontconfig/fonts.conf && fc-cache -f
+          npm install --no-audit --no-fund --silent
+      - run: node part.mjs ${{ matrix.a }} ${{ matrix.z }} part_${{ matrix.i }}.mp4 || node part.mjs ${{ matrix.a }} ${{ matrix.z }} part_${{ matrix.i }}.mp4
+      - uses: actions/upload-artifact@v4
+        with: {name: "lf-${{ matrix.i }}", path: "liberty/film/part_*.mp4", retention-days: 3, compression-level: 0}
+  join:
+    needs: [plan, render]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null
+      - uses: actions/download-artifact@v4
+        with: {pattern: "lf-*", path: liberty/film/parts, merge-multiple: true}
+      - run: |
+          ls parts/part_*.mp4 | sort | sed "s/^/file '/; s/$/'/" > list.txt; ffmpeg -y -loglevel error -f concat -safe 0 -i list.txt -c copy v.mp4
+          ffmpeg -y -loglevel error -i v.mp4 -ss ${{ needs.plan.outputs.from }} -t ${{ needs.plan.outputs.dur }} -i mix.m4a -map 0:v -map 1:a -c:v copy -c:a aac -b:a 224k -movflags +faststart ${{ needs.plan.outputs.name }}.mp4
+          ffprobe -v error -show_entries format=duration,size -of csv=p=0 ${{ needs.plan.outputs.name }}.mp4
+      - env: {GH_TOKEN: "${{ github.token }}"}
+        run: gh release create "liberty-film-${{ github.run_number }}" "${{ needs.plan.outputs.name }}.mp4" --repo ${{ github.repository }} --target ${{ github.sha }} --prerelease --title "Liberty ${{ needs.plan.outputs.name }} ${{ github.run_number }}" --notes "Render del vídeo largo"

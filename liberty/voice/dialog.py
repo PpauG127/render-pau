@@ -13,7 +13,7 @@ def ref(w):
     v,p=CAST[w]; path,sp=PV[v]; m=f'pv/{v}.onnx'
     if not os.path.exists(m):
         for e in ('','.json'): urllib.request.urlretrieve(B+path+'.onnx'+e,m+e)
-    subprocess.run(['piper','-m',m,'-f',f'pv/{w}.wav']+(['-s',str(sp)] if sp is not None else []),input=TX[path[:2]].encode(),check=True)
+    subprocess.run([sys.executable,'-m','piper','-m',m,'-f',f'pv/{w}.wav']+(['-s',str(sp)] if sp is not None else []),input=TX[path[:2]].encode(),check=True)
     r=2**(p/12); sr=sf.info(f'pv/{w}.wav').samplerate; subprocess.run(['ffmpeg','-y','-loglevel','error','-i',f'pv/{w}.wav','-af',f'asetrate={int(sr*r)},aresample=24000,atempo={1/r:.4f}','-ac','1',f'pv/{w}_r.wav'],check=True); return f'pv/{w}_r.wav'
 D=json.load(open('dialog.json')); mine=[(i,d) for i,d in enumerate(sorted(D,key=lambda d:d['who'])) if i*N//len(D)==P]
 M=ChatterboxTTS.from_pretrained(device='cpu'); W=WhisperModel('small.en',device='cpu',compute_type='int8')

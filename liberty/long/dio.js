@@ -194,3 +194,4 @@ G.HAND = (n, left) => { const a = A[n]; (left ? a.handL : a.hand).updateWorldMat
 // herramientas en la mano: pala, martillo, manguera...
 G.SHOV = (n, ang = .6, o = {}) => { const [x, y, z] = HAND(n), c = Math.cos(ang), s = Math.sin(ang), L = o.L ?? .75; BM(x - s * L * .25, y + c * L * .25, z + .03, x + s * L * .6, y - c * L * .6, z + .03, .035, '#b8824e', 'rope'); MB(x + s * L * .74, y - c * L * .74, z + .03, .17, .24, .03, '#8f989f', ang); if (o.load) SP(x + s * L * .76, y - c * L * .70, z + .06, .10, o.load, .7); };
 G.HAM = (n, ang = 0) => { const [x, y, z] = HAND(n), c = Math.cos(ang), s = Math.sin(ang); BM(x, y, z, x + s * .26, y + c * .26, z, .03, '#b8824e', 'rope'); MB(x + s * .27, y + c * .27, z, .17, .075, .075, '#7f888f', -ang); };
+G.HEADP = (n, x = 0, y = 0, z = 0) => { const a = A[n]; if (!a?.H) return [0, 0, 0]; a.H.updateWorldMatrix(true, false); const v = new THREE.Vector3(x, y, z).applyMatrix4(a.H.matrixWorld); return [v.x, v.y, v.z]; };

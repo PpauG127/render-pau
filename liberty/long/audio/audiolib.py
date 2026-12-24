@@ -172,3 +172,14 @@ def mix(tim,sfx,vo,moods,out,vol=.20,fxg=.42):
     v,sr=sf.read(vo,dtype='float32'); v=ss.resample_poly(v,147,80); v=np.pad(v,(0,max(0,N-len(v))))[:N]; v=ss.sosfilt(ss.butter(2,80,'high',fs=SR,output='sos'),v); v=v+.22*bp(v,2500,6500); v*=.72/np.percentile(np.abs(v),99.9); v=np.tanh(v*1.2)/np.tanh(1.2)
     ev=ss.sosfilt(ss.butter(1,3,'low',fs=SR,output='sos'),np.abs(v)); g=(1/(1+np.clip(ev*5,0,1.6)))[:,None]; r=rms(v[np.abs(v)>.02]); X=np.tanh(fx*.6)*fxg; M=mu*r*vol
     A=np.tanh((v[:,None]+M*g+X*(.55+.45*g))*.85); B=np.tanh((M+X)*.85); sf.write(out+'.wav',A*.9,SR); sf.write(out+'_bed.wav',B*.9,SR); return DUR
+
+def _groan(d=1.8):
+    t=tt(d); f=70+18*np.sin(2*np.pi*1.1*t)+10*np.sin(2*np.pi*3.7*t); p=sw(f); return F((np.sin(p)+.6*np.sin(2.01*p)+.45*np.sin(3.03*p+1)+.3*np.sin(5.1*p))*(.35+.3*np.sin(2*np.pi*.8*t)**2)*.5,.15,.5)
+def _coo():
+    t=tt(.55); return seq([(0,F(np.sin(sw(420+60*np.sin(np.pi*t/.55)+14*np.sin(2*np.pi*22*t)))*.32,.05,.12)),(.62,F(np.sin(sw(380+50*np.sin(np.pi*t/.55)+14*np.sin(2*np.pi*22*t)))*.3,.05,.15))])
+def _harp(): return seq([(i*.055,bell(m([60,64,67,71,72,76,79,83,84][i]),1.2)*.28) for i in range(9)])
+def _honk(): return seq([(0,F(brass(m(65),.22)+brass(m(69),.22),.01,.04)),(.32,F(brass(m(65),.4)+brass(m(69),.4),.01,.06))])*.7
+def _bee():
+    t=tt(1.8); return F(np.sign(np.sin(sw(190+22*np.sin(2*np.pi*2.2*t))))*.12+np.sin(sw(385+40*np.sin(2*np.pi*2.2*t)))*.15,.15,.4)
+def _circus(): return seq([(i*.17,pl(n,.2)*.0+brass(m(n),.14)*.55) for i,n in enumerate([72,71,70,71,70,69,68,67])]) if 0 else seq([(i*.15,brass(m(n),.13)*.6) for i,n in enumerate([72,71,70,71,70,69,68,69,68,67,66,65])])
+S.update({'metalgroan':_groan,'coo':_coo,'harp':_harp,'honk':_honk,'bee':_bee,'circus':_circus,'boing':S['spring'],'flap':lambda:seq([(i*.07,F(bp(nz(.06),300,2200)*.5,.01,.03)) for i in range(14)]),'gulp':lambda:seq([(0,F(glide(180,420,.12))*.6),(.2,F(glide(170,380,.14))*.6),(.42,F(glide(160,460,.16))*.6)]),'phone':lambda:seq([(i*.05,bell(1650 if i%2 else 1320,.12)*.4) for i in range(18)]),'rip':lambda:F(bp(nz(.9),900,5200)*(.4+.6*(np.sin(2*np.pi*31*tt(.9))>0))*.6,.01,.2)})

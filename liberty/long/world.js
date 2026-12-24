@@ -34,3 +34,7 @@ let GM; def('land', g => { const GR = {}, HI = {}, CI = {}, TR = {}, H = G.HXX; 
 G.land = (q = {}) => G.set('land', q);
 export const MODERN = ['#c9665a', '#6f94bd', '#d9b75e', '#7fa67c', '#ece6da', '#9a7fa8', '#d08f5c', '#4a5a74'], OLD = ['#3a3f58', '#6b4a3a', '#4f6a5a', '#7a3f4a', '#5a5a68', '#8a6a4a', '#2f4a6a'];
 G.MODERN = MODERN; G.OLD = OLD;
+globalThis.p2 = (x, z, y = 0) => { CY(x, y + .55, z, .14, .7, ['#5b8fb8', '#c96a3d', '#7a9a5a', '#e9c46a'][Math.abs(x * 3 | 0) % 4]); SP(x, y + 1.06, z, .15, '#ffd2ad'); CY(x, y + 1.18, z, .15, .06, '#5a6470'); };
+globalThis.books2 = (x, z) => { for (let i = 0; i < 4; i++) B(x, .70 + i * .08, z, .4, .075, .3, ['#8a3a34', '#3a5a7a', '#4f7a4a', '#c9a04a'][i], 0, i * .2); };
+const MMx = o => ({ skin: '#ffd2ad', shoe: '#1a1a1a', style: 'man', shirt: '#fff', ...o, top: o.coat ?? o.top, leg: o.leg ?? '#3a3a42' });
+for (const [k, v] of Object.entries({ insp: MMx({ coat: '#6a6a5a', hair: '#6a4a30', mus: .8, glasses: '#8a8a8a', seed: 1.5 }), doc: MMx({ coat: '#f0f0ea', hair: '#8a8178', beard: .3, glasses: '#8a8a8a', leg: '#4a4a52', seed: 1.8 }), prof: { top: '#3f4a3a', leg: '#2f3430', skin: '#fbd0b0', hair: '#d8d2c8', shoe: '#1a1a1a', style: 'side', burns: 1, glasses: '#8a8a8a', coat: '#3f4a3a', shirt: '#fff', seed: .7 } })) CAST[k] ??= v;

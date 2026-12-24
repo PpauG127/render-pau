@@ -10,7 +10,7 @@ on:
 permissions:
   contents: write
 concurrency:
-  group: "geominuto-${{ github.ref }}"
+  group: "geominuto-${{ github.sha }}"
   cancel-in-progress: false
 jobs:
   plan:

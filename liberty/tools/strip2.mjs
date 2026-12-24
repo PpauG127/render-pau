@@ -1,0 +1,1 @@
+import {open} from './lib.mjs';import fs from 'fs';const {b,p,s}=await open('?q=.4');let k=0;for(const a of process.argv.slice(2)){const [t0,st,n]=a.split(',').map(Number);for(let i=0;i<n;i++){const D=await p.evaluate(t=>small(t),t0+i*st);fs.writeFileSync(`p_${String(k++).padStart(3,'0')}.jpg`,Buffer.from(D.split(',')[1],'base64'))}}await b.close();s.close()

@@ -1,0 +1,1 @@
+import {open} from './lib.mjs';import fs from 'fs';const {b,p,s}=await open('?q=0.2');fs.writeFileSync('sfx.json',JSON.stringify(await p.evaluate('sfxlist()')));const I=await p.evaluate('info()');console.log(I.length,Math.max(...I.map(x=>x[4])),I.filter(x=>x[4]>7).map(x=>x[0]+':'+x[4]).join(' '));await b.close();s.close()

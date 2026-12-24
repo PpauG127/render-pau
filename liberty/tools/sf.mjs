@@ -1,0 +1,1 @@
+import {open} from './lib.mjs';const {b,p,s}=await open('?q=.5');for(const i of process.argv.slice(2))console.log(i,(await p.evaluate(i=>{const x=SH[i];return x.k+'.'+x.j+' '+JSON.stringify(x.cam)+' '+x.f.toString()},+i)).slice(0,1500));await b.close();s.close()

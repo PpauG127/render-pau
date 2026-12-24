@@ -1,0 +1,2 @@
+// parpadeos: mismo fotograma con otro plano cercano; lo que cambia es z-fighting
+import {open} from './lib.mjs';const {b,p,s}=await open('?q=.5');const I=await p.evaluate('info()');const B=[];for(const [i,l,j,t0,d] of I){const r=await p.evaluate(([t])=>window.zf(t),[t0+d*.5]);if(r[0]>60)B.push([i,l,j,...r])}B.sort((a,b)=>b[3]-a[3]);console.log(B.slice(0,45).map(x=>'#'+x.join(' ')).join('\n'));console.log('total',B.length);await b.close();s.close()

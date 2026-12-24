@@ -105,7 +105,11 @@ def body(p):
             ff=smin(ff,poly(p,[(x0,.13,zf-.02-i*.02),(x0+s*.012,.13,zf+L*.55-i*.03),(x0+s*.02,.075,zf+L-i*.035)],[r,r,r*.95],.02),.022)
         sole=smax(np.sqrt(((x-px)/.29)**2+((z-(zf-.10))/.44)**2)-1,np.abs(y-.02)-.02,.01)*.28 if not up else None
         return ff if sole is None else smin(ff,sole,.01)
-    f=smin(f,foot(.40,.98,-1,0),.03); f=smin(f,foot(-.42,-1.28,1,1),.05)
+    # la tela cae sobre el empeine delantero y sobre el talón levantado
+    def drape(a,b,ra,rb,ph,cut):
+        w=.040*np.sin(17*(x-a[0])+ph)*ss(a[1],b[1],y)+.018*np.sin(31*(x-a[0])+2*y+ph); d=cap(p,a,b,ra,rb)-w; return smax(d,(cut+.05*np.sin(17*(x-a[0])+ph)-y),.03)
+    f=smin(f,drape((.42,2.1,.50),(.42,.42,.80),.26,.34,.6,.33),.16)
+    f=smin(f,drape((-.42,3.1,-.35),(-.42,.80,-1.06),.22,.30,.2,.60)-.035*np.sin(19*x+2)*ss(2.6,1.2,y)*(z<-.5),.30)  # el pie delantero es foot.bin
     f=smax(f,-ell(p,(0,6.42,.10),(.50,.62,.56)),.05)
     f=smax(f,-y,.01)
     return f
@@ -123,6 +127,29 @@ def arm(p):
         f=smin(f,poly(p,[(-.17*k,yy,-.03),(-.17*k,yy+.01,.12),(-.04,yy+.012,.205*k),(.10,yy+.01,.165*k)],[.05,.052,.05,.042],.02),.010)
     f=smin(f,poly(p,[(.15,1.90,.02),(.20,2.05,.10),(.12,2.17,.19)],[.062,.056,.044],.02),.02)
     return f
+# ---------- PIE DELANTERO con sandalia (izquierdo: pulgar hacia -x; punta hacia +z) ----------
+def footL(p):
+    x,y,z=p; y=y-.065; p=[x,y,z]
+    f=poly(p,[(0,.50,-.50),(0,.44,-.36),(-.01,.33,-.16),(-.01,.19,.10)],[.15,.16,.16,.125],.10)
+    f=smin(f,ell(p,(0,.17,-.47),(.155,.18,.17)),.07)                         # talón
+    f=smin(f,ell(p,(-.05,.10,.16),(.15,.105,.28)),.06); f=smin(f,ell(p,(.09,.085,.13),(.14,.085,.26)),.05)
+    f=smin(f,ell(p,(-.155,.09,.27),(.09,.085,.12)),.04)                      # juanete
+    m=[np.abs(x),y,z]; f=smin(f,ell(m,(.125,.42,-.42),(.05,.06,.06)),.05)     # tobillo
+    T=[(-.165,.40,.67,.074),(-.030,.40,.665,.052),(.062,.375,.615,.048),(.142,.33,.545,.044),(.208,.27,.465,.040)]
+    for i,(x0,z0,z1,r) in enumerate(T):
+        dx=-.012 if i==0 else .012*i; g=poly(p,[(x0,.10,z0-.08),(x0+dx*.5,.118 if i else .095,(z0+z1)/2+.01),(x0+dx,.062,z1-r*.6)],[r*.95,r*.92,r],.02)
+        g=smin(g,ell(p,(x0+dx,.055,z1-r*.55),(r*1.08,r*.95,r*1.05)),.015); f=smin(f,g,.014)
+        nz=[x-(x0+dx),(y-(.062+r*.80))*.94+(z-(z1-r*.35))*.34,(z-(z1-r*.35))*.94-(y-(.062+r*.80))*.34]
+        f=smin(f,ell(nz,(0,0,0),(r*.60,r*.17,r*.62)),.004)                    # uña
+    f=smax(f,-y,.008)
+    # suela
+    d2=lambda cx,cz,rx,rz:(np.sqrt(((x-cx)/rx)**2+((z-cz)/rz)**2)-1)*min(rx,rz)
+    o=smin(smin(d2(0,-.44,.205,.23),d2(.01,.22,.30,.38),.22),d2(-.13,.50,.19,.25),.10); sole=smax(o,np.abs(y+.02)-.045,.012)
+    # correas
+    def band(q,w): return smax(smax(f-.020,np.abs(q)-w,.008),-(f+.03),.01)
+    st=band(z*.93-.36*y-.17-.10*x,.046)
+    st=np.minimum(st,poly(p,[(-.098,.10,.44),(-.090,.205,.30),(-.06,.245,.17)],[.024,.026,.026],.02))
+    f=np.minimum(f,st); return np.minimum(f,sole)
 def build(fn,lo,hi,d,n,name,ao=(.05,.12,.25,.45)):
     ax=[np.arange(lo[i],hi[i]+d,d,dtype=np.float32) for i in range(3)]; V=np.empty([len(a) for a in ax],np.float32)
     for i in range(0,len(ax[1]),24):
@@ -145,7 +172,8 @@ def build(fn,lo,hi,d,n,name,ao=(.05,.12,.25,.45)):
         o.write(struct.pack('<II',len(v),len(f))); o.write(v.astype('<f4').tobytes()); o.write((nn*127).astype(np.int8).tobytes()); o.write((a*255).astype(np.uint8).tobytes()); pad=(-(len(v)*4))%4; o.write(b'\0'*pad); o.write(f.astype('<u4').tobytes())
     print(name,V.shape,len(v),len(f),'ao',a.mean().round(2))
 if __name__=='__main__':
-    w=sys.argv[1:] or ['head','arm','body']
+    w=sys.argv[1:] or ['head','arm','body','foot']
     if 'head' in w: build(head,(-.75,-1.25,-.85),(.75,.75,.72),.0105,60000,'head.bin',(.03,.07,.14,.25))
     if 'arm' in w: build(arm,(-.7,-.75,-.7),(.7,2.4,.7),.017,16000,'arm.bin',(.04,.1,.2))
     if 'body' in w: build(body,(-1.6,-.06,-1.95),(1.6,6.3,1.95),.028,84000,'body.bin')
+    if 'foot' in w: build(footL,(-.42,-.03,-.80),(.42,1.15,.80),.0095,34000,'foot.bin',(.03,.07,.16))

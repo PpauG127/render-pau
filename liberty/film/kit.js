@@ -1,4 +1,4 @@
-import * as THREE from 'three';
+import * as THREE from 'three'; import { std } from './look.js';
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
 export { THREE };
 
@@ -9,13 +9,13 @@ export function rng(seed) { let a = seed >>> 0; return () => { a |= 0; a = a + 0
 const cache = {};
 export function mat(c, o = {}) {
   const k = c + JSON.stringify(o); if (cache[k]) return cache[k];
-  return cache[k] = new THREE.MeshLambertMaterial({ color: c, emissive: o.e ?? 0x000000, emissiveIntensity: o.ei ?? 1, transparent: !!o.o, opacity: o.o ?? 1, side: o.d ? THREE.DoubleSide : THREE.FrontSide });
+  return cache[k] = std({ color: c, emissive: o.e ?? 0x000000, emissiveIntensity: o.ei ?? 1, transparent: !!o.o, opacity: o.o ?? 1, side: o.d ? THREE.DoubleSide : THREE.FrontSide, roughness: o.r ?? .82, metalness: o.m ?? 0 }, o.g ?? .13, 0, o.b ?? 0);
 }
 export function tex(w, h, draw, rx = 1, ry = 1) {
   const c = document.createElement('canvas'); c.width = w; c.height = h; draw(c.getContext('2d'), w, h);
-  const t = new THREE.CanvasTexture(c); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(rx, ry); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 2; return t;
+  const t = new THREE.CanvasTexture(c); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(rx, ry); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; return t;
 }
-export const tmat = (map, r = 0.85) => new THREE.MeshLambertMaterial({ map });
+export const tmat = (map, r = 0.85) => std({ map, roughness: r }, .10);
 
 export const planks = (a, b, rx, ry, n = 6, vertical = false) => tex(512, 512, (g, w, h) => {
   const R = rng(5); if (vertical) { g.translate(w, 0); g.rotate(Math.PI / 2); }

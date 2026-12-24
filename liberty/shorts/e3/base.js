@@ -26,3 +26,4 @@ const _m = new THREE.Matrix4();
 // sentado sobre el canal: pies por delante
 globalThis.monta = (p, K_, s, pose = {}, lift = .03) => { const { p: q, t, n } = K_.at(s), f = t.clone(), x = n.clone().cross(f).normalize(), u = f.clone().cross(x).normalize(); p.set({ lL: [1.5, .15], lR: [1.5, .15], tx: -.5, hx: .35, aL: [.1, .5, .5], aR: [.1, .5, .5], ...pose }); p.root.position.copy(q).addScaledVector(u, lift - (DIM_.hip - .1) * p.S); p.root.quaternion.setFromRotationMatrix(_m.makeBasis(x, u, f)); };
 import { DIM as DIM_ } from './gente.js';
+import { SK as SK_ } from './gente.js'; globalThis._SK = SK_;

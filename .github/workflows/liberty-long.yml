@@ -1,0 +1,54 @@
+name: liberty-long
+# Render de los vídeos largos (carpeta liberty/long). Se lanza al cambiar liberty/long/job.json
+on:
+  workflow_dispatch:
+  push:
+    branches: [liberty-film]
+    paths: ["liberty/long/job.json"]
+permissions:
+  contents: write
+defaults:
+  run:
+    working-directory: liberty/long
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs: {matrix: "${{ steps.m.outputs.matrix }}", l: "${{ steps.m.outputs.l }}", fps: "${{ steps.m.outputs.fps }}", q: "${{ steps.m.outputs.q }}", tag: "${{ steps.m.outputs.tag }}"}
+    steps:
+      - uses: actions/checkout@v4
+      - id: m
+        run: node plan.mjs >> "$GITHUB_OUTPUT"
+  render:
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      max-parallel: 16
+      matrix: ${{ fromJson(needs.plan.outputs.matrix) }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: 22}
+      - run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg fonts-noto-color-emoji >/dev/null
+          mkdir -p ~/.fonts && cp ../film/fonts/* ~/.fonts/ && fc-cache -f
+          npm install --no-audit --no-fund --silent
+      - run: node part.mjs ${{ needs.plan.outputs.l }} ${{ matrix.a }} ${{ matrix.z }} part_${{ matrix.i }}.mp4 ${{ needs.plan.outputs.fps }} ${{ needs.plan.outputs.q }} || node part.mjs ${{ needs.plan.outputs.l }} ${{ matrix.a }} ${{ matrix.z }} part_${{ matrix.i }}.mp4 ${{ needs.plan.outputs.fps }} ${{ needs.plan.outputs.q }}
+      - uses: actions/upload-artifact@v4
+        with: {name: "ll-${{ matrix.i }}", path: "liberty/long/part_*.mp4", retention-days: 3, compression-level: 0}
+  join:
+    needs: [plan, render]
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null
+        working-directory: /tmp
+      - uses: actions/download-artifact@v4
+        with: {pattern: "ll-*", path: parts, merge-multiple: true}
+      - working-directory: .
+        run: |
+          cd parts; ls part_*.mp4 | sort | sed "s/^/file '/; s/$/'/" > l.txt; wc -l l.txt; ffmpeg -y -loglevel error -f concat -safe 0 -i l.txt -c copy -movflags +faststart ../${{ needs.plan.outputs.l }}.mp4; cd ..; ls -la
+      - working-directory: .
+        env: {GH_TOKEN: "${{ github.token }}"}
+        run: gh release create "liberty-long-${{ needs.plan.outputs.tag }}" ${{ needs.plan.outputs.l }}.mp4 --repo ${{ github.repository }} --target ${{ github.sha }} --prerelease --title "Largo ${{ needs.plan.outputs.tag }}" --notes "Render de vídeo largo (sin sonido)"

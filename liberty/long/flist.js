@@ -1,0 +1,1 @@
+import './engine.js';const l=new URLSearchParams(location.search).get('l');const {F}=await import('./longs/'+l+'.js');window.LINES=F.map(x=>({t:x.t,who:x.who,gap:x.gap,conv:x.conv,mood:x.mood,sp:x.sp}));window.READY=true;

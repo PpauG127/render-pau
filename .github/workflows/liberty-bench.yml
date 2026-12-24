@@ -1,0 +1,24 @@
+name: liberty-bench
+on:
+  push:
+    branches: [liberty-film]
+    paths: ["liberty/long/bench.txt"]
+jobs:
+  b:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    defaults: {run: {working-directory: liberty/long}}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: 22}
+      - run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null; npm install --no-audit --no-fund --silent
+          echo "::notice::$(nproc) nucleos, $(lscpu | grep 'Model name' | cut -d: -f2 | xargs), RAM $(free -g | awk '/Mem/{print $2}')"
+          t(){ s=$(date +%s); "$@" >/dev/null 2>&1; e=$(date +%s); echo $((e-s)); }
+          a=$(t node part.mjs eiffel 0 1 a.mp4 24 .85); b=$(t node part.mjs eiffel 0 41 a.mp4 24 .85); echo "::notice::1 proceso q.85: 40 fot en $((b-a)) s (arranque $a)"
+          two(){ node part.mjs eiffel 0 21 a.mp4 24 .85 & node part.mjs eiffel 20 41 b.mp4 24 .85 & wait; }
+          c=$(t two); echo "::notice::2 procesos: 40 fot en $((c-a)) s"
+          tre(){ for i in 0 14 28; do node part.mjs eiffel $i $((i+14)) c$i.mp4 24 .85 & done; wait; }
+          d=$(t tre); echo "::notice::3 procesos: 42 fot en $((d-a)) s"
+          f=$(t node part.mjs eiffel 0 41 a.mp4 24 .7); echo "::notice::1 proceso q.7: 40 fot en $((f-a)) s"

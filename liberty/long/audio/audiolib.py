@@ -183,3 +183,14 @@ def _bee():
     t=tt(1.8); return F(np.sign(np.sin(sw(190+22*np.sin(2*np.pi*2.2*t))))*.12+np.sin(sw(385+40*np.sin(2*np.pi*2.2*t)))*.15,.15,.4)
 def _circus(): return seq([(i*.17,pl(n,.2)*.0+brass(m(n),.14)*.55) for i,n in enumerate([72,71,70,71,70,69,68,67])]) if 0 else seq([(i*.15,brass(m(n),.13)*.6) for i,n in enumerate([72,71,70,71,70,69,68,69,68,67,66,65])])
 S.update({'metalgroan':_groan,'coo':_coo,'harp':_harp,'honk':_honk,'bee':_bee,'circus':_circus,'boing':S['spring'],'flap':lambda:seq([(i*.07,F(bp(nz(.06),300,2200)*.5,.01,.03)) for i in range(14)]),'gulp':lambda:seq([(0,F(glide(180,420,.12))*.6),(.2,F(glide(170,380,.14))*.6),(.42,F(glide(160,460,.16))*.6)]),'phone':lambda:seq([(i*.05,bell(1650 if i%2 else 1320,.12)*.4) for i in range(18)]),'rip':lambda:F(bp(nz(.9),900,5200)*(.4+.6*(np.sin(2*np.pi*31*tt(.9))>0))*.6,.01,.2)})
+
+def _yodel():
+    o=[]; t0=0
+    for n,d in ((62,.22),(71,.18),(62,.18),(74,.30),(66,.16),(74,.16),(71,.5)):
+        t=tt(d); f=m(n)*(1+.012*np.sin(2*np.pi*6*t)); p=sw(f); o.append((t0,F((np.sin(p)+.5*np.sin(2*p)+.25*np.sin(3*p))*.34,.015,.04))); t0+=d
+    return seq(o)
+def _goat():
+    t=tt(.8); f=430+40*np.sin(2*np.pi*.8*t); p=sw(f); return F((np.sin(p)+.7*np.sin(2*p)+.5*np.sin(3*p)+.3*np.sin(5*p))*(.6+.4*np.sin(2*np.pi*13*t))*.28,.03,.2)
+def _drill():
+    t=tt(1.8); return F((bp(nz(1.8),500,3800)*.7+np.sin(2*np.pi*62*t)*.2)*(.45+.55*(np.sin(2*np.pi*23*t)>0))*.55,.05,.25)
+S.update({'yodel':_yodel,'goat':_goat,'drill':_drill})

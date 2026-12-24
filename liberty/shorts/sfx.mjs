@@ -1,0 +1,2 @@
+// node sfx.mjs nombre...  -> snd/<v>_sfx.json
+import {open} from './lib.mjs';import fs from 'fs';process.env.PAGE='film.html';for(const v of process.argv.slice(2)){const {b,p,s}=await open('?q=0.2&v='+v);const L=await p.evaluate('sfxlist()'),I=await p.evaluate('info()');fs.writeFileSync(`snd/${v}_sfx.json`,JSON.stringify(L));console.log(v,L.length,'sfx; planos',I.length,'largos',I.filter(x=>x[4]>6.5).map(x=>x[0]+':'+x[4]).join(' '));await b.close();s.close()}

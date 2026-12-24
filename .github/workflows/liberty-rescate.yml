@@ -1,0 +1,28 @@
+name: liberty-rescate
+# Une y publica las piezas ya renderizadas de Shorts y voces cuyo último paso falló
+on:
+  push:
+    branches: [liberty-film]
+    paths: ["liberty/rescate.txt"]
+permissions:
+  contents: write
+  actions: read
+jobs:
+  shorts:
+    runs-on: ubuntu-latest
+    steps:
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null
+      - uses: actions/download-artifact@v4
+        with: {pattern: "ls-*", path: parts, merge-multiple: true, run-id: 51520005721, github-token: "${{ github.token }}"}
+      - run: |
+          cd parts; for v in $(ls part_*.mp4 | sed 's/^part_\(.*\)_[0-9]*\.mp4$/\1/' | sort -u); do ls part_${v}_*.mp4 | sort | sed "s/^/file '/; s/$/'/" > l.txt; ffmpeg -y -loglevel error -f concat -safe 0 -i l.txt -c copy ../$v.mp4; done; cd ..; tar cf shorts.tar *.mp4; ls -la
+      - env: {GH_TOKEN: "${{ github.token }}"}
+        run: gh release create "liberty-shorts-3" shorts.tar --repo ${{ github.repository }} --target ${{ github.sha }} --prerelease --title "Shorts 3" --notes "Render de Shorts (sin sonido)"
+  vox:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with: {pattern: "lx-*", path: v, merge-multiple: true, run-id: 51537262139, github-token: "${{ github.token }}"}
+      - run: tar cf voice.tar -C v . && ls v | wc -l
+      - env: {GH_TOKEN: "${{ github.token }}"}
+        run: gh release create "liberty-vox-9" voice.tar --repo ${{ github.repository }} --target ${{ github.sha }} --prerelease --title "Liberty vox 9" --notes "Voz provisional (piezas sueltas)"

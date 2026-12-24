@@ -1,290 +1,322 @@
 [
 {
 "who": "",
-"t": "There is a crime hidden inside the Brooklyn Bridge. | It's not under it. It's not in the river. It's inside the cables. ^ Miles and miles of bad wire, put there by a crook. | Everybody found out. ^ And nobody ever took it out. It's still up there, right now, holding up the bridge."
+"t": "Every year, five million people come here, stand on the grass, and pretend to hold up this tower. | And in nineteen ninety, a group of the best engineers in the world ran the numbers on a computer. ^ And the computer said something very strange. | It said this tower had already fallen."
 },
 {
 "who": "",
-"t": "And that's only the beginning. The man who designed this bridge died before the first stone was laid. | The man who built it got so sick that he couldn't leave his bedroom. | And the person who actually finished it had never studied engineering in her life."
+"t": "They tried again. Different numbers. Different programs. Same answer. | The tower of Pisa cannot be standing. ^ It should have collapsed centuries ago. | And yet, it has survived eight hundred years. It has survived at least four big earthquakes. It survived a dictator who tried to fix it. ^ It survived an army with orders to blow it up."
 },
 {
 "who": "",
-"t": "Three people. Fourteen years. One gigantic cheat. | So here's the question. If the cables are full of bad wire... ^ why doesn't it fall down?"
+"t": "So what is holding it up? | The answer took until twenty eighteen to discover. And it's the most ridiculous answer possible. ^ | But first, you need to know how you build something this wrong. On purpose. For two hundred years."
 },
 {
 "who": "",
-"t": "New York, eighteen sixty-seven. Manhattan is on one side of the river. Brooklyn, a completely separate city, is on the other. | The only way across is by ferry. ^ And that winter, the river freezes. | People sit on frozen boats for hours, looking at their offices. As the story goes, you could get to Manhattan faster by train from Albany, a hundred and fifty miles away, ^ than by boat from Brooklyn."
+"t": "The year is eleven seventy-three. And Pisa is rich. Very rich. It's a city of sailors, and its ships have just robbed half of the Mediterranean. | They already have a huge white cathedral. Now they want a bell tower. The tallest, the whitest, the most expensive bell tower in the world. ^ So that everybody else feels bad."
 },
 {
-"who": "mayo",
-"t": "When does the boat leave?"
+"who": "",
+"t": "The first money comes from a widow, Donna Berta. In her will, she leaves sixty coins to buy the first stones. | And then an architect draws the plans. We don't know who he was. For eight hundred years, historians have been trying to find his name. ^ He never signed it. | You'll see why."
+},
+{
+"who": "obr1",
+"t": "Boss, how deep do we dig the foundation?"
+},
+{
+"who": "arqu",
+"t": "Ten feet should be plenty."
+},
+{
+"who": "obr1",
+"t": "For a tower of fourteen thousand tons?"
+},
+{
+"who": "arqu",
+"t": "It's a very pretty tower."
+},
+{
+"who": "",
+"t": "Now, let's look underground. The architect never did. ^ | Pisa is built where two rivers meet the sea. Under this grass, there's mud. Under the mud there's sand. And under the sand, there's a hundred feet of soft, wet, ancient clay. ^ Like cold butter. | The name Pisa may even come from an old word that means, marshland. ^ It was right there in the name."
+},
+{
+"who": "",
+"t": "But nobody knows that yet. So they start stacking marble. One floor. ^ Two floors. ^ Everything looks perfect. | And in eleven seventy-eight, while they're working on the third floor, ^ somebody puts a ball on the ground."
+},
+{
+"who": "obr1",
+"t": "Boss? The tower is leaning."
+},
+{
+"who": "arqu",
+"t": "No, it isn't."
+},
+{
+"who": "obr2",
+"t": "It's leaning a little."
+},
+{
+"who": "arqu",
+"t": "Then the horizon is crooked. Keep going."
+},
+{
+"who": "",
+"t": "Imagine a pile of toy bricks standing on a thick carpet. | A short pile is fine. You add one more brick, and one more. It starts to wobble. And at one exact height, it doesn't matter how carefully you do it. ^ It falls. Always. | Engineers have a name for this. Leaning instability. Every kid on Earth discovers it before the age of four. | And in twelve hundred, nobody had told the architect."
+},
+{
+"who": "",
+"t": "It's leaning to the north. Yes. ^ To the north. The opposite side from today. Remember that. | And then, before anyone can fix it, or make it worse, Pisa goes to war. | Against Genoa. Against Florence. Against Lucca. ^ Sometimes against all of them on the same day. Everybody drops their tools, and goes to fight. | The tower stands there, half finished, for almost a hundred years. And that war is the best thing that ever happened to it."
+},
+{
+"who": "",
+"t": "Why? Because of the clay. When you squeeze wet clay, the water leaks out, very, very slowly, and the clay gets harder. | If they had kept building at full speed, the ground would have failed, and the tower would have fallen over in the twelve hundreds. ^ End of story. No selfies. | Instead, the war gave the mud a hundred years to rest."
+},
+{
+"who": "",
+"t": "In twelve seventy-two, a new architect arrives. Giovanni di Simone. He looks at the tower. ^ He tilts his head. | And he has a brilliant idea. If the tower leans to one side, he'll just make the next floors a little bit taller on that side. To compensate. | So the tower isn't just leaning. ^ It's curved. The Leaning Tower of Pisa is actually shaped like a banana."
+},
+{
+"who": "obr3",
+"t": "So we fix the crooked tower... by building it crooked?"
+},
+{
+"who": "giov",
+"t": "In the other direction!"
+},
+{
+"who": "obr3",
+"t": "I need to sit down."
+},
+{
+"who": "",
+"t": "And it works! For about five minutes. | Because all that extra marble is heavy. The tower stops leaning north. It goes past the middle. ^ And it starts leaning south. More than before. | Then there's another war. A terrible one. Pisa loses its whole navy in one afternoon, and construction stops again."
+},
+{
+"who": "",
+"t": "In thirteen seventy-two, a third architect finally finishes the job, and puts the bells on top. ^ And he does the same trick again. On one side of the bell room there are four steps. On the other side, there are six. | One hundred and ninety-nine years. Three architects. And a tower that leans, bends, and still sinks a little more every year. ^ | Pisa is so proud."
+},
+{
+"who": "",
+"t": "And climbing it is very strange. Inside, there are almost three hundred steps, going around and around, between two walls. | On one side, you feel like you're climbing twice as hard. ^ On the other side, you're being pushed downstairs. | Your eyes say the floor is flat. Your ears say you're falling. ^ Your lunch has its own opinion."
+},
+{
+"who": "bert",
+"t": "Is it supposed to do that?"
+},
+{
+"who": "tomm",
+"t": "Do what?"
+},
+{
+"who": "bert",
+"t": "THAT."
+},
+{
+"who": "tomm",
+"t": "It's leaning in to listen to you."
+},
+{
+"who": "",
+"t": "Two hundred years later, a local math teacher climbs to the top with two cannonballs. One is heavy. One is light. | He leans over the edge, ^ and he drops them both at the same time. | And they hit the ground together. Proving that for two thousand years, everybody had been wrong. ^ His name is Galileo."
+},
+{
+"who": "",
+"t": "It's one of the most famous scenes in the history of science. ^ And it probably never happened. | Galileo never wrote about it. The story comes from his student, who told it years later. | But honestly? ^ If you own the most crooked tower in the world, and nobody drops anything from it, what is it even for?"
+},
+{
+"who": "",
+"t": "There's one more mystery. Remember the architect who never signed? Everybody else in Pisa signed everything. ^ One man even carved his name on a drain. | For centuries, people blamed a sculptor called Bonanno. Today many experts suspect another one, Diotisalvi, who loved signing his buildings. ^ All of them. Except this one. | If it was him, he knew exactly what he was doing. ^ Which is more than you can say about the foundation."
+},
+{
+"who": "",
+"t": "By eighteen thirty-eight, the bottom of the tower has sunk so deep that you can't see the base anymore. ^ | So an architect named Gherardesca decides to dig a nice walkway around it, so visitors can enjoy the columns. | He removes the dirt from the side that was holding the tower up. ^ The hole fills with water. And the tower jumps. Almost a foot and a half. In a few days."
+},
+{
+"who": "mayr",
+"t": "What did you do?!"
+},
+{
+"who": "ghe",
+"t": "I improved the view."
+},
+{
+"who": "mayr",
+"t": "The view is now closer!"
+},
+{
+"who": "",
+"t": "In nineteen thirty-four, Italy has a dictator. Benito Mussolini. And he can't stand it. A crooked tower, in his country? ^ It's a national embarrassment. | He gives an order. Make it straight. | So the engineers drill three hundred and sixty-one holes into the foundation, and pump in ninety tons of cement. ^ To make it strong. And heavy. | And the tower, very politely, ^ leans a little bit more."
+},
+{
+"who": "gene",
+"t": "Is it straight now?"
 },
 {
 "who": "w1",
-"t": "April."
+"t": "It is... differently crooked, sir."
 },
 {
-"who": "",
-"t": "So everybody finally agrees. They need a bridge. | But there's a problem with the East River. ^ It's half a mile wide, it's deep, it's fast, and it's one of the busiest harbors on Earth. You can't block it with pillars. | You'd have to jump over the whole thing. In one step. And nobody has ever jumped that far."
-},
-{
-"who": "",
-"t": "One man says he can do it. His name is John Roebling, he's from Germany, and he is not a warm person. | If you arrive five minutes late to a meeting with him, ^ there is no meeting. | But he knows one thing better than anyone in America. How to make rope out of metal."
-},
-{
-"who": "engA",
-"t": "I'm so sorry, Mister Roebling. The ferry was late."
-},
-{
-"who": "john",
-"t": "Then build a bridge."
-},
-{
-"who": "",
-"t": "His plan is ridiculous. The longest suspension bridge in the world, by half. Two stone towers, taller than almost everything in New York. | And the cables won't be iron, like everybody else's. They'll be steel. ^ In eighteen sixty-nine, most countries don't even allow steel in a bridge. | And then he does something strange. He calculates how strong the cables have to be. ^ And he multiplies it by six. | Remember that number. ^ Six."
-},
-{
-"who": "insp",
-"t": "Six times stronger than it needs to be? Isn't that a waste?"
-},
-{
-"who": "john",
-"t": "I have met people."
-},
-{
-"who": "",
-"t": "In the summer of eighteen sixty-nine, the bridge is approved. John Roebling goes down to the Brooklyn docks to find the exact spot for the tower. | He's standing on the edge, looking across the river, doing math in his head. ^ And he doesn't notice a ferry coming in. It crushes his foot against the pier. | It's a bad injury. But he doesn't trust doctors. He believes in water. So he sends them away, ^ and treats himself with a bucket. | Three weeks later, he's gone. The bridge doesn't have one single stone, and it has already lost its designer."
-},
-{
-"who": "",
-"t": "So the job goes to his son. Washington Roebling. Thirty-two years old. | He fought in the Civil War. He went up in a hot-air balloon to spy on the enemy. He's calm, he's brave, and he's very good at math. | He also has something his father never had. ^ He has Emily. | They met at a ball, during the war. Six weeks later, he bought her a ring."
-},
-{
-"who": "",
-"t": "And now Washington has to solve the hardest part. The part nobody will ever see. | The towers will weigh as much as a small mountain, and they need to stand on something solid. The solid ground is far below the bottom of the river. ^ Under water. Under mud. | So how do you dig a hole... at the bottom of a river?"
-},
-{
-"who": "",
-"t": "You build a box. A giant wooden box, as big as half a city block, with a roof fifteen feet thick. ^ But no floor. | You float it into position. You start building the stone tower on top of it, and the weight pushes it down, ^ until it touches the bottom. | Then you pump air inside. The air pushes the water out. ^ And now you have a dry room, at the bottom of the river, with a tower growing on its roof."
-},
-{
-"who": "",
-"t": "Down there, men dig. Every bucket of mud they take out, the box sinks a little bit deeper, and the tower gets a little bit taller. | It's hot. It's dark. The air is so thick that everybody's voice sounds like a cartoon duck. ^ | And if you blow out a candle, ^ it lights itself again."
-},
-{
-"who": "w4",
-"t": "How much do they pay us for this?"
-},
-{
-"who": "w3",
-"t": "Two dollars a day."
-},
-{
-"who": "w4",
-"t": "And how much to go back up?"
-},
-{
-"who": "w3",
-"t": "Also two dollars."
-},
-{
-"who": "",
-"t": "At first the box sinks six inches. ^ Per week. | Because the ground is full of boulders, some of them bigger than a horse. So Washington has an idea. Dynamite. | Everybody tells him that an explosion inside a sealed box, under a river, full of thick air, ^ will burst the ears of every person in it. | So he goes down alone, and he fires a pistol. ^ Then he tries a tiny explosion. Then a bigger one. Nothing happens. Now they sink eighteen inches a week."
-},
-{
-"who": "",
-"t": "One night in December, a worker holds a candle too close to the ceiling. The wood catches fire. | But it doesn't burn outside. It burns inside the roof, slowly, like a cigar. ^ With a stone tower on top. | Washington goes down, and drills holes in the ceiling for hours, looking for the fire, until he can't stand up. | In the end, there's only one way to put it out. ^ They flood the whole thing."
-},
-{
-"who": "",
-"t": "The Manhattan side is worse. Much worse. The solid rock is twice as deep. | And past fifty feet, something terrible starts to happen. The men come up at the end of the day, they feel fine, they start walking home. ^ And then their legs stop working. | Terrible pain. In the knees, in the back, everywhere. Nobody knows why. ^ Some of them don't survive. | The others walk bent over. At the time, there's a fashion where elegant ladies lean forward when they walk. So the workers make a joke, and they give the disease a name. ^ The bends."
-},
-{
-"who": "",
-"t": "Today we know exactly what it was. The thick air pushes gas into your blood. If you come up slowly, it leaks out slowly. | If you come up fast, ^ your blood does what a bottle of soda does when you open it. | Nobody told them to come up slowly. They were in a hurry to get to dinner."
-},
-{
-"who": "",
-"t": "And now Washington has to make the most frightening decision of his life. They're seventy-eight feet down. The bedrock is still thirty feet below. | If he keeps digging, a lot more men are going to get hurt. ^ If he stops, the tower will stand on sand. | So he studies the sand. It's packed so hard that it hasn't moved in thousands and thousands of years. ^ Longer than there have been people here. | And he says: stop digging. ^ Today, right now, the Manhattan tower of the Brooklyn Bridge is standing on sand."
-},
-{
-"who": "",
-"t": "It's one of the bravest bets in the history of engineering. And he wins it. | But he spent too many hours down there. More than anyone else. In the fire, in the thick air, always coming up too fast. | One afternoon, they carry him out. ^ He's thirty-five. He can't walk. He can barely see. If somebody talks too loud, it hurts. | And the bridge is still two short, ugly towers. With eleven years to go."
-},
-{
-"who": "",
-"t": "Now they have a secret. If the people paying for the bridge find out how sick he is, they'll replace him. | So he stays in his bedroom, in a house in Brooklyn Heights, with a view of the river. He points a telescope at the bridge, ^ and he runs the biggest construction site in America from a window. | But he can't write. He can't travel. He can't even talk for very long. ^ He needs somebody to be his hands, his feet, and his voice."
-},
-{
-"who": "wash",
-"t": "They need my answer about the cable anchors. Today."
-},
-{
-"who": "emi",
-"t": "Tell me."
-},
-{
-"who": "wash",
-"t": "It's very technical, Emily."
-},
-{
-"who": "emi",
-"t": "Then talk slowly."
-},
-{
-"who": "",
-"t": "Emily Roebling starts by writing his letters. Then she starts asking questions. And then she starts studying. ^ | Higher mathematics. The strength of steel. How to calculate the curve of a hanging cable. In eighteen seventy-two, when most universities won't even let a woman through the door. | Every single morning, she walks to the bridge with his instructions. Every evening, she comes back with the answers. ^ She does this for ten years."
-},
-{
-"who": "",
-"t": "The engineers come to the house with their problems, ready to explain them very slowly to the wife. ^ And she answers. All of it. | After a while, some of the contractors start addressing their letters directly to her. | And around town, a rumor begins. There's no sick man in that room. ^ She's the engineer."
-},
-{
-"who": "",
-"t": "Meanwhile, the towers grow. By eighteen seventy-six, they're two hundred and seventy-six feet high. The biggest things most New Yorkers have ever seen. | And they're connected by... ^ nothing. | So how do you put the first rope across a river that never stops moving?"
-},
-{
-"who": "",
-"t": "You tie it to a boat. You wait for the exact moment when no ships are passing. ^ And you go for it. | They drop the wire on the bottom of the river. Then, on the signal, they pull it up from both sides, ^ and it rises out of the water, dripping, right into the sky. | For the first time in history, Brooklyn and New York are tied together. By something as thick as your thumb."
-},
-{
-"who": "",
-"t": "The next step is to prove it's safe. So the master mechanic, E. F. Farrington, sixty years old, sits down on a little wooden board. ^ | Ten thousand people are watching. The boats have stopped. Every roof is full. | And he flies. ^ Over the river, waving his hat, one hundred and fifty feet up, on a swing, held by a wire. | The first person ever to cross the Brooklyn Bridge. It takes him twenty-two minutes. ^ And there is no bridge."
-},
-{
-"who": "gran",
-"t": "That man is sitting on a plank!"
-},
-{
-"who": "boyO",
-"t": "Can I be next?"
-},
-{
-"who": "",
-"t": "Then they hang a walkway made of planks, so the workers can cross. And the public asks for permission to walk on it, too. For fun. ^ In high heels. | So Washington puts up a sign. And this is a real sign. | Safe for only twenty-five men at one time. Do not walk close together, nor run, jump, or trot. ^ Break step!"
-},
-{
-"who": "",
-"t": "Now for the cables. You can't just make a giant steel cable and lift it up there. It would weigh almost a thousand tons. | So they build it in the air. ^ One wire at a time. | A wheel rolls across the river, carrying a wire. It goes back for another one. And another one. | More than five thousand wires in every cable. Then they squeeze them together, ^ and wrap them up, like a present."
-},
-{
-"who": "",
-"t": "They need three and a half thousand miles of wire. For each cable. ^ So somebody is about to win a very, very big contract. | The best wire factory in America belongs to the Roebling family. But a politician stands up and says that wouldn't be fair. ^ So the contract goes to the lowest price. A man from Brooklyn called J. Lloyd Haigh. | Washington knows him. He writes a warning to the board, in his polite way. He says: this man is not to be trusted. | They ignore him."
-},
-{
-"who": "",
-"t": "So Washington sets a trap. Every single ring of wire gets tested. Pulled, bent, stretched. If it passes, it gets a certificate. ^ No certificate, no bridge. | And it works perfectly. The wire is excellent. Every single time. ^ Suspiciously excellent."
-},
-{
-"who": "",
-"t": "Because here's what's really happening. The good wire gets tested. It gets its certificate. It gets loaded on a wagon, and the wagon leaves for the bridge. | But on the way, ^ it turns into a little warehouse. | Out goes the good wire. ^ In goes the bad one. With the certificate of the good one. | And the good wire goes back to the factory, ^ to be tested again. And to pass again. The same wire. Over and over. It's probably the most tested wire in American history."
-},
-{
-"who": "insp",
-"t": "Funny. This wire has the same scratch as yesterday's wire."
-},
-{
-"who": "haig",
-"t": "It's a very popular scratch."
-},
-{
-"who": "",
-"t": "In July eighteen seventy-eight, the inspectors get suspicious. ^ And they secretly follow the wagon. | They catch him. It's a scandal. ^ But by then, more than two hundred tons of bad wire is already in the cables. Woven in. Squeezed. In the middle of the air. | You can't pull it out. Nobody even knows which wires they are. | Everyone looks up at the bridge. ^ And everyone thinks the same thing."
-},
-{
-"who": "",
-"t": "The news reaches the bedroom. | And Washington Roebling asks for a pencil. | He calculates how much bad wire got in. How weak it is. How much the whole bridge will weigh, with every train, every horse, and every person in it. ^ | And then he sees the number his father wrote down, ten years before. ^ Six."
-},
-{
-"who": "",
-"t": "His father had made the bridge six times stronger than necessary. With all the bad wire inside, it's not six anymore. ^ It's about five. | Five times stronger than it needs to be. | John Roebling had never met this particular thief. But he always knew there'd be one. ^ He did the math for him in advance."
-},
-{
-"who": "",
-"t": "Still, Washington doesn't like leaving things to luck. He orders one hundred and fifty extra wires for every cable. ^ And he sends the bill to Mister Haigh. | The bridge goes up with the crime still inside it. Haigh doesn't even go to jail for it. | He goes to jail for something else. A couple of years later, he gets caught with fake checks, ^ and spends his days breaking rocks."
-},
-{
-"who": "",
-"t": "It's eighteen eighty-two. The bridge is thirteen years old, two times over budget, and still not finished. | And there's a new mayor in Brooklyn, young and in a hurry. He asks a reasonable question. ^ Has anybody actually seen this chief engineer? In the last ten years? | He calls a vote. To replace Washington Roebling. One year before the end."
-},
-{
-"who": "",
-"t": "Washington can't go and defend himself. He couldn't stand the noise. | So Emily goes. | She walks into a room full of the most important engineers in the country, all men, and she speaks. ^ It's very possibly the first time a woman has ever done that. | She explains the bridge. She explains her husband. And she explains why changing the captain now would be the most expensive mistake of all. ^ | They vote. Ten to seven. ^ He stays."
-},
-{
-"who": "",
-"t": "And in May eighteen eighty-three, the Brooklyn Bridge is finished. | Before it opens, somebody has to ride a carriage across, to test it with horses. The very first person. ^ They don't choose the mayor. They don't choose the president. | They choose Emily. And she takes a passenger with her. A live rooster. ^ For victory."
+"who": "gene",
+"t": "WHO ORDERED THIS?"
 },
 {
 "who": "w1",
-"t": "Ma'am? Why the chicken?"
-},
-{
-"who": "emi",
-"t": "He's never missed a day of work."
-},
-{
-"who": "w1",
-"t": "Neither did you, ma'am."
+"t": "...You did, sir."
 },
 {
 "who": "",
-"t": "On opening day, both cities close their shops. The president of the United States walks across. | One hundred and fifty thousand people cross in the first twenty-four hours. One penny each. | At night, there are fourteen tons of fireworks. ^ | And in a window in Brooklyn Heights, a man with a telescope watches the whole thing. He has never set foot on it."
+"t": "July, nineteen forty-four. The Second World War. The American army is advancing through Italy, and it keeps getting hit by German artillery that is far too accurate. | Somebody must be watching them from high above. ^ And in the whole flat plain of Pisa, there's only one high place. | So a twenty-three-year-old sergeant named Leon Weckstein gets a job. Go look at the tower. If there's a single German in it, call the ships. ^ And they'll blow it to pieces."
 },
 {
 "who": "",
-"t": "Six days later, somebody on the bridge screams that it's falling. It isn't. ^ But the crowd runs, and in the panic, twelve people lose their lives. | After that, nobody trusts it. Too long. Too thin. And everybody has heard about the wire. | So the city calls the one man who knows how to put on a show."
+"t": "Weckstein crawls through an olive field, points his telescope at the tower, and waits. With his finger on the radio. | He looks at the white marble. The arches. ^ The columns, shaking in the heat. | He has permission to fire. He thinks he sees something moving. ^ And he can't do it. | Years later, he said he was simply too amazed by how beautiful it was. ^ Then the enemy started shooting, his team was ordered to pull back, and the tower lived."
 },
 {
-"who": "mayo",
-"t": "We need to prove the bridge can hold a lot of weight."
+"who": "sar2",
+"t": "Sarge? If we hit it, do we have to fix it?"
 },
 {
-"who": "barn",
-"t": "How much weight?"
-},
-{
-"who": "mayo",
-"t": "I don't know. What do you have?"
-},
-{
-"who": "barn",
-"t": "Elephants."
+"who": "sarg",
+"t": "Son... nobody has ever been able to fix it."
 },
 {
 "who": "",
-"t": "On May seventeenth, eighteen eighty-four, P. T. Barnum walks across the Brooklyn Bridge with twenty-one elephants. | And seven camels. And ten more camels, with different humps. | At the very back is Jumbo, the most famous elephant in the world. ^ Almost seven tons. | The bridge doesn't even notice. ^"
+"t": "And it isn't even alone. Pisa has two more leaning towers. Two different churches, same mud. Nobody takes pictures with them. | And it's not the most crooked building in the world, either. ^ A little church in Germany, in a village called Suurhusen, leans more. | But that one is short, and it's made of brown bricks. ^ Life isn't fair."
 },
 {
 "who": "",
-"t": "After that, everybody wants a piece of the bridge. ^ Literally. | A con man named George Parker makes a living by selling it. He tells immigrants just off the boat that they can put up a toll booth and get rich. ^ Some of them really start building one, until the police arrive. | It becomes a saying. If you believe that, I've got a bridge to sell you. | It was this bridge."
+"t": "After the war, it becomes a superstar. Millions of tourists. Everybody climbs it. ^ Nobody worries. | Until March, nineteen eighty-nine. In another Italian city, called Pavia, there's another medieval tower. Nine hundred years old. Perfectly straight. ^ And one morning, with no warning, it collapses. In seconds. Four people are killed. | The whole country turns its head, and looks at Pisa. ^ Which isn't straight at all."
 },
 {
 "who": "",
-"t": "There were surprises inside it, too. The stone arches at each end were rented out as wine cellars, ^ to help pay for the bridge. | And in two thousand and six, city workers opened a forgotten door, and found a secret room from the Cold War. Full of blankets, medicine, and three hundred and fifty thousand crackers. ^ | Somebody tried one. They were still edible. Sort of."
+"t": "On January seventh, nineteen ninety, for the first time in eight hundred years, they close the doors. | The top is fifteen feet out of line. It moves about a twentieth of an inch every year. ^ It never, ever comes back. | Some engineers say it has thirty years left. Others say thirty minutes. ^ If there's a storm."
 },
 {
 "who": "",
-"t": "Washington Roebling was supposed to die any day. ^ He lived to be eighty-nine. | Emily went to law school. In nineteen-oh-three, she left first. | On the opening day of the bridge, one speaker had called it a monument to her, and to her capacity for the higher education from which women had been too long shut out. ^ Today there's a plaque on the tower with her name on it."
+"t": "So the government puts together a committee of thirteen experts. And one of them is a quiet British professor called John Burland. He knows more about mud than anyone alive. | And the world starts sending letters. Thousands of ideas. Tie it to giant balloons. Build a second tower, leaning the other way. ^ Put up a huge statue of a man, holding it with his hand. | One child suggests that everybody in Pisa should just stand on one leg."
+},
+{
+"who": "com2",
+"t": "Professor, how many computer models have you tried?"
+},
+{
+"who": "burl",
+"t": "Dozens."
+},
+{
+"who": "com2",
+"t": "And how many say it's standing?"
+},
+{
+"who": "burl",
+"t": "None."
+},
+{
+"who": "com1",
+"t": "Then who's right?"
+},
+{
+"who": "burl",
+"t": "The tower."
 },
 {
 "who": "",
-"t": "So let's go back to the question. More than a hundred thousand cars a day go across this bridge. And the bad wire is still in there. | Why doesn't it fall? | It isn't because everybody did their job. Somebody cheated. Somebody looked the other way. Somebody signed the wrong contract. | It's standing because, before any of that happened, a grumpy old man sat down and assumed that people make mistakes. ^ And he built a bridge that could forgive them."
+"t": "They can't touch the marble. They can't pull it straight. One wrong move, and it's over. | So first, they buy some time. In nineteen ninety-three, they hang six hundred tons of lead bars on the high side. ^ It looks horrible. Like a beautiful lady wearing a refrigerator. | But for the first time in eight centuries, ^ the tower moves back. Less than an inch."
 },
 {
-"who": "washO",
-"t": "It took fourteen years, and I never got to walk on it."
+"who": "",
+"t": "But the mayor hates the lead. So in nineteen ninety-five, they try something prettier. Hidden steel anchors, deep underground. | To dig safely, they freeze the ground with liquid nitrogen. ^ And everybody forgets one little thing. | When water freezes, it expands. When it melts, ^ it lets go. | One night in September, the tower starts moving. South. In one single night, it leans as much as it normally does in a whole year."
 },
 {
-"who": "emi",
-"t": "It's a bridge, dear. You didn't miss much."
+"who": "com1",
+"t": "It's falling! What do we do?!"
 },
 {
-"who": "washO",
-"t": "And the view?"
+"who": "burl",
+"t": "Bring back the ugly lead."
 },
 {
-"who": "emi",
-"t": "...Fine. The view is very good."
+"who": "com1",
+"t": "How much of it?!"
+},
+{
+"who": "burl",
+"t": "ALL of it."
+},
+{
+"who": "",
+"t": "They add three hundred more tons, in the middle of the night. And the tower stops. | The committee calls it Black September. ^ They almost killed the most famous tower in the world, by trying to save it. | Again."
+},
+{
+"who": "",
+"t": "By now, half of Italy wants to fire them. The committee's contract keeps running out. Sometimes they work for months ^ without being paid. | And the tower has twelve hours a day of bad weather, and one very tired computer watching it, ^ around the clock. If the needle moves too fast, the phone rings in the middle of the night. | Burland says the tower is like a patient on an operating table. You don't get to try again."
+},
+{
+"who": "",
+"t": "And then Burland proposes the most insulting solution of all. ^ | Everyone wants to push up the side that's sinking. He says: leave that side alone. Don't even breathe near it. | Go to the other side. The high side. And very carefully, with a tiny drill, ^ steal some dirt."
+},
+{
+"who": "",
+"t": "The committee doesn't trust him. So first, he builds a fake tower. A big block of concrete, in the field next door, on the same mud. ^ And he makes it lean on purpose. | Then he digs a little on the high side. ^ And the block slowly stands up. | They also put a seat belt on the real one. Two steel cables around its waist, ^ tied to anchors a hundred yards away. Just in case."
+},
+{
+"who": "",
+"t": "If you take a little bit of soil from under the high side, that side drops. ^ And the tower straightens itself. By its own weight. | They start in February, nineteen ninety-nine. Forty-one thin tubes. Twenty liters of mud at a time. That's about two shovels. ^ Then they stop, and they wait, and they measure. | Some days, Burland sends his instructions by fax. How much dirt to remove tomorrow. Like a doctor writing a prescription."
+},
+{
+"who": "",
+"t": "And the tower listens. An inch. ^ Two inches. ^ Ten inches. | Month after month, for two years, eight hundred years of leaning slowly rolls backwards. | They remove thirty-eight cubic meters of dirt. That's about two truckloads. ^ And the top of the tower moves back almost a foot and a half."
+},
+{
+"who": "",
+"t": "On December fifteenth, two thousand and one, they open the doors again. | It's back where it was in eighteen thirty-eight. Before the walkway, before the cement, before the ice. Almost everything that people did to help it, ^ undone. | They could have kept going. They could have made it perfectly straight. So why did they stop? ^ | The mayor could answer that one."
+},
+{
+"who": "burl",
+"t": "Good news! In two more years, we can make it completely straight."
+},
+{
+"who": "mayr",
+"t": "DON'T YOU DARE."
+},
+{
+"who": "",
+"t": "Nobody crosses an ocean to see the Straight Tower of Pisa. | So now it leans about four degrees. Thirteen feet out of line. It's still officially wrong. ^ Just a safer kind of wrong. | In two thousand and eight, the sensors showed something that had never been recorded before. ^ It had stopped moving. Completely. The experts say it's good for at least two hundred years."
+},
+{
+"who": "",
+"t": "Then somebody had to clean it. Eight hundred years of sea salt, smoke, and pigeons. | Ten people spent eight years washing twenty-four thousand blocks of marble, one by one, with sponges, tiny chisels, and lasers. ^ Hanging from a tower that leans. | The hardest part, they said, was the graffiti. ^ Some of it was in Latin."
+},
+{
+"who": "",
+"t": "Which brings us back to the big question. The earthquakes. | Since the year twelve eighty, at least four strong earthquakes have hit this area. Houses fell. Churches fell. Towers that were perfectly straight, ^ fell. | The one that was already falling didn't even crack."
+},
+{
+"who": "",
+"t": "In twenty eighteen, engineers from sixteen countries finally solved it. | When an earthquake shakes the ground, a stiff building shakes with it. Same rhythm. Faster and faster, ^ until it breaks. | But the tower of Pisa is very tall and very stiff, standing on something very, very soft. So the ground moves in one rhythm, and the tower moves in a different one. They never match. ^ The earthquake can't get a grip on it."
+},
+{
+"who": "",
+"t": "And what is that soft thing that saves it? ^ | It's the mud. | The same mud that made it lean. The same mud that ruined three architects, one dictator, and the sleep of thirteen professors. ^ The thing that was always trying to knock it down, is the thing that's been holding it up."
+},
+{
+"who": "",
+"t": "If Pisa had been built on good, solid rock, the tower would have been perfectly straight. ^ | It would have fallen in some earthquake, seven hundred years ago. | And today, nobody would remember its name."
+},
+{
+"who": "kid",
+"t": "Dad. You're not really holding it up."
+},
+{
+"who": "tour",
+"t": "I know, buddy."
+},
+{
+"who": "kid",
+"t": "Then why don't you let go?"
+},
+{
+"who": "tour",
+"t": "...You first."
 }
 ]

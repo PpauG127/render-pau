@@ -1,578 +1,434 @@
 [
 {
 "who": "",
-"t": "If you tie your alarm clock to a bucket of water, you've got an alarm that works. | But you learn to sleep ^ with an umbrella."
+"t": "This is the Eiffel Tower. | And this is the contract that says it must be torn down. ^ Signed. Stamped. With a date."
 },
 {
 "who": "",
-"t": "So you put the bed on hinges, with a counterweight, and at seven o'clock, ^ the bed throws you out. | But you fall asleep on the floor."
+"t": "The people of Paris had been promised an ugly iron pole for twenty years, and not one day more. | Three hundred of the most famous artists in France wanted it gone before it was even built. | A con man sold it for scrap metal. ^ Then he came back, and tried to sell it again."
 },
 {
 "who": "",
-"t": "So you cut a hole in the floor, and put in a slide, and you land at breakfast. | But you're still in your pajamas. ^ So you put on your clothes on the way down. Pants. Shirt. Shoes. ^ Mostly in that order."
+"t": "And today it is still standing there. ^ Every single evening, it lights up, like nothing happened. | So somewhere between the signature and the wrecking crew, something saved it. | It wasn't love. It wasn't beauty. ^ And it definitely wasn't the artists."
 },
 {
 "who": "",
-"t": "Then a robot arm gives you toast, a brush does your teeth, and a spring shoots you out the door. | From asleep to the sidewalk, ^ in eleven seconds."
+"t": "To find out what did it, we have to go back to one quiet evening in eighteen eighty-four, | when two bored engineers sat down at a kitchen table, and drew a very, very tall thing."
 },
 {
 "who": "",
-"t": "It's perfect. You're early. For the first time in your life, you're early. | You wait for the bus. ^ And you wait. ^ And you wait."
+"t": "Their names are Maurice Koechlin and Émile Nouguier. They work for a man called Gustave Eiffel. | Remember that. Because Eiffel ^ did not design the Eiffel Tower."
 },
 {
-"who": "robe",
-"t": "Honey? It's Saturday."
+"who": "koe",
+"t": "Sir! It's a tower. A thousand feet tall!"
 },
 {
-"who": "",
-"t": "If you tie balloons to your bed, you've got a flying bed. | But you'd need four thousand of them. ^ And you have twelve."
-},
-{
-"who": "",
-"t": "So you sew every sheet in the house into one giant balloon, and light a burner underneath. | Hot air is lighter than cold air, so up you go. ^ Straight through the roof."
-},
-{
-"who": "",
-"t": "But it just keeps going up. ^ So you cut a flap at the top, and pull a rope to let the heat out. | But the wind decides where you go. ^ And the wind likes the lake."
-},
-{
-"who": "",
-"t": "So you add a propeller, made from your dad's fan, and a rudder, made from the bathroom door. | And now you're flying. Over the houses. Over the school. ^ Over the clouds. And you fall asleep."
-},
-{
-"who": "",
-"t": "But when you wake up, forty people are staring at you. ^ | You landed. At school. In your pajamas. ^ In the middle of the math test."
-},
-{
-"who": "neig2",
-"t": "You're late. Question one."
-},
-{
-"who": "",
-"t": "If you lay a plank between your window and your best friend's, you've got a bridge. | But planks bend, ^ and this one is also a diving board."
-},
-{
-"who": "",
-"t": "So you nail sticks into triangles. A triangle can't change its shape, ^ so the bridge can't either. | But then your friend moves. To the house at the end of the block."
-},
-{
-"who": "",
-"t": "So you hang it from ropes, over two tall towers. The ropes pull, and the towers push. | But the wind comes, the bridge starts to dance, ^ and it won't stop."
-},
-{
-"who": "",
-"t": "So you make the deck heavier, and tie it down with diagonal cables. Now it's solid as a rock. | But now, everybody wants to cross. ^ So your sister opens a toll booth. Two cookies each way."
-},
-{
-"who": "",
-"t": "And one night, at three in the morning, the bridge is shaking again. ^ But there's no wind. | It's your dad. And nine other dads. ^ Carrying a giant pizza across, on tiptoe."
-},
-{
-"who": "pjdad",
-"t": "We meet every Thursday. Go back to bed."
-},
-{
-"who": "",
-"t": "If you sit in a laundry basket at the top of a hill, you've got a car. | But baskets don't roll. ^ They just sit there. Like you."
-},
-{
-"who": "",
-"t": "So you borrow the wheels from your sister's stroller. | But there's no steering, ^ and the only tree on the street is right in front of you."
-},
-{
-"who": "",
-"t": "So you put the front wheels on a bar that turns, with a rope on each side. Pull left, go left. | But there are no brakes, ^ and at the bottom, there's a duck pond."
-},
-{
-"who": "",
-"t": "So you add a lever that squeezes the wheel. Rubbing turns speed into heat. ^ And a little bit of smoke. | But now you have to push it all the way back up."
-},
-{
-"who": "",
-"t": "So you add a motor. From the lawn mower. ^ | But now, there's a siren behind you."
-},
-{
-"who": "",
-"t": "The police officer gets out. ^ He walks around your car, very slowly. And he writes something down. | He hands you the paper. It's not a ticket. ^ It's an order form."
-},
-{
-"who": "cop",
-"t": "Can you make mine with flames on the side?"
-},
-{
-"who": "",
-"t": "If you throw a blanket over two chairs, you've got a castle. | But the dog walks through, ^ and the castle goes for a walk."
-},
-{
-"who": "",
-"t": "So you build it out of couch cushions. | But one sneeze, ^ and you live in a pile."
-},
-{
-"who": "",
-"t": "So you stack boxes like bricks, every box covering the crack below, and now the wall holds together. | But you still need a door, and the roof sinks right into it."
-},
-{
-"who": "",
-"t": "So you build an arch. The more weight you put on top, the tighter it squeezes. | But your sister has a water gun, ^ and your castle is made of cardboard."
-},
-{
-"who": "",
-"t": "So you build it outside. Stone walls, a moat, and a drawbridge on chains. | Nobody gets in. Not your sister. Not the dog. ^ Not homework."
-},
-{
-"who": "",
-"t": "But at seven o'clock, your mom walks up to the moat. ^ She doesn't yell. She doesn't even knock. | She holds up the Wi-Fi router. ^ And she unplugs it."
-},
-{
-"who": "",
-"t": "The drawbridge comes down in two seconds."
-},
-{
-"who": "mom",
-"t": "Knights brush their teeth, too."
-},
-{
-"who": "",
-"t": "If you stack rocks across a stream, you've got a dam. | But water is patient. ^ It finds every single hole."
-},
-{
-"who": "",
-"t": "So you fill the middle with clay, and now nothing gets through. | But the lake keeps rising, spills over the top, ^ and eats your dam from behind."
-},
-{
-"who": "",
-"t": "So you build a ramp on the side, a spillway, and the extra water leaves politely. | But the lake gets bigger, ^ and the lake pushes."
-},
-{
-"who": "",
-"t": "So you curve the wall toward the water. The harder the lake pushes, ^ the tighter the wall squeezes into the rocks on each side."
-},
-{
-"who": "",
-"t": "And now you've got a lake, ^ so you add a pipe and a wheel, and the water makes electricity. | Enough for a lamp. ^ A fridge. ^ And a TV."
-},
-{
-"who": "",
-"t": "But the next morning, somebody is standing on your dam. ^ Wearing a hard hat. | He looks at the wall. ^ He looks at you. ^ And he shakes his head."
-},
-{
-"who": "beaver",
-"t": "Who did your mud work?"
+"who": "eiff",
+"t": "Who lives in it?"
 },
 {
-"who": "",
-"t": "If you flip a cardboard box upside down, you've got a dog house. | But it rains, ^ and now the dog is wearing it."
+"who": "koe",
+"t": "Nobody."
 },
 {
-"who": "",
-"t": "So you build it out of wood, with a sloped roof, so the rain slides right off. | But in winter, it's a refrigerator with a dog in it."
+"who": "eiff",
+"t": "I see. And you did this on purpose?"
 },
 {
 "who": "",
-"t": "So you build two walls, with straw in between. Trapped air ^ keeps the heat inside. | But in summer, it's an oven."
+"t": "Eiffel looks at the drawing, and he is not impressed. He tells them they may keep working on it. ^ Which is what bosses say when they mean no. | So the engineers go to an architect, Stephen Sauvestre, and ask him to make it pretty."
 },
 {
 "who": "",
-"t": "So you put one window down low, and one up high. ^ Hot air rises and leaves, and cool air sneaks in. | But then, the cat moves in."
+"t": "Sauvestre adds big stone feet, ^ a restaurant floor, ^ and four enormous arches. | Fun fact about the arches. ^ They hold up almost nothing. They're there so people feel safe. | And suddenly Eiffel looks at the drawing again. ^ And now he loves it. He buys the patent from his own employees."
 },
 {
 "who": "",
-"t": "So you add a door that only opens for the dog's collar. | But the dog ^ is very popular."
+"t": "In eighteen eighty-six, France announces a contest. It wants a tower for the World's Fair, to celebrate one hundred years since the Revolution. | More than a hundred ideas arrive. One man wants to build a stone lighthouse, bright enough to light all of Paris at night. | And as the story goes, somebody else sends in a giant guillotine. ^ To celebrate."
 },
 {
-"who": "",
-"t": "So you add a second floor. ^ And a porch. ^ And a pool."
+"who": "offi",
+"t": "So yours is a big pole."
 },
 {
-"who": "",
-"t": "And one night, the lights are on, and the dog is outside, knocking. | You open the door. There's your dad. ^ On the dog's couch. Eating popcorn."
+"who": "eiff",
+"t": "It is a very big pole."
 },
 {
-"who": "dad",
-"t": "Don't tell your mom. It's nicer than ours."
+"who": "offi",
+"t": "And it does not cut off any heads?"
 },
 {
-"who": "",
-"t": "If you pile up snow and dig a hole in it, you've got an igloo. | But you sneeze, ^ and now you've got a hat."
+"who": "eiff",
+"t": "No, sir."
 },
 {
-"who": "",
-"t": "So you cut blocks out of hard snow, and stack them in a spiral, each one leaning on the last. | And when you drop in the final block, ^ the whole thing locks. You can stand on it."
+"who": "offi",
+"t": "You win."
 },
 {
 "who": "",
-"t": "But inside, you're freezing. | So you dig the door lower than the floor. ^ Cold air is heavy, so it falls out the door, and the warm air stays with you."
+"t": "Then comes the paperwork. And this is the part to remember. | The state will pay one and a half million francs. The tower costs six and a half. ^ Eiffel has to find the rest himself. | In exchange, he can sell the tickets, for twenty years. After that, the tower belongs to the city. ^ And the city can take it apart."
 },
 {
 "who": "",
-"t": "But you light one candle, ^ and it starts raining inside. | So you smooth the ceiling, and the drops slide down the walls, instead of down your neck."
+"t": "It gets better. The company is too scared to sign, so Eiffel signs with his own name. | If the tower falls on somebody, ^ it falls on him."
 },
 {
 "who": "",
-"t": "But then comes April. ^ | So you build a giant freezer around it."
+"t": "The neighbors are not happy. A woman who lives next door takes Paris to court, because she would quite like to not live next to that. | And a mathematics professor calculates that the moment the tower reaches seven hundred and forty-eight feet, ^ it will collapse."
 },
 {
 "who": "",
-"t": "And in the middle of July, you open the door, ^ and there's a penguin in there. | With a suitcase. ^ And a toothbrush."
+"t": "Three weeks after the digging starts, a letter appears in the newspaper. Signed by some of the greatest artists in France. | They call the tower useless. ^ They call it monstrous. They say it will stand over Paris like a gigantic black factory chimney. | Even the man who built the Paris Opera signs it. And so does Guy de Maupassant, one of the most famous writers alive."
 },
 {
-"who": "dad",
-"t": "He pays rent. Be nice."
-},
-{
-"who": "",
-"t": "If you dig a hole in the yard and fill it with the garden hose, | you've got a swimming pool."
+"who": "maup",
+"t": "It is a skeleton, sir! A giant, ugly skeleton!"
 },
 {
-"who": "",
-"t": "But the dirt drinks all the water, | and now you're sitting in soup."
+"who": "eiff",
+"t": "It isn't built yet."
 },
 {
-"who": "",
-"t": "So you line it with your mom's shower curtain. ^ | But one tiny stone, ^ and it pops like a balloon."
+"who": "maup",
+"t": "Then it is ugly early!"
 },
 {
 "who": "",
-"t": "So you pour concrete, with steel bars inside, so it can't crack. | But after three days, the water turns green. ^ | And something in there ^ says ribbit."
+"t": "Eiffel answers in the same newspaper. He says the wind decided the shape, not him. Every curve is there because the wind asked for it. | And then he adds something sneaky. He asks why people admire the pyramids of Egypt. ^ Aren't they just big, useless piles?"
 },
 {
 "who": "",
-"t": "So you add a pump and a sand filter, and the water goes round and round until it's clear as glass. | But now the whole neighborhood shows up."
+"t": "The letter changes nothing. ^ Because by the time the artists finish writing it, there are already four enormous holes in the ground."
 },
 {
 "who": "",
-"t": "So you build a cover that slides shut, with real grass on top, ^ and the pool disappears. | But your dad comes out to mow the lawn. | And he finds the button before you do."
+"t": "And two of those holes have a problem. They're right next to the river. ^ They keep filling with water. | So Eiffel uses a trick from his bridges. He sinks big steel boxes with no floor, and pumps in air, so hard that the water can't get in. | Men climb down inside, below the river, and dig in the dark, with electric lamps. In eighteen eighty-seven. ^ In dry shoes."
 },
 {
-"who": "",
-"t": "He floats up. He looks around. And he says:"
+"who": "w4",
+"t": "So the only thing between us and the river... is air?"
 },
 {
-"who": "dad",
-"t": "So THAT'S where my shower curtain went."
+"who": "w3",
+"t": "Correct."
 },
 {
-"who": "",
-"t": "If you pour water on the driveway in January, you've got an ice rink. | But your dad's car ^ goes skating first."
+"who": "w4",
+"t": "Don't sneeze."
 },
 {
 "who": "",
-"t": "So you move it to the backyard, with wooden boards around it. | But the ground isn't flat. So one side is a puddle, ^ and the other side is a swimming pool."
+"t": "Meanwhile, three miles away, in Eiffel's factory, fifty people are drawing. And drawing. And drawing. | Five thousand three hundred drawings, for eighteen thousand pieces of iron. ^ Every hole is calculated to a tenth of a millimeter. | That's about the thickness of a sheet of paper."
 },
 {
 "who": "",
-"t": "So you freeze it in thin layers, one every night, ^ because thin layers freeze flat. | But after an hour of skating, your ice looks like a potato chip."
+"t": "And there's a rule. If a piece arrives at the site, and it doesn't fit, nobody is allowed to hammer it, or drill it. | It goes back. ^ | Because one tiny mistake at the bottom becomes a very big mistake at a thousand feet."
 },
 {
 "who": "",
-"t": "So you pour hot water on top. ^ It melts the bumps, fills the scratches, and freezes like glass. That's what the big machine does at the arena. | But then, the sun comes out."
+"t": "The pieces are joined with rivets. Two and a half million of them. And every rivet needs four people. | One heats it, until it glows. ^ One catches it and holds it. ^ One hits it into shape. ^ And one hits it again, much harder. | Then the metal cools down, it shrinks, and it squeezes the two pieces together, tighter than any screw."
 },
 {
-"who": "",
-"t": "So you run pipes under the ice, with salt water, colder than a freezer. Salt water doesn't freeze. ^ But your rink does. | Now you've got ice in July, and you win the first hockey game. ^ Against Grandma."
+"who": "w2",
+"t": "How many have we done?"
 },
 {
-"who": "",
-"t": "But at midnight, you hear music. ^ You look out the window. | It's your dad. ^ In a sparkly suit. Doing a triple spin."
+"who": "w3",
+"t": "Eleven."
 },
 {
-"who": "skdad",
-"t": "I was almost famous, you know."
+"who": "w2",
+"t": "And how many are left?"
 },
 {
-"who": "",
-"t": "If you fill a bucket with dry sand and flip it over, you've got a castle. ^ No. You've got a pile. | So you add water. The water glues the grains together, ^ and now, you've got a castle."
+"who": "w3",
+"t": "All the other ones."
 },
 {
 "who": "",
-"t": "But you build it higher, ^ and it slides apart. | So you put a layer of window screen between the sand, every few inches, and now it holds you. ^ It holds your dad. ^ It holds your dad's car."
+"t": "Now look at the shape. The four legs lean inwards. A lot. And they don't touch each other. | So past a certain height, ^ they want to fall over. | Eiffel builds wooden towers underneath to catch them. And on top of the wood, he puts something surprising. ^ Boxes of sand."
 },
 {
 "who": "",
-"t": "But then the tide comes in. ^ | So you dig a moat, and you put a wall of rocks in front, and the waves get tired before they reach you."
+"t": "Why sand? Because the first floor is a ring of iron that has to touch all four legs at the exact same moment. | Leg too high? ^ Open a little hole, and let some sand run out. The leg sinks, slowly, like an hourglass. | Leg too low? ^ Push it up with a water jack."
 },
 {
 "who": "",
-"t": "So you keep building. Towers. ^ Stairs. ^ A balcony. And you run home to get a flag."
+"t": "Four legs, each one weighing hundreds of tons, moved by a few grains of sand. | And in the spring of eighteen eighty-eight, the four of them meet. ^ They fit. | The holes line up so well that the rivets slide straight in."
 },
 {
 "who": "",
-"t": "But when you come back, there's a light in the window. ^ | And a mailbox. ^ And a crab."
+"t": "From there, it grows like a plant. Little steam cranes climb up the inside of the legs, using the rails where the elevators will go. | They lift a piece, put it in place, and climb a bit more. | The city watches it get taller every week. Some people love it. ^ Maupassant is not some people."
 },
 {
 "who": "",
-"t": "There's a little sign on the door. ^ It says: sold."
+"t": "In September, at three hundred and eighty feet, the workers stop. | They have a point. The higher they climb, the colder it gets, the longer the day feels, ^ and the pay is the same as on the ground. | Eiffel gives them a raise. But three months later, they stop again."
 },
 {
-"who": "crab",
-"t": "Quiet hours start at nine."
+"who": "w4",
+"t": "It's dangerous up there!"
 },
 {
-"who": "",
-"t": "If your sister takes an hour in the bathroom, and you poke holes in a bucket, you've got your own shower. | But it lasts nine seconds. ^ And you've still got shampoo in your eyes."
+"who": "eiff",
+"t": "If you fall from three hundred feet, or from nine hundred, what is the difference?"
 },
 {
-"who": "",
-"t": "So you hook up the garden hose. | But it's so cold, ^ you invent a new dance."
+"who": "w4",
+"t": "...Six hundred feet."
 },
 {
 "who": "",
-"t": "So you coil a black hose on the roof. Black drinks the sunlight, ^ and now the water comes out hot. | But there's no pressure. It drips on you. ^ One. Drop. At a time."
+"t": "So this time, Eiffel offers one hundred francs to every man who stays until the flag goes up. | And the ones who refuse? As the story goes, they aren't fired. They're sent to paint the arches at the bottom. ^ Where all their friends can wave at them."
 },
 {
 "who": "",
-"t": "So you put a water tank up on a tower. The higher the water, ^ the harder it pushes. | But now, your feet are in a swamp."
+"t": "And here's the number that surprised everybody. | Hundreds of workers. A thousand feet of air. No harnesses, because nobody has invented a good one. ^ But Eiffel puts up guardrails, and screens, and moving fences. | On the job, during working hours, ^ not one of his workers is killed. In eighteen eighty-nine, that is almost a miracle."
 },
 {
 "who": "",
-"t": "So you dig a pit and fill it with gravel, and the ground drinks the water, nice and slow. | You add walls, a door, and a towel rack. ^ It's perfect."
+"t": "Remember the professor who said it would collapse at seven hundred and forty-eight feet? | The tower passes seven hundred and forty-eight feet. ^ | Nothing happens."
 },
 {
 "who": "",
-"t": "But the next morning, there's a line. ^ Your mom. Your dad. A police officer. The dog. | And the door ^ is locked."
+"t": "On March thirty-first, eighteen eighty-nine, it's done. Two years, two months, and five days. | There's a ceremony at the top. But the elevators don't work yet. ^ So Gustave Eiffel, fifty-six years old, takes the stairs. | One thousand seven hundred and ten steps, with a group of officials in very nice shoes."
 },
 {
-"who": "sis",
-"t": "Occupied! Five more minutes!"
+"who": "offi",
+"t": "Are we... there yet?"
 },
 {
-"who": "",
-"t": "If you hang a plastic sheet out of the window, and turn on the hose, you've got a water slide. | But a sheet has no walls, ^ and you leave on the first curve."
+"who": "eiff",
+"t": "That was the first floor."
 },
 {
-"who": "",
-"t": "So you bend it into a gutter. Now the walls push you around the turn. | But the water runs out at the bottom, ^ and halfway down, you stop. With a squeak."
+"who": "offi",
+"t": "How many floors are there?"
 },
 {
-"who": "",
-"t": "So you dig a pool at the end, and a pump carries the same water back to the top, again and again. | But your sister says it's for babies."
+"who": "eiff",
+"t": "You'll enjoy the view."
 },
 {
 "who": "",
-"t": "So you add a loop. But if it's perfectly round, it squashes you at the bottom, ^ and drops you at the top. | So you shape it like a teardrop, and you go ^ all the way around."
+"t": "At the top, he unfolds a French flag, and raises it himself. ^ | It's the tallest thing human beings have ever built. Almost twice as tall as the old record, the Washington Monument. | It will keep that title for forty-one years."
 },
 {
 "who": "",
-"t": "But you come out so fast, you skip across the pool like a stone, ^ and land in the neighbor's barbecue. | So you make the end longer and deeper, and the water stops you."
+"t": "But now there's a ridiculous problem. The Fair opens in a few weeks, and nobody wants to climb seventeen hundred steps on vacation. | Normal elevators go straight up. ^ These legs are curved. | France asks for a French company to do it. ^ Not one French company says yes."
 },
 {
-"who": "",
-"t": "But now there's a line down the street. | And at the front, in a swimsuit, ^ is the school principal."
+"who": "otis",
+"t": "Heard you folks need an elevator."
 },
 {
-"who": "princ",
-"t": "Let me go first, and there's no homework. Ever."
+"who": "offi",
+"t": "You are American."
 },
 {
-"who": "",
-"t": "If you plug the bathtub and push it into the lake, you've got a boat. | But you stand up, ^ and now the lake gets in, too."
+"who": "otis",
+"t": "Yes, sir. Otis Brothers, New York."
 },
 {
-"who": "",
-"t": "So you put heavy rocks at the bottom. Now the weight is low, and it always rolls back up. | But boats are for tourists. ^ You want to go down."
+"who": "offi",
+"t": "Can you... be less American?"
 },
 {
-"who": "",
-"t": "So you put a second bathtub on top, and seal it with bubble gum. | But it won't sink. ^ It's full of air."
+"who": "otis",
+"t": "It'll cost extra."
 },
 {
 "who": "",
-"t": "So you add two tanks. Let the water in, you go down. ^ Blow it out with air, you come back up. | But the deeper you go, the harder the lake squeezes. ^ And flat walls start to bend."
+"t": "Otis builds a double-decker elevator that climbs a curve. To prove it's safe, they lift it up, tie it with ordinary rope, ^ and then a carpenter cuts the rope. | The cabin drops. ^ The brakes grab the rails. It stops, thirty feet above the ground. | Not even a window breaks. ^ The line for tickets gets very long."
 },
 {
 "who": "",
-"t": "So you build it round, like an egg, and now the water squeezes evenly, and nothing bends. | You reach the bottom. It's dark. It's quiet. Nobody has ever been here before. ^ | And then, somebody knocks on the window."
+"t": "And then Paris comes to see it. Two million people, in six months. | There are restaurants on the first floor. There's a real newspaper, printed on the second floor, so you can take home proof that you were there. | Thomas Edison visits. ^ Buffalo Bill visits. Kings, queens, and at least one very confused elephant."
 },
 {
-"who": "",
-"t": "It's your grandpa. ^ In another bathtub. With a fishing rod."
+"who": "w1",
+"t": "Monsieur Maupassant? You hate this tower. And you eat here every day."
 },
 {
-"who": "gramp",
-"t": "Shh. You're scaring the fish."
+"who": "maup",
+"t": "Of course. It is the only place in Paris where I cannot see it."
 },
 {
 "who": "",
-"t": "If you stack every chair in the house, you've got a tower with a view. | But the wind blows. ^ Slightly."
+"t": "And hidden above everyone, at the very top, there's a door that nobody can open. | Behind it, a secret apartment. With wallpaper, and a sofa, and a piano. ^ Gustave Eiffel kept it for himself. | Rich people offered him a fortune to spend one single night in there. ^ He said no. Every time."
 },
 {
 "who": "",
-"t": "So you make the bottom wide and the top narrow, and the weight goes into the ground, not into your face. | But the legs wiggle ^ sideways."
+"t": "Want to know how light this giant is? | If you melted all of its iron, and poured it into the square between its feet, ^ it would only be about two and a half inches deep. | And each leg pushes on the ground about as hard as ^ a person sitting on a chair."
 },
 {
 "who": "",
-"t": "So you add diagonal bars. Every square turns into two triangles, ^ and triangles don't wiggle. | But the wind hits all that wood like a sail."
+"t": "People tell that story about Maupassant to this day. Nobody can prove it. ^ Nobody wants to stop telling it. | And the money? In one single season, the tower earns back most of what it cost. | For Gustave Eiffel, everything is perfect. ^ So naturally, everything is about to go wrong."
 },
 {
 "who": "",
-"t": "So you build it out of steel, full of holes, and the wind walks right through. ^ That's the trick of the Eiffel Tower. | But then comes a storm."
+"t": "A few years earlier, Eiffel signed a contract to build giant locks for a canal in Panama. The canal company goes bankrupt. Eight hundred thousand ordinary people lose their savings. | France wants somebody to blame. ^ And Eiffel is very famous. | He's sentenced to two years in prison. Then a higher court cancels it, and he goes free. But he leaves his own company, ^ and he never builds again."
 },
 {
 "who": "",
-"t": "So you put a metal rod on top, with a wire down to the ground, and the lightning ^ takes the elevator. | Now you're higher than the trees. ^ Higher than the birds. ^ Higher than the clouds."
+"t": "He's sixty years old. He's lost his company and his reputation. | He has one thing left. ^ A tower. With an expiration date. | And he knows exactly what the city thinks of it. | So he sits down, and he looks at that old letter from the artists. And one word jumps out at him. ^ Useless."
 },
 {
 "who": "",
-"t": "And then somebody taps you on the shoulder. ^ | It's an astronaut."
+"t": "They called it useless. ^ Fine. | He'll find it a job."
 },
 {
-"who": "astro",
-"t": "Sir, you can't park that here."
-},
-{
 "who": "",
-"t": "If you throw the trash bag out of the window, straight into the can, you've got a garbage system. | But you miss. ^ And now your dad is wearing a banana."
+"t": "Job number one. Weather station. ^ Turns out the wind at the top is about three times stronger than on the street. Nobody knew that. | Job number two. Medicine. A doctor sends people up and down the stairs to see what happens to their blood. ^ Mostly, they get tired. | Job number three. Dropping things."
 },
 {
 "who": "",
-"t": "So you put the bag on a seesaw, and jump on the other side. | But it goes straight up. ^ And everything that goes up..."
+"t": "He drops plates, and balls, and cones, down a cable, over and over, to measure how air pushes back. | He builds a wind tunnel at the foot of the tower and tests airplane wings in it. ^ More than four thousand times. | Eiffel, the bridge man, accidentally becomes one of the fathers of aerodynamics. ^ And still, the city is not convinced."
 },
 {
 "who": "",
-"t": "So you make one arm longer. The short side moves a little, and the long side moves a lot. | But you pull it by hand, and it lands somewhere new every time. ^ The pool. ^ The dog. ^ Grandma."
+"t": "In nineteen-oh-three, a city committee seriously talks about taking it down. | Across the park, there's a giant hall from the same World's Fair. The Gallery of Machines. The biggest indoor space on Earth. ^ Nobody found a use for it. | In nineteen ten, they tear it down. ^ | Eiffel can see it from his window."
 },
 {
 "who": "",
-"t": "So you swap your muscles for a washing machine full of rocks. Same weight, same height, ^ same spot. Every single time. | It's called a trebuchet."
+"t": "But one of his experiments is different. | Back in eighteen ninety-eight, a man named Eugène Ducretet carries a strange box to the top of the tower. It makes sparks. ^ | And two and a half miles away, on the roof of the Panthéon, another box ^ clicks. No wires. Nothing in between but air."
 },
 {
 "who": "",
-"t": "But the can is full. ^ So you aim for the town dump. Two miles away. ^ Perfect shot. | Nobody has to take out the trash ever again."
+"t": "Radio. Brand new, and almost nobody cares. ^ But Eiffel sees it immediately. Radio needs one thing above all. It needs an antenna. As high as possible. | And he happens to own the tallest thing on the planet."
 },
 {
 "who": "",
-"t": "But the next morning, you hear a whistle in the sky. ^ | Something lands in your yard. ^ It's a bag. With a note."
-},
-{
-"who": "neigh",
-"t": "Nice shot. Now it's MY turn."
+"t": "So he goes to the army, and he makes them an offer they can't refuse. Use my tower. For free. ^ I'll even pay for the equipment. | A young captain, Gustave Ferrié, says yes. He sets up his station in a wooden hut under the south leg, | and runs long wires from the top of the tower down to the grass."
 },
 {
-"who": "",
-"t": "If you nail a plank to a tree and sit on it, | you've got a treehouse. But the plank tips, ^ and you're hanging there like a wet sock."
+"who": "offi",
+"t": "What is the box saying?"
 },
 {
-"who": "",
-"t": "So you clamp two beams around the trunk, with diagonal braces, and now the tree carries the weight. | But the wind blows, the tree dances, and your house dances with it."
+"who": "ferr",
+"t": "It's a ship, sir. In the middle of the Atlantic."
 },
 {
-"who": "",
-"t": "So you rest the beams on sliding brackets. The tree moves. ^ The house doesn't."
+"who": "offi",
+"t": "And what does the ship want?"
 },
 {
-"who": "",
-"t": "But your little sister climbs the ladder. | So you pull the ladder up with a crank. ^ But now you're hungry, and the kitchen is way down there."
+"who": "ferr",
+"t": "Lunch."
 },
 {
 "who": "",
-"t": "So you run a cable to the kitchen window, with a basket, and dinner flies. | But the squirrels learn the schedule."
+"t": "At first, they reach the forts around Paris. ^ Then the eastern border. | By nineteen-oh-eight, the signal travels almost four thousand miles. ^ Ships in the middle of the ocean set their clocks by the Eiffel Tower. | And suddenly, taking it down is not a question of taste. ^ It would be cutting off the army's ears."
 },
 {
 "who": "",
-"t": "So you build walls, a roof, and a door with a lock. | And one night you come home, ^ and the lights are already on."
+"t": "January first, nineteen ten. The day the contract runs out. The day the tower was supposed to die. | The city takes out a new piece of paper. ^ Seventy more years. | It didn't survive because it was beautiful. It survived because it became useful. ^ The one thing they said it would never be."
 },
 {
 "who": "",
-"t": "There are nine squirrels on the couch, watching TV. | One of them is wearing your slippers. And your mom is bringing them dinner."
+"t": "And four years later, that antenna does something nobody expected. | September, nineteen fourteen. The First World War is five weeks old, and the German army is marching on Paris. | The operators at the tower hear a message. ^ It's from a German general. His cavalry has stopped. The horses are exhausted, ^ and they have nothing to eat."
 },
 {
-"who": "mom",
-"t": "Shh. They're so much tidier than you."
+"who": "sold",
+"t": "Captain. The enemy just told us he's tired."
 },
 {
-"who": "",
-"t": "If you dig a hole in the yard, and come out at the ice cream shop, | you've got a secret tunnel. But dirt is lazy. ^ The second you stop looking, it lands on your head."
+"who": "ferr",
+"t": "Is it in code?"
 },
 {
-"who": "",
-"t": "So you hold it up with wooden frames, one every three feet. | But it's dark, you dig crooked, ^ and you come up in the neighbor's shower."
+"who": "sold",
+"t": "No, sir. He just... said it."
 },
 {
-"who": "",
-"t": "So you stretch a string, follow a compass, and now you dig straight. | But then it rains, ^ and your tunnel becomes an aquarium."
+"who": "ferr",
+"t": "Call everybody."
 },
 {
 "who": "",
-"t": "So you slope the floor toward a little well, and a pump throws the water back outside. | But it's a long walk, and ice cream melts."
+"t": "The French now know there's a hole in the enemy line, and roughly where. They attack. Some of the soldiers even arrive in Paris taxis. | It becomes the Battle of the Marne. ^ Paris is saved. | The useless tower ^ just helped win the most important battle of the war."
 },
 {
 "who": "",
-"t": "So you lay down rails, ^ and you get a mining cart. House to ice cream in nine seconds."
+"t": "So everybody loves the tower now. ^ Right? | By nineteen twenty-five, it's thirty-six years old. It's rusty. It's expensive to paint. The newspapers start asking, again, if it's really worth keeping. | And in a hotel room in Paris, a very elegant man reads that article, ^ and smiles."
 },
 {
 "who": "",
-"t": "But one night, your shovel hits something hollow. ^ | There's another tunnel. ^ With nicer lights."
+"t": "His name is Victor Lustig. Professional liar. ^ He prints fake government paper, invites six scrap metal dealers to a luxury hotel, and tells them a secret. | The city is going to sell the Eiffel Tower. Seven thousand tons of iron, to the highest bidder. | But please, gentlemen. ^ Don't tell anyone. The public would be so upset."
 },
 {
-"who": "",
-"t": "And it goes straight ^ to your refrigerator."
+"who": "scra",
+"t": "Is this... legal?"
 },
 {
-"who": "",
-"t": "Your neighbor's in there, in his slippers, holding your lasagna."
+"who": "lust",
+"t": "My friend. Would I be wearing this hat?"
 },
 {
-"who": "neigh",
-"t": "Oh. So THAT'S what the noise was."
+"who": "scra",
+"t": "It is a very good hat."
 },
 {
 "who": "",
-"t": "If you put the cookie jar on top of the refrigerator, you've got a safe. | But your sister has a chair. ^ And another chair."
+"t": "One dealer pays. A fortune, in cash. Lustig puts it in a suitcase, and takes the first train to Austria. | And then he waits for the police. ^ | Nobody comes. The victim is so embarrassed that he never tells anyone. | So Lustig comes back, ^ and sells it again."
 },
 {
 "who": "",
-"t": "So you put it in a wooden box, with a padlock. | But she doesn't open the lock. She opens the hinges. ^ With a spoon."
+"t": "That same year, a car company makes a deal. Two hundred and fifty thousand light bulbs go up on the tower, | spelling out one word, in letters a hundred feet tall. ^ Citroën. For nine years, the Eiffel Tower is the largest advertisement in the world. | You can see it from twenty miles away. In nineteen twenty-seven, a pilot named Charles Lindbergh, flying alone all the way from New York, ^ uses it to find Paris in the dark."
 },
 {
 "who": "",
-"t": "So you build it out of steel, with the hinges on the inside. | But she just picks up the whole box, ^ and leaves."
+"t": "Then, in June nineteen forty, German soldiers really do arrive. ^ And somebody cuts the elevator cables. | If they want a flag on top, they can take the stairs. | They do. ^ The flag is so big that the wind rips it apart in a few hours. So they have to climb up again. | With a smaller one."
 },
 {
 "who": "",
-"t": "So you bolt it to the floor, and pour concrete all around it. | But she watches you type the code. ^ From behind the plant."
+"t": "For four years, the elevators stay broken. The French say they can't find the parts. Because of the war, you know. | In August nineteen forty-four, the order comes to destroy Paris, and its monuments. The German governor doesn't carry it out. | Paris is free. And as the story goes, ^ within hours, the elevators are magically working again."
 },
 {
 "who": "",
-"t": "So you put in two keys, on opposite sides of the room, that have to turn at the same time. ^ One person can't do it alone. | But now you can't do it alone either. ^ So you have to ask your sister."
+"t": "Well. Almost nobody. In the nineteen sixties, the mayor of Montreal has an idea for his World's Fair. | He wants to take the Eiffel Tower apart, ship it to Canada, and put it back together. ^ Just for a few months. | As the story goes, the president of France actually says maybe. But the company that runs the tower says no. ^ Because what if they take it down, and Paris doesn't let it back up?"
 },
 {
 "who": "",
-"t": "You count to three. You turn the keys. ^ The big door opens. ^ | It's empty."
+"t": "These days, the tower doesn't get threatened. It gets pampered. | It's repainted about every seven years, by hand. Sixty tons of paint. ^ That's ten elephants, in paint. | In summer, the iron gets warm, and the tower grows. ^ By up to six inches. | And when the sun hits one side, that side stretches, so the top leans away. ^ Very slightly. Like it's shy."
 },
 {
-"who": "",
-"t": "And there's a little door in the back. ^ Cat-sized."
+"who": "kid",
+"t": "Dad, what is it for?"
 },
 {
-"who": "sis",
-"t": "I told you the cat was smart."
+"who": "tour",
+"t": "It's... for looking at."
 },
 {
-"who": "",
-"t": "If you tie a rope from your window to the tree, and ride down on a coat hanger, you've got a zip line. | But the hanger gets hot, it sticks, ^ and you're stuck in the middle, like a forgotten sock."
+"who": "kid",
+"t": "That's not a job."
 },
 {
 "who": "",
-"t": "So you swap it for a pulley with real wheels. | But now you're so fast, ^ that you hug the tree. With your face."
+"t": "Actually, it is a job. And it still has the other one, too. | Dozens of television and radio antennas live up there. More than a hundred years later, that useless tower is still talking to all of Paris. | Six million people a year pay to climb it. ^ The city that wanted to throw it away can't imagine itself without it."
 },
 {
 "who": "",
-"t": "So you add a brake: a big spring, and three old tires. | But the rope sags, and your feet mow the lawn."
+"t": "Gustave Eiffel lived to be ninety-one. He used to complain that he should be jealous of the tower, because it was more famous than he was. | He built bridges on four continents. He built the skeleton inside the Statue of Liberty. | But the smartest thing he ever built wasn't made of iron. ^ It was a reason to keep it."
 },
 {
-"who": "",
-"t": "So you pull it tighter. But the tighter the rope, the harder it pulls, ^ and the tree starts to lean. | So you put up a steel tower, with cables pulling the other way."
+"who": "garn",
+"t": "You know... from this angle..."
 },
 {
-"who": "",
-"t": "But going down is easy. Going back up is forty stairs. | So you add a motor and a loop, and now you've got a ski lift. ^ But you never told anybody how to stop it."
+"who": "maup",
+"t": "Don't say it."
 },
 {
-"who": "",
-"t": "And at three in the afternoon, something flies past your window. ^ | It's Grandma. With the groceries. ^ Doing forty miles an hour."
+"who": "garn",
+"t": "It's not that bad."
 },
 {
-"who": "gram",
-"t": "Again! Faster!"
+"who": "maup",
+"t": "We are never speaking of this."
 }
 ]

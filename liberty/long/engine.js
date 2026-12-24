@@ -255,3 +255,4 @@ export function collect(shots) { collecting = true; SFX.length = 0; for (const s
 
 export { T, s0, CT, PL, Pool, def, sets, hide, CAST, SKY, softM, waterM, API, HX, wh };
 export const vertical = VERT;
+globalThis.POST ??= [];

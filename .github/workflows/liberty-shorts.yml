@@ -1,0 +1,55 @@
+name: liberty-shorts
+# Render de los Shorts (carpeta liberty/shorts). Se lanza al cambiar liberty/shorts/job.json
+on:
+  workflow_dispatch:
+  push:
+    branches: [liberty-film]
+    paths: ["liberty/shorts/job.json"]
+permissions:
+  contents: write
+concurrency: {group: liberty-shorts, cancel-in-progress: false}
+defaults:
+  run:
+    working-directory: liberty/shorts
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs: {matrix: "${{ steps.m.outputs.matrix }}"}
+    steps:
+      - uses: actions/checkout@v4
+      - id: m
+        run: node plan.mjs >> "$GITHUB_OUTPUT"
+  render:
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      max-parallel: 16
+      matrix: ${{ fromJson(needs.plan.outputs.matrix) }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: 22}
+      - run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg fonts-noto-color-emoji >/dev/null
+          mkdir -p ~/.fonts && cp ../film/fonts/* ~/.fonts/ && fc-cache -f
+          npm install --no-audit --no-fund --silent
+      - run: node part.mjs ${{ matrix.v }} ${{ matrix.a }} ${{ matrix.z }} part_${{ matrix.v }}_${{ matrix.i }}.mp4 || node part.mjs ${{ matrix.v }} ${{ matrix.a }} ${{ matrix.z }} part_${{ matrix.v }}_${{ matrix.i }}.mp4
+      - uses: actions/upload-artifact@v4
+        with: {name: "ls-${{ matrix.v }}-${{ matrix.i }}", path: "liberty/shorts/part_*.mp4", retention-days: 3, compression-level: 0}
+  join:
+    needs: [plan, render]
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null
+        working-directory: /tmp
+      - uses: actions/download-artifact@v4
+        with: {pattern: "ls-*", path: parts, merge-multiple: true}
+      - working-directory: .
+        run: |
+          cd parts; for v in $(ls part_*.mp4 | sed 's/^part_\(.*\)_[0-9]*\.mp4$/\1/' | sort -u); do ls part_${v}_*.mp4 | sort | sed "s/^/file '/; s/$/'/" > l.txt; ffmpeg -y -loglevel error -f concat -safe 0 -i l.txt -c copy ../$v.mp4; done; cd ..; tar cf shorts.tar *.mp4; ls -la
+      - working-directory: .
+        env: {GH_TOKEN: "${{ github.token }}"}
+        run: gh release create "liberty-shorts-${{ github.run_number }}" shorts.tar --repo ${{ github.repository }} --target ${{ github.sha }} --prerelease --title "Shorts ${{ github.run_number }}" --notes "Render de Shorts (sin sonido)"

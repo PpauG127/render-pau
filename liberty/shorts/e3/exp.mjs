@@ -1,0 +1,1 @@
+import {open} from './lib.mjs';import fs from 'fs';for(const s of process.argv.slice(2)){const {b,p,s:sv}=await open(`?s=${s}&q=.1`);fs.writeFileSync(`snd/${s}_sfx.json`,JSON.stringify({sfx:await p.evaluate('SFX()'),mood:await p.evaluate('MOOD()')}));await b.close();sv.close();console.log(s)}

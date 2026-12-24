@@ -1,0 +1,1 @@
+import {open} from './lib.mjs';const [s,ex,...ts]=process.argv.slice(2);const {b,p,s:sv}=await open(`?s=${s}&q=.05`);for(const t of ts)console.log(t,JSON.stringify(await p.evaluate(([t,ex])=>{STATE(t);const k=PEOPLE;return eval(ex)},[+t,ex])));await b.close();sv.close()

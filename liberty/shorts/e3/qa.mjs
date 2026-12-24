@@ -1,0 +1,2 @@
+// node qa.mjs <short> [paso] : lista de choques y pies en el aire
+import {open} from './lib.mjs';const [s,st='0.4',a0='0',a1='999']=process.argv.slice(2);const {b,p,s:sv}=await open(`?s=${s}&q=.1`);const D=await p.evaluate('DUR');for(let t=+a0;t<Math.min(D,+a1);t+=+st){const r=await p.evaluate(t=>{STATE(t);return QA()},t);const c=r.filter(x=>!/ pies /.test(x)),f=r.filter(x=>/ pies /.test(x)).map(x=>x.replace(' pies ',':')).join(' ');console.log(t.toFixed(2),'|',f,c.length?'| '+c.join('; '):'')}await b.close();sv.close()

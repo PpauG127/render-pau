@@ -140,9 +140,9 @@ else:
         anim_cam(lambda t:dict(p=(-.55+.22*(t-T0),-4.6+.42*(t-T0),1.0),a=(0,0,1.17),l=45,df=4.4-.4*(t-T0),fs=1.8))
     if k in(9,10):
         CX,CY=1.15,-5.4
-        F=[("ru",-1,39,31,16,-2.2),("ca",-26.5,34,15,13,-3.2),("us",27,34,16.5,11.5,-3.),("cn",-20.5,24,9.6,8,-4.9),("br",41,23,8.6,9,-5.),("in",-34,20,6.8,7.4,-3.6),("au",16.5,23.5,8.4,6.8,-4.8),("ar",33,20,4.8,8,-3.5),("dz",-3.6,22,4.9,4.9,-4.6),("kz",6.2,12.6,3.,3.,-.55)];F=[(a,CX+d*math.sin(math.radians(q)),CY+d*math.cos(math.radians(q)),w,h,z) for a,q,d,w,h,z in F];KX,KY=F[-1][1:3];ON={}
+        F=[("ru",-1,39,31,16,-2.2),("ca",-26.5,34,15,13,-3.2),("us",27,34,16.5,11.5,-3.),("cn",-20.5,24,9.6,8,-4.9),("br",41,23,8.6,9,-5.),("in",-34,20,6.8,7.4,-3.6),("au",16.5,23.5,8.4,6.8,-4.8),("ar",33,20,4.8,8,-3.5),("dz",-3.6,22,4.9,4.9,-4.6),("kz",7.5,9.2,3.,3.,-.1)];F=[(a,CX+d*math.sin(math.radians(q)),CY+d*math.cos(math.radians(q)),w,h,z) for a,q,d,w,h,z in F];KX,KY=F[-1][1:3];ON={}
         for i,(a,x,y,w,h,z) in enumerate(F):
-            t_on=23.42+.20*i;ON[a]=t_on;cenital(x,y-.6,z,46 if a!="kz" else 15,max(w*.46,2.0) if a!="kz" else 1.35,9000 if a!="kz" else 7000,t_on if k==9 else 0,.075 if a!="kz" else .8,0,(x,y,z,h) if a!="kz" else None)
+            t_on=23.42+.20*i;ON[a]=t_on;cenital(x,y-.6,z,46 if a!="kz" else 15,max(w*.46,2.0) if a!="kz" else 1.35,9000 if a!="kz" else 24000,t_on if k==9 else 0,.075 if a!="kz" else .24,0,(x,y,z,h) if a!="kz" else None)
             if a=="kz":continue
             q=TT[a];b=q["b"];s=min(w/(b[2]-b[0]),h/(b[3]-b[1]));q["o"].scale=(s,s,s);yaw=math.atan2(-(x-0),y)*.75;off=Vector((-(b[0]+b[2])/2*s,0,-b[1]*s+.05));off.rotate(Matrix.Rotation(yaw,3,"Z"));q["o"].rotation_euler=(math.radians(3),0,yaw);q["o"].location=Vector((x,y,z))+off
             g0=0 if k==9 else 1;hx,hy=KX-x,-(y-KY);d=math.hypot(hx,hy);mirh=(max(-.95,min(.95,hx*.11)),-.42)
@@ -150,7 +150,7 @@ else:
             anim_cara(q["c"],Pista(*K))
         Lx.location=(0.0,0,.19);Lx.rotation_euler=(math.radians(-5),0,math.radians(180));cenital(0,0,0,12,1.3,2600,0,.06);foco('contra',(-3.5,-4.5,3.2),(0,0,1.1),130,(.62,.74,1.),1.)
         if k==9:anim_cam(lambda t:dict(p=(CX+.15-.2*(t-T0),-5.0-.45*(t-T0),1.2+.6*suave((t-T0)/2.8)),a=(1.0,12,2.7+.2*(t-T0)/2.8),l=25,df=24,fs=11))
-        else:anim_cam(lambda t:dict(p=(1.5,-2.4+.8*(t-T0),1.7),a=(KX+.2,KY,.75),l=31,df=11,fs=4.))
+        else:anim_cam(lambda t:dict(p=(1.5,-2.4+.8*(t-T0),1.7),a=(KX+.2,KY,.95),l=29,df=6.4,fs=4.))
     if k==11:
         Lx.location=(0,0,.19);Lx.rotation_euler=(math.radians(-5),0,0);anim_cara(lux,LUXP,("L012",),(),grito=1.);cenital(0,0,0,9,1.5,2200,0,.10);foco("frL",(1.6,-4.2,2.6),(0,0,1.),95,(1.,.86,.68),.6);foco("relleno",(-3.2,-3.,1.2),(0,0,1),14,(.45,.6,1.),2);anim_cam(lambda t:dict(p=(.25,-3.35+.25*(t-T0),1.12),a=(0,0,1.18),l=50,df=3.15,fs=1.6))
 for o in list(bpy.data.objects)+list(bpy.data.lights)+list(bpy.data.cameras):

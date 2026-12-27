@@ -60,9 +60,9 @@ if DEC=="A":
             for f in FR:
                 u=max(0,tm(f)-t0);h=vz*u-2.1*u*u;q=b*(10.12+max(-.05,h))+(e*w[0]+no*w[1])*vr*min(u,vz/2.1+.1);o.location=q;o.rotation_euler=gi*u*4;s=1 if u>0 and h>-.04 else 0.001;o.scale=(s,s,s);key(o,f,"location","rotation_euler","scale")
         mh=m_humo()
-        for i in range(64):
-            a=i/64+rn.uniform(0,.01);q=pl.exterior.interpolate(a,normalized=True);w=np.array([q.x,q.y])/math.hypot(q.x,q.y);b=inv(np.array([[q.x*.93,q.y*.93]]),(67,48))[0];P,F=_uvs(1,24,14);o=obj(f"humo{i}",mesh("humo",P,F),mh);o.rotation_euler=rn.uniform(0,6,3);v=rn.uniform(.7,1.5);su=rn.uniform(.2,.9);o.visible_shadow=False
-            for f in FR:u=max(0,tm(f)-t0-.02);g=1-math.exp(-u*2.6);o.location=b*(10.14+.55*su*g)+(e*w[0]+no*w[1])*v*g*.85;s=.001 if u<=0 else .16+.62*g*(.6+su*.6);o.scale=(s,s,s*.8);alfa(o,f,.0 if u<=0 else .75*math.exp(-u*1.25));key(o,f,"location","scale")
+        for i in range(30):
+            a=i/30+rn.uniform(0,.01);q=pl.exterior.interpolate(a,normalized=True);w=np.array([q.x,q.y])/math.hypot(q.x,q.y);b=inv(np.array([[q.x*.93,q.y*.93]]),(67,48))[0];P,F=_uvs(1,24,14);o=obj(f"humo{i}",mesh("humo",P,F),mh);o.rotation_euler=rn.uniform(0,6,3);v=rn.uniform(.7,1.5);su=rn.uniform(.2,.9);o.visible_shadow=False
+            for f in FR:u=max(0,tm(f)-t0-.02);g=1-math.exp(-u*2.6);o.location=b*(10.14+.55*su*g)+(e*w[0]+no*w[1])*v*g*.85;s=.001 if u<=0 else .22+.74*g*(.6+su*.6);o.scale=(s,s,s*.8);alfa(o,f,.0 if u<=0 else .75*math.exp(-u*1.25));key(o,f,"location","scale")
         def c(t):
             u=(t-T0)/3.;j=.10*math.exp(-max(0,t-t0)*3.2)*(t>t0);s=np.array([ruido(t,q,9) for q in(1,2,3)])*j;w=suave((t-19.15)/.5);return dict(p=slerp(dirs(74,33),dirs(88,31),u)*(23.0-1.0*u-1.9*w)+s,a=slerp(dirs(76,53),dirs(92,51),w)*(9.2+.0*u)+s*.6,l=34+6*w,rol=math.radians(2*(1-u)))
         anim_cam(c)
@@ -142,7 +142,7 @@ else:
         CX,CY=1.15,-5.4
         F=[("ru",-1,39,31,16,-2.2),("ca",-26.5,34,15,13,-3.2),("us",27,34,16.5,11.5,-3.),("cn",-20.5,24,9.6,8,-4.9),("br",41,23,8.6,9,-5.),("in",-34,20,6.8,7.4,-3.6),("au",16.5,23.5,8.4,6.8,-4.8),("ar",33,20,4.8,8,-3.5),("dz",-3.6,22,4.9,4.9,-4.6),("kz",7.5,9.2,3.,3.,-.1)];F=[(a,CX+d*math.sin(math.radians(q)),CY+d*math.cos(math.radians(q)),w,h,z) for a,q,d,w,h,z in F];KX,KY=F[-1][1:3];ON={}
         for i,(a,x,y,w,h,z) in enumerate(F):
-            t_on=23.42+.20*i;ON[a]=t_on;cenital(x,y-.6,z,46 if a!="kz" else 15,max(w*.46,2.0) if a!="kz" else 1.35,9000 if a!="kz" else 24000,t_on if k==9 else 0,.075 if a!="kz" else .24,0,(x,y,z,h) if a!="kz" else None)
+            t_on=23.42+.20*i;ON[a]=t_on;cenital(x,y-.6,z,46 if a!="kz" else 15,max(w*.46,2.0) if a!="kz" else 1.35,9000 if a!="kz" else 24000,t_on if k==9 else 0,.03 if a!="kz" else .11,0,(x,y,z,h) if a!="kz" else None)
             if a=="kz":continue
             q=TT[a];b=q["b"];s=min(w/(b[2]-b[0]),h/(b[3]-b[1]));q["o"].scale=(s,s,s);yaw=math.atan2(-(x-0),y)*.75;off=Vector((-(b[0]+b[2])/2*s,0,-b[1]*s+.05));off.rotate(Matrix.Rotation(yaw,3,"Z"));q["o"].rotation_euler=(math.radians(3),0,yaw);q["o"].location=Vector((x,y,z))+off
             g0=0 if k==9 else 1;hx,hy=KX-x,-(y-KY);d=math.hypot(hx,hy);mirh=(max(-.95,min(.95,hx*.11)),-.42)

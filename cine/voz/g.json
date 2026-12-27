@@ -1,0 +1,1402 @@
+[
+{
+"id": "L001",
+"quien": "RUS",
+"texto": "Soy el país más grande del mundo.",
+"emocion": "cocky, amused",
+"grito": false,
+"orig": "Soy el país más grande del mundo."
+},
+{
+"id": "L002",
+"quien": "RUS",
+"texto": "Nadie puede conmigo.",
+"emocion": "furious, voice rising, stressing the key words",
+"grito": false,
+"orig": "NADIE puede conmigo."
+},
+{
+"id": "L003",
+"quien": "LUX",
+"texto": "Yo.",
+"emocion": "bored, sighing",
+"grito": false,
+"orig": "Yo."
+},
+{
+"id": "L004",
+"quien": "RUS",
+"texto": "¿Quién ha dicho eso?",
+"emocion": "confused, hesitant",
+"grito": false,
+"orig": "¿Quién ha dicho eso?"
+},
+{
+"id": "L005",
+"quien": "LUX",
+"texto": "Aquí abajo.",
+"emocion": "tired, over it",
+"grito": false,
+"orig": "Aquí abajo."
+},
+{
+"id": "L006",
+"quien": "RUS",
+"texto": "¿Eso es un país o una miga?",
+"emocion": "laughing while talking",
+"grito": false,
+"orig": "¿Eso es un país o una miga?"
+},
+{
+"id": "L007",
+"quien": "LUX",
+"texto": "¡Soy Luxemburgo!",
+"emocion": "shouting, voice cracking",
+"grito": true,
+"orig": "¡SOY LUXEMBURGO!"
+},
+{
+"id": "L008",
+"quien": "LUX",
+"texto": "Y tengo un botón.",
+"emocion": "proud, showing off",
+"grito": false,
+"orig": "Y tengo un botón."
+},
+{
+"id": "L009",
+"quien": "CHN",
+"texto": "¡¿Qué acaba de hacer?!",
+"emocion": "yelling in disbelief",
+"grito": true,
+"orig": "¡¿QUÉ ACABA DE HACER?!"
+},
+{
+"id": "L010",
+"quien": "LUX",
+"texto": "Buenas noches, gigantes.",
+"emocion": "sly, teasing",
+"grito": false,
+"orig": "Buenas noches, gigantes."
+},
+{
+"id": "L011",
+"quien": "LUX",
+"texto": "Sois los diez países más grandes del planeta.",
+"emocion": "matter-of-fact, expressive",
+"grito": false,
+"orig": "Sois los diez países más grandes del planeta."
+},
+{
+"id": "L012",
+"quien": "LUX",
+"texto": "Bueno. Nueve.",
+"emocion": "sly, teasing",
+"grito": false,
+"orig": "Bueno. Nueve."
+},
+{
+"id": "L013",
+"quien": "USA",
+"texto": "¿Y tú cuánto mides?",
+"emocion": "suspicious, low voice",
+"grito": false,
+"orig": "¿Y tú cuánto mides?"
+},
+{
+"id": "L014",
+"quien": "LUX",
+"texto": "Quepo en Rusia seis mil seiscientas veces.",
+"emocion": "cocky, amused",
+"grito": false,
+"orig": "Quepo en Rusia seis mil seiscientas veces."
+},
+{
+"id": "L015",
+"quien": "RUS",
+"texto": "Te tengo entre los dientes.",
+"emocion": "bursting with laughter",
+"grito": false,
+"orig": "Te tengo entre los dientes."
+},
+{
+"id": "L016",
+"quien": "LUX",
+"texto": "Y yo te tengo en la lista.",
+"emocion": "low voice, suspicious, very close",
+"grito": false,
+"orig": "Y yo te tengo en la lista."
+},
+{
+"id": "L017",
+"quien": "BRA",
+"texto": "¿Por qué voló Kazajistán?",
+"emocion": "shocked, gasping",
+"grito": false,
+"orig": "¿Por qué voló Kazajistán?"
+},
+{
+"id": "L018",
+"quien": "LUX",
+"texto": "Primera prueba: tocar el océano.",
+"emocion": "matter-of-fact, expressive",
+"grito": false,
+"orig": "Primera prueba: tocar el océano."
+},
+{
+"id": "L019",
+"quien": "LUX",
+"texto": "Es el país más grande del mundo sin océano.",
+"emocion": "bored, sighing",
+"grito": false,
+"orig": "Es el país más grande del mundo sin océano."
+},
+{
+"id": "L020",
+"quien": "IND",
+"texto": "¡Pero tenía el mar Caspio!",
+"emocion": "annoyed, grumpy",
+"grito": false,
+"orig": "¡Pero tenía el mar Caspio!"
+},
+{
+"id": "L021",
+"quien": "LUX",
+"texto": "El Caspio es un lago con ego.",
+"emocion": "dry, flat, sarcastic",
+"grito": false,
+"orig": "El Caspio es un lago con ego."
+},
+{
+"id": "L022",
+"quien": "DZA",
+"texto": "Yo solo pregunto. ¿Se puede uno ir a casa?",
+"emocion": "sheepish, hopeful",
+"grito": false,
+"orig": "Yo solo pregunto. ¿Se puede uno ir a casa?"
+},
+{
+"id": "L023",
+"quien": "LUX",
+"texto": "No.",
+"emocion": "smug, savoring every word",
+"grito": false,
+"orig": "No."
+},
+{
+"id": "L024",
+"quien": "LUX",
+"texto": "Un momento. ¿Quién es esa del norte?",
+"emocion": "whispering, menacing",
+"grito": false,
+"orig": "Un momento. ¿Quién es esa del norte?"
+},
+{
+"id": "L025",
+"quien": "GRL",
+"texto": "Hola. Soy una gigante. Miradme en el mapa.",
+"emocion": "cocky, amused",
+"grito": false,
+"orig": "Hola. Soy una gigante. Miradme en el mapa."
+},
+{
+"id": "L026",
+"quien": "BRA",
+"texto": "¡Es más grande que yo!",
+"emocion": "panicked, screaming",
+"grito": false,
+"orig": "¡Es más grande que yo!"
+},
+{
+"id": "L027",
+"quien": "LUX",
+"texto": "Brasil mide cuatro veces más que tú.",
+"emocion": "irritated, complaining loudly, stressing the key words",
+"grito": false,
+"orig": "Brasil mide CUATRO veces más que tú."
+},
+{
+"id": "L028",
+"quien": "GRL",
+"texto": "Es… el ángulo.",
+"emocion": "sad, voice breaking",
+"grito": false,
+"orig": "Es… el ángulo."
+},
+{
+"id": "L029",
+"quien": "RUS",
+"texto": "A mí el mapa también me ensancha.",
+"emocion": "begging, voice trembling",
+"grito": false,
+"orig": "A mí el mapa también me ensancha."
+},
+{
+"id": "L030",
+"quien": "LUX",
+"texto": "Tú sí eres enorme.",
+"emocion": "deadpan, unimpressed",
+"grito": false,
+"orig": "Tú SÍ eres enorme."
+},
+{
+"id": "L031",
+"quien": "LUX",
+"texto": "Fuera, impostora.",
+"emocion": "sly, teasing",
+"grito": false,
+"orig": "Fuera, impostora."
+},
+{
+"id": "L032",
+"quien": "GRL",
+"texto": "¡Pero en el mapa quedo preciosa!",
+"emocion": "furious, shouting at the top of the lungs",
+"grito": true,
+"orig": "¡PERO EN EL MAPA QUEDO PRECIOSA!"
+},
+{
+"id": "L033",
+"quien": "LUX",
+"texto": "Hay que tener al menos un vecino.",
+"emocion": "matter-of-fact, expressive",
+"grito": false,
+"orig": "Hay que tener al menos un vecino."
+},
+{
+"id": "L034",
+"quien": "CAN",
+"texto": "Yo tengo uno. Es muy ruidoso.",
+"emocion": "pleading, whiny",
+"grito": false,
+"orig": "Yo tengo uno. Es muy ruidoso."
+},
+{
+"id": "L035",
+"quien": "USA",
+"texto": "¿Hablas de mí?",
+"emocion": "puzzled, curious",
+"grito": false,
+"orig": "¿Hablas de mí?"
+},
+{
+"id": "L036",
+"quien": "CAN",
+"texto": "Perdón.",
+"emocion": "apologetic, tiny ashamed voice",
+"grito": false,
+"orig": "Perdón."
+},
+{
+"id": "L037",
+"quien": "LUX",
+"texto": "¿Australia?",
+"emocion": "slow, threatening",
+"grito": false,
+"orig": "¿Australia?"
+},
+{
+"id": "L038",
+"quien": "AUS",
+"texto": "Mi vecino es… el mar.",
+"emocion": "pleading, whiny",
+"grito": false,
+"orig": "Mi vecino es… el mar."
+},
+{
+"id": "L039",
+"quien": "LUX",
+"texto": "¿Ni una frontera terrestre?",
+"emocion": "confused, hesitant",
+"grito": false,
+"orig": "¿Ni una frontera terrestre?"
+},
+{
+"id": "L040",
+"quien": "AUS",
+"texto": "Una vez vino un pingüino.",
+"emocion": "desperate, pitiful",
+"grito": false,
+"orig": "Una vez vino un pingüino."
+},
+{
+"id": "L041",
+"quien": "LUX",
+"texto": "Fuera.",
+"emocion": "dry, flat, sarcastic",
+"grito": false,
+"orig": "Fuera."
+},
+{
+"id": "L042",
+"quien": "AUS",
+"texto": "¡Te mando mis arañas!",
+"emocion": "shouting, voice cracking",
+"grito": true,
+"orig": "¡Te mando mis arañas!"
+},
+{
+"id": "L043",
+"quien": "LUX",
+"texto": "¿Lo de las arañas… va en serio?",
+"emocion": "shocked, gasping",
+"grito": false,
+"orig": "¿Lo de las arañas… va en serio?"
+},
+{
+"id": "L044",
+"quien": "LUX",
+"texto": "Por cierto. Se aceptan donativos.",
+"emocion": "whispering, menacing",
+"grito": false,
+"orig": "Por cierto. Se aceptan donativos."
+},
+{
+"id": "L045",
+"quien": "USA",
+"texto": "¿Cuánto por no apretar el botón?",
+"emocion": "suspicious, low voice",
+"grito": false,
+"orig": "¿Cuánto por no apretar el botón?"
+},
+{
+"id": "L046",
+"quien": "LUX",
+"texto": "¿Cuánto tienes?",
+"emocion": "proud, showing off",
+"grito": false,
+"orig": "¿Cuánto tienes?"
+},
+{
+"id": "L047",
+"quien": "USA",
+"texto": "Una deuda enorme.",
+"emocion": "sad, voice breaking",
+"grito": false,
+"orig": "Una deuda enorme."
+},
+{
+"id": "L048",
+"quien": "CHN",
+"texto": "Sí. Conmigo.",
+"emocion": "proud, showing off",
+"grito": false,
+"orig": "Sí. Conmigo."
+},
+{
+"id": "L049",
+"quien": "BRA",
+"texto": "Yo ofrezco el carnaval.",
+"emocion": "excited, cheerful",
+"grito": false,
+"orig": "Yo ofrezco el carnaval."
+},
+{
+"id": "L050",
+"quien": "LUX",
+"texto": "¿Con ruido? No, gracias.",
+"emocion": "bored, sighing",
+"grito": false,
+"orig": "¿Con ruido? No, gracias."
+},
+{
+"id": "L051",
+"quien": "ARG",
+"texto": "Yo te ofrezco mi amistad.",
+"emocion": "smug, savoring every word",
+"grito": false,
+"orig": "Yo te ofrezco mi amistad."
+},
+{
+"id": "L052",
+"quien": "LUX",
+"texto": "¿Y qué vale eso?",
+"emocion": "incredulous",
+"grito": false,
+"orig": "¿Y qué vale eso?"
+},
+{
+"id": "L053",
+"quien": "ARG",
+"texto": "Hoy, treinta. Mañana, tres.",
+"emocion": "crying, sniffling",
+"grito": false,
+"orig": "Hoy, treinta. Mañana, tres."
+},
+{
+"id": "L054",
+"quien": "IND",
+"texto": "Yo te hago la contabilidad.",
+"emocion": "cocky, amused",
+"grito": false,
+"orig": "Yo te hago la contabilidad."
+},
+{
+"id": "L055",
+"quien": "LUX",
+"texto": "…Hablemos luego.",
+"emocion": "sheepish, hopeful",
+"grito": false,
+"orig": "…Hablemos luego."
+},
+{
+"id": "L056",
+"quien": "CAN",
+"texto": "Yo te traje galletas.",
+"emocion": "excited, cheerful",
+"grito": false,
+"orig": "Yo te traje galletas."
+},
+{
+"id": "L057",
+"quien": "LUX",
+"texto": "¡No me hagas esto, Canadá!",
+"emocion": "screaming in panic",
+"grito": true,
+"orig": "¡NO ME HAGAS ESTO, CANADÁ!"
+},
+{
+"id": "L058",
+"quien": "LUX",
+"texto": "Mínimo: cien millones de personas.",
+"emocion": "lively, conversational",
+"grito": false,
+"orig": "Mínimo: cien millones de personas."
+},
+{
+"id": "L059",
+"quien": "IND",
+"texto": "¿Eso es mi barrio?",
+"emocion": "laughing while talking",
+"grito": false,
+"orig": "¿Eso es mi barrio?"
+},
+{
+"id": "L060",
+"quien": "CHN",
+"texto": "Yo eso lo tengo en la cola del pan.",
+"emocion": "proud, showing off",
+"grito": false,
+"orig": "Yo eso lo tengo en la cola del pan."
+},
+{
+"id": "L061",
+"quien": "IND",
+"texto": "Soy más que tú.",
+"emocion": "sly, teasing",
+"grito": false,
+"orig": "Soy más que tú."
+},
+{
+"id": "L062",
+"quien": "CHN",
+"texto": "¡Por poco!",
+"emocion": "shouting, voice cracking",
+"grito": true,
+"orig": "¡Por POCO!"
+},
+{
+"id": "L063",
+"quien": "DZA",
+"texto": "Somos cuarenta y ocho millones. Y mucha arena.",
+"emocion": "pleading, whiny",
+"grito": false,
+"orig": "Somos cuarenta y ocho millones. Y mucha arena."
+},
+{
+"id": "L064",
+"quien": "LUX",
+"texto": "¿La arena paga impuestos?",
+"emocion": "suspicious, low voice",
+"grito": false,
+"orig": "¿La arena paga impuestos?"
+},
+{
+"id": "L065",
+"quien": "DZA",
+"texto": "No.",
+"emocion": "crying, sniffling",
+"grito": false,
+"orig": "No."
+},
+{
+"id": "L066",
+"quien": "CAN",
+"texto": "Somos cuarenta y uno. Y perdón por no ser más.",
+"emocion": "apologetic, tiny ashamed voice",
+"grito": false,
+"orig": "Somos cuarenta y uno. Y perdón por no ser más."
+},
+{
+"id": "L067",
+"quien": "LUX",
+"texto": "Con todo el sitio que tienes…",
+"emocion": "confused, hesitant",
+"grito": false,
+"orig": "Con todo el sitio que tienes…"
+},
+{
+"id": "L068",
+"quien": "CAN",
+"texto": "Hace frío. La gente se queda abajo, pegadita a él.",
+"emocion": "pleading, whiny",
+"grito": false,
+"orig": "Hace frío. La gente se queda abajo, pegadita a él."
+},
+{
+"id": "L069",
+"quien": "USA",
+"texto": "Me usan de radiador.",
+"emocion": "deadpan, unimpressed",
+"grito": false,
+"orig": "Me usan de radiador."
+},
+{
+"id": "L070",
+"quien": "CAN",
+"texto": "¿Me puedo ir yo solo?",
+"emocion": "begging, voice trembling",
+"grito": false,
+"orig": "¿Me puedo ir yo solo?"
+},
+{
+"id": "L071",
+"quien": "LUX",
+"texto": "Qué señor tan educado.",
+"emocion": "sad, voice breaking",
+"grito": false,
+"orig": "Qué señor tan educado."
+},
+{
+"id": "L072",
+"quien": "ARG",
+"texto": "Bueno. A mí ni me mires.",
+"emocion": "cocky, amused",
+"grito": false,
+"orig": "Bueno. A mí ni me mires."
+},
+{
+"id": "L073",
+"quien": "LUX",
+"texto": "Argentina. Cuarenta y seis millones.",
+"emocion": "suspicious, low voice",
+"grito": false,
+"orig": "Argentina. Cuarenta y seis millones."
+},
+{
+"id": "L074",
+"quien": "ARG",
+"texto": "Sí, pero gritamos por doscientos.",
+"emocion": "confident, playful",
+"grito": false,
+"orig": "Sí, pero gritamos por doscientos."
+},
+{
+"id": "L075",
+"quien": "LUX",
+"texto": "No cuenta.",
+"emocion": "dry, flat, sarcastic",
+"grito": false,
+"orig": "No cuenta."
+},
+{
+"id": "L076",
+"quien": "ARG",
+"texto": "¡Tenemos tres mundiales!",
+"emocion": "outraged, yelling",
+"grito": true,
+"orig": "¡Tenemos TRES mundiales!"
+},
+{
+"id": "L077",
+"quien": "BRA",
+"texto": "Tres. Qué bonito número.",
+"emocion": "proud, showing off",
+"grito": false,
+"orig": "Tres. Qué bonito número."
+},
+{
+"id": "L078",
+"quien": "BRA",
+"texto": "Yo prefiero el cinco.",
+"emocion": "bursting with laughter",
+"grito": false,
+"orig": "Yo prefiero el cinco."
+},
+{
+"id": "L079",
+"quien": "ARG",
+"texto": "¡Esto es un robo! ¡Un ro…",
+"emocion": "furious, shouting at the top of the lungs",
+"grito": true,
+"orig": "¡ESTO ES UN ROBO! ¡UN RO—"
+},
+{
+"id": "L080",
+"quien": "BRA",
+"texto": "Lo voy a echar de menos.",
+"emocion": "sad, voice breaking",
+"grito": false,
+"orig": "Lo voy a echar de menos."
+},
+{
+"id": "L081",
+"quien": "BRA",
+"texto": "Ya está. Ya pasó.",
+"emocion": "warm, smiling, enthusiastic",
+"grito": false,
+"orig": "Ya está. Ya pasó."
+},
+{
+"id": "L082",
+"quien": "LUX",
+"texto": "Me siento mal por Canadá.",
+"emocion": "crying, sniffling",
+"grito": false,
+"orig": "Me siento mal por Canadá."
+},
+{
+"id": "L083",
+"quien": "LUX",
+"texto": "Si aciertas una pregunta, vuelves.",
+"emocion": "excited, cheerful",
+"grito": false,
+"orig": "Si aciertas una pregunta, vuelves."
+},
+{
+"id": "L084",
+"quien": "CAN",
+"texto": "¿Puedo pedir el comodín de pedir perdón?",
+"emocion": "apologetic, tiny ashamed voice",
+"grito": false,
+"orig": "¿Puedo pedir el comodín de pedir perdón?"
+},
+{
+"id": "L085",
+"quien": "LUX",
+"texto": "¿Qué país tiene la costa más larga del mundo?",
+"emocion": "low voice, suspicious, very close",
+"grito": false,
+"orig": "¿Qué país tiene la costa más larga del mundo?"
+},
+{
+"id": "L086",
+"quien": "CAN",
+"texto": "Es que… no quiero ofender a nadie.",
+"emocion": "pleading, whiny",
+"grito": false,
+"orig": "Es que… no quiero ofender a nadie."
+},
+{
+"id": "L087",
+"quien": "LUX",
+"texto": "¡Dilo!",
+"emocion": "outraged, yelling",
+"grito": true,
+"orig": "¡DILO!"
+},
+{
+"id": "L088",
+"quien": "CAN",
+"texto": "¿Rusia?",
+"emocion": "desperate, pitiful",
+"grito": false,
+"orig": "¿Rusia?"
+},
+{
+"id": "L089",
+"quien": "LUX",
+"texto": "¡Eras tú! ¡La respuesta eras tú!",
+"emocion": "outraged, yelling",
+"grito": true,
+"orig": "¡ERAS TÚ! ¡LA RESPUESTA ERAS TÚ!"
+},
+{
+"id": "L090",
+"quien": "CAN",
+"texto": "Me daba vergüenza presumir.",
+"emocion": "heartbroken, sighing",
+"grito": false,
+"orig": "Me daba vergüenza presumir."
+},
+{
+"id": "L091",
+"quien": "RUS",
+"texto": "Yo la acepto.",
+"emocion": "smug, savoring every word",
+"grito": false,
+"orig": "Yo la acepto."
+},
+{
+"id": "L092",
+"quien": "CAN",
+"texto": "¡Graciaaaaas!",
+"emocion": "very excited, shouting happily",
+"grito": false,
+"orig": "¡Graciaaaaas!"
+},
+{
+"id": "L093",
+"quien": "IND",
+"texto": "Chsss. Somos cinco. Él es… eso.",
+"emocion": "low voice, suspicious, very close",
+"grito": false,
+"orig": "Chsss. Somos cinco. Él es… eso."
+},
+{
+"id": "L094",
+"quien": "USA",
+"texto": "¿Y si lo pisamos?",
+"emocion": "whispering, menacing",
+"grito": false,
+"orig": "¿Y si lo pisamos?"
+},
+{
+"id": "L095",
+"quien": "RUS",
+"texto": "Yo lo piso.",
+"emocion": "angry, indignant",
+"grito": false,
+"orig": "Yo lo piso."
+},
+{
+"id": "L096",
+"quien": "USA",
+"texto": "No, lo piso yo. Soy el líder.",
+"emocion": "proud, showing off",
+"grito": false,
+"orig": "No, lo piso YO. Soy el líder."
+},
+{
+"id": "L097",
+"quien": "CHN",
+"texto": "¿Quién dijo que tú eres el líder?",
+"emocion": "annoyed, grumpy",
+"grito": false,
+"orig": "¿Quién dijo que tú eres el líder?"
+},
+{
+"id": "L098",
+"quien": "BRA",
+"texto": "Podríamos votar.",
+"emocion": "excited, cheerful",
+"grito": false,
+"orig": "Podríamos votar."
+},
+{
+"id": "L099",
+"quien": "RUS",
+"texto": "Yo no hago eso.",
+"emocion": "dry, flat, sarcastic",
+"grito": false,
+"orig": "Yo no hago eso."
+},
+{
+"id": "L100",
+"quien": "IND",
+"texto": "¡Que decida el más poblado!",
+"emocion": "proud, showing off",
+"grito": false,
+"orig": "¡Que decida el más poblado!"
+},
+{
+"id": "L101",
+"quien": "CHN",
+"texto": "¡Lo era yo hasta 2023!",
+"emocion": "shouting, voice cracking",
+"grito": true,
+"orig": "¡Lo era YO hasta 2023!"
+},
+{
+"id": "L102",
+"quien": "IND",
+"texto": "Y ya no.",
+"emocion": "mocking, giggling",
+"grito": false,
+"orig": "Y ya no."
+},
+{
+"id": "L103",
+"quien": "USA",
+"texto": "¡El más rico!",
+"emocion": "furious, shouting at the top of the lungs",
+"grito": true,
+"orig": "¡EL MÁS RICO!"
+},
+{
+"id": "L104",
+"quien": "RUS",
+"texto": "¡El más grande!",
+"emocion": "outraged, yelling",
+"grito": true,
+"orig": "¡EL MÁS GRANDE!"
+},
+{
+"id": "L105",
+"quien": "BRA",
+"texto": "¡El más guapo!",
+"emocion": "outraged, yelling",
+"grito": true,
+"orig": "¡EL MÁS GUAPO!"
+},
+{
+"id": "L106",
+"quien": "LUX",
+"texto": "¿Interrumpo?",
+"emocion": "bored, sighing",
+"grito": false,
+"orig": "¿Interrumpo?"
+},
+{
+"id": "L107",
+"quien": "USA",
+"texto": "Hablábamos del tiempo.",
+"emocion": "pleading, whiny",
+"grito": false,
+"orig": "Hablábamos del tiempo."
+},
+{
+"id": "L108",
+"quien": "LUX",
+"texto": "Va a llover. Misiles.",
+"emocion": "smug, savoring every word",
+"grito": false,
+"orig": "Va a llover. Misiles."
+},
+{
+"id": "L109",
+"quien": "LUX",
+"texto": "Los gigantes de verdad tienen varias horas a la vez.",
+"emocion": "matter-of-fact, expressive",
+"grito": false,
+"orig": "Los gigantes de verdad tienen varias horas a la vez."
+},
+{
+"id": "L110",
+"quien": "RUS",
+"texto": "Once.",
+"emocion": "smug, savoring every word",
+"grito": false,
+"orig": "Once."
+},
+{
+"id": "L111",
+"quien": "USA",
+"texto": "Seis, contando Alaska y Hawái.",
+"emocion": "sly, teasing",
+"grito": false,
+"orig": "Seis, contando Alaska y Hawái."
+},
+{
+"id": "L112",
+"quien": "BRA",
+"texto": "Cuatro. Y en todas es hora de playa.",
+"emocion": "excited, cheerful",
+"grito": false,
+"orig": "Cuatro. Y en todas es hora de playa."
+},
+{
+"id": "L113",
+"quien": "LUX",
+"texto": "¿China?",
+"emocion": "whispering, menacing",
+"grito": false,
+"orig": "¿China?"
+},
+{
+"id": "L114",
+"quien": "CHN",
+"texto": "Una.",
+"emocion": "smug, savoring every word",
+"grito": false,
+"orig": "Una."
+},
+{
+"id": "L115",
+"quien": "LUX",
+"texto": "¿Una? ¡Si mides cinco!",
+"emocion": "panicked, screaming",
+"grito": false,
+"orig": "¿UNA? ¡Si mides cinco!"
+},
+{
+"id": "L116",
+"quien": "CHN",
+"texto": "La hora la digo yo. El sol que se adapte.",
+"emocion": "sly, teasing",
+"grito": false,
+"orig": "La hora la digo yo. El sol que se adapte."
+},
+{
+"id": "L117",
+"quien": "LUX",
+"texto": "Pues adáptate a esto.",
+"emocion": "smug, savoring every word",
+"grito": false,
+"orig": "Pues adáptate a esto."
+},
+{
+"id": "L118",
+"quien": "IND",
+"texto": "Yo también tengo una. ¡Pero con media!",
+"emocion": "begging desperately, almost crying",
+"grito": false,
+"orig": "Yo también tengo una. ¡Pero con MEDIA!"
+},
+{
+"id": "L119",
+"quien": "LUX",
+"texto": "¿Media de qué?",
+"emocion": "incredulous",
+"grito": false,
+"orig": "¿Media de qué?"
+},
+{
+"id": "L120",
+"quien": "IND",
+"texto": "De llegar elegantemente tarde.",
+"emocion": "sly, teasing",
+"grito": false,
+"orig": "De llegar elegantemente tarde."
+},
+{
+"id": "L121",
+"quien": "LUX",
+"texto": "Tarde vas.",
+"emocion": "bored, sighing",
+"grito": false,
+"orig": "Tarde vas."
+},
+{
+"id": "L122",
+"quien": "LUX",
+"texto": "¿Quién ha pasado más frío?",
+"emocion": "suspicious, low voice",
+"grito": false,
+"orig": "¿Quién ha pasado más frío?"
+},
+{
+"id": "L123",
+"quien": "RUS",
+"texto": "Sesenta y siete bajo cero. En manga corta.",
+"emocion": "sly, teasing",
+"grito": false,
+"orig": "Sesenta y siete bajo cero. En manga corta."
+},
+{
+"id": "L124",
+"quien": "BRA",
+"texto": "¿Eso es una temperatura o un número de teléfono?",
+"emocion": "alarmed, startled",
+"grito": false,
+"orig": "¿Eso es una temperatura o un número de teléfono?"
+},
+{
+"id": "L125",
+"quien": "USA",
+"texto": "Yo tengo el récord de calor.",
+"emocion": "cocky, amused, stressing the key words",
+"grito": false,
+"orig": "Yo tengo el récord de CALOR."
+},
+{
+"id": "L126",
+"quien": "BRA",
+"texto": "¿Quién le pone a un valle de la Muerte?",
+"emocion": "confused, hesitant",
+"grito": false,
+"orig": "¿Quién le pone a un valle «de la Muerte»?"
+},
+{
+"id": "L127",
+"quien": "USA",
+"texto": "Alguien que estuvo ahí.",
+"emocion": "tired, over it",
+"grito": false,
+"orig": "Alguien que estuvo ahí."
+},
+{
+"id": "L128",
+"quien": "BRA",
+"texto": "Yo tengo veintiocho grados. Siempre.",
+"emocion": "warm, smiling, enthusiastic",
+"grito": false,
+"orig": "Yo tengo veintiocho grados. Siempre."
+},
+{
+"id": "L129",
+"quien": "RUS",
+"texto": "¿Aceptas refugiados del frío?",
+"emocion": "sheepish, hopeful",
+"grito": false,
+"orig": "¿Aceptas refugiados del frío?"
+},
+{
+"id": "L130",
+"quien": "BRA",
+"texto": "Trae sandalias.",
+"emocion": "laughing while talking",
+"grito": false,
+"orig": "Trae sandalias."
+},
+{
+"id": "L131",
+"quien": "LUX",
+"texto": "Esa última fila la quito.",
+"emocion": "annoyed, grumpy",
+"grito": false,
+"orig": "Esa última fila la quito."
+},
+{
+"id": "L132",
+"quien": "BRA",
+"texto": "Quedamos los guapos.",
+"emocion": "confident, playful",
+"grito": false,
+"orig": "Quedamos los guapos."
+},
+{
+"id": "L133",
+"quien": "LUX",
+"texto": "Hay que tocar tres océanos.",
+"emocion": "lively, conversational",
+"grito": false,
+"orig": "Hay que tocar tres océanos."
+},
+{
+"id": "L134",
+"quien": "RUS",
+"texto": "Ártico, Pacífico… y Atlántico, por el Báltico.",
+"emocion": "smug, savoring every word",
+"grito": false,
+"orig": "Ártico, Pacífico… y Atlántico, por el Báltico."
+},
+{
+"id": "L135",
+"quien": "USA",
+"texto": "Lo mismo, pero con mejores hoteles.",
+"emocion": "cocky, amused",
+"grito": false,
+"orig": "Lo mismo, pero con mejores hoteles."
+},
+{
+"id": "L136",
+"quien": "BRA",
+"texto": "Atlántico.",
+"emocion": "smug, savoring every word",
+"grito": false,
+"orig": "Atlántico."
+},
+{
+"id": "L137",
+"quien": "LUX",
+"texto": "¿Y?",
+"emocion": "incredulous",
+"grito": false,
+"orig": "¿Y?"
+},
+{
+"id": "L138",
+"quien": "BRA",
+"texto": "Atlántico Norte… Atlántico Sur…",
+"emocion": "desperate, pitiful",
+"grito": false,
+"orig": "Atlántico Norte… Atlántico Sur…"
+},
+{
+"id": "L139",
+"quien": "LUX",
+"texto": "¿Y?",
+"emocion": "slow, threatening",
+"grito": false,
+"orig": "¿Y?"
+},
+{
+"id": "L140",
+"quien": "BRA",
+"texto": "…Atlántico de noche.",
+"emocion": "desperate, pitiful",
+"grito": false,
+"orig": "…Atlántico de noche."
+},
+{
+"id": "L141",
+"quien": "BRA",
+"texto": "¡Al menos llegué más lejos que Argentina!",
+"emocion": "very excited, shouting happily",
+"grito": false,
+"orig": "¡Al menos llegué más lejos que Argentina!"
+},
+{
+"id": "L142",
+"quien": "LUX",
+"texto": "Antes de la final: ¿qué harías si ganas?",
+"emocion": "low voice, suspicious, very close",
+"grito": false,
+"orig": "Antes de la final: ¿qué harías si ganas?"
+},
+{
+"id": "L143",
+"quien": "RUS",
+"texto": "Dormir. Tengo once husos de sueño atrasado.",
+"emocion": "deadpan, unimpressed",
+"grito": false,
+"orig": "Dormir. Tengo once husos de sueño atrasado."
+},
+{
+"id": "L144",
+"quien": "USA",
+"texto": "Una película sobre mí. Con secuela.",
+"emocion": "proud, showing off",
+"grito": false,
+"orig": "Una película sobre mí. Con secuela."
+},
+{
+"id": "L145",
+"quien": "LUX",
+"texto": "¿Y quién hace de mí?",
+"emocion": "begging, voice trembling",
+"grito": false,
+"orig": "¿Y quién hace de mí?"
+},
+{
+"id": "L146",
+"quien": "USA",
+"texto": "Un efecto especial. Pequeño.",
+"emocion": "cocky, amused",
+"grito": false,
+"orig": "Un efecto especial. Pequeño."
+},
+{
+"id": "L147",
+"quien": "LUX",
+"texto": "Apunto eso. En la lista.",
+"emocion": "low voice, suspicious, very close",
+"grito": false,
+"orig": "Apunto eso. En la lista."
+},
+{
+"id": "L148",
+"quien": "RUS",
+"texto": "¿Hay una lista?",
+"emocion": "alarmed, startled",
+"grito": false,
+"orig": "¿Hay una lista?"
+},
+{
+"id": "L149",
+"quien": "LUX",
+"texto": "Siempre ha habido una lista.",
+"emocion": "slow, threatening",
+"grito": false,
+"orig": "Siempre ha habido una lista."
+},
+{
+"id": "L150",
+"quien": "USA",
+"texto": "Tú y yo. Lejos el uno del otro.",
+"emocion": "angry, indignant",
+"grito": false,
+"orig": "Tú y yo. Lejos el uno del otro."
+},
+{
+"id": "L151",
+"quien": "LUX",
+"texto": "Lejos, no. Sois vecinos.",
+"emocion": "bored, sighing",
+"grito": false,
+"orig": "Lejos, no. Sois vecinos."
+},
+{
+"id": "L152",
+"quien": "LUX",
+"texto": "Cuatro kilómetros. Entre dos islitas.",
+"emocion": "smug, savoring every word",
+"grito": false,
+"orig": "Cuatro kilómetros. Entre dos islitas."
+},
+{
+"id": "L153",
+"quien": "USA",
+"texto": "¿Llevas ahí todo este tiempo?",
+"emocion": "alarmed, startled",
+"grito": false,
+"orig": "¿Llevas ahí todo este tiempo?"
+},
+{
+"id": "L154",
+"quien": "RUS",
+"texto": "Te veo la nevera desde aquí.",
+"emocion": "low voice, suspicious, very close",
+"grito": false,
+"orig": "Te veo la nevera desde aquí."
+},
+{
+"id": "L155",
+"quien": "LUX",
+"texto": "Última prueba.",
+"emocion": "whispering, menacing",
+"grito": false,
+"orig": "Última prueba."
+},
+{
+"id": "L156",
+"quien": "LUX",
+"texto": "Decid algo bonito del otro.",
+"emocion": "proud, showing off",
+"grito": false,
+"orig": "Decid algo bonito del otro."
+},
+{
+"id": "L157",
+"quien": "RUS",
+"texto": "Tiene… carreteras rectas.",
+"emocion": "incredulous",
+"grito": false,
+"orig": "Tiene… carreteras rectas."
+},
+{
+"id": "L158",
+"quien": "USA",
+"texto": "Tiene… mucha nieve.",
+"emocion": "incredulous",
+"grito": false,
+"orig": "Tiene… mucha nieve."
+},
+{
+"id": "L159",
+"quien": "RUS",
+"texto": "¿Me has llamado frío?",
+"emocion": "annoyed, grumpy, stressing the key words",
+"grito": false,
+"orig": "¿Me has llamado FRÍO?"
+},
+{
+"id": "L160",
+"quien": "USA",
+"texto": "¿Me has llamado plano?",
+"emocion": "annoyed, grumpy, stressing the key words",
+"grito": false,
+"orig": "¿Me has llamado PLANO?"
+},
+{
+"id": "L161",
+"quien": "RUS",
+"texto": "¡Plano y cuadrado!",
+"emocion": "furious, shouting at the top of the lungs",
+"grito": true,
+"orig": "¡PLANO Y CUADRADO!"
+},
+{
+"id": "L162",
+"quien": "USA",
+"texto": "¡Frío y largo!",
+"emocion": "shouting, voice cracking",
+"grito": true,
+"orig": "¡FRÍO Y LARGO!"
+},
+{
+"id": "L163",
+"quien": "LUX",
+"texto": "Tomad. Un botón cada uno.",
+"emocion": "proud, showing off",
+"grito": false,
+"orig": "Tomad. Un botón cada uno."
+},
+{
+"id": "L164",
+"quien": "LUX",
+"texto": "Hacía siglos que no había tanto silencio en la reunión.",
+"emocion": "warm, smiling, enthusiastic",
+"grito": false,
+"orig": "Hacía siglos que no había tanto silencio en la reunión."
+},
+{
+"id": "L165",
+"quien": "LUX",
+"texto": "Vaya.",
+"emocion": "deadpan, unimpressed",
+"grito": false,
+"orig": "Vaya."
+},
+{
+"id": "L166",
+"quien": "LUX",
+"texto": "Diez gigantes. Y mira quién queda.",
+"emocion": "proud, showing off",
+"grito": false,
+"orig": "Diez gigantes. Y mira quién queda."
+},
+{
+"id": "L167",
+"quien": "LUX",
+"texto": "¡El mundo es mío!",
+"emocion": "shouting, voice cracking",
+"grito": true,
+"orig": "¡EL MUNDO ES MÍO!"
+},
+{
+"id": "L168",
+"quien": "LUX",
+"texto": "¿Sabéis cuál era el truco?",
+"emocion": "whispering, menacing",
+"grito": false,
+"orig": "¿Sabéis cuál era el truco?"
+},
+{
+"id": "L169",
+"quien": "LUX",
+"texto": "Que los grandes solo se miran entre ellos.",
+"emocion": "smug, savoring every word",
+"grito": false,
+"orig": "Que los grandes solo se miran entre ellos."
+},
+{
+"id": "L170",
+"quien": "LUX",
+"texto": "Soy el más pequeño y he gana…",
+"emocion": "delighted, energetic",
+"grito": false,
+"orig": "Soy el más pequeño y he gana—"
+},
+{
+"id": "L171",
+"quien": "LUX",
+"texto": "¿Qué ha sido eso?",
+"emocion": "shocked, gasping",
+"grito": false,
+"orig": "¿Qué ha sido eso?"
+},
+{
+"id": "L172",
+"quien": "LUX",
+"texto": "¿Quién tose?",
+"emocion": "slow, mistrustful",
+"grito": false,
+"orig": "¿Quién tose?"
+},
+{
+"id": "L173",
+"quien": "LUX",
+"texto": "Tú no cuentas. Eres un aparcamiento.",
+"emocion": "irritated, complaining loudly",
+"grito": false,
+"orig": "Tú no cuentas. Eres un aparcamiento."
+},
+{
+"id": "L174",
+"quien": "LUX",
+"texto": "¿Y ese puntito?",
+"emocion": "incredulous",
+"grito": false,
+"orig": "¿Y ese puntito?"
+},
+{
+"id": "L175",
+"quien": "LUX",
+"texto": "¿Qué hace con un botón?",
+"emocion": "alarmed, startled",
+"grito": false,
+"orig": "¿Qué hace con un botón?"
+}
+]

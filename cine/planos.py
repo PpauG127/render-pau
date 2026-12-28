@@ -62,9 +62,9 @@ if DEC=="A":
         mh=m_humo()
         for i in range(30):
             a=i/30+rn.uniform(0,.01);q=pl.exterior.interpolate(a,normalized=True);w=np.array([q.x,q.y])/math.hypot(q.x,q.y);b=inv(np.array([[q.x*.93,q.y*.93]]),(67,48))[0];P,F=_uvs(1,24,14);o=obj(f"humo{i}",mesh("humo",P,F),mh);o.rotation_euler=rn.uniform(0,6,3);v=rn.uniform(.7,1.5);su=rn.uniform(.2,.9);o.visible_shadow=False
-            for f in FR:u=max(0,tm(f)-t0-.02);g=1-math.exp(-u*2.6);o.location=b*(10.14+.55*su*g)+(e*w[0]+no*w[1])*v*g*.85;s=.001 if u<=0 else .22+.74*g*(.6+su*.6);o.scale=(s,s,s*.8);alfa(o,f,.0 if u<=0 else .75*math.exp(-u*1.25));key(o,f,"location","scale")
+            for f in FR:u=max(0,tm(f)-t0-.02);g=1-math.exp(-u*2.6);o.location=b*(10.14+.55*su*g)+(e*w[0]+no*w[1])*v*g*.85;s=.001 if u<=0 or f>=466 else .22+.74*g*(.6+su*.6);o.scale=(s,s,s*.8);alfa(o,f,.0 if u<=0 else .75*math.exp(-u*1.25));key(o,f,"location","scale")
         def c(t):
-            u=(t-T0)/3.;j=.10*math.exp(-max(0,t-t0)*3.2)*(t>t0);s=np.array([ruido(t,q,9) for q in(1,2,3)])*j;w=suave((t-19.15)/.5);return dict(p=slerp(dirs(74,33),dirs(88,31),u)*(23.0-1.0*u-1.9*w)+s,a=slerp(dirs(76,53),dirs(92,51),w)*(9.2+.0*u)+s*.6,l=34+6*w,rol=math.radians(2*(1-u)))
+            u=(t-T0)/3.;j=.10*math.exp(-max(0,t-t0)*3.2)*(t>t0);s=np.array([ruido(t,q,9) for q in(1,2,3)])*j;w=suave((t-19.15)/.5);return dict(p=slerp(dirs(74,33),dirs(88,31),u)*(23.0-1.0*u-1.9*w)+s,a=slerp(dirs(76,53),dirs(93,41.5),w)*(9.2+.0*u)+s*.6,l=34+6*w,rol=math.radians(2*(1-u)))
         anim_cam(c)
     if k==12:
         S["fill"].data.energy=.03;v=slerp(np.array(S["sol"].rotation_quaternion@Vector((0,0,1))),dirs(150,12),1.0);cd=dirs(152,14);up=np.array([0,0,1.]);z=cd;x=np.cross(up,z);x/=np.linalg.norm(x);y=np.cross(z,x)

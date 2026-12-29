@@ -15,13 +15,17 @@ cd=bpy.data.cameras.new('c'); cam=bpy.data.objects.new('c',cd); sc.collection.ob
 sd=bpy.data.lights.new('s','SUN'); sun=bpy.data.objects.new('s',sd); sc.collection.objects.link(sun); sd.angle=.035
 wd=bpy.data.worlds.new('w'); sc.world=wd; wd.use_nodes=True; nt=wd.node_tree; nt.nodes.clear(); wd.cycles.sampling_method='NONE' if hasattr(wd.cycles,'sampling_method') else None
 N=nt.nodes.new; o_=N('ShaderNodeOutputWorld'); mx=N('ShaderNodeMixShader'); lp=N('ShaderNodeLightPath'); b1=N('ShaderNodeBackground'); b2=N('ShaderNodeBackground'); tc=N('ShaderNodeTexCoord'); se=N('ShaderNodeSeparateXYZ'); mr=N('ShaderNodeMapRange'); rp=N('ShaderNodeValToRGB')
-mr.inputs[1].default_value=-.06; mr.inputs[2].default_value=.55; L=nt.links.new; L(tc.outputs['Generated'],se.inputs[0]); L(se.outputs[2],mr.inputs[0]); L(mr.outputs[0],rp.inputs[0]); L(rp.outputs[0],b2.inputs[0]); L(lp.outputs['Is Camera Ray'],mx.inputs[0]); L(b1.outputs[0],mx.inputs[1]); L(b2.outputs[0],mx.inputs[2]); L(mx.outputs[0],o_.inputs[0]); rp.color_ramp.elements.new(.35)
+mr.inputs[1].default_value=-.06; mr.inputs[2].default_value=.55; L=nt.links.new; L(tc.outputs['Generated'],se.inputs[0]); L(se.outputs[2],mr.inputs[0]); L(mr.outputs[0],rp.inputs[0]); L(rp.outputs[0],b2.inputs[0]); L(lp.outputs['Is Camera Ray'],mx.inputs[0]); g_=N('ShaderNodeMapRange'); g_.interpolation_type='SMOOTHSTEP'; g_.inputs[1].default_value=-.35; g_.inputs[2].default_value=.45; L(se.outputs[2],g_.inputs[0]); am=N('ShaderNodeMix'); am.data_type='RGBA'; L(g_.outputs[0],am.inputs[0]); L(am.outputs[2],b1.inputs[0]); L(b1.outputs[0],mx.inputs[1]); L(b2.outputs[0],mx.inputs[2]); L(mx.outputs[0],o_.inputs[0]); rp.color_ramp.elements.new(.35)
 mats={}; imgs={}; meshes={}; objs={}; psrc={}; tmp=tempfile.mkdtemp()
 def lin(t): return t
 def proc(m,nt,bs,d):
     """texturas según el tipo de material"""
     k=d['k']; N=nt.nodes.new; L=nt.links.new; col=d['c']; P=d.get('p',{})
-    geo=N('ShaderNodeNewGeometry'); pos=geo.outputs['Position']
+    if k in('madera','estuco','horm','tela'): # coordenadas del propio objeto: la textura no resbala al moverse
+        tc=N('ShaderNodeTexCoord'); oi=N('ShaderNodeObjectInfo'); ad_=N('ShaderNodeVectorMath'); ad_.operation='ADD'; ml_=N('ShaderNodeVectorMath'); ml_.operation='SCALE'; ml_.inputs[0].default_value=(17.3,9.1,5.7); L(oi.outputs['Random'],ml_.inputs['Scale']); L(tc.outputs['Object'],ad_.inputs[0]); L(ml_.outputs[0],ad_.inputs[1]); sw=N('ShaderNodeMapping'); sw.inputs['Rotation'].default_value=(math.pi/2,0,0); L(ad_.outputs[0],sw.inputs[0]); pos=sw.outputs[0]
+    elif k=='ropa':
+        uv=N('ShaderNodeUVMap'); pos=uv.outputs[0]
+    else: geo=N('ShaderNodeNewGeometry'); pos=geo.outputs['Position']
     def mapp(sx,sy,sz,src=None):
         v=N('ShaderNodeMapping'); v.inputs['Scale'].default_value=(sx,sy,sz); L(src or pos,v.inputs[0]); return v.outputs[0]
     def noise(vec,sc_,det=3,ro=.55,dist=0):
@@ -49,7 +53,9 @@ def proc(m,nt,bs,d):
         L(mul(mul(mul(base,g),h),e),bs.inputs['Base Color'])
         ad=N('ShaderNodeMath'); ad.operation='MULTIPLY_ADD'; ad.inputs[1].default_value=.5; L(f,ad.inputs[0]); L(w,ad.inputs[2]); bump(ad.outputs[0],.6,.08)
     elif k=='tela': bump(noise(mapp(1,1,1),70,2),.12,.004)
-    elif k=='piel': bs.inputs['Subsurface Weight'].default_value=0; bs.inputs['Specular IOR Level'].default_value=.35
+    elif k=='ropa':
+        a=noise(mapp(5,11,1),1,3,.55,1.6); f=noise(mapp(95,190,1),1,1,.5); sm=N('ShaderNodeMath'); sm.operation='MULTIPLY_ADD'; sm.inputs[1].default_value=.07; L(f,sm.inputs[0]); L(a,sm.inputs[2]); bump(sm.outputs[0],.55,.022); L(ramp(a,[(.3,sh(.86)),(.62,sh(1.06))]),bs.inputs['Base Color']); bs.inputs['Sheen Weight'].default_value=.08; bs.inputs['Sheen Roughness'].default_value=.5
+    elif k=='piel': bs.inputs['Subsurface Weight'].default_value=.22; bs.inputs['Subsurface Radius'].default_value=(1,.32,.16); bs.inputs['Subsurface Scale'].default_value=.018; bs.inputs['Specular IOR Level'].default_value=.4; bs.inputs['Coat Weight'].default_value=.06; bs.inputs['Coat Roughness'].default_value=.35
     elif k=='pelo': bs.inputs['Specular IOR Level'].default_value=.45
     elif k=='cesped':
         se=N('ShaderNodeSeparateXYZ'); L(pos,se.inputs[0]); wv=N('ShaderNodeMath'); wv.operation='PINGPONG'; wv.inputs[1].default_value=P.get('b',1.1); L(se.outputs[P.get('ax',1)],wv.inputs[0]); gt=N('ShaderNodeMapRange'); gt.inputs[1].default_value=P.get('b',1.1)*.46; gt.inputs[2].default_value=P.get('b',1.1)*.54; L(wv.outputs[0],gt.inputs[0])
@@ -108,12 +114,13 @@ def mkmesh(gid,g):
     me.update(calc_edges=True)
     if 'n' in g: me.normals_split_custom_set_from_vertices(f32(g['n']).reshape(-1,3).tolist())
     meshes[gid]=me
-lights=[]
+lights=[]; dynid=set()
 def step(o):
     for k,v in o['tex'].items():
         p=f'{tmp}/{k}.png'; open(p,'wb').write(base64.b64decode(v)); imgs[k]=bpy.data.images.load(p)
     for k,d in o['mats'].items(): setmat(k,d)
     for k,g in o['geos'].items(): mkmesh(k,g)
+    dynid.update(int(k) for k in o['dyn'])
     for q in o['ob']:
         i,m=q[0],q[1]; ob=objs.get(i)
         if len(q)>2:
@@ -128,13 +135,16 @@ def step(o):
                 if ob.material_slots[j].link!='OBJECT': ob.material_slots[j].link='OBJECT'
                 ob.material_slots[j].material=mats[x]
             ob.visible_shadow=bool(q[4])
-        M=Matrix([m[0:4],m[4:8],m[8:12],m[12:16]]).transposed(); ob.matrix_world=C@M
+        M=Matrix([m[0:4],m[4:8],m[8:12],m[12:16]]).transposed(); 
+        if str(i) not in o['dyn'] and i not in dynid: # separa caras coincidentes (evita cuadros negros en los cruces)
+            for x,k_ in((0,7),(1,5),(2,3)): M[x][3]+=((i*k_)%13-6)*.00022
+        ob.matrix_world=C@M
     for i,b in o['dyn'].items(): me=objs[int(i)].data; me.vertices.foreach_set('co',f32(b)); me.update()
     for i in o['hide']: objs[i].hide_render=True
     for i in o['show']: objs[i].hide_render=False
-    m=o['cam']; cam.matrix_world=C@Matrix([m[0:4],m[4:8],m[8:12],m[12:16]]).transposed(); cd.angle=math.radians(o['fov']); 
+    m=o['cam']; cam.matrix_world=C@Matrix([m[0:4],m[4:8],m[8:12],m[12:16]]).transposed(); cd.angle=math.radians(o['fov']); cd.dof.use_dof='foc' in o; cd.dof.focus_distance=o.get('foc',5); cd.dof.aperture_fstop=o.get('fst',2.8); 
     x,y,z,s,h=o['sun']; from mathutils import Vector; sun.rotation_mode='QUATERNION'; sun.rotation_quaternion=Vector((x,-z,y)).to_track_quat('Z','Y'); sd.energy=s*1.4; sd.color=o['sunc']; 
-    e=rp.color_ramp.elements; e[0].color=(*o['sky'][2],1); e[1].color=(*o['sky'][1],1); e[2].color=(*o['sky'][0],1); b2.inputs[1].default_value=1; b1.inputs[0].default_value=(*(o.get('amb') or [.55+.45*q for q in o['sky'][1]]),1); b1.inputs[1].default_value=h*.62
+    e=rp.color_ramp.elements; e[0].color=(*o['sky'][2],1); e[1].color=(*o['sky'][1],1); e[2].color=(*o['sky'][0],1); b2.inputs[1].default_value=1; A_=o.get('amb') or [.5+.5*q for q in o['sky'][1]]; am.inputs[7].default_value=(*A_,1); am.inputs[6].default_value=(A_[0]*.78,A_[1]*.66,A_[2]*.5,1); b1.inputs[1].default_value=h*.6
     for j in range(max(len(lights),len(o['lights']))):
         if j>=len(lights): ld=bpy.data.lights.new('p','POINT'); lo=bpy.data.objects.new('p',ld); sc.collection.objects.link(lo); lights.append(lo)
         lo=lights[j]; on=j<len(o['lights']); lo.hide_render=not on

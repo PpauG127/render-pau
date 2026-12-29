@@ -6,7 +6,7 @@ on:
 permissions:
   contents: write
 concurrency:
-  group: letters-film
+  group: letters-film-${{ github.sha }}
   cancel-in-progress: true
 defaults:
   run:
@@ -33,7 +33,7 @@ jobs:
     timeout-minutes: 240
     strategy:
       fail-fast: false
-      max-parallel: 20
+      max-parallel: 18
       matrix: ${{ fromJson(needs.plan.outputs.matrix) }}
     steps:
       - uses: actions/checkout@v4

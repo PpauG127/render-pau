@@ -128,7 +128,7 @@ G| And not one adjective.
 @ V shock /heart
 T| So. Marriage. Shall we?
 > insert T a=-30 d=.6 push=.85
-N| Six words. Two of them were so and marriage.
+N| Four words. And one of them was... so.
 > cu V push=.7 a=18
 ~ V think ^down
 N| And Violet looked at him. And she thought about the lighthouse, and the weather, and the laugh.
@@ -862,7 +862,7 @@ T| Nice dress. Is it new?
 . .7
 > ms P a=0 push=.85
 P| Dearly beloved. We are gathered here today to join this man, and this woman...
-> cam -1.9,1.5,1.6 .4,1.5,-.6 -1.5,1.5,1.2 .3,1.5,-.6 f=30 on=V fg=flowers
+> cam -1.9,1.5,1.6 .4,1.5,-.6 -1.5,1.5,1.2 .3,1.5,-.6 f=30 on=V
 ~ V determined
 V| Excuse me. Sorry. One tiny thing, before the forever part.
 > group V T P push=.9 a=0

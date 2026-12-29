@@ -61,7 +61,7 @@ def malla(g,area,canto,paso):
         b=g.buffer(-canto*f)
         for q in(b.geoms if hasattr(b,"geoms") else [b]):
             if q.is_empty:continue
-            for r in [q.exterior,*q.interiors]:ex.append(np.array(shapely.segmentize(r,paso*1.5).simplify(paso*.2).coords)[:-1])
+            for r in [q.exterior,*q.interiors]:ex.append(np.array(shapely.segmentize(r.simplify(paso*.2),paso*1.2).coords)[:-1])
     if ex:
         e=np.concatenate(ex);e=e[shapely.contains_xy(g,e[:,0],e[:,1])];d["vertices"]=np.concatenate([d["vertices"],e])
     t=tr.triangulate(d,f"pq20a{area:.10f}YY");V=t["vertices"];dist=shapely.distance(shapely.boundary(g),shapely.points(V));return V,t["triangles"],R,np.clip(dist/canto,0,1)

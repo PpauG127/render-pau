@@ -1,0 +1,1263 @@
+// THE LETTERS — a romance told by your nosiest friend
+## wedding gold hook crowd=stand sun=165 side=1
+@ V:bride 0,-.4,0 determined /hold:bundle ^fwd
+@ M:hat 1.15,.6,-60 shock /cheeks
+@ T:tux -.75,-1.0,40 shock /idle
+@ C:hat -1.3,.2,60 shock /mouth
+@ P 0,-1.5,0 shock /idle
+> cam 0,1.0,8.4 0,1.3,0 0,1.15,7.2 0,1.4,2 f=30 on=V tr=fade
+@ V >0,4.6:run
+N| Okay. Do you see that girl? The one running out of her own wedding?
+> track V size=mcu a=12 hand=1
+@ V 0,.6 >0,6.4:run
+N| That is Violet Harrington. Four minutes ago, she was about to marry the richest bachelor in New York.
+* petals
+> insert V a=60 d=.9 hand=1
+@ V 0,3 >0,6:run
+N| Now she's running. In silk. With a bundle of love letters in her hand.
+> cu M push=.8 a=10
+N| Her mother? About to faint.
+> cu T push=.85 dutch=6
+~ T /shrug
+N| The groom? Honestly, he looks like he lost a hat.
+## road gold hook speed=11 sun=20
+@ G:hat -.34,-.3,0 mischief /drive sit y=.34 ^fwd
+@ V:bride .36,-.3,0 worry /hold:bundle sit y=.34
+> cam 1.9,1.15,3.6 0,1.25,0 1.2,1.0,3.0 0,1.3,0 f=36 on=G
+N| And the woman driving the getaway car? That's Grandma.
+G| Hold on to something, darling!
+## wedding gold hook crowd=stand sun=165
+@ V:bride 0,2.2,180 determined /heart:bundle ^fwd
+> cu V orbit=50 a=-30 push=.8
+~ V hope
+N| But here is what nobody in that garden knew. The man who wrote those letters... was not the groom.
+. .5
+## pier gold title sun=195
+> cam -.2,1.0,7.5 -.6,2.6,-12 -.2,2.3,5.4 -.6,2.9,-12 f=40 tr=dis out=fade
+. .3
+* title The Letters|a love story, told by your nosiest friend
+. 4.4
+## bedroom morning cute rz=1.2
+@ V:night -.4,1.0,-90 calm /idle ^-3,1.6,1.5
+> cam 3.0,2.3,3.0 -1.2,1.1,-.6 2.2,1.7,2.4 -.9,1.2,.1 f=44 tr=fade
+N| So get your tea. To understand the wedding, we have to go back six weeks. To the lipstick, the lie, and the lighthouse.
+> ms V a=35 push=.88
+~ V wistful
+N| This is Violet at home. Twenty-four years old. Clever, funny, and bored out of her beautiful mind.
+> cam -.4,1.5,.6 1.0,1.3,-2.8 -.5,1.5,.9 .75,1.3,-1.1 f=34 on=R
+@ R 1.0,-2.7,0 happy /show:envelope >.75,-1.1:run
+N| Until the mail comes.
+R| Miss! Miss! It's here! Number eleven!
+> ots R V push=.9
+@ R .45,.95,-90 happy /show:envelope
+@ V -.4,.95,90 shock ^R
+V| Give it to me. Give it, give it, give it!
+R| You owe me the part about the eyes. You promised.
+> insert V pov=1 push=.8
+@ V /read:letter love ^hand
+@ R happy /clasp
+V| My dearest Violet. I tried to write about the weather.
+> cu V a=30 push=.8 rays=1
+V| Then I remembered your laugh. And there was no weather left.
+> cu R push=.85
+@ R love /heart
+R| Oh. I need to sit down.
+> two V R push=.9
+V| There's more. If I ever go quiet, look for me at the lighthouse.
+V| It's where I keep all the things I'm too afraid to say.
+> cu V a=-15 orbit=25
+~ V love /heart:letter ^up
+* hearts V
+N| Mm hm. Remember the lighthouse.
+> mcu V a=20 vert=.75
+~ V closed
+N| Eleven letters in two months. Each one better than the last. She slept with them under her pillow. I am not judging. I would have eaten them.
+> insert V pov=1
+@ V /read:letter love ^hand
+N| And at the bottom of every page, the same name. Theodore Langley the Third.
+> ms R a=20 pull=1.1
+@ R mischief /clasp
+R| He's downstairs, miss. In person.
+> ecu V tr=whip
+@ V 0,.95,30 shock /cheeks ^cam
+V| In person?
+## parlor noon cute
+@ T:day .55,.35,-90 bored /lapel ^3,1.6,-3
+@ V:pink -.55,.35,90 hope /clasp
+@ G:day -1.75,-.4,60 suspicious /hold:cup sit
+@ M:day 1.75,-1.55,-20 proud /clasp
+> cam -3.6,.7,3.0 0,1.5,0 -2.6,.8,2.8 .2,1.4,0 f=42 on=T
+N| And here he is. Teddy. Hotels. Railroads. A jaw you could hang a coat on.
+> low T push=.8 size=mcu
+~ T smug
+N| The most romantic man in America. Watch this.
+> two V T push=.9
+~ T calm ^V
+T| Violet. You look... clean.
+> cu V
+~ V worry
+V| Thank you?
+> cu T
+T| I had eggs this morning.
+. .6
+> group V T M a=8 pad=.7 push=.92
+N| That's it. That's the man.
+> ots T V push=.85
+~ V hope /reach
+V| I loved your last letter, Teddy. The part about the lighthouse.
+> cu T push=.75 a=15
+~ T think ^up
+T| The what? Oh! The lighthouse. Yes. Very... tall. Quite damp.
+> cu V a=10 vert=.6
+~ V think
+. .9
+> ms G a=30 push=.8
+~ G smug
+G| A man who writes like that... and talks like that?
+> cu G a=15 push=.85
+G| Darling, that's two men.
+N| Remember that, too.
+> ms M a=25
+~ M stern /hips
+M| Mother! Theodore owns three hotels and a railroad.
+> cu G
+~ G bored
+G| And not one adjective.
+> two V T push=.85 a=0
+@ T /show:ring smug ^V
+@ V shock /heart
+T| So. Marriage. Shall we?
+> insert T a=-30 d=.6 push=.85
+N| Six words. Two of them were so and marriage.
+> cu V push=.7 a=18
+~ V think ^down
+N| And Violet looked at him. And she thought about the lighthouse, and the weather, and the laugh.
+~ V tender ^T
+V| Yes.
+> high V size=cow orbit=20
+N| She didn't say yes to Teddy. She said yes to the letters.
+> cu M a=20 push=.75 dutch=-5
+@ M relief /heart
+@ T 4,3 hide
+N| Now why is Mother breathing like that?
+> cam 2.9,1.5,1.2 2.3,1.35,-1.4 2.7,1.5,.4 2.2,1.4,-1.4 f=30 on=M
+@ M 2.2,-1.5,20 worry /read:bank ^hand
+@ V hide
+@ G hide
+N| Because Mother has a secret. The Harringtons are broke. Not rich people broke. Broke broke. The silver is rented.
+~ M scared /heart:bank ^cam
+M| Not a word to the girl.
+## ballroom candle waltz crowd=ball
+> cam 5.5,4.6,5.2 0,3.2,-1 1.5,2.2,4.8 0,1.8,-3 f=50 tr=fade
+N| Which brings us to the engagement party. Four hundred candles, one orchestra, and more gossip than champagne.
+> cam 0,.7,2.6 0,2.6,-5 0,1.2,1.6 0,1.7,-3 f=34 on=V crowd=ballwall
+@ V:gown 0,-5.3,0 proud /skirt >0,-1.2:slow ^cam
+N| And then Violet came down the stairs, and two widows and a bishop had to sit down.
+> track V size=mcu a=20 crowd=ballwall
+@ V 0,-3.4,0 /skirt >0,-1:slow ^cam
+~ V happy
+* stars V
+. 1.6
+> two V T orbit=60 push=.85
+@ V 0,.75,180 worry /danceF
+@ T:tux 0,.25,0 proud /dance
+N| Teddy danced the way he wrote. In person, I mean.
+V| Ow.
+T| That was the floor's fault.
+> cu V a=20
+~ V bored ^cam
+N| Romance.
+> ms C push=.85 a=25 fg=candles
+@ T hide
+@ C:gown 1.0,1.1,-90 happy /up
+@ V .1,1.1,90 happy /clasp ^C
+C| Vi! You look like a chandelier! I'm so jealous, I could bite you!
+> two V C a=0 push=.9
+~ C happy /reach
+N| This is Cordelia. Best friend since they were six years old.
+> ecu C a=5
+@ C mischief
+N| Keep an eye on Cordelia. Specifically, keep an eye on that lipstick. Coral. Very orange. Very loud.
+> cu V rack=C a=30
+C| Your Teddy is a dream. You're so lucky. So, so lucky.
+> cam -4.6,1.5,4.4 -5.2,1.5,0 -3.0,1.5,3.6 -2,1.4,.4 f=36 on=J tr=whip
+@ C hide
+@ V .6,1.0,-60 calm /clasp ^4,1.6,0
+@ J:suit -5.2,1.4,90 worry /hold:envelope >-1.0,1.4 ^fwd
+N| And then the printer walked in. Not a guest. The printer. He was only there to deliver the menus.
+> low J size=ms push=.85
+@ J -1.4,1.3,90 worry /hold:envelope >-.4,1.3 ^up
+N| His name is Jack Callahan. Good hands. Bad haircut. Eyes like he's apologizing for something.
+> two J V a=0 push=.8 hand=1
+@ J -.38,1.2,90 shock /up ^V
+@ V .38,1.2,-90 shock /up ^J
+! crash
+* papers 0,1.5,1.2
+J| Sorry! Oh no. That's ink. I got ink on your glove. I've ruined your glove!
+> ots J V
+@ J worry /reach
+@ V calm /clasp ^J
+V| It was a very boring glove.
+> ots V J push=.9
+~ J tender /idle
+J| Well. Now it has a story.
+> cu V a=22
+@ V laugh
+V| Ha! Oh, that's terrible. That's a terrible line.
+> cu J vert=.55 a=15
+@ J shock
+N| And Jack goes white. Because he knows that laugh. He has described that laugh eleven times. He had just never heard it.
+> two J V a=0 push=.75
+~ V think
+V| I'm sorry. Have we met?
+> cu J a=20 push=.85
+~ J wistful ^down
+J| No, miss. But the sea keeps no secrets. It only returns them late.
+> ecu V push=.8
+@ V shock
+. .8
+> ots V J
+V| What did you just say?
+~ J scared /up
+J| Nothing! Menus! Enjoy the... menus!
+> cam 1.4,1.5,3.0 .2,1.5,1.2 1.0,1.5,2.6 -1.5,1.5,1.2 f=32 on=V
+@ J -.4,1.2,-90 scared /idle >-4.8,1.6:run
+@ V .38,1.2,-90 think /heart
+N| That line. That exact line. Letter number seven.
+> ms T a=20 tr=whip
+@ J hide
+@ T:tux .9,-.2,0 smug /hold:cup
+@ V .1,-.1,60 determined /clasp ^T
+V| Teddy. What does the sea do with secrets?
+> cu T push=.75 a=12
+~ T think ^up
+T| It... drowns them?
+> cu V a=20 out=fade
+~ V suspicious
+N| Wrong answer, Teddy.
+. .7
+## bedroom morning sneak rz=1
+@ R -.35,.6,90 worry /hold:shirt
+@ V:day .45,.6,-90 calm /clasp
+> two R V a=0 push=.88 tr=fade
+N| The next morning, Rosie came upstairs with the laundry. And a face.
+R| Miss, I do the washing. I don't ask questions. But I have a question.
+> insert R a=-35 d=.62 push=.75
+@ R /show:shirt
+N| One gentleman's shirt. One collar. One very clear kiss.
+> cu V push=.85
+@ V shock
+V| That's Teddy's shirt.
+> cu R
+@ R stern
+R| That's lipstick.
+> cu V a=15
+~ V think
+V| I wear rose.
+> cu R push=.8
+R| That, miss... is coral.
+. .5
+> high V size=cow orbit=-25 push=.85
+@ V angry /cross ^cam
+N| Now. A normal girl would scream. A normal girl would throw a vase at somebody.
+> low V size=mcu push=.8
+~ V mischief /chin ^cam
+N| Violet Harrington threw a tea party.
+## parlor noon heist crowd=tea
+@ V:pink -.2,-1.2,0 mischief /hold:cup ^cam
+@ R 1.35,.3,-60 determined /clasp
+@ G:day -.95,-1.5,20 calm /hold:cup sit
+@ C:hat .75,-1.45,-20 happy /hold:cup sit
+@ M:day 2.9,1.4,-120 proud /clasp
+> cam -4.0,3.0,3.2 0,.9,-.4 4.0,2.6,3.0 0,1.0,-.6 f=42 tr=whip
+N| Operation Teacup. Twelve ladies, twelve white cups, and one extremely motivated maid.
+> top V h=3.0 spin=40
+N| The plan was simple. Everybody drinks. Everybody leaves a mark. And one of those marks is going to match.
+> track R size=mcu a=20
+@ R 2.4,1.3,-90 suspicious /hold:cup >.9,.95 ^hand
+R| Plum. That's Mrs. Whitmore.
+> insert R a=30 d=.55 tr=whip
+@ R 1.0,.9,-90 suspicious /show:cup
+R| Brick red. That's the bishop's sister. Good for her.
+> cu R a=20 tr=whip
+R| This isn't lipstick. This is jam.
+> cu G a=25 push=.85
+@ G smug
+G| Don't bother with mine, dear. That's gin.
+> ms C a=-20 push=.85
+~ C happy
+C| I just adore your little parties, Vi. So cozy. So... beige.
+> insert C a=-30 d=.6 push=.7
+@ C /show:cup
+N| And Cordelia takes a sip.
+. .5
+> ecu R push=.85
+@ R shock ^V
+R| Miss.
+> cu V vert=.5 a=8
+@ V shock ^C
+N| Coral. Very orange. Very loud.
+. .9
+> two V C push=.85
+@ V -.05,-1.0,120 calm /clasp ^C
+~ C worry
+C| What? Is there something on my face?
+> cu V a=25 push=.9
+~ V smug
+V| Not on yours.
+> cu C
+~ C think
+. .7
+> ms V a=20
+~ V happy /reach1:cup
+V| More tea?
+N| And she poured. She did not spill one drop. I would have poured it into the hat.
+## parlor gold tender crowd=none
+@ V:pink -.35,-1.5,30 sad /clasp sit ^down
+@ G:day .45,-1.5,-30 tender /clasp sit
+> cam 2.6,1.0,2.4 0,1.05,-1.4 1.8,1.05,1.7 0,1.05,-1.4 f=32 on=V
+N| When the last guest left, she finally sat down.
+V| My best friend, Grandma. And my fiance.
+> cu G push=.9
+G| Is your heart broken?
+> cu V push=.75 a=20
+~ V think ^G
+V| That's the strange thing. It isn't. I just keep thinking... how could the man who wrote those letters do this to me?
+> cu G a=15
+~ G suspicious
+G| Perhaps he didn't.
+> insert G pov=1 d=.6 push=.85
+@ G /read:letter ^hand
+G| Look at this paper. Cheap as dirt. Two cents a sheet.
+> two V G push=.85
+~ G smug
+G| Tell me, darling. Why would a man who owns a railroad write on a printer's scraps?
+> cu V a=10 vert=.55
+@ V shock ^cam
+N| The printer.
+~ V determined
+V| Get my coat.
+## street noon walk crowd=street
+@ V:coat 1.2,-7,0 determined /idle
+> cam .2,4.2,7.5 .8,1.6,-6 .5,1.9,5.2 1.0,1.5,-4 f=40 tr=whip on=V
+@ V >1.2,-3.2
+N| So Violet did what any respectable lady would do. She followed the paper.
+> track V size=ms a=28
+@ V 1.2,-4,0 >1.2,-1.4
+N| Down Water Street, past the bakery, past the hat shop, past a man who tipped his hat so hard he dropped it.
+> cam .1,.8,-1.0 2.9,2.1,-3.7 .5,1.0,-1.5 2.9,2.0,-3.6 f=42 on=V
+@ V 1.9,-3.0,90 determined /clasp ^3,2.6,-3.6
+N| To a crooked little door, with a crooked little sign.
+## shop noon tender
+@ J:work -.75,-1.0,-125 calm /pull ^down
+@ V:coat 1.15,2.3,180 calm /clasp ^J
+> cam 2.8,1.5,2.5 -.8,1.4,-1.4 2.0,1.5,1.9 -.8,1.4,-1.4 f=40 on=J
+* press
+J| We're closed for lunch. Unless you're the paper man, in which case, I don't have it.
+> cu V push=.85
+~ V suspicious
+V| I'm not the paper man.
+> ms J a=20 push=.85
+@ J 0,-.2,20 shock /idle ^V
+J| Oh. The glove.
+> two J V pad=1.2
+@ V .95,1.0,-140 calm /clasp ^J
+V| The glove.
+> track V size=mcu a=30
+@ V .95,1.0 >1.25,.0:slow ^1.3,.9,-.9
+@ J .2,.35,40 worry /tie ^V
+N| And she starts walking around his shop. Slowly. The way a cat walks around a fish.
+> insert V pov=1 d=.55 push=.85
+@ V 1.2,-.1,180 think /read:list ^hand
+@ J .45,.55,130 worry /tie ^V
+V| What's this?
+J| That's... my grocery list.
+> cu V a=20 push=.75
+~ V tender
+V| Butter. Eggs. Fix the door.
+> cu V a=5 orbit=15
+~ V shock ^cam
+N| It was a grocery list. And it was the most beautiful handwriting she had ever seen. Because she had seen it eleven times.
+> ots V J push=.85
+@ V 1.05,.1,-60 angry /hold:list ^J
+@ J .15,.6,120 scared /idle ^V
+V| You make your g's like little boats.
+J| Lots of people do that.
+> cu V a=22
+V| Say it. The line about the sea.
+> cu J a=20
+~ J wistful
+J| Miss Harrington...
+> cu V a=15 push=.85
+~ V determined
+V| Say it.
+> cu J push=.7 a=12
+~ J tender ^V
+J| The sea keeps no secrets. It only returns them late.
+. .7
+> two V J a=20 push=.85
+~ V sad
+V| It was you. All of them. It was you.
+> mcu J a=22
+~ J sad /clasp
+J| He paid me. Two dollars a letter.
+> cu V tr=whip a=12
+@ V shock
+V| Two dollars?
+> cu J a=20
+J| For the first one.
+> cu V a=25
+~ V angry
+V| And after that?
+> cu J push=.65 a=10
+~ J love
+J| After that... I would have paid him.
+. 1.3
+> ecu V push=.85
+@ V tender
+N| I need a minute. No, no, keep going. I just need a minute.
+> ots J V
+~ V angry /point:list
+V| You lied to me, Mr. Callahan.
+> ots V J push=.9
+~ J determined
+J| I signed his name. But I never lied about a single word.
+> mcu V a=22
+~ V sad /hold:list
+V| You wrote about my laugh. You had never even heard it!
+> cu J push=.7 a=18
+~ J wistful ^down
+J| He told me you laugh like somebody dropping a tray of glasses. He meant it as a complaint.
+~ J love ^V
+J| I went home, and I couldn't sleep.
+> cu V push=.7 a=12
+@ V cry
+. 1.2
+> two V J a=20 pull=1.15
+~ V angry /hips:list
+V| You are a terrible man.
+J| Yes.
+V| And you need eggs.
+> cam 2.6,1.5,-1.2 1.2,1.5,1.6 2.4,1.5,-.6 1.2,1.4,2.4 f=36 on=V
+@ V 1.05,.6,0 angry /hold:list >1.2,2.7 ^fwd
+@ J .1,.7,40 sad /idle ^V
+! door 1.6
+N| She slammed the door. The sign fell off. She came back, picked up the sign, and slammed it again.
+> cu J a=20 push=.85 out=fade
+@ V hide
+~ J love
+J| She noticed the g's.
+. .6
+## shop memory cute
+@ T:day .7,.45,-110 bored /lapel ^J
+@ J:work -.6,.05,70 worry /clasp ^T
+> cam 2.9,1.9,2.7 0,1.35,0 2.2,1.6,2.2 0,1.4,.2 f=36 on=T tr=white
+N| You want to know how it started. Of course you do. Two months earlier, Teddy walked into that same little shop.
+> cu T push=.88
+T| I need a love letter. Something with feelings in it. Not too many.
+> cu J
+~ J think
+J| All right. What is she like?
+> cu T a=15
+~ T think ^up
+T| Rich.
+. .7
+> ots T J push=.9
+J| Anything... else?
+> ms T a=20 push=.9
+~ T bored /shrug
+T| She reads. Constantly. She talks at breakfast. And she has this laugh. Good heavens. It's like a cutlery drawer falling down the stairs.
+> cu J push=.65 a=12
+~ J wistful ^cam
+N| And Jack, who had never met this woman in his life... put down his pen.
+~ J tender ^T
+J| What does she laugh at?
+> cu T a=10
+~ T worry
+T| How on earth should I know?
+> cam -2.4,1.4,1.2 1.2,1.1,-1.1 -1.6,1.3,.5 1.2,1.1,-1.1 f=32 on=J
+@ T hide
+@ J 1.2,-1.35,0 love /write sit ^hand
+N| So he wrote the first letter for two dollars. And he wrote the second one for himself.
+> two T J push=.9
+@ T .5,.45,-100 think /read:seven ^hand
+@ J -.45,.1,75 calm /clasp stand ^T
+T| The sea keeps no secrets? What does that even mean?
+~ J smug
+J| She'll know.
+> cu T a=20
+~ T bored ^J
+T| Put my hotels in it.
+> cu J a=15 push=.85 out=white
+~ J determined
+J| No.
+. .5
+## bedroom night dream
+@ V:night -1.9,.3,-90 angry /read:letter sit ^hand
+@ R 1.0,-1.6,-50 calm /clasp
+> cam 2.6,1.9,2.6 -1.6,1.1,.1 1.4,1.5,1.9 -1.7,1.1,.2 f=38 tr=fade on=V
+N| She was furious. She was so furious, she went home and read all eleven letters again. Twice. Out of anger.
+> cu V a=35 s=-1 push=.85
+~ V love
+. .8
+> ms R a=20
+~ R mischief
+R| Miss? You're smiling.
+> mcu V a=20
+@ V -1.45,.9,110 shock /heart:letter stand ^R
+V| It's rage, Rosie.
+> cu R
+~ R smug
+R| Yes, miss. I had rage like that once. His name was Walter.
+> cam -.2,1.6,1.4 -3.2,1.6,-.6 -.9,1.6,.8 -3.4,1.7,-.8 f=36 on=V
+@ R hide
+@ V -2.6,-.7,-90 wistful /heart:letter stand ^-5,2.4,-1.4
+N| If I ever go quiet, look for me at the lighthouse. That's what he wrote.
+> cu V a=40 push=.75
+N| And Jack Callahan... had gone very, very quiet.
+~ V determined
+. .8
+## pier gold love sun=188
+@ J:coat -.5,-4.6,170 wistful /idle ^-6,3,-19
+@ V:coat .1,6.5,180 worry /clasp ^J
+> cam 0,3.4,10.5 -.8,1.8,-8 0,1.9,8.6 -.8,1.9,-8 f=44 tr=dis on=V
+@ V >.1,3.6
+* petals
+N| So the next evening, she took the ferry to the lighthouse.
+> cu J a=70 push=.85
+N| And there he was.
+> track V size=ms a=20
+@ V .1,2.4,180 worry /clasp >0,-1.2
+. 1.8
+> ots V J push=.9
+@ V .15,-3.35,190 worry /clasp
+~ J shock ^V
+J| You came.
+> ots J V push=.9
+@ J -.45,-4.4,25 tender /idle ^V
+@ V .1,-3.5,-155 determined /hold:bundle ^J
+V| I came to give you back your words. They're heavy.
+> cu J push=.85
+~ J wistful
+J| I know. I carried them first.
+. .8
+> two J V push=.85 h=1.1
+V| I have a question. And I want the truth, not poetry.
+J| I'm afraid it's the same thing, with me.
+> cu V push=.85
+~ V suspicious
+V| Is there a letter twelve?
+> cu J
+~ J scared ^down
+J| No.
+> mcu V
+~ V smug
+V| There's paper sticking out of your pocket.
+> cu J a=15
+~ J worry ^down
+J| ...That's a receipt.
+> insert V pov=1 d=.6 push=.8
+@ V .0,-3.6,-155 think /read:twelve ^hand
+V| Violet. This one is not from him. My name is Jack.
+> cu V a=30 push=.8 orbit=12
+~ V tender
+V| I have eleven dollars, one good coat, and a printing press that hates me.
+> ecu J a=20
+@ J worry ^V
+V| I have nothing to offer you.
+> cu V push=.65 a=12
+~ V cry
+V| Except that I would listen to you... for the rest of my life.
+. 1.4
+> two J V a=90 push=.8 h=1.2
+. .8
+V| Which one is the good coat?
+J| ...This one.
+V| Oh, no.
+> ms V a=22
+@ V laugh /heart:twelve
+@ J laugh
+* hearts V
+. 1.5
+> two J V orbit=130 push=.85 h=1.5
+@ J -.2,-4.2,45 love /dance ^V
+@ V .16,-3.84,-135 love /danceF ^J
+* petals
+N| There was no music. There was a seagull, and it was not in tune. They danced anyway.
+> top V h=2.8 spin=70
+N| And I know what you're thinking. Kiss her. The whole ocean was thinking it.
+> two J V push=.7 h=.8
+@ J -.17,-4.17,45 love /hug ^V roll=.12
+@ V .11,-3.89,-135 closed /hug ^J roll=-.1
+. 1.5
+~ V sad
+V| I can't.
+> cu V a=20
+@ V .3,-3.6,-155 sad /cross ^down
+@ J -.35,-4.2,40 worry /idle ^V
+V| The wedding is Saturday. My mother lost everything, Jack. The house. The money. If I don't marry him, they'll have nothing.
+> cu J push=.8 a=18
+~ J sad
+J| Do you love him?
+> cu V push=.7 a=15
+~ V cry ^J
+V| I loved his letters.
+. 1.0
+> two J V pull=1.25 h=1.2 a=140
+J| There's a train on Saturday. The last one to Boston. Six fifteen. A newspaper up there needs a printer.
+> cu J a=20
+~ J tender
+J| I'll be on it. Unless somebody gives me a reason to stay.
+> cu V a=15
+V| That's not fair.
+> cu J a=12 push=.85
+J| No. It isn't.
+. .8
+> cam -1.1,2.4,-9.5 0,1.4,-3 -1.1,3.2,-11 0,1.3,0 f=36 on=J
+@ V 0,-3.3,0 sad /cross ^down >0,3.2:slow
+. 2.6
+> cam 1.0,1.5,6.0 .5,1.45,9 .7,1.5,6.6 .4,1.5,9 f=28 on=C tr=whip
+@ V hide
+@ C:hat .5,8.4,180 smug /cross ^J
+N| And yes. They were being watched.
+C| Well, well, well.
+. .5
+## parlor lamp sneak
+@ M:day .6,-1.0,-70 calm /read:bank ^hand
+@ C:hat -.6,-.7,70 mischief /clasp ^M
+> cam -2.6,1.0,2.6 0,1.35,-1 -1.8,1.2,1.9 0,1.35,-1 f=34 on=C dutch=5
+N| Cordelia didn't tell Teddy. Teddy would not have followed the sentence. She told Mother.
+C| I hate to be the one to say it, Mrs. Harrington. A printer. On a pier. Dancing!
+> cu M push=.8 a=15
+@ M shock /heart:bank ^C
+M| Dancing?
+> cu C a=18
+~ C smug
+C| With his hands.
+> low M size=mcu push=.8 dutch=-6
+@ C hide
+~ M determined ^cam
+N| And Mother did what frightened people do when they own a checkbook.
+## shop grey tense
+@ M:hat .6,.5,-110 stern /show:check ^J
+@ J:work -.55,.1,75 worry /clasp ^M
+> cam 2.7,.9,2.6 0,1.4,0 2.1,1.1,2.1 0,1.4,.2 f=34 on=M tr=dis
+M| Five hundred dollars, Mr. Callahan. And you never write to my daughter again.
+> insert M a=-30 d=.6 push=.8
+N| Five hundred dollars. In those days, that was a house. That was ten printing presses that liked you.
+> cu J push=.8 a=18
+~ J angry
+J| She isn't for sale.
+> cu M a=20 push=.85
+~ M wistful
+M| Everything is for sale. I should know. I'm selling the piano.
+> two M J push=.85
+~ J sad
+M| You love her. I can see it. So let me ask you something. What will she eat?
+> cu J push=.7 a=10
+~ J sad ^down
+. 1.3
+> cam -2.4,1.5,2.4 -.2,1.4,.2 -2.0,1.5,1.8 .3,1.3,.6 f=34 on=J
+@ M .9,.9,0 stern /idle >1.2,2.7 ^fwd
+@ J /read:check
+! door 1.7
+N| She left the check on his desk. And then she went home, and did the worst thing she ever did.
+. .5
+## bedroom night sad
+@ M:day .5,.3,-90 sad /clasp ^down
+@ V:day -.45,.3,90 worry /clasp ^M
+> cam 2.8,1.6,2.2 0,1.35,.2 2.0,1.5,1.6 0,1.35,.3 f=34 on=V tr=fade
+M| He took it, Violet. Five hundred dollars. He didn't even count it.
+> cu V vert=.55 a=12
+@ V shock
+V| No. He wouldn't.
+> cu M push=.85 a=20
+~ M stern
+M| They always do, darling. Better now than later.
+> cu V push=.7 a=18
+~ V cry ^down
+. 1.6
+V| Tell Teddy I'll be ready on Saturday.
+> cam .2,1.5,2.4 .9,1.45,-1.2 .3,1.5,1.9 .9,1.45,-1.6 f=30 on=M rack=V
+@ M .6,.2,170 stern /idle >.95,-2.2:slow ^fwd
+@ V -.6,.5,-60 cry /clasp ^down
+. 1.2
+> cu M a=25 push=.8
+@ M .95,-2.2,20 cry /mouth ^down
+N| Now listen. Mother wasn't a villain. She was terrified. But a scared person can break your heart just as well as a mean one.
+> cam -1.0,1.4,1.6 -2.6,1.0,.3 -1.5,1.3,1.1 -2.7,1.0,.3 f=30 on=V
+@ M hide
+@ V -2.05,.3,-90 cry /hold:bundle sit ^hand
+N| And Violet tied eleven letters with a ribbon. And one more, that didn't have a stamp.
+> cam -2.4,2.9,.9 -2.0,1,.2 -1.4,3.1,1.2 -1.8,.9,.2 f=36 on=V out=fade
+. 2.2
+## shop night sad
+@ J:work 1.2,-1.35,0 sad /write sit ^hand
+> cam -2.6,1.8,2.4 1.1,1.1,-1.0 -1.4,1.5,1.4 1.1,1.1,-1.1 f=34 on=J tr=fade
+N| Across town, Jack sat at his desk all night. He didn't write a word. That's how you know it was bad.
+> cu J a=30 s=-1 push=.8
+~ J wistful ^up
+N| But he did mail something. Hold that thought.
+. .5
+## bedroom lamp tender
+@ V:night -1.3,-.95,35 sad /clasp sit y=.2 ^down
+@ G:day -.5,-.95,-35 wistful /hold:envelope sit y=.2 ^V
+> cam 2.0,1.6,1.8 -.6,1.05,-1.2 1.2,1.3,.9 -.6,1.05,-1.2 f=34 tr=fade on=V
+N| The night before the wedding, there was a knock at the door.
+G| Move over. I brought something, and my knees hurt.
+> insert G a=-25 d=.6 push=.85
+@ G /show:envelope
+N| It was an envelope. Yellow at the edges. And it had never been opened.
+> cu V
+~ V think
+V| Whose letter is that?
+> cu G push=.8 a=15
+~ G love ^up
+G| His name was Sam. He smelled like fish, and he made me laugh until I couldn't breathe.
+## pier memory love sun=188
+@ Y -.35,-1.0,90 laugh /heart ^Z
+@ Z .35,-1.0,-90 laugh /talk ^Y
+> two Y Z push=.85 h=1.3 tr=white
+G| I was twenty-two. He was a fisherman. We used to meet right here, every Sunday.
+> cam -1.2,.6,2.6 0,1.4,-1.2 1.2,.7,2.5 0,1.4,-1.2 f=34 on=Y
+@ Y -.18,-1.0,90 love /danceF ^Z
+@ Z .2,-1.0,-90 love /dance ^Y
+* petals
+G| He danced like a man falling down the stairs. I have never been so happy.
+> cu Z push=.85
+@ Y -.6,-1.0,90 love /clasp ^Z
+@ Z .5,-1.0,-90 hope /reach ^Y
+~ Z hope
+G| And one day he said, Winnie. Come away with me. I'll be at the station. The last train.
+> cu Y push=.8 a=20 out=white
+~ Y sad ^down
+G| But my father had found me a banker.
+. .4
+## bedroom lamp tender
+@ V:night -1.3,-.95,35 sad /clasp sit y=.2 ^G
+@ G:day -.5,-.95,-35 sad /heart:envelope sit y=.2 ^down
+> ots V G push=.85 tr=dis
+G| I didn't go. And the next week, this came. And I never opened it.
+> cu V a=22
+@ V shock
+V| In fifty years?
+> cu G push=.75 a=12
+~ G cry
+G| I was afraid it would say that he waited.
+. 1.2
+> two V G push=.85
+~ V tender /reach
+V| Grandma. Open it.
+> insert G pov=1 d=.6 push=.8
+@ G /read:sam ^hand
+@ V tender /clasp ^G
+G| Dear Winnie. I'll wait until the last train.
+> cu G push=.65 a=15
+~ G cry
+G| And if you don't come... I'll wait for the next one.
+. 1.5
+> two V G pull=1.2 orbit=15
+@ V cry /hug ^G
+@ G cry /heart:sam ^V
+N| Excuse me. There's something in my eye. It's feelings.
+. .8
+> mcu G a=15 tr=whip
+@ G mischief /show:envelope
+@ V sad /clasp
+G| Now blow your nose. Because look what I found today. Your mother hid it inside the piano.
+> insert V pov=1 d=.42 push=.85
+@ V shock /hold:torn ^hand
+N| Inside the envelope there were nine little pieces of paper. Green ones.
+> cu V a=15 vert=.55
+@ V shock ^cam
+V| It's the check. He tore up the check!
+> cu G a=20 push=.85
+@ G smug /read:note ^hand
+G| There's a note. Tell your mother I'd rather keep the eleven dollars. Saturday. Six fifteen. Jack.
+> cu V push=.7 a=18
+~ V cry ^G
+V| He didn't take it.
+G| No, darling. He's waiting.
+. .8
+> two V G push=.85
+~ V hope
+V| The wedding is at five.
+~ G determined
+G| Then skip it. I'll say you exploded.
+> low V size=mcu push=.8
+@ V -1.2,-.35,30 determined /cross stand y=0 ^G
+V| No. I want to be there. I want Teddy to read me one letter. Out loud. In front of everybody.
+> cu G push=.8 a=15
+@ G proud /clasp
+G| Oh, you are mine. You are absolutely mine.
+> two V G push=.9 a=30
+@ G -.3,-.35,-80 mischief /clasp stand y=0
+@ V -1.05,-.35,80 happy /clasp
+G| Can you run in silk?
+V| Can you drive a car?
+G| No.
+. .5
+> cu G a=10 tr=whip out=fade
+~ G smug ^cam
+G| But I've watched.
+. .6
+## bedroom noon tender
+@ V:bride .1,.5,20 worry /clasp ^R
+@ R .95,.75,-110 determined /hold:bundle ^V
+> cam -2.6,2.2,3.0 .3,1.2,.4 -1.6,1.8,2.5 .3,1.3,.5 f=40 tr=fade on=V
+N| Saturday morning. Somewhere downstairs, three hundred chairs were being unfolded.
+> cu R push=.88
+R| Eleven letters. One getaway. And I put a ham sandwich in your veil.
+> cu V a=20
+~ V laugh
+V| Rosie, I love you.
+> two V M a=0 push=.85 h=1.1
+@ R hide
+@ M:hat .75,.6,-95 wistful /reach ^V
+@ V .1,.5,75 calm /clasp ^M
+N| And then Mother came in, and she fixed a veil that didn't need fixing.
+> cu M push=.85
+M| You look exactly like me. On my wedding day.
+> cu V push=.85
+~ V think
+V| Mama? Were you in love?
+> cu M push=.65 a=12
+~ M sad ^down
+. 1.2
+~ M wistful ^V
+M| I was... in charge.
+> cu V a=16 push=.9
+~ V sad
+. .7
+V| That's not what I asked.
+> cu M a=20
+~ M sad
+M| I know it isn't.
+> cam -1.2,1.5,2.6 .8,1.45,-1.4 -1.0,1.5,2.0 .9,1.45,-1.8 f=30 on=M rack=V ra=.55
+@ M .8,.1,170 sad /clasp >.95,-2.1:slow ^fwd
+@ V -.25,.6,-20 sad /clasp ^M
+N| She stopped at the door. She almost said it. She almost told her the truth. And then she looked at the clock, and she didn't.
+. .8
+## wedding gold wedding crowd=wedding sun=165
+@ T:tux -.55,-.75,60 smug /behind ^V
+@ P 0,-1.35,0 calm /clasp
+@ C:hat -1.55,-.2,50 smug /hold:bouquet ^T
+@ M:hat 1.5,.35,-60 worry /hold:hanky ^V
+@ G:hat 1.55,1.0,-90 mischief /clasp sit ^V
+@ R 1.75,-.4,-60 worry /clasp ^V
+> cam -3.5,4.8,9.5 0,1.4,1 1.5,3.4,8.0 0,1.4,-.5 f=46 tr=fade
+@ V:bride 0,6.4,180 sad /hold:bouquet >0,3.4:slow ^fwd
+* petals
+N| Saturday. Five o'clock. Three hundred guests, a string quartet, and a cake with its own zip code.
+> cam 0,1.1,-.2 0,1.4,5 0,1.3,.2 0,1.45,3 f=28 on=V
+@ V 0,4.6,180 calm /hold:bouquet >0,1.6:slow ^fwd
+N| Look at her. Everybody said she was glowing. That wasn't glowing. That was a fuse.
+> cu G a=25 rack=V
+G| Showtime.
+> two T V a=0 push=.85
+@ V .5,-.6,-100 calm /hold:bouquet ^T
+T| Nice dress. Is it new?
+> cu V a=20
+~ V bored ^cam
+. .7
+> ms P a=0 push=.85
+P| Dearly beloved. We are gathered here today to join this man, and this woman...
+> cam -1.9,1.5,1.6 .4,1.5,-.6 -1.5,1.5,1.2 .3,1.5,-.6 f=30 on=V fg=flowers
+~ V determined
+V| Excuse me. Sorry. One tiny thing, before the forever part.
+> group V T P push=.9 a=0
+~ P shock
+~ T worry
+N| Oh, here we go. Hold my tea.
+> cu V push=.8 a=22
+~ V smug
+V| Teddy. You wrote me eleven beautiful letters.
+> cu T a=20
+~ T proud
+T| I did. I was very... inky.
+> cu V a=15
+~ V happy
+V| Would you say one line for me? Just one. Any of them. From memory.
+> cu T vert=.5 a=8
+@ T scared
+. 1.0
+T| Now?
+> two M R a=-65 pad=.6 h=1.0
+~ M shock
+~ R suspicious
+. .8
+> cu T push=.85 dutch=5 a=18
+~ T think ^up
+T| Roses are... red?
+> cu G a=20
+@ G laugh
+G| Ha!
+> ots T V
+V| Try the one about the sea.
+> cu T dutch=-6 a=14 push=.85
+~ T scared ^down
+T| The sea is... wet.
+> cam 3.4,1.4,1.0 1.5,1.1,2.6 3.0,1.4,1.6 1.3,1.1,3.2 f=36
+N| You could hear three hundred people try not to breathe.
+> low V size=mcu push=.8
+@ V determined /cross
+V| Where do you keep the things you're too afraid to say?
+> cu T a=10 push=.8
+~ T worry
+T| In a... drawer?
+. .7
+> two T V push=.8 a=0
+~ V angry /point
+V| You didn't write them.
+> ms T a=20 hand=1
+@ T angry /shrug
+T| I paid for them! That's practically the same thing!
+! gasp
+> cam 0,2.8,-3.2 0,1.0,3 0,3.2,-3.6 0,1.0,3 f=46
+. 1.2
+> cu V push=.85 a=18
+~ V smug /hips
+V| And the coral lipstick on your collar? Did you pay for that, too?
+> cu C tr=whip vert=.6 a=10
+@ C scared /mouth ^cam
+. .6
+C| It is a very common shade!
+> cu R tr=whip a=15
+@ R angry /point ^C
+R| It is not!
+> ms T hand=1 a=15 push=.85
+@ T determined /up
+T| Fine! I love Cordelia! I've always loved Cordelia! But I need the Harrington money!
+> cu M tr=whip a=12
+@ M shock ^T
+M| What do you mean... you need the money?
+> cu T a=20
+~ T sad
+T| We're broke! The hotels, the railroad! It's all gone! We're completely broke!
+> ms M push=.8 hand=1 a=15
+@ M angry /up
+M| You're broke? We're broke!
+> cu T vert=.6 a=8
+@ T shock
+T| You're broke?
+> cu M a=20
+M| The silver is rented!
+> cu C a=15
+@ C shock /cheeks ^T
+C| Nobody has any money?
+> cam -.55,1.0,3.0 0,1.4,-.6 .55,1.0,3.0 0,1.4,-.6 f=44 on=V
+@ T sad /cheeks
+@ P bored /clasp
+N| Two families. Zero dollars. And cake for three hundred.
+> ms V a=20
+~ V tender /show:ring
+V| Here. Keep the ring, Teddy. I think you're going to need it.
+> mcu M push=.8 a=18 tr=dis
+@ M .95,.15,-90 cry /clasp ^V
+@ V .2,.15,90 sad /clasp ^M
+M| Violet. Wait. I have to tell you something. The printer. He never took it. He never even touched it.
+> cu M push=.75 a=12
+M| I lied to you. I was so frightened, and I lied.
+> cu V push=.8 a=18
+~ V tender
+V| I know, Mama. I know.
+> two V M push=.8 h=.95
+@ V .34,.02,90 cry /hug ^fwd
+@ M .66,.27,-90 cry /hug ^fwd
+. 1.6
+> cu M a=20
+@ M .85,.15,-90 think /clasp ^V
+M| What time is his train?
+> cu G tr=whip a=15
+@ G determined /show:watch
+G| Six fifteen! It is now five fifty-six!
+> ms M a=15 push=.8
+@ M determined /point ^V
+M| Then why on earth are you still standing here? Run!
+. .3
+> low V size=cow push=.85
+@ V .1,.5,0 hope /hold:bundle >0,3.4:run ^fwd
+* petals
+N| And now we're back. The girl. The silk. The letters. Nineteen minutes.
+> cam 0,.5,8.0 0,1.5,0 0,.8,7.5 0,1.5,3 f=32 on=V
+@ V 0,2.6,0 happy /hold:bundle >0,6.8:run
+@ G hide
+N| Run, girl. Run!
+## road gold chase speed=13 sun=20
+@ G:hat -.34,-.3,0 determined /drive sit y=.34 ^fwd
+@ V:bride .36,-.3,0 worry /hold:bundle sit y=.34
+> cam 3.4,.5,2.6 0,1.1,.2 2.6,.7,3.2 0,1.1,.2 f=40 tr=whip hand=2 on=G
+N| Now, Grandma Winnie had never driven a car in her life. What she had... was confidence.
+> cu G a=25 hand=2
+G| Which one makes it stop?
+> cu V a=25 hand=2
+@ V scared
+V| The left one!
+> cu G hand=2 a=20
+~ G mischief
+G| We won't be needing that.
+> cam 0,1.75,-3.0 0,1.5,3 0,1.9,-3.4 0,1.4,4 f=44 hand=2 on=G
+N| They passed a bakery. They passed a church. They passed the same goat twice.
+> two G V h=.95 a=8 push=.85 hand=1.5
+V| Grandma, the goose! The goose!
+G| It has wings! Let it use them!
+! honk
+. .4
+> cam -2.4,3.4,4.4 0,1,0 -1.6,2.8,4.8 0,1.1,0 f=40 hand=1 on=V
+. 1.4
+> cu V a=22 hand=1 push=.85
+@ V sad /heart:bundle
+V| What if he's already gone?
+> cu G a=20 hand=1 push=.8
+~ G tender ^V
+G| Then you'll wait for the next one.
+. .8
+~ G determined ^fwd
+G| Hold your veil!
+## station gold tense crowd=station cs=180 sun=200 clock=6.18 train=2,2
+@ J:coat -1.2,-.4,170 worry /carry:suitcase ^down
+@ K 2.4,-.7,-160 calm /behind ^J
+> cam -7.5,1.2,2.6 0,1.8,-1.5 -5.0,1.5,2.4 0,1.7,-1.5 f=42 on=J tr=whip
+* steam -4.1,2.7,-3.7
+N| Meanwhile, at the station.
+> cam 1.9,2.5,-2.0 1.4,2.95,.1 1.7,2.7,-1.4 1.4,2.95,.1 f=30 on=J foc=tgt
+! tick
+N| Six eleven.
+> cu J a=25 push=.85
+~ J hope ^8,1.6,1.5
+N| He looked at the road.
+> insert J a=20 d=.6
+@ J /show:watch ^hand
+! tick
+N| He looked at the watch.
+> mcu J a=30 orbit=-20
+@ J worry /carry:suitcase ^8,1.6,1.5
+N| He looked at the road again. There was dust. It was a cow.
+> ms K a=15 push=.88
+~ K stern /point ^J
+K| All aboard! Last train to Boston! All aboard!
+> cam -3.4,1.5,-.2 -1.2,1.55,-.5 -2.8,1.5,-.4 -1.2,1.55,-.6 f=30 on=J
+@ J sad /carry:suitcase ^down
+K| Son? Are you waiting for somebody?
+> cu J push=.75 a=15
+~ J wistful
+J| I thought I was.
+. .6
+## road gold chase speed=15 sun=20
+@ G:hat -.34,-.3,0 determined /drive sit y=.34 ^fwd
+@ V:bride .36,-.3,0 worry /hold:bundle sit y=.34 ^fwd
+> two G V h=1.05 a=-6 push=.85 hand=2 tr=whip
+V| Faster!
+G| I'm seventy-three and I'm wearing a corset! This is faster!
+> cam 1.7,.45,1.2 .6,.6,-3 1.7,.5,.8 .5,.7,-3 f=40 hand=2
+. 1.2
+## station gold tense crowd=station cs=180 sun=200 clock=6.24 train=2,2
+@ J:coat -1.2,-1.0,180 sad /carry:suitcase ^down
+@ K 1.6,-.6,-120 calm /wave ^J
+> low J size=ms push=.85 a=30 tr=whip
+! whistle
+* steam -4.1,2.7,-3.7
+N| Six fourteen. And the whistle blows.
+> cam 1.9,.35,-.6 -1.2,.5,-1.2 1.5,.35,-.7 -1.2,.5,-1.2 f=28 on=J foc=tgt
+@ K hide
+@ J >-1.2,-1.28:slow
+N| He put one foot on the step.
+. .7
+> cam 1.5,2.6,-1.6 1.4,2.95,.1 1.45,2.75,-1.1 1.4,2.95,.1 f=26 foc=tgt
+! tick
+. 1.2
+> cam 8.5,1.3,1.6 -2,1.6,-3 8.0,1.4,1.6 -6,1.7,-3.4 f=40 crowd=none
+@ J hide
+@ K hide
+* train 2,-26
+* steam -6,2.7,-3.7
+! train
+N| And at six fifteen exactly, the last train to Boston... left.
+. 1.0
+> cam -5.5,1.4,1.5 5,1.5,1.2 -4.0,1.4,1.3 4,1.5,.8 f=34 on=V crowd=none
+@ V:bride 7.5,1.3,-90 scared /hold:bundle >1.2,.5:run ^fwd
+* train -18,-40
+V| Jack! Jack!
+> track V size=ms a=25 hand=1.5 crowd=none
+@ V 4.6,.0,-90 scared /hold:bundle >-.4,-.6:run ^-14,2,-3
+* train -22,-44
+V| Wait! Please, wait!
+> cam -2.4,2.6,2.6 -.6,1.2,-1.2 -2.8,3.6,3.6 -.6,1.0,-1 f=36 on=V crowd=none
+@ V -.5,-.7,-100 shock /idle ^-14,2,-3
+* train -50,-60
+* steam -2.4,.8,-2.6
+. 2.4
+> cu V push=.75 a=25 crowd=none
+@ V cry
+* train -60,-60
+N| I would love to tell you she made it. She missed it by forty seconds.
+> high V size=fs push=1.2 crowd=none
+@ V sad /heart:bundle ^down
+* train -60,-60
+V| No. No, no, no.
+. 2.0
+> cu V a=20 crowd=none
+@ V -.5,-.7,-100 cry /heart:bundle ^down
+* train -60,-60
+. 1.6
+J| You're late.
+~ V shock ^cam
+. .9
+> cam -2.0,1.5,-2.6 -.5,1.5,-.7 -1.6,1.5,-2.4 -.5,1.45,-.6 f=26 on=V rack=J ra=.35 crowd=none
+@ V -.5,-.7,-100 shock /heart:bundle ^-14,1.8,-3
+@ J:coat .7,2.6,-150 tender /carry:suitcase ^V
+* train -60,-60
+. 2.4
+> ms J a=15 push=.8 crowd=none
+@ J love
+@ V -.5,-.7,30 shock /heart:bundle ^J
+* train -60,-60
+J| I had one foot on the step.
+> cu V push=.8 a=20 crowd=none
+~ V cry
+* train -60,-60
+V| Why didn't you go?
+> cu J push=.8 a=15 crowd=none
+~ J tender
+* train -60,-60
+J| I thought... what if she's only late?
+J| So I figured I'd wait for the next one.
+. .8
+> cam 5.4,1.5,.4 6.6,1.5,1.4 5.6,1.5,.6 6.6,1.55,1.4 f=26 on=G crowd=none
+@ G:hat 6.6,1.4,-100 cry /heart ^V
+* train -60,-60
+G| Oh, Sam.
+. .8
+> two V J push=.9 h=1.3 crowd=none a=180
+@ G hide
+@ V -.05,.6,50 relief /heart:bundle ^J
+@ J .7,1.2,-130 love /carry:suitcase ^V
+* train -60,-60
+V| The next one is on Tuesday.
+J| I brought a sandwich.
+> cu V a=20 crowd=none
+@ V laugh
+* train -60,-60
+. 1.0
+> ots J V push=.88 crowd=none
+~ V tender
+* train -60,-60
+V| Say something to me. Not written down. Out loud.
+> ots V J push=.88 crowd=none
+~ J worry
+* train -60,-60
+J| I'm no good out loud.
+V| Try.
+> cu J push=.6 a=10 crowd=none
+~ J love
+* train -60,-60
+J| I love you.
+. .9
+J| That's it. That's letter thirteen.
+> cu V push=.7 a=14 crowd=none
+~ V cry
+* train -60,-60
+V| It's the best one.
+. .6
+> two V J orbit=70 push=.75 h=.9 crowd=none a=150
+@ V .13,.76,50 kiss /hug ^J roll=-.16
+@ J .43,1.0,-130 kiss /hug ^V roll=.16
+* train -60,-60
+* petals
+* hearts V
+. 3.2
+> cam 2.6,1.55,-1.5 .3,1.5,.9 2.4,1.55,-1.3 .3,1.5,.9 f=26 on=G crowd=none
+@ G:hat 1.75,-.55,-40 love /clasp ^V
+* train -60,-60
+N| And then he... Grandma. Grandma, move your hat. We are trying to watch!
+~ G smug ry=110 ^cam
+. .9
+> cam 2.6,1.2,-1.9 .3,1.35,.9 5.0,3.4,-4.6 .3,1.6,.9 f=38 on=V crowd=none out=fade
+@ G hide
+* train -60,-60
+* petals
+. 3.0
+## shop noon cute
+@ V:day .75,-.35,-20 happy /write ^hand
+@ J:work 1.75,-.4,-60 love /hold:letter ^V
+@ M:day -1.3,.9,60 stern /hips ^cam
+@ R -2.2,.6,60 happy /show:envelope ^cam
+> cam -3.0,2.2,2.6 .6,1.3,-.8 -1.8,1.7,2.4 .8,1.35,-.6 f=42 tr=fade
+* press
+N| So. What happened to everybody? I know you want to know. I would.
+> two V J push=.85
+N| Violet and Jack put a new sign on the crooked little door. Callahan and Callahan. Letters written. Hearts repaired. Two dollars.
+> cu V a=20
+~ V smug ^J
+V| You make your g's like little boats.
+> cu J a=18
+J| You married me for my g's.
+> ms M push=.85 a=20
+~ M angry /point
+M| That comma is a disgrace! Do it again!
+N| Mother runs the front desk. She is terrifying. They had the house back in two years.
+> cu R a=20 push=.85
+~ R mischief
+N| Rosie went into cosmetics. She sells one lipstick, in one shade. It's coral.
+R| I call it, Evidence.
+## street noon sneak crowd=street
+@ T:top -.35,-1.2,20 smug /lapel ^cam
+@ C:hat .3,-1.2,-20 smug /hold:bouquet ^cam
+> two T C a=0 push=.8 h=1.3 tr=whip
+N| Teddy and Cordelia got married, too. Each one told the other they had a secret fortune.
+~ T shock ^C
+~ C shock ^T
+. .9
+N| They're very happy. They deserve each other. I mean that in every possible way.
+## station morning tender crowd=station cs=180 clock=9.5 train=2,2
+@ G:hat -1.0,-.4,-160 hope /carry:suitcase ^-2,2,-4
+> ms G a=30 push=.85 tr=dis
+N| And Grandma? One morning, Grandma bought a ticket. One way. To a little fishing town she hadn't seen in fifty years.
+> cam 2.0,1.2,1.4 -.6,1.35,-.8 1.2,1.3,1.6 -1.6,1.35,-1.4 f=34 on=G
+@ G -.2,-.3 >-1.8,-1.2:slow
+* steam -4.1,2.7,-3.7
+! whistle
+. 1.8
+## pier morning love sun=188
+@ G:hat .3,7.2,180 worry /carry:suitcase ^fwd
+@ S -.9,-1.6,90 wistful /clasp sit ^4,1,-4
+> cam .2,3.6,10.2 -.6,1.6,-6 .2,2.2,9.2 -.6,1.7,-6 f=42 tr=dis on=G
+@ G >.3,4.2:slow
+N| The pier was still there. The lighthouse was still there.
+> cam 1.05,1.0,-2.6 -.9,1.1,-1.6 .95,1.05,-2.2 -.9,1.1,-1.6 f=30 on=S rack=G ra=.4
+@ G .3,3.0,180 worry /carry:suitcase >.3,1.0:slow
+N| And on the bench, there was an old man, looking at the water.
+. 1.0
+> cu S a=30 push=.85
+S| You're late.
+. .8
+> cu G push=.75 a=15
+@ G .2,-.7,-150 cry /carry:suitcase ^S
+G| I know.
+. 1.0
+> ots G S push=.9
+~ S tender ^G
+G| Sam. What are you doing here?
+> cu S push=.65 a=12
+~ S love
+S| Waiting for the next one.
+. 1.6
+> cu G a=18 push=.8
+@ G laugh /heart
+* hearts G
+. 1.4
+> cam 1.1,1.15,-.5 -.85,1.1,-1.5 1.05,1.2,-.1 -.85,1.1,-1.5 f=34 on=S
+@ G -.88,-1.15,90 tender /clasp sit ^4,1.2,-6
+@ S -.9,-1.85,90 tender /clasp sit ^4,1.2,-6
+N| So here's my advice, girl. If somebody writes you a beautiful letter, check the handwriting.
+> cu G a=30
+N| And if somebody out there is waiting for you... run.
+~ G smug ^cam
+G| In silk, if you have to.
+> cam 2.6,1.6,.8 -.9,1.1,-1.5 3.6,7.5,9.5 -1.5,1.2,-7 f=36 on=S sz=5
+* petals
+. 2.2
+* title The End|tell me who your Teddy was
+. 5.0
+> cam 3.6,7.5,9.5 -1.5,1.2,-7 3.9,8.6,11 -1.6,1.4,-8 f=36 sz=5 out=fade
+. 2.4

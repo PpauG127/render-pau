@@ -1,0 +1,58 @@
+name: letters
+on:
+  push:
+    branches: [letters-film]
+    paths: ["letters/render.json"]
+permissions:
+  contents: write
+concurrency:
+  group: letters-film
+  cancel-in-progress: true
+defaults:
+  run:
+    working-directory: letters
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      matrix: ${{ steps.m.outputs.matrix }}
+      tag: ${{ steps.m.outputs.tag }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: m
+        run: |
+          python3 plan.py >> "$GITHUB_OUTPUT"
+          echo "tag=$(python3 -c "import json;print(json.load(open('render.json'))['tag'])")" >> "$GITHUB_OUTPUT"
+      - env: {GH_TOKEN: "${{ github.token }}"}
+        run: |
+          T=${{ steps.m.outputs.tag }}
+          gh release view "$T" -R ${{ github.repository }} >/dev/null 2>&1 || gh release create "$T" -R ${{ github.repository }} --target letters-film --prerelease --title "The Letters: planos ($T)" --notes "Planos sueltos sin sonido"
+  render:
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 240
+    strategy:
+      fail-fast: false
+      max-parallel: 20
+      matrix: ${{ fromJson(needs.plan.outputs.matrix) }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: 22}
+      - run: npm ci --no-audit --no-fund && npx playwright-core install --with-deps chromium-headless-shell
+      - run: command -v ffmpeg || (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null); nproc; free -m
+      - name: Render
+        run: |
+          python3 - <<'P'
+          s='${{ matrix.shots }}'.split();open('a.txt','w').write(','.join(s[0::2]));open('b.txt','w').write(','.join(s[1::2]))
+          P
+          node render.mjs $(cat a.txt) > a.log 2>&1 &
+          A=$!
+          if [ -s b.txt ]; then sleep 15; node render.mjs $(cat b.txt) > b.log 2>&1 & B=$!; wait $B; fi
+          wait $A; tail -n 60 a.log b.log || true
+          node render.mjs $(echo ${{ matrix.shots }} | tr ' ' ',')
+      - name: Publicar planos
+        env: {GH_TOKEN: "${{ github.token }}"}
+        run: |
+          tar cf part_$(printf %02d ${{ matrix.part }}).tar -C seg $(cd seg && ls [0-9]*.mp4)
+          for i in 1 2 3 4; do gh release upload ${{ needs.plan.outputs.tag }} part_*.tar -R ${{ github.repository }} --clobber && break || sleep 20; done

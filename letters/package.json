@@ -1,0 +1,1 @@
+{"name":"letters","private":true,"type":"module","dependencies":{"three":"0.170.0","esbuild":"0.24.0","playwright-core":"1.49.1","@fontsource/dancing-script":"5.1.0","@fontsource/playfair-display":"5.1.0"}}

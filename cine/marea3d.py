@@ -30,7 +30,8 @@ VISTA={"am":((-70,-6),(-62,14)),"as":((92,24),(84,30)),"gr":((-75,8),(-70,20))}
 def globo(v,tipo,out,W,spp):
     (lo,la),(sx,sy)=VISTA[v];b0=GL.base;GL.base=lambda a,b:b0(lo,la);s=xyz(np.array([sx+28.]),np.array([sy+12.]))[0];GL.monta_am(s/np.linalg.norm(s));GL.base=b0;S=bpy.context.scene;motor(W,W*9//16,spp,False,.75);bpy.data.objects["fill"].data.energy=.8;S.camera.data.lens=35;mira(S.camera,xyz(lo,la)*27.5,np.zeros(3)+np.array([0,0,-.1]))
     if v=='gr':d=np.ravel(xyz(np.array([float(lo)]),np.array([float(la)]))[0]);d=d/np.linalg.norm(d);u=np.array([0,0,1.])-d*d[2];u/=np.linalg.norm(u);q=math.radians(23.5);S.camera.data.lens=30;mira(S.camera,d*30,d*30+(-d*math.cos(q)+u*math.sin(q))*30)
-    if tipo=="w":bpy.data.objects["resto"].hide_render=True
+    if tipo=="w":
+        bpy.data.objects["resto"].hide_render=True;m=bpy.data.materials.new("marg");t=N(m);n=t.ruido(9.,5);n2=t.ruido(.5,4);t.bsdf(base=t.mix(n2.outputs[0],(.004,.045,.12),(.012,.11,.21)),rug=.28,ior=1.33,nor=t.bump(n.outputs[0],.12,.01));pon(bpy.data.objects["oceano"],m)
     if tipo=="h":
         S.cycles.use_denoising=False;crudo();mundo_plano(1.)
         for o in list(S.objects):

@@ -1,1 +1,1 @@
-{"tag": "tri-4", "partes": [{"i": 0, "c": "python marea3d.py globo OUT gr:b 2560 48\npython marea3d.py globo OUT gr:h 1280 8"}, {"i": 1, "c": "python marea3d.py globo OUT gr:w 2560 48"}]}
+{"tag": "tri-5", "partes": [{"i": 0, "c": "python marea3d.py globo OUT am:w 2560 48"}, {"i": 1, "c": "python marea3d.py globo OUT as:w 2560 48"}, {"i": 2, "c": "python marea3d.py globo OUT gr:w 2560 48"}]}

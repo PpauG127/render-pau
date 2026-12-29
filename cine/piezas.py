@@ -1,6 +1,6 @@
 """Piezas de los personajes en 3D: cuerpos a varios giros, ojos, párpados, cejas y bocas. python piezas.py cuerpo ARG 0,5 out [k] | cara out"""
 from cine import *;import json,sys,time
-MP=json.load(open(B+"mapa.json"));PS=MP["paises"];KW=1240.;LON0=-60.
+MP=json.load(open(B+"mapa.json"));PS=MP["paises"];KW=1240.;LON0=0.
 def lonlat(x,y):return LON0+np.degrees(x/KW),np.degrees((np.arctan(np.exp(-np.asarray(y)/KW*.8))-np.pi/4)/.4)
 R_OJO=.80;SEP=.87;OY=.46;BY=-1.5;BW=1.75;ALTO=.46
 def dientes():pass
@@ -36,7 +36,7 @@ def piel(id):
 def guarda(n):s=bpy.context.scene;s.render.filepath=n;s.render.image_settings.color_mode="RGBA";bpy.ops.render.render(write_still=True)
 PS["CHLM"]=dict(PS["CHL"],zb=1.15)
 def hace_cuerpo(id,giros,out,ppbu=120,spp=40):
-    e=.476 if id=="CHLM" else 1.
+    e={"CHLM":.476,"CUB":.68,"NPL":.74}.get(id,1.)
     limpia();motor(100,100,spp,False,.35);luz();raiz,o,b=cuerpo(id);g=vacio("cara",raiz);g.rotation_euler=(math.pi/2,0,0);g.location=(0,-ALTO,OY*e);k=Cara("c",g,R_OJO*e,SEP*e,BY*e,BW*e,m_liso("p",(.5,.5,.5)));k.pose(dict(cierra=.1));k.pon_boca(dict(ab=.0,son=.2))
     for q in [*k.ojos,*k.sup,*k.inf,*k.cj]:q.visible_camera=False
     for q in k.mb.values():q.hide_render=True

@@ -17,9 +17,10 @@ def telon(luz_):
     e.elements[0].position=C[0][0];e.elements[0].color=(*C[0][1],1);e.elements[1].position=C[-1][0];e.elements[1].color=(*C[-1][1],1)
     for p,c in C[1:-1]:q=e.elements.new(p);q.color=(*c,1)
     m=t.nodes.new("ShaderNodeMapRange");m.inputs[1].default_value=-.40;m.inputs[2].default_value=-.20;t.links.new(s.outputs[2],m.inputs[0]);t.links.new(m.outputs[0],r.inputs[0]);b=t.nodes.new("ShaderNodeBackground");b.inputs[1].default_value={"dia":1.15,"ocaso":1.1,"noche":1.}[luz_];t.links.new(r.outputs[0],b.inputs[0]);l=t.nodes.new("ShaderNodeLightPath");x=t.nodes.new("ShaderNodeMixShader");t.links.new(l.outputs["Is Camera Ray"],x.inputs[0]);t.links.new(ant,x.inputs[1]);t.links.new(b.outputs[0],x.inputs[2]);t.links.new(x.outputs[0],o.inputs[0])
-MAPAS={"m_gnq":["GNQ"],"m_gran":["VEN","COL","ECU"],"m_andes":["ECU","COL","PER"],"m_chl":["CHL"]}
+MAPAS={"m_alto":["PER","BOL","ECU"],"m_gnq":["GNQ"],"m_gran":["VEN","COL","ECU"],"m_andes":["ECU","COL","PER"],"m_chl":["CHL"]}
 def cam_mapa(ids):
     B0=np.array([PS[i]["mb"] for i in ids]);a,b=B0[:,:2].min(0);d,e=B0[:,2:].max(0)
+    if ids==["PER","BOL","ECU"]:y=lambda l:-1240*1.25*math.log(math.tan(math.pi/4+.4*math.radians(l)));a,d=[1240*math.radians(q) for q in(-84,-56)];b,e=y(3.2),y(-27);return ((a+d)/2,(b+e)/2),1040/(e-b)
     if len(ids)==1:
         z=min(PS[ids[0]]["zb"]*.62,880/(e-b));return (((a+d)/2,(b+e)/2) if z<PS[ids[0]]["zb"]*.6 else tuple(PS[ids[0]]["c"])),z
     z=min(1500/(d-a),800/(e-b));return ((a+d)/2,(b+e)/2-60/z),z

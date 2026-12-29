@@ -138,7 +138,7 @@ class Cara:
         def banda(a,b,d,bul=0):
             q=np.linspace(0,1,R)[:,None];Y=a[None]*(1-q)+b[None]*q;XX=np.repeat(X[None],R,0);Z=z(XX,Y,d)+(bul*np.sin(np.pi*np.repeat(q,M,1))).ravel()*np.clip((np.repeat((a-b)[None],R,0)).ravel()/(s.bw*.1),0,1);V=np.stack([XX.ravel(),Y.ravel()+s.by,Z],-1);i=np.arange(M*(R-1)).reshape(R-1,M)[:,:-1].ravel();return V,np.stack([i,i+M,i+M+1,i+1],-1)
         b0=s.bw*.03;out["hueco"]=banda(up,lo,b0);H=up-lo;th=np.minimum(H,s.bw*.16*np.clip(pf*1.4,0,1));out["dsup"]=banda(up,up-th*np.clip(ab*3,0,1),b0+s.bw*.012,s.bw*.035);tl=np.minimum(np.maximum(0,H-s.bw*.24),s.bw*.09*pf);out["dinf"]=banda(lo+tl,lo,b0+s.bw*.010,s.bw*.02)
-        hl=np.clip((H-s.bw*.1)*.55,0,None)*np.clip(1.25-np.abs(x)*1.7,0,1)**.6;out["lengua"]=banda(lo+tl*.6+hl,lo,b0+s.bw*.006,s.bw*.05)
+        hl=np.clip((H-s.bw*.1)*.55,0,None)*np.clip(1-(np.abs(x)/.82)**2,0,1)**.8;out["lengua"]=banda(lo+tl*.6+hl,lo,b0+s.bw*.006,s.bw*.05)
         P=np.concatenate([np.stack([X,up],-1),np.stack([X,lo],-1)[::-1][1:-1]]);n=len(P);nu=10;g=s.bw*(.034 if ab>.02 else .034);T=np.roll(P,-1,0)-np.roll(P,1,0);T/=np.linalg.norm(T,axis=1)[:,None]+1e-9;No=np.stack([T[:,1],-T[:,0]],-1);A=np.linspace(0,2*np.pi,nu,endpoint=False);Z=z(P[:,0],P[:,1],b0+s.bw*.008);V=np.stack([np.stack([P[:,0]+No[:,0]*np.cos(a)*g,P[:,1]+No[:,1]*np.cos(a)*g+s.by,Z+np.sin(a)*g],-1) for a in A],1).reshape(-1,3);I=np.arange(n);F=np.concatenate([np.stack([I*nu+j,((I+1)%n)*nu+j,((I+1)%n)*nu+(j+1)%nu,I*nu+(j+1)%nu],-1) for j in range(nu)]);out["labio"]=(V,F);return out
     def pon_boca(s,e):
         for a,(V,F) in s.boca(e.get("ab",0),e.get("son",0),e.get("an",1),e.get("red",0),e.get("torc",0)).items():m=s.mb[a].data;m.vertices.foreach_set("co",V.astype(np.float32).ravel());m.update()

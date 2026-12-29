@@ -32503,7 +32503,7 @@ o=aces(o*gP.x*gT);float lu=dot(o,vec3(.3,.59,.11));o=mix(vec3(lu),o,gP.y);o=mix(
           d = smin(d, cap(ax, y, z, 0.86, 0.2, -0.12, 0.86 + wv, -ln * 0.45, -0.08, 0.24, 0.27), 0.25);
           d = smin(d, cap(ax, y, z, 0.86 + wv, -ln * 0.45, -0.08, 0.6 + wv, -ln, 0.12, 0.26, 0.07), 0.2);
           d = smin(d, ell(x, y, z, 0, -ln * 0.45, -0.62, 0.8, ln * 0.62, 0.32), 0.3);
-          const face2 = smin(ell(x, y, z, 0.1, -0.12, 1.02, 0.66, 0.9, 0.98), ell(x, y, z, 0, -0.55, 1.02, 0.86, 0.75, 0.98), 0.3);
+          const face2 = smin(ell(x, y, z, 0.08, -0.02, 1.02, 0.74, 0.95, 1), ell(x, y, z, 0, -0.5, 1.02, 0.87, 0.8, 1), 0.3);
           d = smax(d, -face2, 0.16);
           return d - 0.02 * gr(x, y, z) * ss(0.02, 0.3, face2);
         };
@@ -35587,8 +35587,9 @@ o=aces(o*gP.x*gT);float lu=dot(o,vec3(.3,.59,.11));o=mix(vec3(lu),o,gP.y);o=mix(
         } else {
           p.position.copy(g1);
           p.rotation.set(-0.35, o.ry * D, 0.12, "YXZ");
-          p.translateY(n == "newspaper" ? 0.12 : 0.05);
+          p.translateY(n == "newspaper" ? 0.12 : pn == "heart" ? -0.01 : 0.05);
           p.translateZ(0.02);
+          if (pn == "heart" && NOTE_KEYS.includes(n)) p.scale.setScalar(0.72);
         }
         q.pp = p;
       }

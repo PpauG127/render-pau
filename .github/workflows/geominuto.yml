@@ -54,7 +54,7 @@ jobs:
           mkdir -p ~/bin && ln -sf "$(node -p "require('ffmpeg-static')")" ~/bin/ffmpeg && echo "$HOME/bin" >> $GITHUB_PATH
           if command -v google-chrome >/dev/null; then echo "PW_CHANNEL=chrome" >> $GITHUB_ENV; else timeout 300 npx playwright install chromium >/dev/null; fi
       - name: Render
-        timeout-minutes: 25
+        timeout-minutes: 90
         run: node geominuto/render.mjs "${{ needs.plan.outputs.video }}" ${{ matrix.a }} ${{ matrix.b }} frames 4
       - name: Encode
         run: |

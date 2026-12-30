@@ -1,5 +1,5 @@
 import json,numpy as np,soundfile as sf
-T=json.load(open('timing0.json'));F=30;N=int(T['end']*F)+6;env={}
+T=json.load(open('timing0.json'));F=24;N=int(T['end']*F)+6;env={}
 for l in T['lines']:
     w=l['w']
     if w=='N':continue

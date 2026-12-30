@@ -27,18 +27,32 @@ jobs:
         run: |
           T=${{ steps.m.outputs.tag }}
           gh release view "$T" -R ${{ github.repository }} >/dev/null 2>&1 || gh release create "$T" -R ${{ github.repository }} --target letters-film --prerelease --title "The Letters: planos ($T)" --notes "Planos sueltos sin sonido"
+  chars:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: pip install -q numpy scipy pillow
+      # malla humana CC0 de MakeHuman
+      - run: git clone -q --filter=blob:none https://github.com/makehumancommunity/mpfb2 /tmp/mpfb2 && git -C /tmp/mpfb2 checkout -q 33c2ef9af463d4e3c245026dfb5e27902584102c
+      - run: mkdir -p ch && MPFB=/tmp/mpfb2 python3 mkchar.py && ls -la ch
+      - uses: actions/upload-artifact@v4
+        with: {name: ch, path: letters/ch, retention-days: 3}
   render:
-    needs: plan
+    needs: [plan, chars]
     runs-on: ubuntu-latest
     timeout-minutes: 240
     strategy:
       fail-fast: false
-      max-parallel: 18
+      max-parallel: 16
       matrix: ${{ fromJson(needs.plan.outputs.matrix) }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with: {node-version: 22}
+      - uses: actions/download-artifact@v4
+        with: {name: ch, path: letters/ch}
       - run: npm ci --no-audit --no-fund && npx playwright-core install --with-deps chromium-headless-shell
       - run: command -v ffmpeg || (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null); nproc; free -m
       - name: Render

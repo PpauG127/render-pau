@@ -4,7 +4,7 @@
 @ M:hat 1.15,.6,-60 shock /cheeks
 @ T:tux -.75,-1.0,40 shock /idle
 @ C:hat -1.3,.2,60 shock /mouth
-@ P 0,-1.5,0 shock /idle
+@ P 0,-1.0,0 shock /idle
 @ R 1.7,-.6,-50 happy /clasp
 > cam 0,1.0,8.8 0,1.2,0 0,1.1,7.6 0,1.35,2 f=34 on=V tr=fade
 @ V >0,4.2:run
@@ -26,7 +26,7 @@ M| Somebody stop that girl! That dress is rented!
 > cam 2.6,1.3,3.6 0,1.2,0 2.0,1.2,3.1 0,1.25,0 f=36 on=G
 V| Grandma! You don't know how to drive!
 G| I don't know how to do a lot of things, darling. I do them anyway.
-> two G V h=1.15 a=8 push=.92 hand=1
+> two G V h=1.05 a=8 push=.94 hand=1 dy=-.08
 V| Do we have time?
 G| Nineteen minutes, and one goat in the road. Hold on to your veil!
 . .4
@@ -68,8 +68,8 @@ V| If I ever go quiet, look for me at the lighthouse. It's where I keep all the 
 > two V R h=1.3 s=1 push=.9
 ~ V love /heart:letter ^up
 R| And that is really Mr. Langley? The same Mr. Langley who asked me if soup was a drink?
+> ots R V push=.95 auto=1
 V| Some people are shy in person, Rosie.
-> ots V R push=.95 auto=1
 R| He wasn't shy, miss. He was confused.
 > ms V a=25 push=.9
 ~ V wistful ^down
@@ -82,6 +82,7 @@ V| He. Teddy. You know what I mean.
 @ R mischief /clasp ^V
 R| Well, you can ask him yourself. He's downstairs. With flowers. And your mother is smiling.
 @ V -.55,.7,95 shock /cheeks ^R
+> two R V h=1.3 push=.95 auto=1
 V| Mother is smiling?
 R| With teeth, miss.
 ## parlor noon cute
@@ -191,12 +192,12 @@ G| How bad is it, Augusta?
 M| Mother! You should be in bed.
 G| I'm seventy-three. I sleep in chairs, and I hear everything. How bad?
 > two M G h=1.5 push=.9
-@ G -.1,-.5,105 stern /clasp ^M
+@ G -.1,-1.08,105 stern /clasp ^M
 @ M 1.0,-.8,-75 sad /clasp ^down
 M| The house. The land. The money Father left. It's gone. All of it.
 G| The silver?
+> ots G M push=.95 auto=1
 M| Rented.
-> ots M G push=.95 auto=1
 G| The piano?
 M| I'm selling it on Thursday.
 > ots G M push=.9
@@ -351,14 +352,15 @@ C| I just adore your little parties, Vi. So cozy. So... beige.
 R| Plum. That's Mrs. Whitmore.
 @ R 1.9,1.15,-150 calm /show:cup
 R| Brick red. That's the bishop's sister. Good for her.
+> ots C R push=.95 auto=1
 R| This isn't lipstick. This is jam.
 > cam -2.4,1.3,.6 -.6,1.0,-1.4 -2.0,1.25,.4 -.5,1.0,-1.4 f=36 on=G
-@ R -1.7,-.9,120 suspicious /clasp ^G
+@ R -1.58,-1.08,120 suspicious /clasp ^G
 ~ G smug
 G| Don't bother with mine, dear. That's gin.
 R| Yes, Mrs. Winnie.
 > cam .3,1.3,1.4 .3,1.05,-1.4 .3,1.25,.9 .5,1.05,-1.4 f=34 on=C
-@ R 1.75,-.7,-110 calm /clasp ^C
+@ R 1.72,-1.08,-110 calm /clasp ^C
 @ C /show:cup happy
 . .7
 C| Mm. Lovely. Is it cheap?
@@ -366,7 +368,7 @@ C| Mm. Lovely. Is it cheap?
 . .5
 R| Miss.
 > two V C h=1.2 push=.88
-@ V -.05,-1.0,120 shock /clasp ^C
+@ V -.05,-1.1,120 shock /clasp ^C
 @ C /hold:cup calm ^V
 . 1.0
 C| What? Is there something on my face?
@@ -374,10 +376,10 @@ V| Not on yours.
 ~ C worry
 C| Vi? You've gone quite pale.
 ~ V calm
-> ots C V push=.95 auto=1
+> cow V a=-56 push=.95 auto=1
 V| It's the light. More tea, Cordelia?
 > cam 1.9,1.5,1.7 .4,1.15,-1.2 1.6,1.45,1.4 .4,1.15,-1.2 f=32 on=V
-@ V .1,-.85,125 calm /reach1:cup ^C
+@ V .05,-1.13,125 calm /reach1:cup ^C
 C| Only half a cup. I have a fitting at four.
 V| Then we mustn't keep you. I'm sure somebody is waiting.
 ~ C scared ^V
@@ -413,11 +415,11 @@ V| I'm going alone.
 ~ G bored
 G| Nobody ever lets me do anything.
 ## street noon walk crowd=street
-@ V:coat 1.2,-7,0 determined /idle ^fwd
-@ R 1.95,-7.3,0 worry /hold:envelope ^V
+@ V:coat 1.02,-6.1,0 determined /idle ^fwd
+@ R 1.64,-6.3,0 worry /hold:envelope ^V
 > cam .2,2.6,3.0 1.2,1.4,-6 .6,1.7,1.4 1.3,1.35,-4 f=40 tr=whip on=V
-@ V >1.2,-3.2
-@ R >1.95,-3.5
+@ V >1.02,-3.2
+@ R >1.64,-3.5
 R| Miss, please slow down! You said alone!
 V| I said alone, and you came anyway.
 R| You had a look on your face. It's my job to follow that look!
@@ -581,7 +583,7 @@ V| Look for me at the lighthouse. That's what he wrote. If I ever go quiet, look
 > two V R h=1.3 push=.95 auto=1
 R| And has he? Gone quiet?
 V| It's been six days.
-> two R V h=1.3 push=.92 s=-1
+> two R V h=1.3 push=.92 s=-1 a=26
 ~ R determined ^V
 R| Then what are you still doing in your nightgown?
 ## garden gold tense sun=150 cs=0
@@ -595,6 +597,7 @@ V| Out.
 @ V -.35,.25,130 stern /clasp ^C
 @ C .45,-.4,-50 happy /clasp ^V
 C| Four days until the wedding! Have you chosen the ribbon? I chose the ribbon. It's coral.
+> ots C V push=.95 auto=1
 V| Do you love him, Cordelia?
 . 1.0
 > ms C a=20 push=.88
@@ -612,7 +615,7 @@ C| You looked so silly with one shoe.
 V| If there's something you want to tell me, today would be a very good day.
 . 1.3
 ~ C happy ^up
-> ots V C push=.95 auto=1
+> cow C a=-56 push=.95 auto=1
 C| Only that you'll be a beautiful bride!
 ~ V sad
 V| Goodbye, Cordelia.
@@ -700,8 +703,8 @@ J| I'll be on it. Unless somebody gives me a reason to stay.
 ~ V cry ^J
 V| That's not fair.
 J| No. It isn't.
-> cam -1.1,2.4,-9.5 0,1.4,-3 -1.1,3.2,-11 0,1.3,0 f=36 on=J
-@ V 0,-3.3,0 sad /cross ^down >0,3.2:slow
+> cam -.75,2.2,-9.0 .1,1.35,-3 -.8,2.9,-10.4 .1,1.3,-1 f=34 on=J
+@ V .25,-3.3,0 sad /cross ^down >.62,-.9:slow
 . 3.4
 > cam 1.0,1.5,6.0 .5,1.35,9 .7,1.5,6.6 .4,1.4,9 f=30 on=C tr=whip
 @ V hide
@@ -714,6 +717,7 @@ C| Well, well, well. The printer.
 > cam -2.6,1.2,2.6 0,1.25,-1 -1.9,1.3,2.0 0,1.25,-1 f=36 on=C
 C| I hate to be the one to say it, Mrs. Harrington. A printer. On a pier. Dancing!
 ~ M shock /heart:bank ^C
+> ots C M push=.95 auto=1
 M| Dancing?
 C| With his hands.
 > two M C h=1.4 push=.9
@@ -867,7 +871,7 @@ G| I was twenty-two. He was a fisherman. We used to meet right here, every Sunda
 G| He danced like a man falling down the stairs. I have never been so happy.
 . 1.2
 > two Z Y h=1.3 push=.9
-@ Y -.6,-1.0,90 love /clasp ^Z
+@ Y -.52,-.84,90 love /clasp ^Z
 @ Z .5,-1.0,-90 hope /reach ^Y
 G| And one day he said, Winnie. Come away with me. I'll be at the station. The last train.
 ~ Y sad ^down
@@ -891,7 +895,7 @@ V| Grandma. Open it.
 G| Dear Winnie. I'll wait until the last train.
 G| And if you don't come... I'll wait for the next one.
 > cam 1.6,1.35,.9 -.8,1.0,-1.0 1.3,1.3,.6 -.8,1.0,-1.0 f=32 on=G
-@ V cry /hug ^G
+@ V cry /reach1 ^G
 @ G cry /heart:sam ^V
 . 2.6
 > two V G h=1.2 push=.92
@@ -952,8 +956,8 @@ M| Violet, I have to...
 M| The carriage is waiting, darling.
 . .8
 ## wedding gold wedding crowd=wedding sun=165
-@ T:tux -.55,-.75,60 smug /behind ^V
-@ P 0,-1.35,0 calm /clasp
+@ T:tux -.68,-.72,60 smug /behind ^V
+@ P 0,-1.0,0 calm /clasp
 @ C:hat -1.55,-.2,50 worry /hold:bouquet ^T
 @ M:hat 1.5,.35,-60 worry /hold:hanky ^V
 @ G:hat 1.55,1.0,-90 mischief /clasp sit ^V
@@ -1038,7 +1042,7 @@ M| You're broke? We're broke!
 ~ T shock
 T| You're broke?
 M| The silver is rented!
-> cow C a=20 push=.9
+> cow C a=20 push=.9 off_=T
 @ C shock /cheeks ^T
 C| Nobody has any money?
 P| I should mention, I'm paid by the hour.
@@ -1088,7 +1092,7 @@ R| Run, miss!
 G| Which one makes it stop?
 V| The left one!
 G| We won't be needing that.
-> two G V h=1.3 a=8 push=.92 hand=1.5
+> two G V h=1.1 a=8 push=.94 hand=1.5 dy=-.08
 V| Grandma, the goose! The goose!
 G| It has wings! Let it use them!
 ! honk
@@ -1140,7 +1144,7 @@ K| I can give you two more minutes. That's all the Boston line has got.
 ## road gold chase speed=15 sun=20
 @ G:hat -.34,-.3,0 determined /drive sit y=.34 ^fwd
 @ V:bride .36,-.3,0 worry /hold:bundle sit y=.34 ^fwd
-> two G V h=1.25 a=-6 push=.9 hand=2 tr=whip
+> two G V h=1.1 a=-6 push=.93 hand=2 tr=whip dy=-.08
 V| Faster!
 G| I'm seventy-three and I'm wearing a corset! This is faster!
 > cam 1.7,.45,1.2 .6,.6,-3 1.7,.5,.8 .5,.7,-3 f=40 hand=2
@@ -1168,7 +1172,7 @@ K| I'm sorry, son.
 ! train
 . 3.4
 > cam -5.5,1.4,1.5 5,1.3,1.2 -4.0,1.4,1.3 4,1.3,.8 f=36 on=V crowd=none
-@ V:bride 7.5,1.3,-90 scared /hold:bundle >1.2,.5:run ^fwd
+@ V:bride 7.5,1.55,-90 scared /hold:bundle >1.2,1.0:run ^fwd
 * train -18,-40
 V| Jack! Jack!
 > track V size=cow a=25 hand=1.5 crowd=none
@@ -1257,7 +1261,7 @@ V| It's the best one.
 . 3.4
 ## shop noon cute
 @ V:day .75,-.35,-20 happy /write ^hand
-@ J:work 1.75,-.4,-60 love /hold:letter ^V
+@ J:work 1.8,-.1,-60 love /hold:letter ^V
 @ M:day -1.3,.9,60 stern /hips ^V
 @ R -2.2,.6,60 happy /show:envelope ^M
 > cam -3.0,2.1,2.7 .5,1.2,-.7 -2.0,1.7,2.5 .7,1.25,-.6 f=42 tr=fade on=V
@@ -1289,9 +1293,9 @@ C| Well. At least you have very even teeth.
 ~ T love
 T| That's the nicest thing anyone has ever said to me.
 ## station morning tender crowd=station cs=180 clock=9.5 train=2,2
-@ G:hat -1.0,-.4,-60 hope /carry:suitcase ^V
-@ V:coat -1.9,-.3,70 happy /clasp ^G
-> two V G h=1.5 push=.92 tr=dis a=180
+@ G:hat -2.35,-.4,-60 hope /carry:suitcase ^V
+@ V:coat -3.25,-.3,70 happy /clasp ^G
+> two V G h=1.5 push=.92 tr=dis a=205
 V| One ticket? One way?
 G| It's a very small town. I don't expect anyone remembers me.
 > ots G V push=.95 auto=1

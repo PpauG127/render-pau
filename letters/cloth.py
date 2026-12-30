@@ -105,7 +105,7 @@ def _g(v,WM,BN,C,k,lo,AT,G2,BT,SA):
         if K=='suit':cut=np.minimum(cut,np.where(isA,s-1.70,1))
         tf=np.maximum(nk_,np.where(isA,s-1.76,-1));u,f=sub(ndi(cut>0,G2),G2);O.add(P[u],f,W[u],b[u],1,cut[u],tf[u],4)
         jk=K=='suit';vb=C.get('vb',2.9 if jk else 3.45);vt=5.62;vw=(.70 if jk else .74)*np.clip((y0-vb)/(vt-vb),0,1.2)**(.85 if jk else .8)
-        off=(.13+.05*np.exp(-((s-.05)/.25)**2)) if jk else np.full(len(T),.13)
+        off=(.115+.015*np.exp(-((s-.05)/.25)**2)-.03*ss(.3,.8,arm)) if jk else np.full(len(T),.13)
         off=off+(aw*(.03+.03*noise(b,2.5,3)*ss(.6,1.2,s)) if jk else 0)
         fr=(b[:,2]>.0);d=x-vw;d=np.where(fr&(y0>vb-.4),np.where(y0>vb,d,np.maximum(d,(vb-y0))),1)
         lw=.52*ss(vb-.05,vb+1.5,y0)*(1-.55*ss(4.9,5.5,y0))+.03;lap=np.where(fr&(y0>vb-.1)&(arm<.35),lw-d,-1)
@@ -117,7 +117,7 @@ def _g(v,WM,BN,C,k,lo,AT,G2,BT,SA):
         # pantalon y zapatos
         off=.09+.05*ss(.5,-5,b[:,1]);P=T+N*off[:,None];pj=[v[np.unique(FACES[q])].mean(0) for q in('joint-l-upper-leg','joint-l-knee','joint-l-ankle')];yy=T[:,1];tt=np.clip((pj[0][1]-yy)/(pj[0][1]-pj[2][1]),0,1);tk=(pj[0][1]-pj[1][1])/(pj[0][1]-pj[2][1])
         axx=np.interp(tt,[0,tk,1],[pj[0][0],pj[1][0],pj[2][0]]);axz=np.interp(tt,[0,tk,1],[pj[0][2]+.15,pj[1][2]-.0,pj[2][2]+.05]);sg=np.sign(b[:,0]+1e-9);dx=P[:,0]*sg-axx;dz=P[:,2]-axz;r=np.hypot(dx,dz)+1e-6;Rt=np.interp(tt,[0,.25,tk,1],[1.02,.98,.80,.68])*(1+.035*noise(b,1.9,6));kk=ss(.10,.26,tt)*.85;nr=r*(1-kk)+Rt*kk;P=P.copy();P[:,0]=(axx+dx*nr/r)*sg;P[:,2]=axz+dz*nr/r
-        cut=np.minimum(2.3-b[:,1],b[:,1]+7.62);u,f=sub(ndi(cut>0,G2),G2);O.add(P[u],f,W[u],b[u],3,cut[u])
+        cut=np.minimum(np.minimum(2.3-b[:,1],b[:,1]+7.62),.3-arm);u,f=sub(ndi(cut>0,G2),G2);O.add(P[u],f,W[u],b[u],3,cut[u])
         keep=b[:,1]<-7.15;P=T+N*.09;P[:,1]=np.maximum(P[:,1],v[F0_MIN()][1]+.005);u,f=sub(keep,G2);O.add(P[u],f,W[u],b[u],5)
         if jk:
             sel=(np.abs(b[:,1]-1.5)<.12)&(arm<.2);q=T[sel];wa=q[:,0].max()+.09;wz1=q[:,2].max()+.09;wz0=q[:,2].min()-.09;cz=(wz1+wz0)/2;wb=(wz1-wz0)/2;yt=q[:,1].mean()+.25
@@ -125,7 +125,7 @@ def _g(v,WM,BN,C,k,lo,AT,G2,BT,SA):
             nu=97;gap=.035;th=np.linspace(gap,2*np.pi-gap,nu);R=[];nv=16;tail=C.get('tail',0)
             for j in range(nv):
                 t=j/(nv-1);yy=yt+(-1.25-yt)*t;q=ss(0,.75,t);ax=wa+(ha-wa)*q+.05*t;c2=cz+((hz1+hz0)/2-cz)*q;bb=wb+((hz1-hz0)/2-wb)*q+.05*t
-                nb=T[(np.abs(T[:,1]-yy)<.16)&(arm<.2)];zb=max(0 if j==0 else zb,(c2-nb[:,2].min()+.33) if len(nb) else 0,bb);ax=max(ax,(np.abs(nb[:,0]).max()+.13) if len(nb) and yy>-.6 else 0);cut=gap+(.16+.45*tail)*t**2.5;tt=cut+(th-gap)/(2*np.pi-2*gap)*(2*np.pi-2*cut);R.append(np.c_[ax*np.sin(tt),yy-tail*3.2*t*ss(1.9,2.8,np.minimum(tt,2*np.pi-tt)),c2+np.where(np.cos(tt)<0,zb,bb)*np.cos(tt)])
+                nb=T[(np.abs(T[:,1]-yy)<.16)&(arm<.2)];zb=max(0 if j==0 else zb,(c2-nb[:,2].min()+.33) if len(nb) else 0,bb);zq=max(0 if j==0 else zq,(nb[:,2].max()+.17-c2) if len(nb) else 0,bb);ax=max(ax,(np.abs(nb[:,0]).max()+.13) if len(nb) and yy>-.6 else 0);cut=gap+(.16+.45*tail)*t**2.5;tt=cut+(th-gap)/(2*np.pi-2*gap)*(2*np.pi-2*cut);se=lambda v:np.sign(v)*np.abs(v)**(1-.30*ss(0,.5,t));R.append(np.c_[ax*se(np.sin(tt)),yy-tail*3.2*t*ss(1.9,2.8,np.minimum(tt,2*np.pi-tt)),c2+np.where(np.cos(tt)<0,zb,zq)*se(np.cos(tt))])
             V=np.concatenate(R);w=np.repeat(pel,len(V),0);tA=np.repeat(np.linspace(0,1,nv),nu);fz=ss(-.3,.8,(V[:,2]-cz)/bb.mean() if np.ndim(bb) else (V[:,2]-cz)/bb)*ss(.25,.7,tA);
             for side,bn in((1,'thigh_l'),(-1,'thigh_r')):
                 q=fz*ss(-.25,.25,V[:,0]*side);w[:,BN.index(bn)]+=q;w[:,BN.index('pelvis')]-=q

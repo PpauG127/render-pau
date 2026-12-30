@@ -1,0 +1,2 @@
+import {open} from './browser.mjs';const {b,p}=await open(.2);const N=await p.evaluate(()=>INFO.length);const w=+process.argv[2],W=+process.argv[3];const L=process.argv[4]?process.argv[4].split(',').map(Number):[...Array(N).keys()].filter(i=>i%W==w);
+for(const i of L){const o=await p.evaluate(i=>_jit(i),i);const k=Object.entries(o);if(k.length)console.log(i,k.map(([a,[n,v,t]])=>`${a} x${n} a${v.toFixed(1)} t${t.toFixed(2)}`).join(' | '))}await b.close();

@@ -1,1 +1,1 @@
-cd /home/claude/v2; cp story_src.txt story.txt; node parse.mjs >/dev/null && cp story.json story_src.json && python3 tts.py 2>&1 | tail -1 && python3 cuts.py && node parse.mjs && python3 tts.py 2>&1 | tail -1 && node timeline.mjs && python3 env.py && ./bs.sh
+cd /home/claude/v2; cp story_src.txt story.txt; node parse.mjs >/dev/null && cp story.json story_src.json && python3 tts.py 2>&1 | tail -1 && python3 cuts.py && node parse.mjs && python3 tts.py 2>&1 | tail -1 && node timeline.mjs && python3 phon.py | tail -1 && python3 env.py && ./bs.sh

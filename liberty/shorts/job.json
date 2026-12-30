@@ -1,1 +1,1 @@
-{"list": ["sierra"], "parts": 20, "w": 960, "s": 10, "fps": 60, "grade": "eq=contrast=1.05:saturation=1.06,vignette=PI/10", "range": {"sierra": [[146, 234], [604, 670], [735, 1063], [1176, 1253], [1613, 1813], [2036, 2145], [2380, 2465]]}, "v": 1798572667}
+{"list": ["sierra"], "parts": 16, "w": 960, "s": 10, "fps": 60, "grade": "eq=contrast=1.05:saturation=1.06,vignette=PI/10", "range": {"sierra": [[1050, 1130]]}, "v": 1798642795}

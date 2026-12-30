@@ -21,7 +21,7 @@ def cuerpo(id):
         g=g.simplify(.008).buffer(.03,join_style=1).buffer(-.02,join_style=1);G+=list(g.geoms) if hasattr(g,"geoms") else [g]
     raiz=vacio("raiz")
     for g in G:
-        a=math.sqrt(g.area);canto=min(.26,a*.16);v,f,RR,d=malla(g,(.095)**2/2,canto,.075);wx=v[:,0]/z+c[0];wy=-v[:,1]/z+c[1];lon,lat=lonlat(wx,wy);e=elev(lon,lat);perf=np.sqrt(1-(1-d)**2);cerca=np.clip((np.hypot(v[:,0]/2.3,(v[:,1]+.25)/1.9)-1)*2,0,1)
+        a=math.sqrt(g.area);canto=min(.26,a*.16);v,f,RR,d=malla(g,(.095)**2/2,canto,.075);wx=v[:,0]/z+c[0];wy=-v[:,1]/z+c[1];lon,lat=lonlat(wx,wy);e=elev(lon,lat) if id!='ATA' else .25*np.abs(np.sin(v[:,0]*1.7)*np.cos(v[:,1]*1.3));perf=np.sqrt(1-(1-d)**2);cerca=np.clip((np.hypot(v[:,0]/2.3,(v[:,1]+.25)/1.9)-1)*2,0,1)
         h=(ALTO*min(1,a/2.5))*(.30+.70*perf)+(np.clip(e,0,.8)*.75)*d*cerca;u=np.clip(np.stack([(wx-mb[0])/(mb[2]-mb[0]),1-(wy-mb[1])/(mb[3]-mb[1])],-1),.004,.996)
         top=np.stack([v[:,0],-h,v[:,1]],-1);bi=np.concatenate([np.arange(i,i+m) for i,m in RR]);bot=np.stack([v[bi,0],np.full(len(bi),.45*min(1,a/2.5)),v[bi,1]],-1);V+=[top,bot];U+=[u,u[bi]];F.append(f+n);t=0
         for i,m in RR:A=np.arange(i,i+m);Z=np.roll(A,-1);ja=n+len(v)+t+np.arange(m);jz=np.roll(ja,-1);F+=[np.stack([A+n,ja,jz],-1),np.stack([A+n,jz,Z+n],-1)];t+=m
@@ -36,7 +36,7 @@ def piel(id):
 def guarda(n):s=bpy.context.scene;s.render.filepath=n;s.render.image_settings.color_mode="RGBA";bpy.ops.render.render(write_still=True)
 PS["CHLM"]=dict(PS["CHL"],zb=1.15)
 def hace_cuerpo(id,giros,out,ppbu=120,spp=40):
-    e={"CHLM":.476,"CUB":.68,"NPL":.74,"NZL":.74}.get(id,1.)
+    e={"CHLM":.476,"CUB":.68,"NPL":.74,"NZL":.74,"JPN":.78,"ITA":.86,"GBR":.86,"RUS":.92}.get(id,1.)
     limpia();motor(100,100,spp,False,.35);luz();raiz,o,b=cuerpo(id);g=vacio("cara",raiz);g.rotation_euler=(math.pi/2,0,0);g.location=(0,-ALTO,OY*e);k=Cara("c",g,R_OJO*e,SEP*e,BY*e,BW*e,m_liso("p",(.5,.5,.5)));k.pose(dict(cierra=.1));k.pon_boca(dict(ab=.0,son=.2))
     for q in [*k.ojos,*k.sup,*k.inf,*k.cj]:q.visible_camera=False
     for q in k.mb.values():q.hide_render=True

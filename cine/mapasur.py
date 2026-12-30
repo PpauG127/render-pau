@@ -57,6 +57,8 @@ if __name__=="__main__":
                 if q:CAMBIA[q]="URY"
             l="";v=dict(uM=(-2150.,-505.,.0165),uE=(-65.,-912.,.040),uE0=(-65.,-912.,.040)).get(nm)
             if v:VISTA[0]=v;IDS[:]=["MEX","ESP","COL","VEN","ECU"]
+        if nm[0]=="w":
+            L_=[q for q in l.split(",") if q] or [q for q in nm[1:].split("_")];mb=np.array([PS[q]["mb"] for q in L_]);x0,y0,x1,y1=mb[:,0].min(),mb[:,1].min(),mb[:,2].max(),mb[:,3].max();VISTA[0]=((x0+x1)/2,(y0+y1)/2,min(10./(x1-x0),6.4/(y1-y0)));IDS[:]=[q for q in PS if q not in("ATA","RUS")]
         nn=nm.endswith("N");k,c=sur([q for q in l.split(",") if q],int(a[2]),int(a[3]),nn);s=bpy.context.scene
         if nm.endswith("z"):q=PS["URY"]["c"];x,y=(q[0]-c[0])*k,-(q[1]-c[1])*k;s.camera.data.ortho_scale=6.4;mira(s.camera,(x,y,30),(x,y,0),(0,1,0))
         s.render.image_settings.color_mode="RGB";s.render.filepath=f"{a[1]}/{nm}.png";bpy.ops.render.render(write_still=True);print("F sur",nm,k,list(c),round(time.time()-t),flush=True)

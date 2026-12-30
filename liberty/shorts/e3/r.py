@@ -6,7 +6,7 @@ A=sys.argv[1:]; src,out=A[0],A[1]; opt=lambda k,d:type(d)(A[A.index(k)+1]) if k 
 W=opt('--w',864); SPP=opt('--s',8); H=W*16//9; os.makedirs(out,exist_ok=True)
 bpy.ops.wm.read_factory_settings(use_empty=True); sc=bpy.context.scene
 sc.render.engine='CYCLES'; c=sc.cycles; c.device='CPU'; c.samples=SPP; c.use_adaptive_sampling=False; c.use_denoising=True; c.denoiser='OPENIMAGEDENOISE'; c.denoising_quality='FAST' if SPP<24 else 'BALANCED'; c.denoising_prefilter='FAST'
-c.max_bounces=3; c.diffuse_bounces=2; c.glossy_bounces=1; c.transmission_bounces=2; c.transparent_max_bounces=6; c.caustics_reflective=False; c.caustics_refractive=False; c.sample_clamp_indirect=3; c.sample_clamp_direct=12; c.use_light_tree=False; c.seed=1
+c.max_bounces=3; c.diffuse_bounces=2; c.glossy_bounces=1; c.transmission_bounces=2; c.transparent_max_bounces=40; c.caustics_reflective=False; c.caustics_refractive=False; c.sample_clamp_indirect=3; c.sample_clamp_direct=12; c.use_light_tree=False; c.seed=1
 sc.render.resolution_x=W; sc.render.resolution_y=H; sc.render.use_persistent_data=True; sc.render.image_settings.file_format='JPEG'; sc.render.image_settings.quality=95
 sc.view_settings.view_transform='Khronos PBR Neutral'; sc.view_settings.look='None'; sc.view_settings.exposure=0
 C=Matrix(((1,0,0,0),(0,0,-1,0),(0,1,0,0),(0,0,0,1)))

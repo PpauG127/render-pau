@@ -35647,7 +35647,7 @@ o=aces(o*gP.x*gT);float lu=dot(o,vec3(.3,.59,.11));o=mix(vec3(lu),o,gP.y);o=mix(
       pos.y = Math.max(0.12, pos.y);
       sz = h;
       const rt = V(Math.cos(a), 0, -Math.sin(a));
-      const face2 = wrap(fy - a);
+      const face2 = window._oldoff ? wrap(fy - a) : wrap(-q * s1 * D);
       const off = (O.off ?? (Math.abs(face2) > 0.2 ? -Math.sign(face2) * 0.17 : 0)) * h * 1;
       const sh = rt.clone().multiplyScalar(-off * (H.cam == "ecu" ? 0.3 : 1));
       tgt.add(sh);
@@ -36062,6 +36062,16 @@ o=aces(o*gP.x*gT);float lu=dot(o,vec3(.3,.59,.11));o=mix(vec3(lu),o,gP.y);o=mix(
     }
     window.ready = 1;
   })();
+  window._path = (i, o) => {
+    window._oldoff = o;
+    const H = EN[i], r2 = [];
+    for (let f = Math.round(H.s * 30); f < Math.round(H.e * 30); f++) {
+      camera(H, f / 30 + 1e-4);
+      r2.push([...cam.position.toArray(), ...cam.quaternion.toArray().map((x) => x * 3)]);
+    }
+    window._oldoff = 0;
+    return r2;
+  };
   window._setcam = (a) => cam.position.set(...a);
   var dis = -1;
   window.draw = (t, near) => {

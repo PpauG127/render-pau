@@ -294,8 +294,8 @@ J| Menus! Enjoy the menus! The fish is misspelled!
 . .6
 > two V T h=1.4 push=.9
 @ J hide
-@ T:tux .9,-.2,-60 smug /hold:cup ^V
-@ V .1,-.1,80 determined /clasp ^T
+@ T:tux .9,.85,-60 smug /hold:cup ^V
+@ V .1,.95,80 determined /clasp ^T
 V| Teddy. What does the sea do with secrets?
 ~ T think
 T| It... drowns them?
@@ -346,8 +346,8 @@ V| Then I'm inviting twelve ladies.
 > cam -4.0,2.6,3.2 0,.9,-.4 3.6,2.2,3.0 0,1.0,-.6 f=42 tr=whip on=V
 V| Welcome, welcome! Drink up, everyone. There's plenty. Please, all of you, drink!
 C| I just adore your little parties, Vi. So cozy. So... beige.
-> cam .1,1.5,2.9 1.8,1.25,1.0 .5,1.5,2.7 1.8,1.25,1.0 f=34 on=R
-@ R 1.9,1.15,-150 suspicious /show:cup ^hand
+> cam -.9,1.5,2.9 1.25,1.25,1.2 -.5,1.5,2.8 1.25,1.25,1.2 f=34 on=R
+@ R 1.35,1.35,-150 suspicious /show:cup ^hand
 R| Plum. That's Mrs. Whitmore.
 @ R 1.9,1.15,-150 calm /show:cup
 R| Brick red. That's the bishop's sister. Good for her.

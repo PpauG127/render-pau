@@ -125,7 +125,7 @@ def _g(v,WM,BN,C,k,lo,AT,G2,BT,SA):
             nu=97;gap=.035;th=np.linspace(gap,2*np.pi-gap,nu);R=[];nv=16;tail=C.get('tail',0)
             for j in range(nv):
                 t=j/(nv-1);yy=yt+(-1.25-yt)*t;q=ss(0,.75,t);ax=wa+(ha-wa)*q+.05*t;c2=cz+((hz1+hz0)/2-cz)*q;bb=wb+((hz1-hz0)/2-wb)*q+.05*t
-                cut=gap+(.16+.45*tail)*t**2.5;tt=cut+(th-gap)/(2*np.pi-2*gap)*(2*np.pi-2*cut);R.append(np.c_[ax*np.sin(tt),yy-tail*3.2*t*ss(1.9,2.8,np.minimum(tt,2*np.pi-tt)),c2+bb*np.cos(tt)])
+                nb=T[(np.abs(T[:,1]-yy)<.16)&(arm<.2)];zb=max(0 if j==0 else zb,(c2-nb[:,2].min()+.33) if len(nb) else 0,bb);ax=max(ax,(np.abs(nb[:,0]).max()+.13) if len(nb) and yy>-.6 else 0);cut=gap+(.16+.45*tail)*t**2.5;tt=cut+(th-gap)/(2*np.pi-2*gap)*(2*np.pi-2*cut);R.append(np.c_[ax*np.sin(tt),yy-tail*3.2*t*ss(1.9,2.8,np.minimum(tt,2*np.pi-tt)),c2+np.where(np.cos(tt)<0,zb,bb)*np.cos(tt)])
             V=np.concatenate(R);w=np.repeat(pel,len(V),0);tA=np.repeat(np.linspace(0,1,nv),nu);fz=ss(-.3,.8,(V[:,2]-cz)/bb.mean() if np.ndim(bb) else (V[:,2]-cz)/bb)*ss(.25,.7,tA);
             for side,bn in((1,'thigh_l'),(-1,'thigh_r')):
                 q=fz*ss(-.25,.25,V[:,0]*side);w[:,BN.index(bn)]+=q;w[:,BN.index('pelvis')]-=q

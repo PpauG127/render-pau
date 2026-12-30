@@ -1,10 +1,13 @@
 """Sudamérica desde arriba con los países como piezas de su bandera; los que faltan son un agujero negro con el borde al rojo. python mapasur.py out W spp nombre=ID,ID nombre2=..."""
 from fondo import *
 IDS=["CHL","ARG","URY","PRY","BOL","PER","ECU","COL","VEN","BRA"]
+CAMBIA={};VISTA=[None]
 def m_emi(n,c,f):
     m=bpy.data.materials.new(n);t=N(m);e=t.n("ShaderNodeEmission");e.inputs[0].default_value=(*c,1);e.inputs[1].default_value=f;o=t.n("ShaderNodeOutputMaterial");t.l(e.outputs[0],o.inputs[0]);return m
 def sur(faltan,W,spp,noche=False):
     limpia();motor(W,W*9//16,spp,False,.25 if not noche else .1);y=lambda l:-1550*math.log(math.tan(math.pi/4+.4*math.radians(l)));a,b=y(13.5),y(-56.5);z=11.6/(b-a);k=z;c=np.array([1240*math.radians(-58.)+3.4/k,(a+b)/2])
+    
+    if VISTA[0]:k=z=VISTA[0][2];c=np.array(VISTA[0][:2])
     vista=shapely.box(-12.5,-7.5,12.5,7.5);D=14/k;s2=lambda q:np.stack([(q[:,0]-c[0])*k,-(q[:,1]-c[1])*k],-1);tierra=[];V=[];F=[];U=[];n=0
     def pieza(g,h0,rel,canto,lado,W_,bv=None,mb=None):
         nonlocal n
@@ -36,7 +39,7 @@ def sur(faltan,W,spp,noche=False):
                 for g in(g.geoms if hasattr(g,"geoms") else [g]):
                     if g.is_empty or g.area<.003:continue
                     if prota:
-                        v,f,u=pieza(g,.34,.85,.16,.05,0,mb=PS[pid]["mb"]);obj(pid,mesh(pid,v,f,{"bandera":u}),bpy.data.materials.get("e"+pid) or m_esmalte("e"+pid,pid,fino=3.,mundo=False))
+                        v,f,u=pieza(g,.34,.85,.16,.05,0,mb=PS[pid]["mb"]);obj(pid,mesh(pid,v,f,{"bandera":u}),bpy.data.materials.get("e"+pid) or m_esmalte("e"+pid,CAMBIA.get(pid,pid),fino=3.,mundo=False))
                     else:
                         v,f,u=pieza(g,.12,.9,.12,.08,0);V.append(v);F.append(f+n);U.append(u);n+=len(v)
     obj("suelo",mesh("suelo",np.concatenate(V),np.concatenate(F),{"mundo":np.concatenate(U)}),m_suelo(noche))
@@ -48,6 +51,12 @@ def sur(faltan,W,spp,noche=False):
 if __name__=="__main__":
     a=sys.argv
     for e in a[4:]:
-        t=time.time();nm,l=e.split("=");nn=nm.endswith("N");k,c=sur([q for q in l.split(",") if q],int(a[2]),int(a[3]),nn);s=bpy.context.scene
+        t=time.time();nm,l=e.split("=");CAMBIA.clear();VISTA[0]=None
+        if nm[0]=="u":
+            for q in l.split(","):
+                if q:CAMBIA[q]="URY"
+            l="";v=dict(uM=(-2150.,-505.,.0165),uE=(-65.,-912.,.040),uE0=(-65.,-912.,.040)).get(nm)
+            if v:VISTA[0]=v;IDS[:]=["MEX","ESP","COL","VEN","ECU"]
+        nn=nm.endswith("N");k,c=sur([q for q in l.split(",") if q],int(a[2]),int(a[3]),nn);s=bpy.context.scene
         if nm.endswith("z"):q=PS["URY"]["c"];x,y=(q[0]-c[0])*k,-(q[1]-c[1])*k;s.camera.data.ortho_scale=6.4;mira(s.camera,(x,y,30),(x,y,0),(0,1,0))
         s.render.image_settings.color_mode="RGB";s.render.filepath=f"{a[1]}/{nm}.png";bpy.ops.render.render(write_still=True);print("F sur",nm,k,list(c),round(time.time()-t),flush=True)

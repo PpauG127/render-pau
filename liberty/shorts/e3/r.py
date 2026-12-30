@@ -21,7 +21,7 @@ def lin(t): return t
 def proc(m,nt,bs,d):
     """texturas según el tipo de material"""
     k=d['k']; N=nt.nodes.new; L=nt.links.new; col=d['c']; P=d.get('p',{})
-    if k in('madera','estuco','horm','tela'): # coordenadas del propio objeto: la textura no resbala al moverse
+    if k in('madera','estuco','horm','tela','paja'): # coordenadas del propio objeto: la textura no resbala al moverse
         tc=N('ShaderNodeTexCoord'); oi=N('ShaderNodeObjectInfo'); ad_=N('ShaderNodeVectorMath'); ad_.operation='ADD'; ml_=N('ShaderNodeVectorMath'); ml_.operation='SCALE'; ml_.inputs[0].default_value=(17.3,9.1,5.7); L(oi.outputs['Random'],ml_.inputs['Scale']); L(tc.outputs['Object'],ad_.inputs[0]); L(ml_.outputs[0],ad_.inputs[1]); sw=N('ShaderNodeMapping'); sw.inputs['Rotation'].default_value=(math.pi/2,0,0); L(ad_.outputs[0],sw.inputs[0]); pos=sw.outputs[0]
     elif k=='ropa':
         uv=N('ShaderNodeUVMap'); pos=uv.outputs[0]
@@ -64,6 +64,8 @@ def proc(m,nt,bs,d):
         a=ramp(noise(pos,1.7,5,.65),[(.3,sh(.84)),(.7,sh(1.08))]); n2=noise(pos,55,2,.7); L(mul(a,ramp(n2,[(.35,(.82,.82,.82)),(.6,(1.05,1.05,1.05))])),bs.inputs['Base Color']); bump(n2,.25,.01)
     elif k=='madera':
         ax=P.get('ax',0); s=[13,13,13]; s[ax]=.9; v=mapp(*s); n=noise(v,1.0,4,.6,.7); L(ramp(n,[(.28,sh(.62)),(.45,sh(.95)),(.6,sh(1.08)),(.75,sh(.8))]),bs.inputs['Base Color']); bump(n,.25,.012)
+    elif k=='paja':
+        a=noise(mapp(5,85,85),1,3,.6,.5); f=noise(mapp(1.6,5,5),1,2,.6); bump(a,.9,.02); L(ramp(a,[(.3,sh(.58)),(.5,sh(.98)),(.72,sh(1.22))]),bs.inputs['Base Color'])
     elif k=='estuco': bump(noise(pos,26,4,.7),.35,.02)
     elif k=='humo':
         lw=N('ShaderNodeLayerWeight'); lw.inputs[0].default_value=.5; iv=N('ShaderNodeMath'); iv.operation='SUBTRACT'; iv.inputs[0].default_value=1; L(lw.outputs['Facing'],iv.inputs[1]); pw=N('ShaderNodeMath'); pw.operation='POWER'; pw.inputs[1].default_value=2.2; L(iv.outputs[0],pw.inputs[0]); ml=N('ShaderNodeMath'); ml.operation='MULTIPLY'; ml.inputs[1].default_value=d['op']; L(pw.outputs[0],ml.inputs[0]); L(ml.outputs[0],bs.inputs['Alpha'])
@@ -137,7 +139,7 @@ def step(o):
             ob.visible_shadow=bool(q[4])
         M=Matrix([m[0:4],m[4:8],m[8:12],m[12:16]]).transposed(); 
         if str(i) not in o['dyn'] and i not in dynid: # separa caras coincidentes (evita cuadros negros en los cruces)
-            for x,k_ in((0,7),(1,5),(2,3)): M[x][3]+=((i*k_)%13-6)*.00022
+            for x,k_ in((0,7),(1,5),(2,3)): M[x][3]+=((i*k_)%13-6)*.00006
         ob.matrix_world=C@M
     for i,b in o['dyn'].items(): me=objs[int(i)].data; me.vertices.foreach_set('co',f32(b)); me.update()
     for i in o['hide']: objs[i].hide_render=True

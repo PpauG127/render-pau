@@ -60,10 +60,10 @@ jobs:
           python3 - <<'P'
           s='${{ matrix.shots }}'.split();open('a.txt','w').write(','.join(s[0::2]));open('b.txt','w').write(','.join(s[1::2]))
           P
-          node render.mjs $(cat a.txt) > a.log 2>&1 &
+          node render.mjs $(cat a.txt) &
           A=$!
-          if [ -s b.txt ]; then sleep 15; node render.mjs $(cat b.txt) > b.log 2>&1 & B=$!; wait $B; fi
-          wait $A; tail -n 60 a.log b.log || true
+          if [ -s b.txt ]; then sleep 15; node render.mjs $(cat b.txt) & B=$!; wait $B || true; fi
+          wait $A || true
           node render.mjs $(echo ${{ matrix.shots }} | tr ' ' ',')
       - name: Publicar planos
         env: {GH_TOKEN: "${{ github.token }}"}

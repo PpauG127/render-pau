@@ -101,8 +101,10 @@ def _g(v,WM,BN,C,k,lo,AT,G2,BT,SA):
         aw=ss(.25,.75,arm)
         if K=='vest':off=off+aw*(.05+.10*np.exp(-((s-1.52)/.24)**2)+.03*noise(b,3.3,2))
         s=np.where(isA,s,np.minimum(s,.3));y0=b[:,1];nk_=np.minimum(.72-x,y0-5.50);nk_=np.where(arm>.3,-1,nk_)
-        off=off+.055*ss(-.03,.05,nk_);P=T+N*off[:,None];cut=np.minimum(np.minimum(y0-1.5,6.02-y0),sl-s)
-        if K=='suit':cut=np.minimum(cut,np.where(isA,s-1.70,1))
+        off=off+.055*ss(-.03,.05,nk_)
+        if K=='suit':off=np.where((x>1.0)&(s<1.55),off*(1-ss(1.0,1.25,x))-.01,off)
+        P=T+N*off[:,None];cut=np.minimum(np.minimum(y0-1.5,6.02-y0),sl-s)
+        if K=='suit':cut=np.minimum(cut,np.where(isA,s-1.70,np.where(y0<5.0,1.12-x,1)))
         tf=np.maximum(nk_,np.where(isA,s-1.76,-1));u,f=sub(ndi(cut>0,G2),G2);O.add(P[u],f,W[u],b[u],1,cut[u],tf[u],4)
         jk=K=='suit';vb=C.get('vb',2.9 if jk else 3.45);vt=5.62;vw=(.70 if jk else .74)*np.clip((y0-vb)/(vt-vb),0,1.2)**(.85 if jk else .8)
         off=(.115+.015*np.exp(-((s-.05)/.25)**2)-.03*ss(.3,.8,arm)) if jk else np.full(len(T),.13)
@@ -110,22 +112,27 @@ def _g(v,WM,BN,C,k,lo,AT,G2,BT,SA):
         fr=(b[:,2]>.0);d=x-vw;d=np.where(fr&(y0>vb-.4),np.where(y0>vb,d,np.maximum(d,(vb-y0))),1)
         lw=.52*ss(vb-.05,vb+1.5,y0)*(1-.55*ss(4.9,5.5,y0))+.03;lap=np.where(fr&(y0>vb-.1)&(arm<.35),lw-d,-1)
         off=off+(.035*ss(-.02,.05,lap) if jk else 0)
-        waist=np.exp(-((T[:,1]-2.4)/.9)**2)*(1-arm)*.05;P=T+N*(off-waist)[:,None]
-        cut=np.minimum(d,np.minimum(y0-(1.2 if jk else 1.75-.25*np.exp(-(x/.35)**2)*(b[:,2]>0)),np.maximum(5.74-y0,x-.62)));cut=np.minimum(cut,1.86-s)
-        if not jk:cut=np.minimum(cut,np.minimum(.30-arm,np.where(y0>4.4,1.22-x,1)))
+        waist=np.exp(-((T[:,1]-2.4)/.9)**2)*(1-arm)*(.03 if jk else .015);P=T+N*(off-waist)[:,None]
+        cut=np.minimum(d+.35,np.minimum(y0-(1.2 if jk else 1.15),np.maximum(5.74-y0,x-.62)+.35));cut=np.minimum(cut,1.86-s)
+        if not jk:cut=np.minimum(cut,.60-arm)
         tf=lap if jk else -np.ones(len(T));u,f=sub(ndi(cut>0,G2),G2);O.add(P[u],f,W[u],b[u],0,cut[u],tf[u],2)
         # pantalon y zapatos
         off=.09+.05*ss(.5,-5,b[:,1]);P=T+N*off[:,None];pj=[v[np.unique(FACES[q])].mean(0) for q in('joint-l-upper-leg','joint-l-knee','joint-l-ankle')];yy=T[:,1];tt=np.clip((pj[0][1]-yy)/(pj[0][1]-pj[2][1]),0,1);tk=(pj[0][1]-pj[1][1])/(pj[0][1]-pj[2][1])
         axx=np.interp(tt,[0,tk,1],[pj[0][0],pj[1][0],pj[2][0]]);axz=np.interp(tt,[0,tk,1],[pj[0][2]+.15,pj[1][2]-.0,pj[2][2]+.05]);sg=np.sign(b[:,0]+1e-9);dx=P[:,0]*sg-axx;dz=P[:,2]-axz;r=np.hypot(dx,dz)+1e-6;Rt=np.interp(tt,[0,.25,tk,1],[1.02,.98,.80,.68])*(1+.035*noise(b,1.9,6));kk=ss(.10,.26,tt)*.85;nr=r*(1-kk)+Rt*kk;P=P.copy();P[:,0]=(axx+dx*nr/r)*sg;P[:,2]=axz+dz*nr/r
-        cut=np.minimum(np.minimum(2.3-b[:,1],b[:,1]+7.62),.3-arm);u,f=sub(ndi(cut>0,G2),G2);O.add(P[u],f,W[u],b[u],3,cut[u])
+        cut=np.minimum(np.minimum((1.35 if jk else 1.95)-b[:,1],b[:,1]+7.62),.3-arm);u,f=sub(ndi(cut>0,G2),G2);O.add(P[u],f,W[u],b[u],3,cut[u])
         keep=b[:,1]<-7.15;P=T+N*.09;P[:,1]=np.maximum(P[:,1],v[F0_MIN()][1]+.005);u,f=sub(keep,G2);O.add(P[u],f,W[u],b[u],5)
         if jk:
             sel=(np.abs(b[:,1]-1.5)<.12)&(arm<.2);q=T[sel];wa=q[:,0].max()+.09;wz1=q[:,2].max()+.09;wz0=q[:,2].min()-.09;cz=(wz1+wz0)/2;wb=(wz1-wz0)/2;yt=q[:,1].mean()+.25
             sel=(np.abs(b[:,1]+.4)<.25)&(arm<.2);q=T[sel];ha=q[:,0].max()+.24;hz1=q[:,2].max()+.24;hz0=q[:,2].min()-.24
+            def hug(Q,k,yy):  # el arranque de la falda del chaque sigue el contorno real de la cintura
+                nb=T[(np.abs(T[:,1]-yy)<.14)&(arm<.2)];a=np.arctan2(nb[:,0],nb[:,2]-cz);rr=np.hypot(nb[:,0],nb[:,2]-cz);qa=np.arctan2(Q[:,0],Q[:,2]-cz);qr=np.hypot(Q[:,0],Q[:,2]-cz)
+                dd=np.abs((qa[:,None]-a[None]+np.pi)%(2*np.pi)-np.pi);wt=np.exp(-(dd/.10)**2)+1e-9;rn=(wt*rr[None]).sum(1)/wt.sum(1)+.125
+                n2=qr*(1-k)+np.minimum(rn,qr+.2)*k;n2=np.maximum(n2,rn*(1-0*k)) if k>0 else n2
+                Q=Q.copy();Q[:,0]=n2*np.sin(qa);Q[:,2]=cz+n2*np.cos(qa);return Q
             nu=97;gap=.035;th=np.linspace(gap,2*np.pi-gap,nu);R=[];nv=16;tail=C.get('tail',0)
             for j in range(nv):
                 t=j/(nv-1);yy=yt+(-1.25-yt)*t;q=ss(0,.75,t);ax=wa+(ha-wa)*q+.05*t;c2=cz+((hz1+hz0)/2-cz)*q;bb=wb+((hz1-hz0)/2-wb)*q+.05*t
-                nb=T[(np.abs(T[:,1]-yy)<.16)&(arm<.2)];zb=max(0 if j==0 else zb,(c2-nb[:,2].min()+.33) if len(nb) else 0,bb);zq=max(0 if j==0 else zq,(nb[:,2].max()+.17-c2) if len(nb) else 0,bb);ax=max(ax,(np.abs(nb[:,0]).max()+.13) if len(nb) and yy>-.6 else 0);cut=gap+(.16+.45*tail)*t**2.5;tt=cut+(th-gap)/(2*np.pi-2*gap)*(2*np.pi-2*cut);se=lambda v:np.sign(v)*np.abs(v)**(1-.30*ss(0,.5,t));R.append(np.c_[ax*se(np.sin(tt)),yy-tail*3.2*t*ss(1.9,2.8,np.minimum(tt,2*np.pi-tt)),c2+np.where(np.cos(tt)<0,zb,zq)*se(np.cos(tt))])
+                nb=T[(np.abs(T[:,1]-yy)<.16)&(arm<.2)];zb=max(0 if j==0 else zb,(c2-nb[:,2].min()+.33) if len(nb) else 0,bb);zq=max(0 if j==0 else zq,(nb[:,2].max()+.17-c2) if len(nb) else 0,bb);ax=max(ax,(np.abs(nb[:,0]).max()+.13) if len(nb) and yy>-.6 else 0);cut=gap+(.16+.45*tail)*t**2.5;tt=cut+(th-gap)/(2*np.pi-2*gap)*(2*np.pi-2*cut);se=lambda v:np.sign(v)*np.abs(v)**(1-.30*ss(0,.5,t));R.append(np.c_[ax*se(np.sin(tt)),yy-tail*3.2*t*ss(1.9,2.8,np.minimum(tt,2*np.pi-tt)),c2+np.where(np.cos(tt)<0,zb,zq)*se(np.cos(tt))]);R[-1]=hug(R[-1],1-ss(.0,.42,t),yy)
             V=np.concatenate(R);w=np.repeat(pel,len(V),0);tA=np.repeat(np.linspace(0,1,nv),nu);fz=ss(-.3,.8,(V[:,2]-cz)/bb.mean() if np.ndim(bb) else (V[:,2]-cz)/bb)*ss(.25,.7,tA);
             for side,bn in((1,'thigh_l'),(-1,'thigh_r')):
                 q=fz*ss(-.25,.25,V[:,0]*side);w[:,BN.index(bn)]+=q;w[:,BN.index('pelvis')]-=q

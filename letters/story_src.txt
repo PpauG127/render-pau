@@ -1207,9 +1207,9 @@ J| That's it. That's letter thirteen.
 * train -60,-60
 V| It's the best one.
 . .5
-> two V J orbit=60 push=.82 h=1.15 crowd=none a=150
-@ V .13,.76,50 kiss /hug ^J roll=-.16
-@ J .43,1.0,-130 kiss /hug ^V roll=.16
+> two V J orbit=-24 push=.82 h=1.05 crowd=none a=149
+@ V .150,.776,50 kiss /hug ^J roll=-.22 lean=.03
+@ J .410,.984,-130 kiss /hug ^V roll=.20 lean=.05
 * train -60,-60
 * petals
 * hearts V

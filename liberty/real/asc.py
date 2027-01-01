@@ -43,9 +43,9 @@ def s_a0(f0,f1,ta,tb):
     g=cabina(None,(0,0,.24)); mover(g,f0,f1,lambda t:(0,0,.24+sube(t)+.015*math.sin(t*60)*(.9<t<1.12)))
     for s in(-1,1): p=bpy.data.objects[g['p%d'%s]]; mover(p,f0,f1,lambda t,s=s:(s*lerp(1.02,.5,ease((t-.62)/.3)),0,0))
     cablever((0,0,3.2),(0,0,300),.05,paso=.6,par=None); [cable(None,0,300,.03,x,1.15) for x in(-1.05,1.05)]
-    h=Persona(HE,(0,0,.33),.15); h.bake(f0,f1,lambda t:dict(a='m_idle_look_around_01',f=10+t*26,loc=(-.05,-.25,.34+sube(t)),rz=.1,key=SO if t<1.0 else sus(),ov={'Head':(0,0,0)}))
-    q=ganso((.55,-.25,.34),.1); posg(q,f0,f1,lambda t:dict(loc=(.62,-.45,.34+sube(t)),rz=-.35+.5*ease((t-.5)/.3),cu=-.1+.12*math.sin(t*7),pico=.5*(t>1.1),al2=1.2*abs(math.sin(t*20))*(t>1.1)))
-    ml=maleta(None,(-.8,-.45,.34),.2); mover(ml,f0,f1,lambda t:(-.8,-.45,.34+sube(t)))
+    h=Persona(HE,(0,0,.33),.15); h.bake(f0,f1,lambda t:dict(a='m_idle_look_around_01',f=10+t*26,loc=(-.36,-.3,.34+sube(t)),rz=.12,key=SO if t<1.0 else sus(),ov={'Head':(0,0,0)}))
+    q=ganso((.55,-.25,.34),.1); posg(q,f0,f1,lambda t:dict(loc=(.5,-.45,.34+sube(t)),rz=-.35+.5*ease((t-.5)/.3),cu=-.1+.12*math.sin(t*7),pico=.5*(t>1.1),al2=1.2*abs(math.sin(t*20))*(t>1.1)))
+    ml=maleta(None,(-.8,-.45,.34),.2); mover(ml,f0,f1,lambda t:(-.84,.25,.34+sube(t)))
     for o in ['Female_Adult_01','Male_Adult_04','Business_Male_01']:
         i=['Female_Adult_01','Male_Adult_04','Business_Male_01'].index(o); q=Persona(o,([-2.6,2.5,3.3][i],[1.6,1.9,.6][i],0),[.9,-.8,-1.1][i]); q.bake(f0,f1,lambda t,i=i:dict(a=['f_idle_look_around_01','m_idle_look_around_01','m_idle_neutral_01'][i],f=20+t*30,ov={'Head':(0,0,.5*ease((t-1.15)/.3))}))
     nubepolvo(f0,f1,1.12,(0,0,.2),2.0,12,sd=1)
@@ -161,7 +161,7 @@ def s_e1(f0,f1,ta,tb):
     dv=lambda t:V((math.sin(ph(t)),-math.cos(ph(t)),0)); mano=E(); mover(mano,f0,f1,lambda t:dv(t)*.55+V((0,0,1.28))); 
     cu=E(); z1=1.28; lathe(mat('#d8402e',.45,bump=.1),[(0,-.18),(.13,-.18),(.18,.16),(.19,.16),(.19,.18),(.17,.18),(.125,-.165),(0,-.165)],par=cu); cyl(mat('#7fc4e8',.05),.165,.01,(0,0,.11),par=cu); tubo(mk,[(.18*math.cos(a),0,.17+.2*math.sin(a)) for a in np.linspace(0,PI,14)],.008,cu)
     mover(cu,f0,f1,lambda t:dv(t)*2.15+V((0,0,1.22)),lambda t:(0,0,ph(t)) if False else (V(dv(t))*-1).to_track_quat('Z','Y').to_euler()); ro=E(); cyl(mat('#c8a165',.9),.016,1.25,(0,0,.0),par=ro,seg=10); mover(ro,f0,f1,lambda t:dv(t)*1.17+V((0,0,1.25)),lambda t:dv(t).to_track_quat('Z','Y').to_euler())
-    q=ganso((1.7,-.9,0),.3); posg(q,f0,f1,lambda t:(lambda k:dict(rz=.5,loc=(1.75,-1.0,-.03*k),cu=.1+1.0*k,pico=.5*k,cy=.0))(cl(1-abs(((ph(t)-1.05+PI)%(2*PI))-PI-.1)/1.1)**.6))
+    q=ganso((1.7,-.9,0),.3); posg(q,f0,f1,lambda t:(lambda k:dict(rz=.5,loc=(1.15,-1.05,-.03*k),cu=.1+1.0*k,pico=.5*k,cy=.0))(cl(1-abs(((ph(t)-1.05+PI)%(2*PI))-PI-.1)/1.1)**.6))
     camara(f0,f1,ta,tb,[(0,(.9,-5.6,1.0),(.25,0,1.3),27),(1,(.4,-5.1,.95),(.25,0,1.3),27)],wi=(0,-60),wo=(-60,0))
 # ================= F: cable de acero =================
 @esc(f0,f1)
@@ -411,7 +411,7 @@ def mesa(loc=(0,0,0)): box(mat('#f0f3f4',.3,coat=.3),2.2,.75,.05,(loc[0],loc[1],
 @esc(m2,m3)
 def s_m2(f0_,f1_,ta,tb):
     lab(); mesa((0,0,0)); tp=lambda t:-2.0*outb((t-ta-.25)/.4); cj=mat('#3a2016',.35,bump=.15,coat=.5); te=mat('#7a1424',.95,bump=.4,sc_=40); box(cj,.78,.3,.07,(0,-.1,.96),bev=.02); box(te,.72,.24,.03,(0,-.1,.99),bev=.01); tapa=E(None,(0,.05,.995)); box(cj,.78,.3,.05,(0,-.15,.025),par=tapa,bev=.02); box(te,.72,.24,.01,(0,-.15,-.004),par=tapa); mover(tapa,f0_,f1_,None,lambda t:(tp(t),0,0)); tubo(mat('#08090a',.25,.4),[(-.25+.5*i/20,-.1+.006*math.sin(i*.9),1.012) for i in range(21)],.0032)
-    punto((0,-.35,1.25),6,.05,'#ffe2b0'); s=Persona('Medical_Male_03'); s.bake(f0_,f1_,lambda t:(lambda k:dict(a='m_idle_neutral_01',f=30+t*10,loc=(-.1,.72,0),rz=0,key=SO,ov={'Head':(0,0,-.25),'Spine1':(0,0,-.1)},ik={'R':(-.36,lerp(.0,.32,k),lerp(1.05,1.22,k)),'L':(.36,lerp(.0,.32,k),lerp(1.05,1.22,k))}))(ease((t-ta-.25)/.4)))
+    punto((0,-.35,1.25),6,.05,'#ffe2b0'); s=Persona('Medical_Male_03'); s.bake(f0_,f1_,lambda t:(lambda k:dict(a='m_idle_neutral_01',f=30+t*10,loc=(-.1,.72,0),rz=0,key=SO,ov={'Head':(0,0,-.25),'Spine1':(0,0,-.1)},ik={'R':(-.40,lerp(.02,.3,k),lerp(1.0,1.22,k)),'L':(.40,lerp(.02,.3,k),lerp(1.0,1.22,k))}))(ease((t-ta-.25)/.4)))
     h=Persona(HE); h.bake(f0_,f1_,lambda t:dict(a='m_idle_neutral_01',f=30+t*10,loc=(.85,.55,0),rz=-.8,key=sus(.6),ov={'Head':(0,0,-.3),'Spine1':(0,0,-.3)})); q=ganso((-.85,.15,.925)); posg(q,f0_,f1_,lambda t:dict(loc=(-.85,.1,.925),rz=1.35,cu=.4+.2*ease((t-ta-.4)/.3)))
     camara(f0_,f1_,ta,tb,[(0,(.25,-2.0,1.85),(0,.1,1.25),30),(1,(.1,-1.25,1.7),(0,0,1.12),30)],wi=(60,0),wo=(0,0))
 @esc(m3,fin+.2)

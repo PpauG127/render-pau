@@ -323,14 +323,19 @@ def cablever(p0,p1,r=.06,n=7,paso=.5,par=None,m=None,seg=60):
     a=V(p0);b=V(p1); d=(b-a); q=d.to_track_quat('Z','Y'); L_=d.length; m=m or mat('#8d939b',.35,.9); g=E(par,a,q.to_euler()); K=max(6,int(L_/paso*10)); 
     for i in range(n): tubo(m,[(math.cos(2*PI*(i/n+k/10*1.))*r*.62,math.sin(2*PI*(i/n+k/10))*r*.62,L_*k/K) for k in range(K+1)],r*.42,g,res=6)
     return g
-def oceano(tam=120,esc=1.0,chop=1.0,res=14,rep=1,f0=1,f1=2,c='#0b3a52',vel=1.,sem=0,loc=(0,0,0),espuma=0):
+LEJOS={}
+def oceano(tam=120,esc=1.0,chop=1.0,res=14,rep=1,f0=1,f1=2,c='#0b3a52',vel=1.,sem=0,loc=(0,0,0),espuma=0,lejos='plano'):
     me=bpy.data.meshes.new('mar'); o=bpy.data.objects.new('mar',me); o.location=(loc[0]-(rep-1)*tam/2,loc[1]-(rep-1)*tam/2,loc[2]); link(o); md=o.modifiers.new('o','OCEAN'); md.geometry_mode='GENERATE'; md.spatial_size=tam; md.size=1; md.resolution=res; md.viewport_resolution=res; md.wave_scale=esc; md.choppiness=chop; md.repeat_x=rep; md.repeat_y=rep; md.random_seed=sem; md.wind_velocity=14 if esc>2 else 9; md.wave_alignment=.2
     if espuma: md.use_foam=True; md.foam_layer_name='esp'; md.foam_coverage=espuma
     put(o,'modifiers["o"].time',[f0,f1],[f0/FPS*vel+5,f1/FPS*vel+5])
     M,nt,b=_nt('agua'); L=nt.links.new; b.inputs['Base Color'].default_value=hx(c); b.inputs['Roughness'].default_value=.12; b.inputs['Specular IOR Level'].default_value=.6; tc=N(nt,'ShaderNodeTexCoord'); nz=N(nt,'ShaderNodeTexNoise',_Scale=1.1,_Detail=9,_Roughness=.6); L(tc.outputs['Object'],nz.inputs['Vector']); bu=N(nt,'ShaderNodeBump',_Strength=.35,_Distance=.25); L(nz.outputs[0],bu.inputs['Height']); L(bu.outputs[0],b.inputs['Normal'])
     if espuma:
         at=N(nt,'ShaderNodeAttribute',attribute_name='esp'); n3=N(nt,'ShaderNodeTexNoise',_Scale=2.5,_Detail=10,_Roughness=.7); L(tc.outputs['Object'],n3.inputs['Vector']); mu=N(nt,'ShaderNodeMath',operation='MULTIPLY'); L(at.outputs['Fac'],mu.inputs[0]); L(ramp(nt,n3.outputs[0],[(.4,0.),(.6,1.)]),mu.inputs[1]); mi=N(nt,'ShaderNodeMix',data_type='RGBA'); L(mu.outputs[0],mi.inputs[0]); mi.inputs[6].default_value=hx(c); mi.inputs[7].default_value=(.85,.9,.93,1); L(mi.outputs[2],b.inputs['Base Color'])
-    me.materials.append(M); me.polygons.foreach_set('use_smooth',[True]*len(me.polygons)); o.data.materials[0]=M; plano(M,9000,9000,(loc[0],loc[1],loc[2]-.9*esc)); return o
+    me.materials.append(M); me.polygons.foreach_set('use_smooth',[True]*len(me.polygons)); o.data.materials[0]=M
+    if lejos=='plano': LEJOS[o.name]=plano(M,9000,9000,(loc[0],loc[1],loc[2]-.9*esc))
+    elif lejos: # anillo: agua solo por fuera del arco de la presa
+        A=np.linspace(-1.35,1.35,80); z=loc[2]-.9*esc; LEJOS[o.name]=mesh([(r*math.sin(a),r*math.cos(a)-900,z) for a in A for r in(903,7000)],[(2*i,2*i+2,2*i+3,2*i+1) for i in range(79)],M)
+    return o
 def estela(par,L_=95,w0=17,w1=46,x0=-16,z=.4):
     k='estela'
     if k not in MC:

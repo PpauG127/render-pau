@@ -1,5 +1,6 @@
 # python3 part.py a b salida.mp4 [ancho] [muestras]
-import sys,os,asc,base,time,subprocess,shutil
+import json,sys,os,base,time,subprocess,shutil,importlib
+asc=importlib.import_module(os.environ.get('MOD') or json.load(open('job.json')).get('mod','asc'))
 from base import *
 a,b,out=int(sys.argv[1]),int(sys.argv[2]),sys.argv[3]; W=int(sys.argv[4]) if len(sys.argv)>4 else 1080; S=int(sys.argv[5]) if len(sys.argv)>5 else 12
 d=f'/tmp/fr_{a}'; shutil.rmtree(d,ignore_errors=True); os.makedirs(d); f=a
